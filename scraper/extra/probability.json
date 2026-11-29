@@ -1,0 +1,313 @@
+[
+  {
+    "id": "classic-shared-birthday-23",
+    "title": "The 23-Person Shared Birthday Problem",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Microsoft", "Goldman Sachs"],
+    "problem": "<p>Suppose a year has <code>365</code> days (ignoring leap years) and every person's birthday is equally likely to fall on any of the <code>365</code> days, independently of everyone else.</p><p>What is the <b>minimum number of people</b> you need in a room so that the probability that at least two of them share the same birthday is strictly greater than <code>50%</code>?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": ["probability", "combinatorics"],
+    "summary": "Find the minimum group size needed for a greater than 50% chance that at least two people share a birthday.",
+    "hints": [
+      "Instead of counting all ways two or more people can match, compute the complement: the probability that all n birthdays are distinct.",
+      "Think in terms of pairs rather than individuals: with 23 people, there are 23 * 22 / 2 = 253 pairs.",
+      "Multiply (365/365) * (364/365) * ... * ((365 - n + 1)/365) until the product drops below 0.5."
+    ],
+    "keyInsight": "Collisions grow with the number of pairs n(n - 1)/2 rather than linearly with n; by 23 people there are already 253 independent-like pair comparisons against 365 days.",
+    "steps": [
+      "Compute the complementary event: the probability P(distinct) that all n people have different birthdays.",
+      "Person 1 can have any of 365 birthdays (365/365), Person 2 must avoid 1 date (364/365), Person 3 must avoid 2 dates (363/365), and Person n must avoid n - 1 dates ((365 - n + 1)/365).",
+      "Using the small-x approximation 1 - k/365 ≈ exp(-k/365), the product is approximately exp(-n(n - 1) / (2 * 365)).",
+      "Setting exp(-n(n - 1) / 730) < 0.5 gives n(n - 1) > 730 * ln(2) ≈ 506, which points right around n = 23 (since 23 * 22 = 506).",
+      "Check the exact products: at n = 22, P(distinct) ≈ 0.5243 so P(shared) ≈ 47.57%; at n = 23, P(distinct) ≈ 0.4927 so P(shared) ≈ 50.73%."
+    ],
+    "answer": "23 people (giving a 50.73% probability of at least one shared birthday)",
+    "followUps": [
+      "How many people do you need for a 99% chance of a shared birthday? (Answer: 57 people.)",
+      "How many people are needed so that someone shares YOUR specific birthday with >50% probability? (Answer: 253 people, because (364/365)^n < 0.5 gives n >= 253.)",
+      "Where does this quadratic collision intuition appear in computer science? (Hash collisions and the birthday attack against cryptographic hashes.)"
+    ],
+    "interviewTip": "Explicitly contrast 'at least two people share any birthday' (23 people) with 'someone shares your birthday' (253 people)—interviewers love seeing that you understand the difference between n(n - 1)/2 pairs and n trials."
+  },
+  {
+    "id": "classic-russian-roulette-spin-or-not",
+    "title": "Russian Roulette: Spin or Pull?",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Jane Street", "Goldman Sachs"],
+    "problem": "<p>Two bullets are loaded into <b>adjacent</b> chambers of an empty <code>6</code>-chamber revolver, leaving <code>4</code> empty chambers in a row. The cylinder is spun uniformly at random.</p><p>Player 1 puts the barrel to their head, pulls the trigger, and hears a click (empty chamber). Now it is Player 2's turn. You are given two choices:</p><ul><li><b>Option A:</b> Spin the cylinder randomly again before pulling the trigger.</li><li><b>Option B:</b> Do not spin—simply pull the trigger immediately (advancing to the next chamber).</li></ul><p>Which option gives Player 2 the better chance of survival, and what are the exact probabilities?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": ["probability", "case-analysis"],
+    "summary": "After Player 1 survives a random shot with two adjacent bullets in a 6-chamber revolver, decide whether Player 2 should re-spin or pull immediately.",
+    "hints": [
+      "Calculate the survival probability for Option A (re-spinning) first—it is unconditional.",
+      "For Option B (not spinning), Player 1's survival gives you conditional information: the cylinder is currently on one of the 4 empty chambers.",
+      "Label the chambers 1 through 6 with bullets in 1 and 2. Which of the 4 empty chambers is immediately followed by a bullet?"
+    ],
+    "keyInsight": "Surviving the first shot narrows the state to the 4 empty chambers, and because the 2 bullets sit together in a block, only 1 of those 4 empty chambers precedes a bullet.",
+    "steps": [
+      "If you spin the cylinder again (Option A), all 6 chambers are equally likely, so the probability of hitting a bullet is 2/6 = 1/3 (33.3%).",
+      "Suppose instead you do not spin (Option B). Label the chambers 1, 2, 3, 4, 5, 6 in firing order, with bullets in 1 and 2 and empty chambers in 3, 4, 5, and 6.",
+      "Since Player 1 survived, the shot must have landed on one of the 4 empty chambers {3, 4, 5, 6}, each equally likely with probability 1/4.",
+      "Advancing one chamber from {3, 4, 5, 6} moves to {4, 5, 6, 1}: chambers 4, 5, and 6 are empty, while only chamber 1 contains a bullet.",
+      "Therefore, pulling immediately gives a 1/4 (25%) chance of hitting a bullet (75% survival), which beats 1/3 (33.3%) from spinning."
+    ],
+    "answer": "Do not spin (pull immediately): 1/4 (25%) chance of a bullet vs. 1/3 (33.3%) if you spin again",
+    "followUps": [
+      "What changes if the two bullets are placed in opposite (non-adjacent) chambers, say 1 and 4? (Then 2 of the 4 empty chambers precede a bullet, giving 2/4 = 1/2 if you don't spin, so you SHOULD spin for 1/3!)",
+      "What if the revolver has 6 chambers with only 1 bullet, and Player 1 survived? (1/5 = 20% if you don't spin vs. 1/6 ≈ 16.7% if you spin, so spin again.)"
+    ],
+    "interviewTip": "Always state the sample space explicitly after conditioning on Player 1's survival; enumerating the 4 empty chambers takes ten seconds and prevents sign or off-by-one slips."
+  },
+  {
+    "id": "classic-fair-coin-from-biased-coin",
+    "title": "Fair Coin from a Biased Coin (von Neumann's Method)",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Microsoft", "Jane Street"],
+    "problem": "<p>You are given a biased coin that lands on Heads with an <b>unknown</b> probability <code>p</code> (where <code>0 &lt; p &lt; 1</code>) and Tails with probability <code>1 - p</code>. Each flip is independent.</p><p>How can you use this coin to simulate a completely fair <code>50/50</code> coin toss without knowing <code>p</code>? Also, what is the expected number of biased flips needed to produce one fair outcome?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["probability", "symmetry", "expected-value"],
+    "summary": "Generate an unbiased 50/50 outcome from a coin of unknown bias p, and compute the expected number of flips required.",
+    "hints": [
+      "A single flip cannot be symmetric when p != 1/2, so look at pairs of independent flips.",
+      "Compare the probabilities of the four two-flip outcomes: HH, HT, TH, and TT.",
+      "Any pair with equal probability can be mapped to Heads and Tails, while the remaining pairs are discarded."
+    ],
+    "keyInsight": "Because flips are independent, HT and TH have identical probability p(1 - p) regardless of the unknown bias p.",
+    "steps": [
+      "Flip the biased coin twice as a pair, observing one of four outcomes: HH with probability p^2, HT with probability p(1 - p), TH with probability (1 - p)p, and TT with probability (1 - p)^2.",
+      "Notice that P(HT) = P(TH) = p(1 - p) holds for every value of p in (0, 1).",
+      "Define the protocol: if the pair is HT, output Heads; if the pair is TH, output Tails; if the pair is HH or TT, discard both flips and repeat with a fresh pair.",
+      "Conditional on producing an output, P(Heads) = P(HT) / (P(HT) + P(TH)) = 1/2, guaranteeing an exact 50/50 result.",
+      "Each pair succeeds with probability q = 2p(1 - p), so the number of pairs needed follows a Geometric(q) distribution with mean 1 / (2p(1 - p)).",
+      "Since each pair uses 2 flips, the expected number of biased flips per fair bit is 2 * (1 / (2p(1 - p))) = 1 / (p(1 - p))."
+    ],
+    "answer": "Flip in pairs: output Heads on HT, Tails on TH, and discard HH/TT; expected flips = 1 / (p(1 - p))",
+    "followUps": [
+      "What is the minimum possible expected number of flips, and when does it occur? (4 flips, when p = 1/2.)",
+      "Why must you flip in disjoint pairs rather than overlapping pairs (1st-2nd, 2nd-3rd)? (Overlapping pairs break independence and introduce bias, e.g., after discarding HH, the second H forces the next pair to start with H.)",
+      "Can you extract more fair bits per flip using blocks of length 4 or more? (Yes—by grouping equally likely permutations of k Heads and n - k Tails, you approach the Shannon entropy H(p) bits per flip.)"
+    ],
+    "interviewTip": "Be ready for the overlapping-pairs trap—explain clearly why discarding HH or TT must reset both flips rather than reusing the second flip."
+  },
+  {
+    "id": "classic-expected-flips-hh-vs-ht",
+    "title": "Expected Coin Flips for HH vs. HT",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Jane Street", "Citadel", "Two Sigma", "Microsoft"],
+    "problem": "<p>You repeatedly flip a fair coin (probability <code>1/2</code> for Heads, <code>1/2</code> for Tails).</p><ul><li><b>Game 1:</b> Stop as soon as you observe two consecutive Heads (<code>HH</code>).</li><li><b>Game 2:</b> Stop as soon as you observe Heads followed immediately by Tails (<code>HT</code>).</li></ul><p>What is the expected number of flips in each game, and why are they different even though any fixed two-flip sequence has probability <code>1/4</code>?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["expected-value", "state-search"],
+    "summary": "Compute the expected number of fair coin flips until the first HH versus the first HT, and explain the asymmetry.",
+    "hints": [
+      "Model each game as a small Markov chain / state machine tracking your current progress toward the target pattern.",
+      "In Game 1 (HH), if you currently have one H and flip T, you fall all the way back to the start state.",
+      "In Game 2 (HT), if you currently have one H and flip another H, you do not fall back to the start—you are still one flip away from HT!"
+    ],
+    "keyInsight": "After seeing the first H, a 'wrong' flip resets HH all the way to 0 progress, whereas for HT a 'wrong' flip (another H) keeps you 1 flip away from finishing.",
+    "steps": [
+      "For HH, let E0 be the expected remaining flips from the start (no streak) and E1 be the expected remaining flips right after seeing an H.",
+      "From start: E0 = 1 + (1/2)E1 + (1/2)E0, which simplifies to E0 = 2 + E1.",
+      "From state H: flipping H finishes in 1 flip (0 remaining), while flipping T sends you back to start: E1 = 1 + (1/2)(0) + (1/2)E0.",
+      "Substitute E1 into E0 = 2 + E1: E0 = 2 + 1 + (1/2)E0, giving (1/2)E0 = 3, so E(HH) = 6 flips.",
+      "For HT, let F0 be the expected flips from start and F1 be the expected flips right after seeing an H.",
+      "From start: F0 = 1 + (1/2)F1 + (1/2)F0, so F0 = 2 + F1. From state H: flipping T finishes, while flipping H keeps you in state H: F1 = 1 + (1/2)(0) + (1/2)F1, which solves immediately to F1 = 2.",
+      "Therefore F0 = 2 + 2 = 4, so E(HT) = 4 flips."
+    ],
+    "answer": "6 flips on average for HH, and 4 flips on average for HT",
+    "followUps": [
+      "What is the expected number of flips to see HHH? (Using the same state equations: 14 flips.)",
+      "If Alice waits for HH and Bob waits for HT in the same sequence of flips, who is more likely to win? (Neither—once the first H appears, the very next flip is equally likely to be H, giving HH immediately, or T, giving HT immediately, so each wins with probability 1/2.)"
+    ],
+    "interviewTip": "Always check your Markov state equations on small sanity checks—and note the classic surprise in the follow-up: even though E[HH] = 6 > E[HT] = 4, in a head-to-head race on the same coin tosses both win with probability 1/2!"
+  },
+  {
+    "id": "classic-broken-stick-triangle",
+    "title": "Broken Stick Forming a Triangle",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Microsoft", "Jane Street", "Goldman Sachs"],
+    "problem": "<p>A stick of length <code>1</code> is broken at two points chosen independently and uniformly at random along its length, splitting it into three pieces.</p><p>What is the probability that the three resulting pieces can form the sides of a valid triangle?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["probability", "geometry", "symmetry"],
+    "summary": "Find the probability that breaking a unit stick at two uniform random points produces three segments satisfying the triangle inequality.",
+    "hints": [
+      "Three positive lengths summing to 1 can form a triangle if and only if each length is strictly less than 1/2.",
+      "Let the two break points be X and Y, each Uniform(0, 1). Plot the sample space as the unit square [0, 1]^2.",
+      "Analyze the half where X < Y first, then double the valid area by symmetry."
+    ],
+    "keyInsight": "Since the three pieces sum to 1, the triangle inequality simplifies to requiring every piece to have length strictly less than 1/2.",
+    "steps": [
+      "Let X and Y be independent Uniform(0, 1) coordinates on the unit square [0, 1]^2 (total area = 1).",
+      "Three segments a, b, c with a + b + c = 1 satisfy the triangle inequality (each piece < sum of the other two) if and only if a < 1/2, b < 1/2, and c < 1/2.",
+      "First consider the upper-left triangle where X < Y (area 1/2). Here the piece lengths are X, Y - X, and 1 - Y.",
+      "The constraints become X < 1/2, 1 - Y < 1/2 (so Y > 1/2), and Y - X < 1/2 (so Y < X + 1/2).",
+      "In the (X, Y) plane, these three inequalities carve out a right triangle with vertices (0, 1/2), (1/2, 1/2), and (1/2, 1), which has base 1/2, height 1/2, and area (1/2)*(1/2)*(1/2) = 1/8.",
+      "By symmetry, the region where Y < X contributes another triangle of area 1/8, so the total valid probability is 1/8 + 1/8 = 1/4."
+    ],
+    "answer": "1/4 (25%)",
+    "followUps": [
+      "What is the probability if you break the stick once at random, and then break ONLY the longer piece at a uniformly random point? (Larger than 1/4: specifically 2*ln(2) - 1 ≈ 38.6%.)",
+      "What is the probability that the three pieces form an obtuse triangle, or a triangle if broken into n pieces forming an n-gon? (For n pieces forming an n-gon, all pieces < 1/2 has probability 1 - n / 2^(n-1).)"
+    ],
+    "interviewTip": "Sketching the unit square [0, 1]^2 and shading the two 1/8 triangles makes your geometric proof effortless to follow and verify in under a minute."
+  },
+  {
+    "id": "classic-bertrands-box-paradox",
+    "title": "Bertrand's Box Paradox (Three Coin Chests)",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Jane Street", "Goldman Sachs"],
+    "problem": "<p>There are three identical closed boxes:</p><ul><li><b>Box 1</b> contains <code>2</code> gold coins (<code>GG</code>).</li><li><b>Box 2</b> contains <code>2</code> silver coins (<code>SS</code>).</li><li><b>Box 3</b> contains <code>1</code> gold coin and <code>1</code> silver coin (<code>GS</code>).</li></ul><p>You pick one box uniformly at random and pull out one coin at random without looking inside the box. The coin you drew is <b>gold</b>.</p><p>What is the probability that the <b>other coin</b> remaining in that same box is also gold?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": ["probability", "case-analysis"],
+    "summary": "After choosing one of three boxes (GG, SS, GS) at random and drawing a gold coin, find the probability the remaining coin in that box is also gold.",
+    "hints": [
+      "The intuitive guess is 1/2 because only Box 1 (GG) and Box 3 (GS) contain gold—test whether those two boxes are equally likely to have produced a gold draw.",
+      "Label all 6 individual coins: G1, G2 in Box 1; S1, S2 in Box 2; G3, S3 in Box 3.",
+      "Each of the 6 individual coins has equal 1/6 probability of being drawn first."
+    ],
+    "keyInsight": "You did not pick a box conditioned only on containing gold—you drew a specific coin that turned out to be gold, and 2 of the 3 equally likely gold coins sit in the GG box.",
+    "steps": [
+      "Label the 6 coins individually: Box 1 has {G1, G2}, Box 2 has {S1, S2}, and Box 3 has {G3, S3}.",
+      "Picking a box uniformly at random (1/3) and then a coin from that box uniformly at random (1/2) gives every individual coin an equal 1/6 probability of being drawn.",
+      "You observed a gold coin, which restricts the sample space to the 3 equally likely outcomes {G1, G2, G3}.",
+      "If you drew G1 or G2 (2 out of 3 cases), you are in Box 1 and the remaining coin is gold; if you drew G3 (1 out of 3 cases), you are in Box 3 and the remaining coin is silver.",
+      "Therefore, the conditional probability that the second coin is also gold is 2/3."
+    ],
+    "answer": "2/3 (66.7%)",
+    "followUps": [
+      "Verify this using Bayes' theorem: P(GG | drew G) = P(drew G | GG)P(GG) / P(drew G) = (1 * 1/3) / (1/2) = 2/3.",
+      "How does this change if instead an honest observer looks inside your chosen box and tells you 'this box contains at least one gold coin' before you draw? (Then you cannot rule out G3 vs G1/G2 by coin draw, so P(GG) = 1/2!)"
+    ],
+    "interviewTip": "Explicitly labeling the individual coins {G1, G2, G3} immediately exposes the flaw in the naive 1/2 argument and demonstrates clean Bayesian conditioning."
+  },
+  {
+    "id": "classic-gamblers-ruin",
+    "title": "Gambler's Ruin (Fair Random Walk)",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Jane Street", "Citadel", "Two Sigma", "Goldman Sachs"],
+    "problem": "<p>You enter a casino with <code>$3</code> and repeatedly play a fair game: on each round, you win <code>$1</code> with probability <code>1/2</code> or lose <code>$1</code> with probability <code>1/2</code>, independently.</p><p>You stop only when you either go broke (<code>$0</code>) or reach your target of <code>$10</code>.</p><ul><li>What is the probability that you reach <code>$10</code> before going broke?</li><li>What is the expected total number of rounds you play before stopping?</li></ul>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": ["probability", "expected-value", "induction"],
+    "summary": "Find the hitting probability and expected duration of a symmetric random walk starting at $3 with absorbing barriers at $0 and $10.",
+    "hints": [
+      "Because each round is fair, your expected wealth after any fixed number of rounds equals your starting wealth ($3). Does that also hold when you stop at $0 or $10?",
+      "Let p_k be the probability of hitting $N from $k: p_k = (p_{k-1} + p_{k+1}) / 2 with p_0 = 0 and p_N = 1.",
+      "For expected rounds E_k starting from $k, set up the recurrence E_k = 1 + (E_{k-1} + E_{k+1}) / 2 with E_0 = E_N = 0."
+    ],
+    "keyInsight": "Because the game is fair (a martingale), your expected final bankroll equals your initial bankroll $k = N * p_k + 0 * (1 - p_k), giving p_k = k/N immediately, and a quadratic martingale gives E_k = k(N - k).",
+    "steps": [
+      "Let p_k be the probability of reaching $N ($10) before $0 when starting with $k. By conditioning on the next flip, p_k = (1/2)p_{k-1} + (1/2)p_{k+1}, meaning p_k increases linearly in k.",
+      "With boundary conditions p_0 = 0 and p_N = 1, linearity immediately yields p_k = k / N. For k = 3 and N = 10, p_3 = 3/10 (30%).",
+      "Alternatively, by conservation of expected wealth in a fair game (Optional Stopping Theorem), E[final wealth] = 10 * p_3 + 0 * (1 - p_3) = 3, giving p_3 = 3/10.",
+      "For the expected number of rounds E_k from $k, condition on one step: E_k = 1 + (1/2)E_{k-1} + (1/2)E_{k+1}, with E_0 = 0 and E_N = 0.",
+      "Rearranging gives E_{k+1} - 2E_k + E_{k-1} = -2, whose quadratic solution vanishing at 0 and N is E_k = k(N - k).",
+      "Check the recurrence: (1/2)[(k-1)(N-k+1) + (k+1)(N-k-1)] + 1 = k(N - k) - 1 + 1 = k(N - k). Plugging in k = 3 and N = 10 gives E_3 = 3 * (10 - 3) = 21 rounds."
+    ],
+    "answer": "Probability = 3/10 (30%), Expected rounds = 21 (generally k/N and k(N - k))",
+    "followUps": [
+      "What happens if N approaches infinity while you start at $3 (playing against an infinitely wealthy casino)? (Probability of never going broke drops to 0, yet the expected number of rounds to go broke becomes infinite!)",
+      "How do you find p_k if the win probability on each round is p != 1/2? (Solve p_k = p*p_{k+1} + (1-p)*p_{k-1} to get (1 - r^k)/(1 - r^N), where r = (1 - p)/p.)"
+    ],
+    "interviewTip": "In quant interviews, mention the martingale / Optional Stopping intuition right away—it derives 3/10 in one line—and then verify E_k = k(N - k) by plugging back into the difference equation."
+  },
+  {
+    "id": "classic-loaded-dice-uniform-sum",
+    "title": "Can Two Loaded Dice Make Every Sum Equally Likely?",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Jane Street"],
+    "problem": "<p>You have two standard-looking <code>6</code>-sided dice, each labeled with faces <code>1, 2, 3, 4, 5, 6</code>. You are allowed to weight (load) each die arbitrarily—and the two dice do <b>not</b> have to have the same weights—as long as each die's six face probabilities sum to <code>1</code>.</p><p>Is it possible to choose the weights so that when you roll both independent dice, every possible sum from <code>2</code> to <code>12</code> occurs with equal probability <code>1/11</code>?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": ["probability", "number-theory"],
+    "summary": "Prove whether two 6-sided dice can be independently loaded so that all 11 possible sums from 2 to 12 have equal probability 1/11.",
+    "hints": [
+      "Write the probabilities of faces 1..6 on Die A as p1..p6 and on Die B as q1..q6.",
+      "Examine the extreme sums 2 and 12 first: P(sum = 2) = p1 * q1 and P(sum = 12) = p6 * q6 must both equal 1/11.",
+      "Now look at the terms inside P(sum = 7) that involve p1, q1, p6, and q6, and apply AM-GM."
+    ],
+    "keyInsight": "Requiring p1*q1 = 1/11 and p6*q6 = 1/11 forces p1*q6 + p6*q1 >= 2/11 by AM-GM, making P(sum = 7) at least 2/11 > 1/11.",
+    "steps": [
+      "Suppose for contradiction that such face probabilities p1, ..., p6 and q1, ..., q6 exist.",
+      "The sum 2 can only be rolled as (1, 1), so p1 * q1 = 1/11.",
+      "The sum 12 can only be rolled as (6, 6), so p6 * q6 = 1/11.",
+      "Now consider the probability of rolling a sum of 7: P(sum = 7) = p1*q6 + p2*q5 + p3*q4 + p4*q3 + p5*q2 + p6*q1 >= p1*q6 + p6*q1.",
+      "By the AM-GM inequality on non-negative numbers, p1*q6 + p6*q1 >= 2 * sqrt(p1 * q6 * p6 * q1) = 2 * sqrt((p1 * q1) * (p6 * q6)).",
+      "Substituting p1*q1 = 1/11 and p6*q6 = 1/11 gives P(sum = 7) >= 2 * sqrt((1/11) * (1/11)) = 2/11.",
+      "Since 2/11 > 1/11, the sum 7 must occur strictly more often than 1/11, contradicting a uniform distribution."
+    ],
+    "answer": "Impossible — by AM-GM, P(sum = 7) >= p1*q6 + p6*q1 >= 2/11 > 1/11",
+    "followUps": [
+      "Does this impossibility generalize to any n-sided dice labeled 1..n? (Yes—for n >= 2, P(sum = n + 1) >= p1*qn + pn*q1 >= 2 / (2n - 1) > 1 / (2n - 1).)",
+      "What if you ARE allowed to change the numbers printed on the faces (while keeping positive integers and matching a pair of fair dice)? (That leads to Sicherman dice: {1, 2, 2, 3, 3, 4} and {1, 3, 4, 5, 6, 8} reproduce standard two-dice sum odds!)"
+    ],
+    "interviewTip": "Remember the classic generating-function or AM-GM trick: whenever a problem asks to flatten a convolution of two distributions over [1..n], checking the endpoints (2 and 2n) against the midpoint (n + 1) breaks it in seconds."
+  },
+  {
+    "id": "classic-coupon-collector-dice",
+    "title": "Rolling a Die Until All 6 Faces Appear",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Jane Street", "Two Sigma"],
+    "problem": "<p>You roll a fair <code>6</code>-sided die repeatedly and independently until every face (<code>1, 2, 3, 4, 5, 6</code>) has appeared at least once.</p><p>What is the <b>expected total number of rolls</b> required?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["expected-value", "probability"],
+    "summary": "Use linearity of expectation to compute the expected number of fair die rolls needed to observe all 6 faces at least once.",
+    "hints": [
+      "Break the process into 6 consecutive stages: waiting for the 1st unique face, then the 2nd unique face, ..., up to the 6th unique face.",
+      "Once you have seen k - 1 distinct faces, each roll discovers a new face with constant probability (7 - k)/6.",
+      "Sum the means of the 6 independent Geometric waiting times using linearity of expectation."
+    ],
+    "keyInsight": "Split the stopping time into stages between consecutive new faces; each stage is a simple Geometric waiting time whose expectations add cleanly.",
+    "steps": [
+      "Let T_k be the number of rolls needed to see the k-th distinct face after you have already seen k - 1 distinct faces, for k = 1, 2, ..., 6.",
+      "For the 1st face, every roll succeeds with probability 6/6 = 1, so E[T_1] = 1.",
+      "Once 1 face is seen, 5 unseen faces remain, so each roll finds a new face with probability 5/6; by the Geometric distribution mean 1/p, E[T_2] = 6/5.",
+      "In general, after seeing k - 1 faces, (7 - k) faces remain unseen, so E[T_k] = 6 / (7 - k).",
+      "By linearity of expectation, the total expected rolls is E[T] = E[T_1] + ... + E[T_6] = 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1.",
+      "Summing the fractions: 1 + 1.2 + 1.5 + 2 + 3 + 6 = 14.7 rolls (or 147/10)."
+    ],
+    "answer": "14.7 rolls (6 * (1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 147/10)",
+    "followUps": [
+      "How does this scale for collecting n equally likely coupons? (E[T] = n * H_n ≈ n * ln(n) + gamma * n, where H_n is the n-th harmonic number.)",
+      "What is the expected number of rolls until you see the SAME face twice in a row vs. ANY face twice (not necessarily consecutive)? (Seeing any face twice is the birthday/collision wait time: 1 + 5/6 + ... = 3.77 rolls; seeing the same face twice in a row is 7 rolls.)"
+    ],
+    "interviewTip": "Always introduce indicator or stage variables T_k first—starting with linearity of expectation avoids messy infinite sums over multinomial distributions."
+  },
+  {
+    "id": "classic-secretary-problem",
+    "title": "The Secretary Problem (Optimal Stopping)",
+    "categories": ["Probability", "Analytical / Mathematical"],
+    "companies": ["Google", "Jane Street", "Two Sigma"],
+    "problem": "<p>You are interviewing <code>N</code> candidates for a single role, arriving one by one in a uniformly random order. After each interview, you know how that candidate ranks relative to everyone you have seen so far, and you must decide <b>immediately</b> whether to hire them or reject them forever (no going back).</p><p>For large <code>N</code>, what strategy maximizes your probability of hiring the <b>single best candidate</b> out of all <code>N</code>, and what is your asymptotic probability of success?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": ["probability", "greedy", "estimation"],
+    "summary": "Find the optimal stopping threshold to maximize the probability of selecting the single best candidate from N randomly ordered applicants with no recall.",
+    "hints": [
+      "Never hire a candidate who is worse than someone you already interviewed—they cannot be the overall best.",
+      "Look at threshold strategies: reject the first r - 1 candidates unconditionally to calibrate a benchmark, then hire the first candidate after that who beats everyone in the sample.",
+      "Express the win probability P(r) as a sum over the position k >= r where the true best candidate arrives, then approximate the sum with an integral."
+    ],
+    "keyInsight": "Observing and rejecting the first r - 1 ≈ N/e (~36.8%) candidates sets the ideal benchmark, yielding a limiting success probability of 1/e (~36.8%).",
+    "steps": [
+      "Consider the class of threshold strategies: automatically reject the first r - 1 candidates, record the best among them as the benchmark, and hire the first candidate from position r onward who is better than all prior candidates.",
+      "Suppose the true best candidate arrives at position k (probability 1/N for each k in 1..N). If k < r, you definitely lose because you rejected them.",
+      "If k >= r, you hire the true best candidate if and only if the best among the first k - 1 candidates appeared inside the rejected window 1..(r - 1) (otherwise you would have hired a false record-breaker between r and k - 1).",
+      "That event has conditional probability (r - 1) / (k - 1), so P(win | threshold r) = (1/N) * sum_{k=r..N} (r - 1) / (k - 1).",
+      "For large N, let x = r / N in (0, 1). Approximating the harmonic sum by an integral gives P(x) ≈ x * integral_x^1 (1/t) dt = -x * ln(x).",
+      "Differentiating -x * ln(x) and setting to zero: -ln(x) - 1 = 0, so x = 1/e ≈ 0.3679, and the maximum probability is -(1/e) * ln(1/e) = 1/e ≈ 36.79%."
+    ],
+    "answer": "Reject the first ~N/e (36.8%) candidates, then hire the first candidate better than all seen so far; wins with probability -> 1/e (~36.8%)",
+    "followUps": [
+      "What is the exact optimal rule for N = 3 candidates? (Reject candidate 1 and hire the next candidate better than candidate 1; this wins on 3 of the 6 permutations—(1,3,2), (2,1,3), and (2,3,1)—for a 50% success rate.)",
+      "How does the strategy change if your goal is to maximize the expected rank (or value from a known Uniform[0, 1] distribution) rather than only picking #1? (With a known distribution, you compare against fixed time-dependent value thresholds instead of relative ranks, achieving much higher expected value.)"
+    ],
+    "interviewTip": "Explain clearly WHY you reject the first r - 1 candidates (to calibrate the benchmark) and WHY the condition for winning at position k is that the max of the first k - 1 lies in the first r - 1."
+  }
+]

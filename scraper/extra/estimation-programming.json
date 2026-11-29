@@ -1,0 +1,354 @@
+[
+  {
+    "id": "classic-golf-balls-in-school-bus",
+    "title": "Golf Balls in a School Bus",
+    "categories": ["Estimation (Fermi)"],
+    "companies": ["Google"],
+    "problem": "<p>How many standard golf balls can fit inside a typical full-sized school bus?</p><p>State your assumptions clearly (interior dimensions, obstructions such as seats, and sphere packing efficiency) and arrive at a well-justified order-of-magnitude estimate.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["estimation", "geometry"],
+    "summary": "Estimate how many golf balls fit inside a standard school bus by modeling usable interior volume, sphere packing density, and ball size.",
+    "hints": [
+      "Start by estimating the interior dimensions (length, width, height) of a standard full-sized school bus.",
+      "Do not forget that seats, the driver's area, and sphere packing gaps reduce the usable volume.",
+      "A standard golf ball has a diameter of about 4.27 cm (roughly 1.68 inches), and random sphere packing fills around 64% of available space."
+    ],
+    "keyInsight": "Break the physical container into three independent multiplicative factors: gross interior volume, usable fraction after subtracting seats/fixtures, and sphere packing efficiency, then divide by the volume of one golf ball.",
+    "steps": [
+      "Estimate the interior dimensions of a standard school bus: roughly 10 m long, 2.5 m wide, and 2 m high, giving a gross interior volume of about 50 m^3 (50,000,000 cm^3).",
+      "Subtract volume occupied by seats, dashboard, and wheel wells. Seats take roughly 20–25% of the interior, leaving about 38–40 m^3 of open space (or roughly 40 m^3).",
+      "Estimate the volume of one golf ball. With diameter d ≈ 4.27 cm (radius r ≈ 2.135 cm), V_ball = (4/3) * pi * r^3 ≈ 40.8 cm^3.",
+      "Account for packing efficiency. Randomly poured spheres pack at ~64% density (Kepler optimal is ~74%), so effective space per ball is 40.8 / 0.64 ≈ 64 cm^3 (close to a 4 cm cube, or ~4.27^3 ≈ 78 cm^3 if loosely bounded).",
+      "Divide usable volume by effective volume per ball: 40,000,000 cm^3 / 64 cm^3 ≈ 625,000 balls (or using ~50% combined seat+packing factor on 50 m^3: 25,000,000 / 41 ≈ 610,000).",
+      "Sanity-check with imperial units: ~35 ft × 8 ft × 6.5 ft ≈ 1,820 ft^3; with ~1,400 ft^3 usable and ~400 balls per cubic foot after packing (~0.64 * 1728 / 2.48 ≈ 445), that yields ~550,000–620,000 balls."
+    ],
+    "answer": "Roughly 500,000 to 650,000 golf balls (order of magnitude: ~5 × 10^5), depending on bus length and whether seats remain installed.",
+    "followUps": [
+      "How does the estimate change if you remove all the seats first?",
+      "What if the bus is packed tightly in a hexagonal close-packed lattice instead of poured randomly?",
+      "How much would the bus weigh if filled with 600,000 golf balls (each ~45.9 g)?"
+    ],
+    "interviewTip": "Interviewers do not have a secret exact number in mind; they test structured decomposition, clean unit conversions, realistic sanity checks, and whether you remember non-trivial constraints like seats and sphere packing density."
+  },
+  {
+    "id": "classic-piano-tuners-in-chicago",
+    "title": "Piano Tuners in Chicago",
+    "categories": ["Estimation (Fermi)"],
+    "companies": ["Google", "McKinsey", "Goldman Sachs"],
+    "problem": "<p>How many piano tuners work in the city of Chicago?</p><p>Using reasonable real-world assumptions about population, piano ownership, tuning frequency, and a tuner's workload, derive a clean back-of-the-envelope estimate.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["estimation", "rate-time-work"],
+    "summary": "Enrico Fermi's classic market-sizing puzzle: balance annual demand for piano tunings in Chicago against one tuner's annual work capacity.",
+    "hints": [
+      "Estimate demand first: how many pianos exist in Chicago, and how often is each tuned per year?",
+      "Include institutional pianos (schools, churches, concert venues, studios) alongside private households.",
+      "Estimate supply per worker: how many pianos can one full-time tuner service in a day and in a year?"
+    ],
+    "keyInsight": "Equate annual market demand (total tunings needed per year) with individual supply (tunings completed per tuner per year); errors in sub-estimates tend to partially cancel out.",
+    "steps": [
+      "Estimate Chicago's population at ~2.7–3.0 million people. At ~2.7 people per household, there are roughly 1,000,000 households.",
+      "Assume ~2–3% of households own a piano (around 25,000 household pianos), and add ~10,000–15,000 institutional pianos across schools, churches, universities, bars, and studios, giving ~40,000 pianos total.",
+      "Suppose an average piano is tuned about once per year (frequent players tune twice a year, casual owners less often), yielding ~40,000–50,000 tunings per year.",
+      "Estimate one tuner's capacity: a tuning takes ~1.5–2 hours plus travel time, so a full-time tuner completes about 3 pianos per day.",
+      "Working ~5 days/week for ~50 weeks/year (250 workdays), one tuner performs 3 × 250 = 750 tunings per year.",
+      "Divide annual demand by annual capacity per tuner: 45,000 / 750 = 60 tuners (with a wider plausible range of ~60 to 150 accounting for metro spillover and part-time tuners)."
+    ],
+    "answer": "Roughly 60 to 150 piano tuners (order of magnitude: ~100).",
+    "followUps": [
+      "How would you adjust the estimate for the broader Chicago metropolitan area (~9.5 million people)?",
+      "If half of piano owners only tune their piano once every three years, how does the workforce size change?",
+      "How could you validate this estimate quickly using public business directory data?"
+    ],
+    "interviewTip": "State each assumption aloud with a sensible round number, keep the arithmetic simple enough to verify mentally, and call out both demand-side and supply-side edge cases such as institutional pianos and commute time."
+  },
+  {
+    "id": "classic-gas-stations-in-us",
+    "title": "Gas Stations in the United States",
+    "categories": ["Estimation (Fermi)"],
+    "companies": ["Google", "Microsoft"],
+    "problem": "<p>Estimate the total number of retail gas stations in the United States.</p><p>Build your estimate from first principles using either vehicle fill-up demand vs. station capacity, or geographic/population density, and cross-check your result.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["estimation", "rate-time-work"],
+    "summary": "Estimate the number of US gas stations by balancing daily national refueling demand against a typical station's daily pump throughput.",
+    "hints": [
+      "Start with the US population (~330 million) and estimate how many passenger and commercial vehicles regularly buy fuel.",
+      "Think about how often an average car visits a gas station per week to get daily fill-ups nationwide.",
+      "Estimate how many cars a single gas station serves per day based on number of pumps, minutes per fill-up, and utilization."
+    ],
+    "keyInsight": "A flow-balance model (total daily vehicle fill-ups divided by average daily cars served per station) avoids brittle area-density guesses and naturally lands near the true ~110,000–150,000 figure.",
+    "steps": [
+      "Estimate active vehicles: US population is ~330 million; roughly 250 million registered passenger vehicles (plus commercial trucks/fleets) are on the road regularly.",
+      "Estimate fill-up frequency: an average car drives ~12,000 miles/year (~230 miles/week) and gets ~300–350 miles per tank, so it refills roughly once every 7–10 days (~0.12 fill-ups/day).",
+      "Total daily fill-ups nationwide: 250,000,000 × 0.12 ≈ 30,000,000 to 35,000,000 fill-ups per day.",
+      "Estimate one station's capacity: a typical station has ~8 fueling positions (4 double-sided dispensers), open ~16 active hours/day (960 minutes), with ~5 minutes per car.",
+      "Factor in realistic utilization (~25% average across peak rush hours and quiet off-peak hours): 8 pumps × (960 / 5) × 0.25 ≈ 380 cars/day (around 250–350 cars/day on average, since rural stations serve fewer).",
+      "Divide daily demand by daily throughput per station: 35,000,000 / 300 ≈ 117,000 gas stations (order of magnitude: ~100,000–150,000)."
+    ],
+    "answer": "Approximately 110,000 to 150,000 gas stations in the United States.",
+    "followUps": [
+      "Cross-check your answer using population per station (e.g., ~1 station per 2,500–3,000 residents).",
+      "How does rural highway spacing affect utilization compared to dense urban stations?",
+      "If EV adoption reaches 30% of passenger vehicles, how might station count change?"
+    ],
+    "interviewTip": "Cross-checking a flow-balance estimate with a quick per-capita sanity check (~330M / 120k ≈ 2,750 people per gas station, which matches everyday neighborhood intuition) signals strong analytical rigor."
+  },
+  {
+    "id": "classic-rand7-from-rand5",
+    "title": "Generate Rand7() Using Rand5()",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Microsoft", "Meta", "Jane Street"],
+    "problem": "<p>You are given a function <code>rand5()</code> that returns a uniformly random integer in <code>{1, 2, 3, 4, 5}</code>.</p><p>Write an algorithm to implement <code>rand7()</code> that returns a uniformly random integer in <code>{1, 2, 3, 4, 5, 6, 7}</code> using only calls to <code>rand5()</code>, and compute the expected number of <code>rand5()</code> calls per <code>rand7()</code> call.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["probability", "expected-value", "combinatorics"],
+    "summary": "Generate a uniform integer in 1..7 from a uniform 1..5 generator using base-5 expansion and rejection sampling.",
+    "hints": [
+      "Adding two calls like rand5() + rand5() does not work because sums in the middle (like 6) occur more often than extremes.",
+      "How can two independent calls to rand5() produce 25 equally likely outcomes?",
+      "If you have 25 uniform outcomes, how can you map a subset of them evenly onto 7 values without bias?"
+    ],
+    "keyInsight": "Construct a larger uniform range of size 5^k using base-5 digits, keep the largest multiple of 7 within that range (rejection sampling), and map via modulo 7.",
+    "steps": [
+      "Recognize why simple arithmetic fails: any fixed number k of calls to rand5() produces 5^k equally likely outcomes, and since 7 does not divide 5^k for any k, no bounded-call deterministic mapping can be perfectly uniform.",
+      "Use two calls to generate a uniform integer in {1, ..., 25}: compute <code>x = 5 * (rand5() - 1) + rand5()</code>. Every pair (a, b) maps bijectively to a unique value in 1..25 with probability 1/25.",
+      "Find the largest multiple of 7 that is <= 25, which is 21 (since 3 × 7 = 21).",
+      "If <code>x <= 21</code>, return <code>((x - 1) % 7) + 1</code>. Each of 1..7 appears exactly 3 times among 1..21, guaranteeing uniform probability 1/7 conditioned on acceptance.",
+      "If <code>x > 21</code> (outcomes 22, 23, 24, 25), reject and repeat the loop from step 2.",
+      "Compute expected calls: each attempt uses 2 calls to rand5() and succeeds with probability p = 21/25. Expected attempts = 1/p = 25/21, so expected calls = 2 × (25/21) = 50/21 ≈ 2.381."
+    ],
+    "answer": "Compute x = 5 * (rand5() - 1) + rand5() until x <= 21, then return ((x - 1) % 7) + 1. Expected calls to rand5() = 50/21 ≈ 2.38.",
+    "followUps": [
+      "Can you reduce the expected number of rand5() calls below 50/21? (Hint: reuse the leftover 4 rejected states 22..25 as a uniform rand4() to build 4×5 = 20 states!)",
+      "What is the information-theoretic lower bound on expected rand5() calls per rand7() output?",
+      "How would you implement rand10() from rand7()?"
+    ],
+    "interviewTip": "Always check divisibility of the sample space size (5^k mod 7 != 0) upfront to justify why rejection sampling (an unbounded loop with O(1) expected iterations) is mathematically necessary for exact uniformity."
+  },
+  {
+    "id": "classic-floyd-cycle-detection",
+    "title": "Floyd's Tortoise and Hare Cycle Detection",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Microsoft", "Amazon", "Meta"],
+    "problem": "<p>Given the head of a singly linked list, determine whether the list contains a cycle using <code>O(n)</code> time and <code>O(1)</code> extra space.</p><p>If a cycle exists, also find and return the exact node where the cycle begins, and prove why your algorithm works.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["number-theory", "rate-time-work"],
+    "summary": "Detect a linked-list cycle and locate its entry node in O(n) time and O(1) space using two pointers moving at speeds 1 and 2.",
+    "hints": [
+      "A hash set uses O(n) space. How can two pointers moving at different speeds detect a loop without storing visited nodes?",
+      "Once both pointers are inside a cycle of length C, by how much does their gap shrink on every step?",
+      "Write down the distances traveled by slow and fast at their first meeting point in terms of tail length L, cycle offset d, and cycle length C."
+    ],
+    "keyInsight": "At the first collision, the fast pointer has traveled twice as far as the slow pointer, forcing the distance from head to cycle entry to equal the remaining distance around the cycle (modulo cycle length).",
+    "steps": [
+      "Initialize two pointers <code>slow = head</code> and <code>fast = head</code>. In each iteration, advance <code>slow = slow.next</code> and <code>fast = fast.next.next</code>.",
+      "If <code>fast</code> or <code>fast.next</code> becomes <code>null</code>, there is no cycle.",
+      "If a cycle of length C exists after a non-cyclic prefix of length L, <code>slow</code> enters the cycle after L steps while <code>fast</code> is already inside. On each subsequent step their cyclic separation decreases by 1 (since 2 - 1 = 1), so they must collide within at most C steps.",
+      "Suppose they meet at distance d past the cycle start. Then <code>slow</code> traveled <code>L + d</code> steps, and <code>fast</code> traveled <code>2(L + d)</code> steps, which also equals <code>L + d + kC</code> for some integer <code>k >= 1</code>.",
+      "Equating distances gives <code>2(L + d) = L + d + kC</code>, so <code>L + d = kC</code>, or equivalently <code>L = kC - d = (k - 1)C + (C - d)</code>.",
+      "Reset one pointer to <code>head</code> and leave the other at the meeting node, then advance both 1 step at a time. After L steps, the first pointer reaches the cycle entry and the second has moved <code>(k - 1)C + (C - d)</code> steps from offset d, landing on the exact same cycle entry node."
+    ],
+    "answer": "Move slow by 1 and fast by 2 until they meet (proving a cycle); then reset one pointer to head and step both by 1 until they meet again at the cycle entry node.",
+    "followUps": [
+      "How can you find the length of the cycle once the pointers collide?",
+      "How does this solve 'Find the Duplicate Number' in an array of n+1 integers in [1..n] with O(1) extra space?",
+      "Why might speed 3 vs. speed 1 still work, or can it take more iterations?"
+    ],
+    "interviewTip": "Be ready to write the algebraic proof 2(L + d) = L + d + kC cleanly on the whiteboard—merely quoting the two-pointer trick without proving Phase 2 is a common reason candidates get dinged."
+  },
+  {
+    "id": "classic-find-the-celebrity",
+    "title": "Find the Celebrity in O(n) Time",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Microsoft", "Amazon", "Meta"],
+    "problem": "<p>At a party of <code>n</code> people labeled <code>0</code> to <code>n - 1</code>, a <b>celebrity</b> is someone whom everyone else knows, but who knows nobody else (i.e., for celebrity <code>c</code>, <code>knows(i, c) == true</code> and <code>knows(c, i) == false</code> for all <code>i != c</code>).</p><p>You may only ask questions via an oracle <code>knows(a, b)</code>. Find the celebrity (or determine none exists) using <code>O(n)</code> calls to <code>knows</code> and <code>O(1)</code> extra space.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["greedy", "case-analysis"],
+    "summary": "Eliminate one non-celebrity per knows(a, b) query in a single linear pass, then verify the sole surviving candidate in O(n) queries.",
+    "hints": [
+      "Think about what a single call knows(a, b) tells you regardless of whether it returns true or false.",
+      "If knows(a, b) is true, can a be the celebrity? If it is false, can b be the celebrity?",
+      "After eliminating n - 1 people in one pass, is the final candidate guaranteed to be a celebrity?"
+    ],
+    "keyInsight": "Every single query knows(a, b) strictly eliminates either a (if true, since celebrities know nobody) or b (if false, since everyone knows the celebrity), leaving at most one possible candidate after n - 1 queries.",
+    "steps": [
+      "Start with <code>candidate = 0</code>.",
+      "Loop <code>i</code> from <code>1</code> to <code>n - 1</code> and query <code>knows(candidate, i)</code>.",
+      "If <code>knows(candidate, i)</code> is <code>true</code>, then <code>candidate</code> knows someone and cannot be the celebrity, so update <code>candidate = i</code>. If it is <code>false</code>, then <code>i</code> is not known by <code>candidate</code>, so <code>i</code> cannot be the celebrity and <code>candidate</code> survives.",
+      "After <code>n - 1</code> queries, at most one person (<code>candidate</code>) can possibly satisfy the celebrity definition because every other person was eliminated.",
+      "Run a verification pass for all <code>i != candidate</code>: check that <code>!knows(candidate, i) && knows(i, candidate)</code>. If any check fails, return <code>-1</code>; otherwise return <code>candidate</code>.",
+      "Count total queries: <code>n - 1</code> in the elimination pass plus at most <code>2(n - 1)</code> in the verification pass, for at most <code>3(n - 1)</code> queries total (<code>O(n)</code> time, <code>O(1)</code> space)."
+    ],
+    "answer": "One linear elimination pass (n - 1 queries) narrows the field to a single candidate, followed by a linear verification pass (<= 2(n - 1) queries), finding the celebrity in <= 3(n - 1) queries.",
+    "followUps": [
+      "Can you reduce the worst-case number of queries slightly below 3(n - 1) by caching or skipping redundant checks?",
+      "What if there could be zero celebrities? Why is the second pass essential in that case?",
+      "What is the lower bound on queries needed to identify and verify a celebrity among n people?"
+    ],
+    "interviewTip": "Explicitly point out why the verification pass is mandatory: the elimination pass only guarantees that no eliminated person is a celebrity, not that the survivor actually is one."
+  },
+  {
+    "id": "classic-boyer-moore-majority-vote",
+    "title": "Boyer-Moore Majority Vote",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "problem": "<p>Given an array of <code>n</code> elements, find the majority element—an element that appears strictly more than <code>⌊n / 2⌋</code> times—using <code>O(n)</code> time and <code>O(1)</code> auxiliary space.</p><p>Explain both how the single-pass voting algorithm works and what happens if a majority element is not guaranteed to exist.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["greedy", "parity-invariant"],
+    "summary": "Find the strict majority element (> n/2 occurrences) in O(n) time and O(1) space by cancelling out pairs of distinct elements.",
+    "hints": [
+      "If you delete any two distinct elements from the array, does the majority element change?",
+      "Simulate pairing off distinct elements using just two variables: a current candidate and a net vote count.",
+      "If a strict majority element is not guaranteed to exist in the input, how do you verify the candidate?"
+    ],
+    "keyInsight": "Removing any pair of distinct elements leaves the strict majority element (> n/2) as the majority of the remaining elements; tracking a candidate and counter implements this cancellation in O(1) space.",
+    "steps": [
+      "Initialize <code>candidate = null</code> and <code>count = 0</code>.",
+      "Iterate through each element <code>x</code> in the array: if <code>count == 0</code>, set <code>candidate = x</code> and <code>count = 1</code>.",
+      "Otherwise, if <code>x == candidate</code>, increment <code>count++</code>; if <code>x != candidate</code>, decrement <code>count--</code>.",
+      "Why it works: whenever <code>count</code> drops back to <code>0</code>, the prefix processed so far has seen <code>candidate</code> appear exactly half the time—meaning every occurrence of <code>candidate</code> in that prefix was paired with a distinct element.",
+      "Because a true majority element appears strictly more than <code>n / 2</code> times globally, it cannot be cancelled out across all prefixes combined, so it must survive as the final <code>candidate</code>.",
+      "If the problem does not guarantee a majority exists, perform a second O(n) pass to count occurrences of <code>candidate</code> and confirm it exceeds <code>⌊n / 2⌋</code>."
+    ],
+    "answer": "Maintain a candidate and counter: adopt x when count == 0, increment on match, decrement on mismatch. Any true majority (> n/2) is guaranteed to be the final candidate (verify in a second pass if not guaranteed).",
+    "followUps": [
+      "How do you generalize Boyer-Moore to find all elements appearing more than ⌊n / 3⌋ times in O(n) time and O(1) space?",
+      "Give an example where no majority exists and Boyer-Moore returns an arbitrary element if you skip the verification pass.",
+      "Can this algorithm run in a single streaming pass without knowing n in advance if a majority is guaranteed?"
+    ],
+    "interviewTip": "Frame the proof around pair-cancellation rather than just reciting the code: explaining that cancelling two different elements preserves any >50% majority immediately shows deep intuition, and smoothly sets up the k-1 counters generalization for > n/k."
+  },
+  {
+    "id": "classic-reservoir-sampling",
+    "title": "Reservoir Sampling (Uniform Random Line from a Stream)",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Meta", "Jane Street"],
+    "problem": "<p>You are given a stream (or huge file) of items whose total length <code>n</code> is unknown in advance and too large to store in memory.</p><p>Design an algorithm that makes a single pass over the stream using <code>O(1)</code> space and selects one item uniformly at random (each item chosen with probability <code>1 / n</code>).</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["probability", "induction"],
+    "summary": "Pick a uniformly random element from an unknown-length stream in one pass and O(1) space by replacing the sample with probability 1/i at step i.",
+    "hints": [
+      "If the stream has 1 item, you must pick it with probability 1. When a 2nd item arrives, with what probability should you keep the 1st vs. replace it with the 2nd?",
+      "Test step 3: after item 2, items 1 and 2 each have probability 1/2. With what probability should item 3 replace the current sample?",
+      "Prove by mathematical induction that after processing i items, every item 1..i has probability 1/i of being stored."
+    ],
+    "keyInsight": "At the i-th item, keeping the current winner with probability (i - 1)/i and replacing it with probability 1/i telescopes previous probabilities: (1/(i - 1)) × ((i - 1)/i) = 1/i.",
+    "steps": [
+      "Initialize <code>chosen = null</code> and counter <code>i = 0</code>.",
+      "For each incoming item <code>x</code> in the stream: increment <code>i</code>, draw a uniformly random integer <code>r</code> in <code>{1, 2, ..., i}</code>, and if <code>r == 1</code> (probability <code>1 / i</code>), set <code>chosen = x</code>.",
+      "Base case (<code>i = 1</code>): <code>r</code> is always <code>1</code>, so item 1 is selected with probability <code>1 / 1 = 1</code>.",
+      "Inductive hypothesis: assume that after <code>i - 1</code> items, each of the first <code>i - 1</code> items is currently in <code>chosen</code> with probability <code>1 / (i - 1)</code>.",
+      "Inductive step at item <code>i</code>: item <code>i</code> is chosen with probability <code>1 / i</code>. Any earlier item <code>j &lt; i</code> remains chosen iff it was already stored (probability <code>1 / (i - 1)</code>) AND is not overwritten (probability <code>1 - 1 / i = (i - 1) / i</code>).",
+      "Multiplying gives <code>(1 / (i - 1)) × ((i - 1) / i) = 1 / i</code> for every item <code>1..i</code>. When the stream ends at length <code>n</code>, every item has probability <code>1 / n</code>."
+    ],
+    "answer": "Maintain a single sample; upon reading the i-th item (1-indexed), replace the sample with the new item with probability 1/i.",
+    "followUps": [
+      "How do you generalize this to sample k items uniformly without replacement from a stream (reservoir of size k)?",
+      "How does weighted reservoir sampling work when each item has a positive weight w_i?",
+      "Why is calling rand() % i slightly biased when i does not divide RAND_MAX + 1?"
+    ],
+    "interviewTip": "Write out the two-line induction proof cleanly—interviewers ask this puzzle specifically to see if you can prove uniformity rather than just guessing 'replace with probability 1/i'."
+  },
+  {
+    "id": "classic-single-unique-number-xor",
+    "title": "Find the Single Unique Number in O(1) Space",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Amazon", "Microsoft"],
+    "problem": "<p>You are given a non-empty array of integers in which every value appears <b>exactly twice</b> except for one single value that appears <b>only once</b>.</p><p>Find that unique integer in <code>O(n)</code> time and <code>O(1)</code> extra memory.</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": ["bit-manipulation", "parity-invariant"],
+    "summary": "Find the sole non-duplicated integer in an array in linear time and constant space by XORing all elements together.",
+    "hints": [
+      "Sorting takes O(n log n) time and a hash table takes O(n) space—can you combine pairs arithmetically or bitwise without ordering them?",
+      "What is x ^ x (XOR of a number with itself), and what is x ^ 0?",
+      "Since XOR is both commutative and associative, does the order of elements in the array matter?"
+    ],
+    "keyInsight": "Bitwise XOR is self-inverting (a ^ a = 0), associative, and commutative, so XORing every element cancels all duplicate pairs in any order and leaves only the unique element.",
+    "steps": [
+      "Initialize an accumulator <code>ans = 0</code>.",
+      "Iterate through every integer <code>num</code> in the array and compute <code>ans ^= num</code>.",
+      "Recall three algebraic properties of bitwise XOR: identity (<code>x ^ 0 = x</code>), self-inverse (<code>x ^ x = 0</code>), and commutativity/associativity (order of operations does not change the result).",
+      "Conceptually regroup the array so identical pairs are adjacent: <code>(a ^ a) ^ (b ^ b) ^ ... ^ unique</code>.",
+      "Every pair reduces to <code>0</code>, and <code>0 ^ unique = unique</code>.",
+      "Return <code>ans</code>. Total time is <code>O(n)</code> and extra space is <code>O(1)</code>."
+    ],
+    "answer": "XOR all elements in the array together; the final result is the unique number.",
+    "followUps": [
+      "How do you solve the variant where TWO numbers appear once and all others appear twice?",
+      "How do you solve it in O(n) time and O(1) space if every other number appears THREE times?",
+      "How can XOR find one missing number in an array containing n distinct numbers from 0..n?"
+    ],
+    "interviewTip": "After giving the one-line XOR solution, mention the 'two unique numbers' extension (split by any set bit in total_xor) proactively—interviewers almost always ask it next."
+  },
+  {
+    "id": "classic-fisher-yates-shuffle",
+    "title": "Fisher-Yates Unbiased Array Shuffle",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Google", "Microsoft", "Jane Street"],
+    "problem": "<p>Given an array of <code>n</code> distinct elements and a uniform random integer generator <code>randRange(lo, hi)</code>, shuffle the array in-place in <code>O(n)</code> time so that every one of the <code>n!</code> permutations is equally likely.</p><p>Also explain why the naive loop <code>for i = 0..n-1: swap(a[i], a[randRange(0, n-1)])</code> is mathematically biased.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": ["probability", "combinatorics", "induction"],
+    "summary": "Produce a perfectly uniform random permutation in O(n) time using Fisher-Yates swaps, and prove why naive full-range swaps are biased.",
+    "hints": [
+      "In the naive shuffle, how many total random decision sequences exist, and is that number divisible by n!?",
+      "To produce exactly n! equiprobable branches, how many choices should you have at step 1, step 2, ..., step n?",
+      "Walk backwards from index i = n - 1 down to 1, picking a random partner from the unplaced prefix [0..i]."
+    ],
+    "keyInsight": "To hit every permutation with probability 1/n!, the number of equiprobable random execution paths must be n! itself—picking j uniformly from [0, i] as i runs from n - 1 down to 1 generates exactly n × (n - 1) × ... × 2 = n! paths.",
+    "steps": [
+      "First diagnose the naive shuffle (<code>swap(a[i], a[randRange(0, n - 1)])</code> for <code>i = 0..n-1</code>): it produces <code>n^n</code> equally likely code paths mapping to <code>n!</code> permutations.",
+      "For <code>n = 3</code>, <code>3^3 = 27</code> paths map to <code>3! = 6</code> permutations; since 6 does not divide 27, some permutations must occur 5 times (5/27) and others 4 times (4/27)—provably biased.",
+      "Instead, run the Fisher-Yates (Knuth) shuffle: loop <code>i</code> from <code>n - 1</code> down to <code>1</code>.",
+      "At each step <code>i</code>, choose a uniformly random index <code>j</code> in <code>{0, 1, ..., i}</code> (inclusive of <code>i</code>!) and swap <code>a[i]</code> with <code>a[j]</code>.",
+      "Verify uniformity by induction/multiplication: position <code>n - 1</code> receives each element with probability <code>1 / n</code>; conditioned on that, position <code>n - 2</code> receives each of the remaining <code>n - 1</code> elements with probability <code>1 / (n - 1)</code>, and so on.",
+      "Each of the <code>n!</code> permutations corresponds to a unique sequence of choices <code>(j_{n-1}, ..., j_1)</code>, so every permutation occurs with exact probability <code>(1/n) × (1/(n-1)) × ... × (1/1) = 1 / n!</code>."
+    ],
+    "answer": "For i = n - 1 down to 1, pick uniform j in [0, i] and swap a[i] with a[j]. It produces n! unique equiprobable execution paths, whereas the naive n^n loop is biased because n! does not divide n^n for n >= 3.",
+    "followUps": [
+      "What happens if you mistakenly pick j from [0, i - 1] (excluding i, known as Sattolo's algorithm)?",
+      "How can you generate a uniformly random subset of size k from an array of size n in O(k) time?",
+      "If n = 52 (a deck of cards), how many bits of randomness are needed at minimum to represent all 52! permutations?"
+    ],
+    "interviewTip": "Using the n = 3 divisibility argument (6 does not divide 27) is the fastest, cleanest way in an interview to prove the naive shuffle is broken before presenting Fisher-Yates."
+  },
+  {
+    "id": "classic-power-of-two-o1",
+    "title": "Check Power of Two in O(1) Time",
+    "categories": ["Programming Puzzles"],
+    "companies": ["Microsoft", "Amazon", "Adobe"],
+    "problem": "<p>Given a signed 32-bit integer <code>n</code>, determine in <code>O(1)</code> time and <code>O(1)</code> space—without loops, recursion, or floating-point logarithms—whether <code>n</code> is a power of two (i.e., <code>n = 2^k</code> for some integer <code>k >= 0</code>).</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": ["bit-manipulation", "binary-encoding"],
+    "summary": "Check whether an integer is a power of two in O(1) time by testing n > 0 and (n & (n - 1)) == 0.",
+    "hints": [
+      "Look at the binary representation of powers of two: 1 (0001), 2 (0010), 4 (0100), 8 (1000). How many 1-bits do they have?",
+      "What happens in binary when you subtract 1 from a number whose lowest set bit is at position k?",
+      "Don't forget edge cases: what does your bitwise expression evaluate to when n = 0 or n is negative (e.g., INT_MIN)?"
+    ],
+    "keyInsight": "Subtracting 1 flips the rightmost 1-bit to 0 and all trailing 0-bits to 1, so n & (n - 1) clears the lowest set bit; a positive integer is a power of two iff it has exactly one set bit.",
+    "steps": [
+      "Observe that in binary, any positive power of two <code>2^k</code> has a single <code>1</code> bit at position <code>k</code> followed by <code>k</code> zeros (e.g., <code>8 = 1000_2</code>).",
+      "Subtracting <code>1</code> borrows across those trailing zeros, flipping the <code>1</code> at position <code>k</code> to <code>0</code> and turning all lower bits into <code>1</code> (e.g., <code>7 = 0111_2</code>).",
+      "Taking the bitwise AND <code>n & (n - 1)</code> therefore yields <code>0</code> whenever <code>n</code> has at most one set bit.",
+      "If <code>n &gt; 0</code> is NOT a power of two, it has at least two set bits; subtracting 1 only alters the lowest set bit and bits below it, leaving higher set bits intact so <code>n & (n - 1) != 0</code>.",
+      "Check edge cases carefully: <code>n = 0</code> satisfies <code>0 & (-1) == 0</code> even though <code>0</code> is not a power of two, and negative numbers (including <code>INT_MIN = -2^31</code> in two's complement, which may even overflow <code>n - 1</code> in signed C/C++) are not positive powers of two.",
+      "Combine the positivity guard with the bit trick: <code>return n > 0 && (n & (n - 1)) == 0;</code>."
+    ],
+    "answer": "n > 0 && (n & (n - 1)) == 0",
+    "followUps": [
+      "How do you check if an integer is a power of FOUR in O(1) time?",
+      "How can you count the number of set bits (popcount) in an integer using the n & (n - 1) trick?",
+      "Why does checking INT_MIN in C/C++ require guarding n > 0 before computing n - 1?"
+    ],
+    "interviewTip": "Always explicitly test n = 0 and negative inputs like -2147483648 (INT_MIN); forgetting the n > 0 guard is the #1 bug candidates make on this classic warm-up."
+  }
+]

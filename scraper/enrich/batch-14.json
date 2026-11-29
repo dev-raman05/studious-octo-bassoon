@@ -1,0 +1,339 @@
+[
+  {
+    "id": "guess-the-total-number-of-coins",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "work-backwards"
+    ],
+    "summary": "Ten robbers try to split a stolen coin stash evenly, but each division leaves the last robber one coin short and gets him eliminated until only one survivor claims the whole pile. Find the smallest positive number of coins they could have stolen.",
+    "hints": [
+      "Instead of tracking ten separate remainders, ask what happens if you temporarily add a single phantom coin to the stash.",
+      "With one extra coin added, every division from 10 down to 2 (and trivially 1) would split evenly with zero remainder.",
+      "Find the least common multiple of the integers 1 through 10, then subtract the phantom coin."
+    ],
+    "keyInsight": "Being one coin short of an even k-way split means N + 1 is divisible by k for every group size k from 1 to 10, so the smallest positive N is LCM(1..10) - 1.",
+    "steps": [
+      "Let <b>N</b> be the initial number of coins. When <b>k</b> robbers attempt an equal split and the final robber gets 1 fewer than the rest, <code>N = kq - 1</code> for some positive integer <code>q</code>.",
+      "Equivalently, <code>N + 1</code> is an exact multiple of <b>k</b> for every <code>k</code> in <code>{10, 9, 8, 7, 6, 5, 4, 3, 2, 1}</code>.",
+      "Compute the least common multiple of 1 through 10 via prime powers: <code>2^3 * 3^2 * 5 * 7 = 8 * 9 * 5 * 7 = 2520</code>.",
+      "Subtract the single added coin to recover the smallest positive solution: <code>N = 2520 - 1 = 2519</code>.",
+      "Verify: 2519 divided by 10 gives nine shares of 252 and one of 251; by 9 gives eight of 280 and one of 279; and similarly one short down to 2 (1260 and 1259)."
+    ],
+    "answer": "<b>2519 coins</b> (the smallest positive solution; any value of the form <code>2520m - 1</code> for integer <code>m >= 1</code> also satisfies the divisibility condition).",
+    "followUps": [
+      "What is the second smallest valid coin count?",
+      "How does the answer change if two robbers are eliminated at each step instead of one, or if the last robber is short by 2 coins?",
+      "Could N = 1 work mathematically, and why does the story rule it out?"
+    ],
+    "interviewTip": "Whenever a remainder equals divisor minus a constant c (such as k - 1), shift the variable to N + c to turn modular equations into a clean LCM calculation."
+  },
+  {
+    "id": "guess-the-victim",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "The original GeeksforGeeks prompt and solution for \"Guess the victim\" were removed from the source page (<code>Content Removed</code>). This entry documents the systematic logical-deduction workflow used to solve missing-target mystery riddles when clues are provided.",
+    "hints": [
+      "Because the source puzzle text was removed by GeeksforGeeks, no specific character name can be derived without the original clues.",
+      "In general victim/culprit deduction riddles, start by listing every person, role, time window, and location in a constraint table.",
+      "Look for statements that contradict known calendar facts, physical timelines, or mutual exclusivity between suspects."
+    ],
+    "keyInsight": "While the missing source text prevents computing a concrete answer here, mystery-deduction puzzles reduce to translating alibis and clues into boolean constraints and eliminating every candidate that creates a logical contradiction.",
+    "steps": [
+      "<b>Check source availability:</b> Confirm that the scraped prompt is empty and the source page contains only <code>Content Removed</code>, so no hidden clues exist to evaluate.",
+      "<b>Extract entities and roles:</b> In a standard victim/culprit riddle, enumerate all named individuals and identify which role (victim, culprit, witness) is unknown.",
+      "<b>Test factual & alibi consistency:</b> Cross-check each statement against fixed facts such as dates, geometry, or physical impossibility to spot disguised contradictions.",
+      "<b>Run hypothesis elimination:</b> Assume each candidate in turn is the victim (or culprit) and verify whether all remaining constraints hold simultaneously; the unique contradiction-free assignment is the solution."
+    ],
+    "answer": "<b>Unavailable (source content removed):</b> The original GeeksforGeeks puzzle text was deleted (<code>Content Removed</code>), so a specific victim cannot be deduced without the missing clues; use constraint-table case elimination once the clues are supplied.",
+    "followUps": [
+      "What should you do in an interview if a logic puzzle appears to be missing a crucial constraint?",
+      "How do you systematically prove that a logic-grid mystery has a unique solution rather than multiple valid scenarios?"
+    ],
+    "interviewTip": "Never fabricate unstated clues when a prompt is incomplete—state what is missing, ask the interviewer to supply the missing condition, and outline the deduction framework you will apply."
+  },
+  {
+    "id": "gun-missile-robot",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "summary": "Ajay, Bhuvi, and Chandu each represent a unique role: a Gun (always truthful), a Missile (always lies), or a Robot (can either tell the truth or lie). Using their three statements—Ajay claims Chandu is the Missile, Bhuvi claims Ajay is the Gun, and Chandu claims he is the Robot—identify everyone's role.",
+    "hints": [
+      "Start by finding which of the three can consistently be the always-truthful Gun.",
+      "Test Bhuvi and Chandu as the Gun: both lead to immediate contradictions with their own statements.",
+      "Once the Gun is pinned down, use his true statement to assign the remaining two roles."
+    ],
+    "keyInsight": "Because the Gun never lies, testing who can hold the Gun role eliminates Bhuvi (who points to Ajay) and Chandu (who claims to be the Robot) at once, forcing Ajay to be the Gun.",
+    "steps": [
+      "Suppose <b>Bhuvi is the Gun</b>: his statement (\"Ajay is a Gun\") would have to be true, creating two Guns—impossible.",
+      "Suppose <b>Chandu is the Gun</b>: his statement (\"I am the robot\") would have to be true, contradicting his role as the Gun—impossible.",
+      "By elimination, <b>Ajay must be the Gun</b>.",
+      "Because the Gun always tells the truth, Ajay's claim that \"Chandu is a missile\" is true, so <b>Chandu is the Missile</b> (whose self-claim of being the Robot is a lie, matching Missile behavior).",
+      "The sole remaining role goes to Bhuvi, so <b>Bhuvi is the Robot</b> (and speaking the truth about Ajay is valid for a Robot)."
+    ],
+    "answer": "<b>Ajay is the Gun, Bhuvi is the Robot, and Chandu is the Missile.</b>",
+    "followUps": [
+      "Does Bhuvi's statement still allow a valid solution if the Robot were instead forced to alternate between truth and lies?",
+      "If Ajay had instead said \"Bhuvi is not the Missile\", would the assignment still be unique?"
+    ],
+    "interviewTip": "In knights-and-knaves puzzles that include a flexible truth/lie role, anchor your case analysis on the strict truth-teller or strict liar first—the flexible role carries zero deductive constraint on its own."
+  },
+  {
+    "id": "handshake",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "symmetry",
+      "pigeonhole"
+    ],
+    "summary": "At a party of N couples (2N people), no one shakes hands with themselves, their own spouse, or the same person twice. When the host polls all 2N - 1 other attendees for their handshake counts and receives 2N - 1 distinct numbers, determine how many hands the hostess shook.",
+    "hints": [
+      "Compute the minimum and maximum possible handshake counts for any individual at the party.",
+      "Notice that the number of possible distinct counts equals the number of people questioned, forcing every value from 0 to 2N - 2 to appear once.",
+      "Look at who the person with 2N - 2 handshakes could possibly have skipped—and pair up spouses from the extremes inward."
+    ],
+    "keyInsight": "Every integer from 0 to 2N - 2 appears exactly once among the 2N - 1 polled guests, forcing the 0-person and (2N - 2)-person to be spouses; peeling off extreme pairs inductively leaves only the midpoint N - 1 for the hostess.",
+    "steps": [
+      "Anyone can shake hands with at most all <code>2N - 2</code> people besides themselves and their spouse, so valid counts lie in <code>{0, 1, ..., 2N - 2}</code>—exactly <code>2N - 1</code> values.",
+      "Since the host received <code>2N - 1</code> distinct answers from everyone else, every integer from <code>0</code> through <code>2N - 2</code> occurs once.",
+      "The guest with <code>2N - 2</code> handshakes shook hands with everyone except one person (their spouse); since the <code>0</code>-handshake guest shook hands with nobody, <code>0</code> and <code>2N - 2</code> must be married.",
+      "Removing that couple reduces every other attendee's handshake count by 1 (everyone else shook hands with the <code>2N - 2</code> person and not the <code>0</code> person), leaving <code>N - 1</code> couples and remaining counts <code>{0, ..., 2N - 4}</code>.",
+      "By induction, all <code>N - 1</code> non-host couples pair up as <code>(k, 2N - 2 - k)</code> for <code>k = 0, ..., N - 2</code>.",
+      "The only unpaired value left in the polled set is the midpoint <b>N - 1</b>, which must belong to the hostess (and by symmetry, the host also shook <b>N - 1</b> hands)."
+    ],
+    "answer": "The hostess shook <b>N - 1</b> hands (for example, <b>5</b> hands when 5 guest couples join the host couple, making N = 6 total couples).",
+    "followUps": [
+      "Prove that the host must also have shaken exactly N - 1 hands.",
+      "What happens if the host includes himself in the poll—can all 2N people ever report distinct handshake counts?"
+    ],
+    "interviewTip": "Test small values like N = 2 or N = 3 couples first to spot the extreme-pairing symmetry, then generalize cleanly with mathematical induction."
+  },
+  {
+    "id": "hats-off",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "induction",
+      "symmetry"
+    ],
+    "summary": "Three princes are shown 2 black hats and 3 white hats, blindfolded, and each given one hat before the blindfolds are removed. Seeing two white hats on your rivals—and observing that neither rival speaks up after a pause—deduce the color of your own hat.",
+    "hints": [
+      "With only 2 black hats in total and 2 white hats visible to you, your own hat can only be black or white.",
+      "Assume for contradiction that your hat is black, and step into the shoes of one of the white-hatted princes.",
+      "What would that prince deduce if he also assumed his own hat were black?"
+    ],
+    "keyInsight": "If your hat were black, each of the other two princes would see one black and one white hat—and know that if he himself wore black, the third prince would see two black hats and immediately declare white.",
+    "steps": [
+      "Seeing two white hats means the true assignment of (You, Prince B, Prince C) is either <b>(Black, White, White)</b> or <b>(White, White, White)</b>.",
+      "Suppose for contradiction that your hat is <b>Black</b>. Then Prince B sees one Black (you) and one White (Prince C).",
+      "Under that supposition, Prince B can test whether his own hat is Black: if B wore Black, Prince C would see two Black hats, know both black hats are taken, and immediately announce <b>White</b>.",
+      "Because Prince C stays silent, Prince B would realize his own hat cannot be Black, deduce he wears <b>White</b>, and speak up.",
+      "Since neither Prince B nor Prince C speaks up after sufficient time passes, the assumption that you wear Black fails—proving your hat must be <b>White</b>."
+    ],
+    "answer": "Your hat is <b>White</b> (in fact, all three princes are wearing white hats).",
+    "followUps": [
+      "How does the deduction generalize to N princes with N - 1 black hats and N white hats?",
+      "Why is the phrase \"after some time\" essential—what implicit assumption about common knowledge and simultaneous reasoning is the puzzle relying on?"
+    ],
+    "interviewTip": "Walk through epistemic puzzles from the base case upward (2 black visible -> 1 black visible -> 0 black visible) so the interviewer sees the exact chain of nested deductions."
+  },
+  {
+    "id": "haunted-house-escape",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Trapped overnight in a powerless haunted house during heavy rain, two friends must satisfy one of three exit-guarding ghosts—answering a switch-and-fan riddle, naming last night's moon shape, or finding an even prime above 2—or endure a penalty. Explain how they escape unscathed.",
+    "hints": [
+      "Re-read the environmental details from the setup: no electricity and heavy overnight rain.",
+      "Check whether any of the three riddles is actually well-defined or solvable under those conditions.",
+      "Notice how those same environmental details also neutralize the ghosts' punishments."
+    ],
+    "keyInsight": "Every single ghost asks an impossible or nonsensical question—and the heavy rain and lack of electricity render both the riddles unsolvable and the alternative punishments completely harmless.",
+    "steps": [
+      "<b>Analyze Ghost 1 (3 switches and 3 fans):</b> Without electricity in the haunted house, flipping switches cannot spin any fan, making the wiring test impossible to perform.",
+      "<b>Analyze Ghost 2 (shape of last night's moon):</b> Heavy rain all night means overcast skies hid the moon completely; meanwhile, the 5-minute electric chair penalty is harmless with no power.",
+      "<b>Analyze Ghost 3 (smallest prime other than 2 with 2 as a factor):</b> Every prime above 2 is odd, so no such prime exists; meanwhile, the rain extinguished last night's campfire, making the walk-through penalty harmless.",
+      "Pointing out the impossible premises—or safely accepting either neutralized penalty—lets both friends walk out unharmed."
+    ],
+    "answer": "They escape without answering because all three riddles are impossible under the scenario (no electricity, rain-obscured sky, and no even prime > 2), and the lack of power plus heavy rain renders both the electric chair and last night's campfire harmless.",
+    "followUps": [
+      "If the house did have electricity, how would you solve Ghost 1's 3-switches, 3-fans puzzle in one room entry (versus 3 light bulbs)?",
+      "Why is 2 the only even prime number?"
+    ],
+    "interviewTip": "In narrative lateral-thinking riddles, treat every seemingly decorative detail (like weather or missing utilities) as an active constraint or loophole."
+  },
+  {
+    "id": "heaven-hell",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "symmetry"
+    ],
+    "summary": "Facing two unlabeled doors (Heaven and Hell) guarded by one constant truth-teller and one constant liar whose identities are unknown, devise a single yes/no-style question to one guard that guarantees finding Heaven.",
+    "hints": [
+      "Asking a single guard directly about a door cannot distinguish truth from lies on its own.",
+      "To cancel out the unknown identity, pass your query through both guards conceptually so every path hits the liar exactly once.",
+      "Ask one guard what the *other* guard would say if asked which door leads to Heaven."
+    ],
+    "keyInsight": "Nesting one guard's response inside the other's ensures the truth-teller and the liar are both involved once, guaranteeing that the final answer is inverted regardless of whom you ask.",
+    "steps": [
+      "Ask either gatekeeper: <b>\"If I asked the other gatekeeper which door leads to Heaven, which door would he indicate?\"</b>",
+      "<b>Case 1 (you asked the truth-teller):</b> He truthfully reports what the liar would do; since the liar points to Hell, the truth-teller points to <b>Hell</b>.",
+      "<b>Case 2 (you asked the liar):</b> He lies about what the truth-teller would do; since the truth-teller points to Heaven, the liar points to <b>Hell</b>.",
+      "In both cases, the indicated door is guaranteed to be Hell—so enter the <b>opposite door</b> to reach Heaven."
+    ],
+    "answer": "Ask either guard: <b>\"If I asked the other guard which door leads to Heaven, which one would he point to?\"</b> Then walk through the <b>other</b> door.",
+    "followUps": [
+      "Can you solve this if there is only one guard present (still either a truth-teller or a liar) instead of two?",
+      "What happens if a third \"random\" guard is added who can either lie or tell the truth unpredictably?"
+    ],
+    "interviewTip": "Show the 2x2 truth table explicitly in an interview, and mention the self-referential single-guard alternative (\"If I asked you if this door is Heaven, would you say yes?\") as a bonus."
+  },
+  {
+    "id": "height-building",
+    "difficulty": "easy",
+    "techniques": [
+      "estimation",
+      "lateral-thinking"
+    ],
+    "summary": "Standing on a building's rooftop with only a wristwatch and a few stones—and no tape measure or ruler—explain how to determine the building's height.",
+    "hints": [
+      "You cannot measure length directly, so convert the distance problem into a time measurement.",
+      "Your watch can time how long an object takes to fall freely from the roof edge to the ground.",
+      "Use the constant-acceleration kinematic formula starting from zero initial velocity."
+    ],
+    "keyInsight": "Gravity accelerates a dropped stone at a known rate, letting you translate a time measurement from your watch into vertical distance via free-fall kinematics.",
+    "steps": [
+      "Hold a stone at the edge of the rooftop and release it from rest (initial velocity <code>u = 0</code>) while starting the timer on your watch.",
+      "Record the elapsed time <b>t</b> (in seconds) until the stone strikes the ground below.",
+      "Substitute <code>u = 0</code> and gravitational acceleration <code>g ≈ 9.8 m/s^2</code> into the free-fall displacement formula <code>h = ut + (1/2)gt^2</code>.",
+      "Compute the approximate height as <code>h = 4.9 × t^2</code> meters (for example, a 3-second drop corresponds to roughly 44.1 meters)."
+    ],
+    "answer": "Drop a stone from rest off the roof, time its fall <code>t</code> with your watch, and compute the height as <code>h = (1/2)gt^2</code> (approximately <code>4.9 * t^2</code> meters).",
+    "followUps": [
+      "If you determine impact by *hearing* the stone hit the ground on a very tall building, how should you adjust the equation for the speed of sound?",
+      "How does air resistance affect accuracy, and what alternative methods work if you have string or sunlight?"
+    ],
+    "interviewTip": "State the physics formula clearly first, then proactively mention real-world error sources (air drag, human reaction time, and sound travel delay) to show engineering rigor."
+  },
+  {
+    "id": "help-women-cross-river",
+    "difficulty": "hard",
+    "techniques": [
+      "state-search",
+      "parity-invariant"
+    ],
+    "summary": "Two classic river-crossing constraints: (1) a mother must ferry five daughters aged 6, 7, 8, 9, and 10 across a 3-person boat without leaving consecutive-aged daughters unsupervised; (2) a man must ferry a dog, 2 tigers, and 2 elephants in a 2-slot boat without letting tigers eat the dog or 2 tigers overpower 1 elephant.",
+    "hints": [
+      "In Puzzle 1, split the ages by parity: {6, 8, 10} have no consecutive ages and {7, 9} have no consecutive ages.",
+      "For Puzzle 1, ferry {7, 9} first, swap them back when bringing {6, 8}, ferry 10 alone, and finish with {7, 9}.",
+      "In Puzzle 2, the dog can never share an unattended bank with any tiger, so the dog must cross first (leaving 2 tigers + 2 elephants safely) and later swap roles mid-transfer.",
+      "Puzzle 2 requires 17 single crossings (9 round-trip phases), including bringing a tiger back before moving the second elephant."
+    ],
+    "keyInsight": "In both crossings, safe unattended groups form non-conflicting partitions—odd vs. even ages for the daughters, and balanced tiger/elephant pairs for the animals—requiring deliberate back-ferrying swaps.",
+    "steps": [
+      "<b>Puzzle 1 — Setup:</b> Group the daughters by parity into <code>{6, 8, 10}</code> and <code>{7, 9}</code>; neither set contains adjacent integers, so either group (or any subset) is peaceful alone.",
+      "<b>Puzzle 1 (Trips 1–3):</b> Mother takes <code>{7, 9}</code> across, returns alone (leaving <code>{6, 8, 10}</code> safe on start, <code>{7, 9}</code> safe on far side), then takes <code>{6, 8}</code> across.",
+      "<b>Puzzle 1 (Trips 4–7):</b> Leaving <code>{6, 8}</code>, she brings <code>{7, 9}</code> back, leaves them on start to ferry <code>10</code> across (joining <code>{6, 8}</code>), returns alone, and finally ferries <code>{7, 9}</code> across (7 crossings total).",
+      "<b>Puzzle 2 — First constraint:</b> Tigers eat the dog if unsupervised, and 2 tigers eat 1 elephant (while 2 tigers + 2 elephants is safe). Thus Trip 1 must take the <b>Dog</b> across and return alone.",
+      "<b>Puzzle 2 (Trips 3–7):</b> Ferry <b>Tiger 1</b> across and bring <b>Dog</b> back; ferry <b>Tiger 2</b> across and return alone (now <code>{2 Tigers}</code> on far bank, <code>{Dog, 2 Elephants}</code> on start).",
+      "<b>Puzzle 2 (Trips 8–11):</b> Ferry <b>Elephant 1</b> across and bring <b>Tiger 1</b> back (leaving <code>{Tiger 2, Elephant 1}</code> safe); ferry <b>Dog</b> across and bring <b>Tiger 2</b> back (leaving <code>{Dog, Elephant 1}</code> safe).",
+      "<b>Puzzle 2 (Trips 12–17):</b> Ferry <b>Elephant 2</b> across and return alone; ferry <b>Tiger 1</b> across and bring <b>Dog</b> back; ferry <b>Tiger 2</b> across, return alone, and finally ferry <b>Dog</b> across (17 crossings / 9 steps)."
+    ],
+    "answer": "<b>Puzzle 1 (7 crossings):</b> Take {7, 9}, return alone, take {6, 8}, return with {7, 9}, take {10}, return alone, take {7, 9}.<br><b>Puzzle 2 (17 crossings / 9 steps):</b> 1. Take D, return empty; 2. Take T, return D; 3. Take T, return empty; 4. Take E, return T; 5. Take D, return T; 6. Take E, return empty; 7. Take T, return D; 8. Take T, return empty; 9. Take D.",
+    "followUps": [
+      "How could you model Puzzle 2 as a shortest-path BFS over state tuples (D, T, E, Man)?",
+      "In Puzzle 1, could the mother succeed if the boat held only 2 people (herself + 1 daughter) instead of 3?"
+    ],
+    "interviewTip": "Explain the invariant first—showing which subsets of entities are conflict-free—before listing the step-by-step crossings; interviewers care more about the state-space structure than memorizing moves."
+  },
+  {
+    "id": "hourglasses-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "rate-time-work"
+    ],
+    "summary": "Using only a 4-minute hourglass and a 7-minute hourglass, find a sequence of flips that measures an exact 9-minute duration.",
+    "hints": [
+      "Start both hourglasses at t = 0 and track how much sand remains in each top bulb whenever one runs out.",
+      "Flip the 4-minute timer immediately when it empties at t = 4; when the 7-minute timer finishes at t = 7, only 1 minute remains in the 4-minute timer.",
+      "Wait for that 1 minute to run out (reaching t = 8), then think about how to extract one final minute from the 7-minute hourglass."
+    ],
+    "keyInsight": "Running the timers in parallel isolates a 1-minute offset inside the 4-minute hourglass at t = 7, and flipping the 7-minute hourglass at t = 8 turns that 1 minute of fallen sand into a precise 1-minute countdown to t = 9.",
+    "steps": [
+      "<b>t = 0:</b> Start both the 4-minute and 7-minute hourglasses simultaneously.",
+      "<b>t = 4:</b> The 4-minute glass empties while 3 minutes remain in the 7-minute glass; immediately flip the 4-minute glass.",
+      "<b>t = 7:</b> The 7-minute glass empties while 1 minute remains in the 4-minute glass; immediately flip the 7-minute glass.",
+      "<b>t = 8:</b> The 4-minute glass empties; at this moment, the 7-minute glass has been running for 1 minute (1 minute of sand in the bottom, 6 on top). Flip the 7-minute glass immediately.",
+      "<b>t = 9:</b> The 1 minute of sand now on top of the 7-minute glass finishes falling, marking exactly <b>9 minutes</b> from t = 0."
+    ],
+    "answer": "Start both at <code>t = 0</code>; flip the 4-min glass at <code>t = 4</code>; flip the 7-min glass at <code>t = 7</code>; flip the 7-min glass again at <code>t = 8</code>—when it empties, <b>9 minutes</b> have elapsed.",
+    "followUps": [
+      "Can you measure 9 minutes in fewer total flips if you don't need the interval to start at t = 0?",
+      "What integer durations can or cannot be measured using a 4-minute and a 7-minute hourglass?"
+    ],
+    "interviewTip": "Draw a simple timeline table showing (top, bottom) sand amounts for both hourglasses at each event; it prevents off-by-one arithmetic slips under pressure."
+  },
+  {
+    "id": "how-long-was-he-walking",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "symmetry"
+    ],
+    "summary": "Ram usually reaches the station at 6:00 PM when Sita arrives to drive him home. One day he arrives at 5:00 PM and walks toward home, meeting Sita mid-route so they arrive home 30 minutes earlier than normal; find how long Ram walked.",
+    "hints": [
+      "Consider only Sita's car journey: how much total round-trip driving time did she avoid?",
+      "Because she drives at constant speed, the outbound and return savings are equal.",
+      "Subtract her one-way time savings from the usual 6:00 PM pickup time to find when they met."
+    ],
+    "keyInsight": "Saving 30 minutes on the total commute means Sita skipped 15 minutes of driving outbound and 15 minutes inbound, placing their meeting exactly 15 minutes before the normal 6:00 PM pickup.",
+    "steps": [
+      "Because they arrived home <b>30 minutes early</b> and Sita left home at her usual time driving at a steady speed, her car spent 30 fewer minutes on the road.",
+      "By round-trip symmetry, half of that savings—<b>15 minutes</b>—came from not driving the final segment to the station, and the other 15 minutes from not driving that same segment back.",
+      "Normally Sita reaches the station at <b>6:00 PM</b>, so meeting 15 minutes short of the station means she picked Ram up at <b>5:45 PM</b>.",
+      "Since Ram began walking from the station at <b>5:00 PM</b>, he walked for <code>5:45 PM - 5:00 PM = 45 minutes</code>."
+    ],
+    "answer": "Ram walked for <b>45 minutes</b>.",
+    "followUps": [
+      "Can you determine the ratio of Sita's driving speed to Ram's walking speed from this scenario?",
+      "What if Ram had started walking at 5:20 PM instead, and they still arrived 30 minutes early—would that be physically possible?"
+    ],
+    "interviewTip": "Notice that neither the distance to the station nor the car's speed is needed—highlight this invariance early so you don't waste time inventing unnecessary variables."
+  },
+  {
+    "id": "how-many-chickens-were-sold-by-the-farmer",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "number-theory"
+    ],
+    "summary": "A farmer sells chickens sequentially to four buyers, where each buyer purchases half of the remaining stock plus half a chicken. Given that the fourth buyer receives 1 chicken and empties the stock, determine how many chickens the farmer had initially.",
+    "hints": [
+      "Avoid messy nested fractions by starting at the end (0 chickens left after the 4th buyer) and reversing each sale.",
+      "If r chickens remain after a buyer takes (before/2 + 1/2), how many chickens were there right before that buyer?",
+      "Alternatively, add 1 phantom chicken to the initial total and notice how (X + 1) behaves at every purchase."
+    ],
+    "keyInsight": "Each sale turns r_before into r_after = (r_before - 1) / 2, so working backwards gives r_before = 2 * r_after + 1—equivalently, adding 1 makes the stock halve cleanly four times from 2^4 = 16.",
+    "steps": [
+      "Let <code>r_k</code> denote the chickens left after customer <code>k</code>. Buying <code>r_(k-1)/2 + 1/2</code> leaves <code>r_k = (r_(k-1) - 1) / 2</code>, which inverts to <code>r_(k-1) = 2 * r_k + 1</code>.",
+      "After customer 4, <code>r_4 = 0</code>, so before customer 4 there was <code>r_3 = 2(0) + 1 = 1</code> chicken (customer 4 bought <code>1/2 + 1/2 = 1</code>).",
+      "Before customer 3: <code>r_2 = 2(1) + 1 = 3</code> chickens (customer 3 bought <code>3/2 + 1/2 = 2</code>).",
+      "Before customer 2: <code>r_1 = 2(3) + 1 = 7</code> chickens (customer 2 bought <code>7/2 + 1/2 = 4</code>).",
+      "Initially, before customer 1: <code>r_0 = 2(7) + 1 = 15</code> chickens (customer 1 bought <code>15/2 + 1/2 = 8</code>, and <code>8 + 4 + 2 + 1 = 15</code>)."
+    ],
+    "answer": "The farmer bought and sold <b>15 chickens</b> (8, 4, 2, and 1 to customers 1 through 4 respectively).",
+    "followUps": [
+      "What is the general formula for N customers if the Nth customer empties the stock?",
+      "What if the Nth customer leaves K whole chickens behind instead of 0?"
+    ],
+    "interviewTip": "Working backwards turns nested algebraic fractions into simple doubling plus one, and immediately reveals the closed form <code>2^N - 1</code>."
+  }
+]

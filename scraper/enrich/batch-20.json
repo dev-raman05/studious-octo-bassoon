@@ -1,0 +1,356 @@
+[
+  {
+    "id": "number-pentagons-hexagons-football",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "combinatorics"
+    ],
+    "summary": "Determine the exact count of pentagonal and hexagonal panels on a standard stitched soccer ball using polyhedral topology and local vertex symmetry.",
+    "hints": [
+      "Treat the stitched sphere as a convex polyhedron where Euler's characteristic links vertices, edges, and faces.",
+      "Count how many faces share each edge and how many edges meet at each corner on a classic soccer ball.",
+      "Notice that every corner joins exactly one five-sided patch and two six-sided patches, giving a direct ratio between the two face types."
+    ],
+    "keyInsight": "Combining Euler's relation <code>V - E + F = 2</code> with the local vertex rule (every corner meets three faces: one pentagon and two hexagons) yields the pentagon count directly without even assuming the total number of faces beforehand.",
+    "steps": [
+      "Let <code>P</code> be the number of pentagons and <code>H</code> be the number of hexagons, so total faces <code>F = P + H</code>.",
+      "Every edge borders two panels, so summing all polygon sides counts each edge twice: <code>2E = 5P + 6H</code>.",
+      "At every corner of a standard soccer ball, three panels meet (one pentagon and two hexagons), meaning <code>3V = 2E</code> and <code>V = 5P</code>.",
+      "Because each hexagon touches two pentagon-shared corners per three-corner group, counting vertices via hexagons gives <code>2V = 6H</code>, so <code>V = 3H</code> and hence <code>5P = 3H</code>.",
+      "Express <code>V</code> and <code>E</code> in terms of <code>P</code> and <code>H</code>: <code>V = (5P + 6H)/3</code> and <code>E = (5P + 6H)/2</code>.",
+      "Substitute into Euler's formula <code>V - E + F = 2</code>: <code>(5P + 6H)/3 - (5P + 6H)/2 + P + H = 2</code>, which simplifies to <code>P / 6 = 2</code>, giving <code>P = 12</code>.",
+      "Use <code>5P = 3H</code> to obtain <code>H = 20</code>, confirming 32 total panels (60 vertices and 90 edges)."
+    ],
+    "answer": "<b>12 pentagons</b> and <b>20 hexagons</b> (32 panels in total).",
+    "followUps": [
+      "Why is it impossible to tile a sphere exclusively with regular hexagons?",
+      "If a fullerene-like polyhedron has only pentagons and hexagons with degree-3 vertices, how many pentagons must it always have regardless of size?",
+      "How do the vertex and edge counts change for a larger geodesic sphere?"
+    ],
+    "interviewTip": "Show the algebraic cancellation in Euler's formula cleanly—interviewers love seeing that the hexagon term <code>H</code> vanishes completely, proving <code>P = 12</code> holds for any degree-3 pentagon-hexagon sphere."
+  },
+  {
+    "id": "number-of-subarrays-with-at-least-k-size-and-elements-not-greater-than-m",
+    "difficulty": "medium",
+    "techniques": [
+      "combinatorics",
+      "case-analysis"
+    ],
+    "summary": "Count all contiguous subarrays of length at least <code>K</code> in an integer array whose every entry is bounded above by <code>M</code>.",
+    "hints": [
+      "Any array element strictly larger than <code>M</code> acts as a hard barrier that no valid subarray can cross.",
+      "Break the array into maximal uninterrupted stretches where all entries are at most <code>M</code>.",
+      "Within a valid stretch of length <code>L</code> (with <code>L >= K</code>), how many contiguous windows have size <code>K</code>, <code>K + 1</code>, ..., <code>L</code>?"
+    ],
+    "keyInsight": "Values exceeding <code>M</code> split the array into independent valid blocks; a block of length <code>L >= K</code> contributes exactly <code>(L - K + 1)(L - K + 2) / 2</code> qualifying subarrays.",
+    "steps": [
+      "Scan the array from left to right while tracking the length <code>run</code> of the current contiguous segment whose elements are all <code><= M</code>.",
+      "Whenever an element <code><= M</code> is encountered, increment <code>run</code> by 1.",
+      "Whenever an element <code>> M</code> appears (or the array ends), the current valid segment terminates at length <code>L = run</code>.",
+      "In a valid segment of length <code>L</code>, there are <code>L - K + 1</code> subarrays of size <code>K</code>, <code>L - K</code> of size <code>K + 1</code>, down to <code>1</code> of size <code>L</code>.",
+      "If <code>L >= K</code>, add the triangular sum <code>(L - K + 1) * (L - K + 2) / 2</code> to the running total, then reset <code>run = 0</code>.",
+      "Handle the final segment after the loop ends so trailing valid elements are counted."
+    ],
+    "answer": "Split into maximal contiguous runs with values <code><= M</code>; for each run of length <code>L >= K</code>, sum <code>(L - K + 1)(L - K + 2) / 2</code> in <code>O(N)</code> time and <code>O(1)</code> space.",
+    "followUps": [
+      "How would you modify the scan to count subarrays whose maximum element is strictly equal to <code>M</code>?",
+      "What if the subarray length must lie inside a closed range <code>[K1, K2]</code>?",
+      "Can you express the same <code>O(N)</code> count incrementally at each index <code>i</code> instead of at segment boundaries?"
+    ],
+    "interviewTip": "Walk through a small example with a single barrier element to verify off-by-one boundaries and remember to flush the final segment after the loop."
+  },
+  {
+    "id": "numbers-in-geometrical-figure",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "geometry",
+      "case-analysis"
+    ],
+    "summary": "Deduce the hidden arithmetic rule connecting numbers placed in sectors, centers, or vertices of geometric diagrams to determine a missing entry.",
+    "hints": [
+      "Check spatial symmetry first: compare opposite sectors in circles or vertices relative to an interior number in triangles.",
+      "Test elementary combinations—sums, differences, products, squares, and square roots—on the fully labeled figures before touching the incomplete one.",
+      "Verify that your candidate formula holds identically across every complete example or sector pair."
+    ],
+    "keyInsight": "Geometric number puzzles encode one consistent invariant across symmetric regions (such as opposite circle wedges or triangle corners mapped to the center); isolating that invariant immediately locks down the missing value.",
+    "steps": [
+      "Inspect the diagram layout to group entries by geometric role (e.g., opposite wedges of a circle, outer ring vs. inner core, or corners vs. interior).",
+      "For paired opposite circle sectors (like <code>5 -> 30</code> and <code>6 -> 41</code>), test simple polynomial offsets: each outer value <code>n</code> maps to <code>n^2 + 5</code>, predicting <code>7^2 + 5 = 54</code>.",
+      "For multi-input circles with a central total (like outer inputs <code>7, 5, 4</code> yielding <code>112</code>), factor the center value: <code>(7 + 5 + 4) * 7 = 112</code> reveals summing the rim and multiplying by the top entry, predicting <code>(8 + 3 + 6) * 8 = 136</code>.",
+      "For triangles with perfect-square corners (like <code>25, 49, 16</code> yielding center <code>8</code>), take square roots first: <code>(5 + 7 + 4) / 2 = 8</code>, predicting <code>(8 + 3 + 9) / 2 = 10</code> for corners <code>64, 9, 81</code>.",
+      "Always cross-check the inferred rule against every completed sector or reference figure before finalizing."
+    ],
+    "answer": "Identify the invariant mapping across completed symmetric parts (yielding <b>54</b>, <b>136</b>, and <b>10</b> in the three classic circle and triangle patterns).",
+    "followUps": [
+      "What systematic checklist of operations helps you crack unfamiliar figure-number puzzles under time pressure?",
+      "When two simple formulas both fit a single example figure, how do you decide which rule is intended?"
+    ],
+    "interviewTip": "State the geometric pairing you are testing (opposite sectors, clockwise progression, or corner-to-center aggregation) out loud so your reasoning stays structured."
+  },
+  {
+    "id": "octopus-empire",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "summary": "Four undersea servants—each having 6, 7, or 8 tentacles where 7-tentacled ones always lie and others always tell the truth—make four conflicting claims about their combined tentacle count.",
+    "hints": [
+      "Since all four total-count claims are distinct, how many of the speakers can possibly be telling the truth?",
+      "Everyone who lies must have exactly 7 tentacles; test what happens if all four speakers are lying.",
+      "Now test the only remaining possibility: three liars plus one truthful speaker with either 6 or 8 tentacles."
+    ],
+    "keyInsight": "Mutually incompatible claims mean at most one speaker tells the truth, and assuming all four lie produces a total of <code>4 * 7 = 28</code> that validates the first speaker's claim—an immediate contradiction.",
+    "steps": [
+      "Observe that the four claims (28, 27, 26, 25) cannot simultaneously be true, so at most one servant tells the truth and at least three lie.",
+      "Suppose all four lie: every liar has 7 legs, giving <code>4 * 7 = 28</code> legs in total, which makes Speaker A's claim of 28 true—contradicting the premise that A lied.",
+      "Therefore, exactly three servants lie (contributing <code>3 * 7 = 21</code> legs) and one tells the truth (contributing either 6 or 8 legs).",
+      "Compute the two possible sums: <code>21 + 6 = 27</code> or <code>21 + 8 = 29</code>.",
+      "Compare against the claims: nobody claimed 29, while Speaker B claimed 27, so B tells the truth with 6 legs and A, C, and D lie with 7 legs each."
+    ],
+    "answer": "<b>Servant B</b> is the truthful speaker (6 legs); A, C, and D all lie (7 legs each), giving <b>27 legs</b> in total.",
+    "followUps": [
+      "What if the truth-tellers could have either 6 or 9 legs instead of 6 or 8?",
+      "Could a similar setup with five servants and one extra statement create a unique solution if 6- and 8-legged speakers both appeared?"
+    ],
+    "interviewTip": "Highlight the mutually-exclusive-claims shortcut right away—it shrinks the search space from <code>3^4 = 81</code> assignments down to just two cases."
+  },
+  {
+    "id": "king-octopus-and-servants",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "summary": "Identify the sole honest servant among four attendants whose leg counts (6, 7, or 8) dictate truthfulness (7 lies; 6 and 8 tell the truth) after they announce four different totals.",
+    "hints": [
+      "Two contradictory totals cannot both be accurate, bounding the number of truth-tellers to zero or one.",
+      "Check whether zero truth-tellers is logically consistent with the claimed numbers.",
+      "With three 7-legged liars accounting for 21 legs, only two total counts are reachable by adding one honest speaker."
+    ],
+    "keyInsight": "Because four distinct totals leave at most one honest speaker, ruling out the all-liars case (total 28 matches A's statement) leaves <code>21 + 6 = 27</code> and <code>21 + 8 = 29</code> as the only candidate sums.",
+    "steps": [
+      "Note that four distinct claimed sums (28, 27, 26, 25) imply either zero or one speaker is truthful.",
+      "If zero speakers are truthful, all four possess 7 legs, summing to 28—which forces Speaker A's claim of 28 to be truthful and creates a paradox.",
+      "Hence one speaker is honest and three are 7-legged liars, contributing 21 legs among the liars.",
+      "Adding the honest speaker's 6 or 8 legs gives a grand total of either 27 or 29.",
+      "Since 29 was never stated and 27 matches Speaker B's statement, B is the honest 6-legged servant while the other three each have 7 legs."
+    ],
+    "answer": "<b>Servant B</b> is truthful (6 legs), and Servants A, C, and D are liars (7 legs each), for a combined total of <b>27 legs</b>.",
+    "followUps": [
+      "If Servant A had instead claimed 30, would the puzzle still have a unique solution?",
+      "How many servants would you need for the all-liars sum to equal the maximum possible claim?"
+    ],
+    "interviewTip": "Explicitly verify both bounds (6 and 8) at the final step to prove uniqueness rather than stopping as soon as 27 works."
+  },
+  {
+    "id": "one-mile-on-the-globe-mcq",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "summary": "Count every starting location on Earth from which traveling 1 mile south, 1 mile east, and 1 mile north brings you right back to where you started.",
+    "hints": [
+      "The classic answer is a single polar point, but spherical geometry hides additional families of solutions near the opposite pole.",
+      "Think about what happens if your 1-mile eastward leg traces an entire circle of latitude and lands back at the exact same meridian.",
+      "Can your eastward trek wrap around a tiny latitude circle more than once?"
+    ],
+    "keyInsight": "Beyond the North Pole, any point lying 1 mile north of a southern latitude circle whose circumference is <code>1 / n</code> miles (for any integer <code>n >= 1</code>) returns you to the start after <code>n</code> complete loops eastward.",
+    "steps": [
+      "Start at the North Pole: going 1 mile south along any meridian, 1 mile east along that latitude, and 1 mile north along the new meridian returns directly to the North Pole (1 point).",
+      "Check the South Pole: you cannot travel south from it, so the South Pole itself is not a valid starting point.",
+      "Near the South Pole, locate the latitude circle whose circumference equals exactly 1 mile (roughly <code>1 / (2 * pi)</code> miles from the South Pole).",
+      "Begin at any point 1 mile north of that 1-mile circle: 1 mile south reaches the circle, 1 mile east completes one full revolution back to the same spot on the circle, and 1 mile north retraces your path to the origin.",
+      "Generalize to every latitude circle near the South Pole of circumference <code>1 / n</code> miles for any positive integer <code>n</code> (<code>n = 1, 2, 3, ...</code>), where 1 mile east completes <code>n</code> full revolutions.",
+      "Note that starting 1 mile north of the South Pole itself fails because moving 1 mile south reaches the pole where eastward movement is undefined; every finite <code>n >= 1</code> gives a full circle of uncountably many points."
+    ],
+    "answer": "<b>Infinitely many points</b>: the North Pole (1 point) plus all points on countably infinitely many latitude circles located 1 mile north of southern circles of circumference <code>1 / n</code> miles (for every positive integer <code>n >= 1</code>).",
+    "followUps": [
+      "Why is the circle exactly 1 mile north of the South Pole excluded even though it is the limit as <code>n -> infinity</code>?",
+      "How does the answer change if the journey is 1 mile north, 1 mile east, then 1 mile south instead?"
+    ],
+    "interviewTip": "Give the North Pole first to show baseline intuition, then immediately reveal the <code>1 / n</code> South Pole rings—including <code>n > 1</code> multi-loop rings is what separates a strong answer from a partial one."
+  },
+  {
+    "id": "paper-ball-and-three-friends",
+    "difficulty": "hard",
+    "techniques": [
+      "probability",
+      "game-theory",
+      "work-backwards"
+    ],
+    "summary": "Three players—A (30% accuracy), B (50% accuracy), and C (100% accuracy)—take turns throwing in cyclic order A, B, C until only one remains; determine A's optimal opening move.",
+    "hints": [
+      "Work backwards from two-player endgames assuming every player acts rationally to maximize their own survival.",
+      "Check what happens to A immediately if A eliminates B on the very first throw.",
+      "Compare A trying to hit C on the first turn against intentionally throwing a miss so B and C must fight each other first."
+    ],
+    "keyInsight": "If A shoots accurately right away, A either gets immediately eliminated by C (if A hits B) or hands B the first shot in a duel (if A hits C); intentionally missing forces B and C to duel first and guarantees A the opening shot in the remaining 1v1.",
+    "steps": [
+      "Compute A's win chance in a 1v1 against B when A shoots first (<code>q</code>): <code>q = 0.3 + 0.7 * 0.5 * q</code>, which solves to <code>0.65q = 0.3</code>, so <code>q = 6 / 13</code> (~46.15%).",
+      "In a 1v1 where B shoots first against A, B hits with probability 0.5 or misses and passes the turn to A, giving A win chance <code>0.5 * (6 / 13) = 3 / 13</code> (~23.08%).",
+      "In a 1v1 against C (100% accurate), A wins with prob <code>0.3</code> if A shoots first and <code>0</code> if C shoots first.",
+      "Now evaluate A's three opening choices: hitting B leaves A vs. C with C shooting first, yielding <code>0%</code> win chance—strictly awful.",
+      "If A aims at C and hits (prob 0.3), A enters a 1v1 with B shooting first (win prob <code>3 / 13</code>); if A misses (prob 0.7), it becomes B's turn with all three alive.",
+      "On B's turn with all three alive, B must target C (hitting A leaves B to be eliminated by C with certainty). If B hits C (0.5), A shoots first vs. B (win prob <code>6 / 13</code>); if B misses C (0.5), C eliminates B (the stronger threat) and A shoots first vs. C (win prob <code>0.3</code>).",
+      "Thus, after A misses (whether intentionally or accidentally), A wins with probability <code>0.5 * (6 / 13) + 0.5 * 0.3 = 99 / 260</code> (~38.08%), whereas aiming at C yields only <code>0.3 * (3 / 13) + 0.7 * (99 / 260) = 87.3 / 260</code> (~33.58%)."
+    ],
+    "answer": "<b>A should intentionally miss</b> on the opening turn, maximizing A's survival probability to <b>99 / 260 (~38.08%)</b>.",
+    "followUps": [
+      "What happens if C is also allowed to miss intentionally on C's turn?",
+      "For what range of A's accuracy does intentionally missing remain strictly better than aiming at C?"
+    ],
+    "interviewTip": "Always solve the 2-player subgames first and write down the probabilities before analyzing Turn 1—backward induction turns a confusing three-way duel into clean algebra."
+  },
+  {
+    "id": "paradox-dragons",
+    "difficulty": "hard",
+    "techniques": [
+      "case-analysis",
+      "work-backwards"
+    ],
+    "summary": "Deduce which of three dragons is the Truth-teller, Liar, and Alternator using their disagreement over how many questions you get, one nested question to Dragon 1, and their silence when you ask a second question.",
+    "hints": [
+      "Why did all three dragons ignore the second question? That fact reveals the truthfulness of every dragon's opening claim.",
+      "Since two dragons agreed on the true opening claim, one of those two must be the Truth-teller and the other must be the Alternator.",
+      "Knowing the remaining dragon is definitely the Liar, compute the true answer to the nested question and compare it with Dragon 1's reply."
+    ],
+    "keyInsight": "Silence on the second question proves only one question was permitted—exposing Dragon 2 as the Liar and forcing Dragon 1 and Dragon 3 to be the Truth-teller and Alternator—and Dragon 1's second answer decides which is which.",
+    "steps": [
+      "Observe that the dragons ignored the second question, proving only one question was actually allowed.",
+      "Therefore, in their opening remarks, Dragon 1 and Dragon 3 both spoke the truth ('one question'), while Dragon 2 lied ('three questions').",
+      "Because there is only one Truth-teller and one Alternator, those two roles must belong to Dragon 1 and Dragon 3 in some order, leaving <b>Dragon 2 as the Liar</b>.",
+      "Evaluate the nested question posed to Dragon 1: Dragon 3 actually told the truth initially (was NOT lying), so if you asked Dragon 2 (the Liar) whether Dragon 3 lied, Dragon 2 would falsely answer 'Yes'.",
+      "Thus, the objectively true response to 'What would Dragon 2 say...?' is 'Yes, Dragon 3 was lying.'",
+      "Dragon 1 replied 'Yes, the 3rd dragon was lying,' which means Dragon 1's second statement was also truthful.",
+      "An Alternator who opened with a truth would have to lie on the second statement, so Dragon 1 must be the Truth-teller and Dragon 3 must be the Alternator."
+    ],
+    "answer": "<b>Dragon 1</b> is the Truth-teller, <b>Dragon 2</b> is the Liar, and <b>Dragon 3</b> is the Alternator.",
+    "followUps": [
+      "Could Ram still solve the puzzle if Dragon 1 had instead answered 'No' to the nested question?",
+      "If the Alternator starts with a lie instead of a truth, does the deduction still hold?"
+    ],
+    "interviewTip": "Explicitly state the truth value of each dragon's 1st and 2nd statements side-by-side; nested liar questions become effortless once you lock down the Liar's identity first."
+  },
+  {
+    "id": "pay-an-employee-using-a-gold-rod-of-7-units",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-encoding",
+      "bit-manipulation"
+    ],
+    "summary": "Pay a worker exactly 1 unit of gold cumulatively at the end of each of 7 days using a single 7-unit gold bar and at most two cuts, assuming the worker retains all previously received pieces.",
+    "hints": [
+      "With two cuts you create three segments; you don't need seven separate 1-unit pieces if the worker can give change.",
+      "Think about which three positive integers can add up to every integer from 1 through 7.",
+      "Look at the binary representations of numbers from 1 to 7."
+    ],
+    "keyInsight": "Cutting the 7-unit bar into binary powers <code>1</code>, <code>2</code>, and <code>4</code> lets you represent every integer from 1 to 7 by swapping smaller pieces back like making change.",
+    "steps": [
+      "Make two cuts to divide the 7-unit bar into pieces of length <b>1, 2, and 4</b> units.",
+      "Day 1: Give the 1-unit piece (worker holds <code>1</code>).",
+      "Day 2: Give the 2-unit piece and take back the 1-unit piece (worker holds <code>2</code>).",
+      "Day 3: Give the 1-unit piece (worker holds <code>1 + 2 = 3</code>).",
+      "Day 4: Give the 4-unit piece and take back both the 1-unit and 2-unit pieces (worker holds <code>4</code>).",
+      "Day 5: Give the 1-unit piece (worker holds <code>4 + 1 = 5</code>).",
+      "Day 6: Give the 2-unit piece and take back the 1-unit piece (worker holds <code>4 + 2 = 6</code>).",
+      "Day 7: Give the remaining 1-unit piece (worker holds <code>4 + 2 + 1 = 7</code>)."
+    ],
+    "answer": "Cut the bar into segments of lengths <b>1, 2, and 4</b>, then trade pieces daily so the worker's holdings match the binary representation of each day.",
+    "followUps": [
+      "What is the longest bar you can pay out daily over <code>N</code> days using at most 3 cuts (or <code>k</code> cuts in general)?",
+      "How does the cut requirement change if the worker spends each day's 1 unit immediately and cannot make change?"
+    ],
+    "interviewTip": "Point out the generalization immediately after answering: <code>k</code> cuts yield <code>k + 1</code> pieces of sizes <code>2^0, 2^1, ..., 2^k</code>, covering up to <code>2^(k+1) - 1</code> days."
+  },
+  {
+    "id": "pirates-gems",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Find the smallest positive number of stolen gems that leaves 1 leftover gem when divided equally among 2, 3, 4, 5, or 6 pirates, yet divides evenly among all 7 pirates.",
+    "hints": [
+      "If removing 1 gem makes the remaining pile divisible by 2, 3, 4, 5, and 6 simultaneously, what must that reduced number be a multiple of?",
+      "Compute the least common multiple of <code>{2, 3, 4, 5, 6}</code>.",
+      "Check small multiples of that LCM plus 1 for divisibility by 7."
+    ],
+    "keyInsight": "Subtracting the leftover gem shows <code>N - 1</code> must be a multiple of <code>lcm(2, 3, 4, 5, 6) = 60</code>, reducing the problem to finding the smallest positive <code>k</code> such that <code>7</code> divides <code>60k + 1</code>.",
+    "steps": [
+      "Let <code>N</code> be the total gem count. Since dividing by 2, 3, 4, 5, or 6 always leaves remainder 1, <code>N - 1</code> is divisible by each of 2, 3, 4, 5, and 6.",
+      "Find the least common multiple: <code>lcm(2, 3, 4, 5, 6) = 60</code>, so <code>N = 60k + 1</code> for some positive integer <code>k</code>.",
+      "Apply the final condition that <code>N</code> is divisible by 7: <code>60k + 1 ≡ 0 (mod 7)</code>.",
+      "Reduce 60 modulo 7: since <code>60 = 7 * 8 + 4</code>, the congruence becomes <code>4k + 1 ≡ 0 (mod 7)</code>, or <code>4k ≡ 6 (mod 7)</code>.",
+      "Multiply both sides by 2 (or test <code>k = 1..6</code>): <code>8k ≡ k ≡ 12 ≡ 5 (mod 7)</code>, so the smallest positive integer is <code>k = 5</code>.",
+      "Compute <code>N = 60 * 5 + 1 = 301</code> and verify: <code>301 = 7 * 43</code> with remainder 1 mod 2 through 6."
+    ],
+    "answer": "<b>301 gems</b>.",
+    "followUps": [
+      "What would the next smallest valid gem count be after 301?",
+      "How does the problem generalize if an 8th pirate joined and the pile divided evenly only among 8 (still leaving 1 for 2 through 7)?"
+    ],
+    "interviewTip": "Use modular arithmetic (<code>60 ≡ 4 mod 7</code>) rather than brute-forcing multiples of 60—it demonstrates clean number-theory fluency in seconds."
+  },
+  {
+    "id": "pizza-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "When pizzas are sold only in boxes of 6, 9, and 20, find the largest total number of pizzas that cannot be formed by any combination of boxes.",
+    "hints": [
+      "Start with just the 6- and 9-pizza boxes: every combination is a multiple of 3, and which multiples of 3 can they produce?",
+      "Partition all integers by their remainder modulo 3 and see how adding one or two 20-pizza boxes shifts remainders.",
+      "Once you find 6 consecutive achievable totals (since the smallest box is 6), every larger total follows automatically by adding 6s."
+    ],
+    "keyInsight": "Boxes of 6 and 9 generate every multiple of 3 from 6 onward (missing only 3); because <code>20 ≡ 2 (mod 3)</code> and <code>40 ≡ 1 (mod 3)</code>, the largest unreachable number in each residue class is <code>3</code>, <code>20 + 3 = 23</code>, and <code>40 + 3 = 43</code>.",
+    "steps": [
+      "Notice that <code>gcd(6, 9) = 3</code>. Dividing by 3 gives sizes 2 and 3, which generate every integer <code>>= 2</code> (missing only 1); multiplying back by 3, boxes of 6 and 9 achieve <code>0</code> and every multiple of 3 that is <code>>= 6</code>, leaving <b>3</b> impossible.",
+      "Classify all integers by remainder modulo 3: <code>0 (mod 3)</code>, <code>2 (mod 3)</code>, and <code>1 (mod 3)</code>.",
+      "For <code>n ≡ 0 (mod 3)</code>, every <code>n >= 6</code> is achievable without using any 20-box.",
+      "For <code>n ≡ 2 (mod 3)</code>, subtract one 20-box (<code>20 ≡ 2 mod 3</code>): <code>n - 20</code> is divisible by 3 and achievable whenever <code>n - 20 >= 6</code> (or <code>= 0</code>), making <code>23</code> the largest unreachable value here.",
+      "For <code>n ≡ 1 (mod 3)</code>, subtract two 20-boxes (<code>40 ≡ 1 mod 3</code>): <code>n - 40</code> is divisible by 3 and achievable whenever <code>n - 40 >= 6</code> (or <code>= 0</code>), so <code>40 + 3 = 43</code> is unreachable.",
+      "Verify that six consecutive totals from 44 to 49 are reachable (<code>44=20+4*6</code>, <code>45=5*9</code>, <code>46=2*20+6</code>, <code>47=20+3*9</code>, <code>48=8*6</code>, <code>49=2*20+9</code>); adding 6s covers every integer <code>>= 44</code>."
+    ],
+    "answer": "<b>43 pizzas</b>.",
+    "followUps": [
+      "How does the Chicken McNugget Theorem give the exact largest impossible number for two coprime box sizes <code>a</code> and <code>b</code>?",
+      "If the restaurant replaced the 9-pizza box with a 10-pizza box (sizes 6, 10, 20), why would there be infinitely many impossible totals?"
+    ],
+    "interviewTip": "Explaining both the residue-class proof and the '6 consecutive numbers' induction check makes your answer airtight and shows why 43 is genuinely the maximum."
+  },
+  {
+    "id": "placing-the-numbers",
+    "difficulty": "medium",
+    "techniques": [
+      "symmetry",
+      "case-analysis",
+      "state-search"
+    ],
+    "summary": "Place the digits 1 through 8 into an 8-circle 2-4-2 grid so that no two consecutive integers occupy adjacent circles (horizontally, vertically, or diagonally).",
+    "hints": [
+      "Count the number of neighbors for each circle: the two inner circles of the middle row touch 6 of the other 7 circles.",
+      "Which numbers in 1..8 have the fewest forbidden neighbors? Put those most flexible numbers in the most constrained central slots.",
+      "Once 1 and 8 occupy the middle-inner pair, 2 and 7 are forced into the only circles not adjacent to them."
+    ],
+    "keyInsight": "Because <code>1</code> and <code>8</code> each have only one forbidden neighbor (<code>2</code> and <code>7</code>), placing <code>1</code> and <code>8</code> in the two 6-neighbor center cells immediately forces <code>2</code> and <code>7</code> into the opposite far-edge slots and collapses the rest of the board.",
+    "steps": [
+      "Examine the 2-4-2 layout (top 2 centered, middle 4, bottom 2 centered): each of the two inner-middle cells touches 6 other cells, missing only the far-edge cell on the opposite side.",
+      "Since <code>1</code> (only forbidden neighbor: <code>2</code>) and <code>8</code> (only forbidden neighbor: <code>7</code>) are the easiest values to place, assign <code>1</code> to inner-middle-left and <code>8</code> to inner-middle-right.",
+      "This forces <code>2</code> into the far-right middle cell (the unique cell not touching <code>1</code>) and <code>7</code> into the far-left middle cell (the unique cell not touching <code>8</code>).",
+      "Because <code>3</code> cannot touch <code>2</code> (at far-right middle), <code>3</code> must go into one of the left-column top/bottom cells; by vertical symmetry, place <code>3</code> at top-left.",
+      "Similarly, <code>6</code> cannot touch <code>7</code> (at far-left middle), so <code>6</code> must occupy top-right or bottom-right. Placing <code>6</code> at top-right would leave the two adjacent bottom cells for consecutive <code>4</code> and <code>5</code>—impossible—so <code>6</code> must go at bottom-right.",
+      "Of the two remaining cells (bottom-left and top-right), <code>4</code> cannot touch <code>3</code> (top-left), forcing <code>4</code> to bottom-left and <code>5</code> to top-right."
+    ],
+    "answer": "Up to horizontal and vertical reflections, the unique layout is: Top row <b>3, 5</b>; Middle row <b>7, 1, 8, 2</b>; Bottom row <b>4, 6</b>.",
+    "followUps": [
+      "Why is it helpful in constraint-satisfaction puzzles to pair the most constrained slots with the least constrained values?",
+      "Up to grid symmetries, how many distinct valid placements exist?"
+    ],
+    "interviewTip": "Frame this as constraint propagation: matching degree-6 vertices with degree-1 conflict values (<code>1</code> and <code>8</code>) turns an 8! = 40,320 search into a deterministic deduction."
+  }
+]

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "classic-einstein-zebra-riddle",
+    "title": "Einstein's Zebra Riddle",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft"
+    ],
+    "problem": "<p>Five houses stand in a row, numbered 1 to 5 from left to right. Each house is painted a different color, and its owner has a distinct nationality, favorite drink, pet, and favorite brand of tea-leaf blend (or vintage cigar):</p><ul><li>The Englishman lives in the red house.</li><li>The Spaniard owns the dog.</li><li>Coffee is drunk in the green house.</li><li>The Ukrainian drinks tea.</li><li>The green house is immediately to the right of the ivory house.</li><li>The Old Gold smoker owns snails.</li><li>Kools are smoked in the yellow house.</li><li>Milk is drunk in the middle house (house 3).</li><li>The Norwegian lives in the first house (house 1).</li><li>The person who smokes Chesterfields lives next to the person with the fox.</li><li>Kools are smoked in the house next to the house where the horse is kept.</li><li>The Lucky Strike smoker drinks orange juice.</li><li>The Japanese smokes Parliaments.</li><li>The Norwegian lives next to the blue house.</li></ul><p>Assuming every clue holds simultaneously, <b>who drinks water</b> and <b>who owns the zebra</b>?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "state-search"
+    ],
+    "summary": "Use 14 relational and positional clues across five houses to uniquely assign colors, nationalities, drinks, pets, and brands—and determine who drinks water and who owns the zebra.",
+    "hints": [
+      "Start with clues that pin down absolute positions: House 1 has the Norwegian and House 3 has milk.",
+      "Combining the Norwegian in House 1 with the clue about the blue house immediately fixes House 2's color.",
+      "Look at where the adjacent pair (ivory immediately left of green) can fit given that House 2 is blue and House 3 drinks milk.",
+      "Once the house colors are locked in, propagate the yellow/Kools, horse, and orange-juice/Lucky Strike constraints."
+    ],
+    "keyInsight": "Anchoring absolute positions first (House 1 = Norwegian, House 3 = Milk) collapses the adjacency chain for colors—forcing Ivory/Green into Houses 4–5—after which every remaining attribute falls like dominoes.",
+    "steps": [
+      "<b>Pin absolute positions:</b> House 1 houses the <b>Norwegian</b>, and House 3 drinks <b>milk</b>. Because the Norwegian lives next to the blue house, House 2 must be <b>blue</b>.",
+      "<b>Place the ivory–green pair:</b> Green is immediately right of ivory, and green drinks coffee. Since House 2 is blue and House 3 drinks milk, (ivory, green) cannot be (1,2), (2,3), or (3,4) (which would put green on milk). Thus House 4 is <b>ivory</b> and House 5 is <b>green</b> (coffee).",
+      "<b>Finish house colors:</b> The Englishman lives in the red house, and House 1 is already taken by the Norwegian, so House 1 cannot be red. Therefore House 3 is <b>red</b> (Englishman) and House 1 is <b>yellow</b>.",
+      "<b>Lock in Kools and the horse:</b> Kools are smoked in the yellow house (House 1). Since Kools are next to the horse, House 2 must keep the <b>horse</b>.",
+      "<b>Assign drinks and remaining nationalities:</b> House 1 (Norwegian) cannot drink tea (Ukrainian), milk (House 3), coffee (House 5), or orange juice (Lucky Strike, since House 1 smokes Kools). Hence the <b>Norwegian drinks water</b>. The remaining drinks are tea (Ukrainian) and orange juice (Lucky Strike); since the Spaniard owns the dog and House 2 has the horse, House 2 cannot be the Spaniard, so House 2 is the <b>Ukrainian</b> (tea) and House 4 is <b>orange juice</b> (Lucky Strike).",
+      "<b>Finish brands, nationalities, and pets:</b> The Japanese smokes Parliaments, which cannot be House 4 (Lucky Strike), so House 5 is the <b>Japanese</b> (Parliaments) and House 4 is the <b>Spaniard</b> (dog). Only <b>Old Gold</b> (snails) and <b>Chesterfields</b> remain for Houses 2 and 3; since the Japanese/Spaniard/Norwegian/Ukrainian slots leave House 3 as Englishman, House 3 smokes <b>Old Gold</b> (snails) and House 2 smokes <b>Chesterfields</b>.",
+      "<b>Place the fox and zebra:</b> Chesterfields (House 2) is next to the fox; House 3 already has snails, so House 1 has the <b>fox</b>. The sole remaining pet—the <b>zebra</b>—belongs to House 5 (the <b>Japanese</b>)."
+    ],
+    "answer": "The Norwegian (House 1) drinks water, and the Japanese (House 5) owns the zebra.",
+    "followUps": [
+      "How would you model this puzzle cleanly as a Constraint Satisfaction Problem (CSP) with arc consistency (AC-3)?",
+      "If the clue 'the Norwegian lives in the first house' were removed, how many valid solutions would exist?"
+    ],
+    "interviewTip": "Draw a 5×5 grid (Houses 1–5 as columns, attributes as rows) right away and cross off impossible entries systematically instead of tracking constraints in your head."
+  },
+  {
+    "id": "classic-knights-and-knaves",
+    "title": "Knights and Knaves: The Three Islanders",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [],
+    "problem": "<p>On an island where every inhabitant is either a <b>Knight</b> (who always tells the truth) or a <b>Knave</b> (who always lies), you meet three islanders: <b>Alice</b>, <b>Bob</b>, and <b>Carol</b>. They make the following statements:</p><ul><li><b>Alice:</b> \"At least one of us is a knave.\"</li><li><b>Bob:</b> \"Alice and I are of the same type.\"</li><li><b>Carol:</b> \"Bob is a knight.\"</li></ul><p>Determine whether each of Alice, Bob, and Carol is a Knight or a Knave.</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "Deduce the true identities of three islanders—each either a truth-telling Knight or a lying Knave—from three short, interdependent statements.",
+    "hints": [
+      "Test whether Alice can possibly be a Knave first—what happens to her own statement if she is?",
+      "If Alice is a Knight, her statement guarantees that Bob and Carol cannot both be Knights.",
+      "Now evaluate Carol's claim about Bob under both possibilities for Bob's identity."
+    ],
+    "keyInsight": "A Knave can never truthfully claim that at least one person in their group is a Knave—so Alice's statement forces her to be a Knight immediately.",
+    "steps": [
+      "<b>Test Alice's identity:</b> Suppose Alice were a Knave. Then there would indeed be at least one knave among the three (namely Alice), making her statement true—a contradiction, because Knaves always lie. Therefore, <b>Alice must be a Knight</b>.",
+      "<b>Apply Alice's truth:</b> Since Alice tells the truth, at least one of Bob or Carol is a Knave.",
+      "<b>Test Bob's identity:</b> Suppose Bob were a Knight. Then Carol would have to be a Knave (from step 2). However, Carol says \"Bob is a knight,\" which would be a true statement spoken by a Knave—another contradiction. Therefore, <b>Bob must be a Knave</b>.",
+      "<b>Verify Bob's statement:</b> Bob says \"Alice and I are of the same type.\" Since Alice is a Knight and Bob is a Knave, this statement is false, which matches Bob being a Knave.",
+      "<b>Determine Carol's identity:</b> Carol says \"Bob is a knight.\" Because Bob is actually a Knave, Carol's statement is false, so <b>Carol must also be a Knave</b>."
+    ],
+    "answer": "Alice is a Knight, Bob is a Knave, and Carol is a Knave.",
+    "followUps": [
+      "If Carol had instead said \"Exactly one of us is a knight,\" would there still be a unique solution?",
+      "Can any islander on Knights and Knaves Island ever utter the sentence \"I am a knave\"? Why or why not?"
+    ],
+    "interviewTip": "Look for self-referential or group-quantifier statements first ('at least one of us is a knave', 'all of us are knaves'), as one contradiction check often eliminates half the truth table immediately."
+  },
+  {
+    "id": "classic-100-prisoners-100-boxes",
+    "title": "100 Prisoners and 100 Boxes",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Jane Street",
+      "Google"
+    ],
+    "problem": "<p>One hundred prisoners, numbered <code>1</code> through <code>100</code>, face a warden's game. Inside a closed room sit <code>100</code> identical closed boxes labeled <code>1</code> to <code>100</code> on the outside. Inside the boxes are slips of paper containing a random permutation of the numbers <code>1</code> to <code>100</code> (one unique number per box).</p><p>The prisoners enter the room <b>one at a time</b> and may open at most <code>50</code> boxes to search for their own number. After looking, they must close every box exactly as they found it and leave without communicating with the remaining prisoners. If <b>every single prisoner</b> finds their own number, all 100 are pardoned; if even one fails, all are executed.</p><p>Before the first prisoner enters, the group can agree on a strategy. If everyone chooses boxes randomly, their collective survival chance is <code>(1/2)^100 ≈ 7.9 × 10^-31</code>. Devise a strategy that gives them over a <b>30% chance</b> of survival.</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "probability",
+      "combinatorics",
+      "symmetry"
+    ],
+    "summary": "Design a coordinated box-opening protocol for 100 prisoners that turns a near-impossible (1/2)^100 independent search into an event with over 31% success probability.",
+    "hints": [
+      "Independent random choices fail because every prisoner's failure is uncorrelated. You need their outcomes to become strongly correlated.",
+      "Notice that the mapping from box label to hidden slip number is a bijection (a permutation of {1, ..., 100}), which decomposes into disjoint cycles.",
+      "What happens if Prisoner i starts by opening Box i, and then always opens the box whose label equals the slip just found?"
+    ],
+    "keyInsight": "Viewing the boxes as a permutation turns the search into following disjoint cycles: if Prisoner i follows the pointer chain starting at Box i, all 100 prisoners succeed if and only if the random permutation contains no cycle longer than 50.",
+    "steps": [
+      "<b>Define the cycle-following strategy:</b> Prisoner <code>i</code> first opens Box <code>i</code>. If it contains slip <code>i</code>, they succeed and stop. Otherwise, if it contains slip <code>x</code>, they next open Box <code>x</code>, repeating until they find <code>i</code> or hit 50 boxes.",
+      "<b>Why it always finds the target along a cycle:</b> Because each box holds one unique slip and each slip belongs to one box, the mapping <code>box → slip</code> decomposes into disjoint directed cycles. Box <code>i</code> lies on the exact same cycle as the slip <code>i</code> (specifically, the box pointing into <code>i</code> precedes Box <code>i</code> on that cycle).",
+      "<b>Convert individual checks into a single global condition:</b> Prisoner <code>i</code> finds slip <code>i</code> within 50 steps if and only if the cycle containing <code>i</code> has length <code>≤ 50</code>. Therefore, <b>all 100 prisoners succeed together</b> if and only if the permutation has <b>no cycle of length &gt; 50</b>.",
+      "<b>Count permutations with a long cycle of length k &gt; 50:</b> Because <code>k &gt; 50</code>, there can be at most one cycle of length <code>k</code> in a 100-element permutation. Pick the <code>k</code> elements in <code>C(100, k)</code> ways, arrange them in a single cycle in <code>(k - 1)!</code> ways, and permute the remaining <code>100 - k</code> elements in <code>(100 - k)!</code> ways. Dividing by <code>100!</code> gives probability exactly <code>1 / k</code>.",
+      "<b>Compute the exact survival probability:</b> Summing the mutually exclusive probabilities of having a cycle of length <code>k ∈ {51, 52, ..., 100}</code> gives failure probability <code>Σ<sub>k=51..100</sub> (1 / k) ≈ ln(2) ≈ 0.6882</code>, so the survival probability is <code>1 - 0.6882 = 31.18%</code>."
+    ],
+    "answer": "Each prisoner starts at the box matching their own number and follows the slip numbers as pointers from box to box. They all survive whenever the longest cycle has length ≤ 50, yielding a survival probability of 1 − (1/51 + 1/52 + ... + 1/100) ≈ 31.18%.",
+    "followUps": [
+      "What happens if the warden suspects the strategy and deliberately places the slips in a 100-cycle—and how could the prisoners counter that?",
+      "As N → ∞ with N/2 guesses allowed, what does the survival probability converge to?"
+    ],
+    "interviewTip": "Explicitly explain why a malicious warden can be defeated if the prisoners agree on a shared random relabeling π beforehand (opening box π(i) and following π(slip)), restoring the uniform cycle distribution."
+  },
+  {
+    "id": "classic-josephus-survivor",
+    "title": "The Josephus Survivor Problem",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft"
+    ],
+    "problem": "<p>One hundred people stand in a circle, numbered <code>1</code> through <code>100</code> in clockwise order. Person <code>1</code> holds a sword, eliminates Person <code>2</code>, and passes the sword to Person <code>3</code>. Person <code>3</code> eliminates Person <code>4</code> and passes the sword to Person <code>5</code>, and this process continues around the circle—each holder eliminates the next living person clockwise and passes the sword to the person after that—until only one survivor remains.</p><p>Which starting position survives at the end? Can you also state the general closed-form position <code>J(N)</code> for any <code>N ≥ 1</code>?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "binary-encoding",
+      "number-theory"
+    ],
+    "summary": "Find the sole survivor among 100 people standing in a circle when every second living person is eliminated sequentially, and generalize the closed-form rule for any N.",
+    "hints": [
+      "Solve small values first (N = 1, 2, 3, 4, 5, 6, 7, 8) and look at what happens when N is an exact power of 2.",
+      "When N = 2^m, after one complete pass around the circle, all even positions are gone and the sword returns right back to Person 1.",
+      "For N = 2^m + L with 0 ≤ L < 2^m, wait until exactly L eliminations occur—how many people remain, and who holds the sword?"
+    ],
+    "keyInsight": "Whenever the circle size drops to an exact power of 2, the person holding the sword at that exact moment is guaranteed to survive—so after L eliminations reduce N = 2^m + L down to 2^m, the sword holder at position 2L + 1 wins.",
+    "steps": [
+      "<b>Observe the power-of-2 base case:</b> If <code>N = 2<sup>m</sup></code>, the first full pass eliminates every even-numbered person <code>2, 4, ..., 2<sup>m</sup></code>, leaving <code>2<sup>m-1</sup></code> people with the sword returning to Person <code>1</code>. Repeating this halving <code>m</code> times leaves <b>Person <code>1</code></b> as the survivor whenever <code>N</code> is a power of 2.",
+      "<b>Reduce any N to a power of 2:</b> Write <code>N = 2<sup>m</sup> + L</code> where <code>2<sup>m</sup></code> is the largest power of 2 not exceeding <code>N</code> (so <code>0 ≤ L &lt; 2<sup>m</sup></code>).",
+      "<b>Simulate the first L eliminations:</b> Person <code>1</code> eliminates <code>2</code>, Person <code>3</code> eliminates <code>4</code>, ..., until <code>L</code> people (positions <code>2, 4, ..., 2L</code>) are eliminated. At that moment, exactly <code>2<sup>m</sup></code> people remain in the circle, and the sword passes to <b>Person <code>2L + 1</code></b>.",
+      "<b>Apply the power-of-2 result:</b> Since <code>2<sup>m</sup></code> people are left and Person <code>2L + 1</code> now acts as the new \"Person <code>1</code>\", that person survives to the end: <code>J(N) = 2L + 1</code>.",
+      "<b>Compute for N = 100:</b> The largest power of 2 at most 100 is <code>2<sup>6</sup> = 64</code>, giving <code>L = 100 - 64 = 36</code>. Thus <code>J(100) = 2(36) + 1 = 73</code>.",
+      "<b>Bonus binary shortcut:</b> In binary, <code>100 = 1100100<sub>2</sub></code>. Dropping the leading <code>1</code> (which subtracts <code>2<sup>m</sup></code>) and appending <code>1</code> on the right (which computes <code>2L + 1</code>) is just a 1-bit cyclic left shift: <code>1001001<sub>2</sub> = 73</code>."
+    ],
+    "answer": "Person 73 survives. In general, writing N = 2^m + L with 0 ≤ L < 2^m gives J(N) = 2L + 1 (equivalently, a 1-bit cyclic left shift of N in binary).",
+    "followUps": [
+      "What changes if every k-th person (e.g., k = 3) is eliminated instead of every 2nd person?",
+      "In the k = 2 case, who is the second-to-last survivor?"
+    ],
+    "interviewTip": "Work out N = 1 through 8 by hand in 20 seconds to spot the 1, 1, 3, 1, 3, 5, 7, 1 reset at powers of 2—interviewers love seeing pattern discovery before the formal induction proof."
+  },
+  {
+    "id": "classic-tower-of-hanoi-adjacent",
+    "title": "Constrained Tower of Hanoi (Adjacent Pegs Only)",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Microsoft"
+    ],
+    "problem": "<p>You are given three pegs in a line—<b>A</b> (left), <b>B</b> (middle), and <b>C</b> (right)—and <code>N</code> disks of distinct sizes stacked on Peg A in decreasing size from bottom to top. The goal is to move the entire stack to Peg C under the classic rules (move one disk at a time, never place a larger disk on a smaller disk), <b>with one added restriction</b>:</p><ul><li>Every move must be between <b>adjacent pegs</b> only (<code>A ↔ B</code> or <code>B ↔ C</code>). Direct moves between <code>A</code> and <code>C</code> are forbidden.</li></ul><p>What is the minimum number of moves required for <code>N</code> disks, and specifically for <code>N = 4</code>?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "state-search"
+    ],
+    "summary": "Find the minimum number of moves to transfer N disks from Peg A to Peg C in the Tower of Hanoi when every disk move is restricted to adjacent pegs only.",
+    "hints": [
+      "Test N = 1 first: moving one disk from A to C requires A → B → C (2 moves, not 1).",
+      "To move the largest bottom disk from A to B, where must the top N − 1 disks be sitting?",
+      "Notice that the largest disk has to make two steps (A → B and B → C), and in between it needs the top N − 1 disks clear on the far side."
+    ],
+    "keyInsight": "Because the largest disk must stop on the middle peg B before reaching C, the top N − 1 disks must traverse the full A ↔ C distance three times—yielding T(N) = 3T(N − 1) + 2 = 3^N − 1 moves, which visits every single legal configuration.",
+    "steps": [
+      "<b>Check the base case (N = 1):</b> Moving 1 disk from A to C takes <code>2</code> moves (<code>A → B</code>, then <code>B → C</code>), so <code>T(1) = 2</code>.",
+      "<b>Decompose the move for N disks:</b> To move the largest disk (Disk <code>N</code>) off Peg A onto Peg B, all <code>N - 1</code> smaller disks must first be stacked on Peg C (so Peg B is empty and legal). That takes <code>T(N - 1)</code> moves.",
+      "<b>Step Disk N to Peg B:</b> Move Disk <code>N</code> from A to B (<code>1</code> move).",
+      "<b>Clear Peg C back to Peg A:</b> Before Disk <code>N</code> can move from B to C, Peg C must be empty, which forces all <code>N - 1</code> smaller disks to travel back from C to A—taking another <code>T(N - 1)</code> moves by symmetry.",
+      "<b>Finish moving Disk N and the stack:</b> Move Disk <code>N</code> from B to C (<code>1</code> move), and finally transfer the <code>N - 1</code> disks from A to C in <code>T(N - 1)</code> moves.",
+      "<b>Solve the recurrence:</b> Total moves satisfy <code>T(N) = 3T(N - 1) + 2</code> with <code>T(0) = 0</code>. Adding 1 to both sides gives <code>T(N) + 1 = 3(T(N - 1) + 1)</code>, so <code>T(N) = 3<sup>N</sup> - 1</code>. For <code>N = 4</code>, the minimum is <code>3<sup>4</sup> - 1 = 80</code> moves."
+    ],
+    "answer": "The minimum number of moves is 3^N − 1 (which equals 80 moves for N = 4).",
+    "followUps": [
+      "Why does this optimal sequence visit every single one of the 3^N valid configurations without ever repeating a state?",
+      "What is the minimum number of moves if direct moves are forbidden only from A to C, but C to A is allowed?"
+    ],
+    "interviewTip": "Point out the state-space upper bound as a sanity check: each of N disks can sit on 3 pegs (3^N total valid states), so 3^N − 1 transitions is the longest possible simple path—meaning the recursive plan is provably optimal."
+  },
+  {
+    "id": "classic-sum-and-product-puzzle",
+    "title": "Freudenthal's Sum and Product Puzzle",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Jane Street"
+    ],
+    "problem": "<p>Two integers <code>x</code> and <code>y</code> are chosen such that <code>1 &lt; x &lt; y</code> and <code>x + y ≤ 100</code>. Sam is privately told their sum <code>S = x + y</code>, and Peter is privately told their product <code>P = x · y</code>. Neither knows the other's number, and both are perfect logicians. They have the following conversation:</p><ul><li><b>Sam:</b> \"I know that you don't know <code>x</code> and <code>y</code>.\"</li><li><b>Peter:</b> \"Before you said that, I didn't know them—but now I do!\"</li><li><b>Sam:</b> \"Now I know them too!\"</li></ul><p>What are the two numbers <code>x</code> and <code>y</code>?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Deduce two hidden integers from an epistemic dialogue between two logicians who only know their sum and product respectively.",
+    "hints": [
+      "When would Peter know x and y immediately from P alone? Whenever P has only one valid factorization a · b with 1 < a < b and a + b ≤ 100 (for instance, a product of two primes).",
+      "Sam's first statement means NO split S = a + b produces a uniquely factorable product ab—immediately eliminating any even S ≥ 6 (by Goldbach's conjecture) and sums like 2 + p where p > 50.",
+      "Peter's reply means P has several factorizations overall, but ONLY ONE of them has a sum S surviving Sam's first filter.",
+      "Sam's final reply means among all splits of S, ONLY ONE gives a product P that survives Peter's filter."
+    ],
+    "keyInsight": "Sam's opening assertion restricts S to odd numbers of the form 2 + composite that cannot be written as two primes or as p + q with a forced unique factorization—leaving a tiny candidate list (starting at 11, 17, 23, 27, 29...) where only S = 17 isolates a single valid product P = 52.",
+    "steps": [
+      "<b>Decode Sam's first statement:</b> Sam knows Peter cannot deduce <code>(x, y)</code> from <code>P</code>. Thus for <b>every</b> split <code>S = a + b</code> (<code>1 &lt; a &lt; b</code>), the product <code>ab</code> must have at least two valid factorizations. By Goldbach's conjecture (checked up to 100), every even <code>S ≥ 6</code> can be written as the sum of two primes (<code>p + q</code>, or <code>2 + 2</code> excluded by <code>a &lt; b</code>), except wait—two primes <code>p, q</code> have unique product <code>pq</code>! Thus <code>S</code> must be <b>odd</b>, and cannot equal <code>2 + p</code> for any prime <code>p</code>.",
+      "<b>Eliminate large prime splits:</b> If <code>S &gt; 54</code>, then any prime <code>p ≥ 53</code> in a split <code>S = p + (S - p)</code> forces <code>2p &gt; 100</code>, preventing a second factorization within <code>a + b ≤ 100</code>. Checking the remaining odd non-(2 + prime) sums up to 53 (eliminating sums like 51 where <code>17 + 34</code> has unique valid factorization <code>17·34</code>) leaves exactly <code>S ∈ {11, 17, 23, 27, 29, 35, 37, 41, 47, 53}</code>.",
+      "<b>Decode Peter's response:</b> Peter factors <code>P</code> into all valid pairs <code>(a, b)</code> with <code>a + b ≤ 100</code> and checks which pairs have <code>a + b</code> in the surviving set above. Because Peter now knows <code>(x, y)</code>, <b>exactly one</b> factorization of <code>P</code> has its sum in that set.",
+      "<b>Test candidate sums for Sam's final deduction:</b> Sam must now be able to identify a <b>unique</b> split <code>S = a + b</code> whose product <code>P = ab</code> passes Step 3.",
+      "<b>Check S = 11 (eliminated):</b> For <code>S = 11</code>, split <code>(2, 9)</code> gives <code>P = 18 = 2·9 = 3·6</code> (sums <code>11, 9</code>—only <code>11</code> is valid!), and split <code>(4, 7)</code> gives <code>P = 28 = 4·7 = 2·14</code> (sums <code>11, 16</code>—only <code>11</code> is valid!). Because both <code>P = 18</code> and <code>P = 28</code> would let Peter answer \"now I do,\" Sam could not deduce the pair if <code>S = 11</code>.",
+      "<b>Check S = 17 (unique survivor!):</b> Testing all splits of <code>17</code>: <code>(2,15) → 30</code> (sums <code>17, 13, 11</code>: two valid), <code>(3,14) → 42</code> (sums <code>17, 23</code>: two valid), <code>(5,12) → 60</code> (sums <code>17, 23</code>: two valid), <code>(6,11) → 66</code> (sums <code>17, 35</code>: two valid), <code>(7,10) → 70</code> (sums <code>17, 37</code>: two valid), <code>(8,9) → 72</code> (sums <code>17, 27</code>: two valid). Only <code>(4, 13)</code> gives <code>P = 52 = 4·13 = 2·26</code> (sums <code>17</code> and <code>28</code>, where 28 is even and excluded). All other candidate sums ≥ 23 have at least two valid splits (such as <code>(4, S−4)</code> and <code>(2^k, S−2^k)</code> or <code>(3, S−3)</code>), leaving <code>(4, 13)</code> as the unique answer."
+    ],
+    "answer": "x = 4 and y = 13 (with sum S = 17 and product P = 52).",
+    "followUps": [
+      "How does the solution change if the upper bound x + y ≤ 100 is increased to x + y ≤ 200 or x + y ≤ 500?",
+      "If Sam had instead said \"I don't know whether you know x and y,\" what would that imply?"
+    ],
+    "interviewTip": "Never try to brute-force every pair in an interview; clearly articulate the three epistemic filters in order (Goldbach elimination of even S, unique surviving sum for P, unique surviving product for S) and illustrate the pruning on S = 11 vs. S = 17."
+  },
+  {
+    "id": "classic-three-logicians-bar",
+    "title": "Three Logicians Walk Into a Bar",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [],
+    "problem": "<p>Three logicians walk into a bar together. The bartender asks the group a single yes-or-no question: <b>\"Does everyone want a beer?\"</b></p><ul><li>The first logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The second logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The third logician immediately replies: <b>\"Yes!\"</b></li></ul><p>None of them can read minds, and each speaks with perfect logic. What does each logician actually want, and how did they reach their answers?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "Explain how three logicians sequentially infer the group's drink order from two 'I don't know' answers followed by a definitive 'Yes!'",
+    "hints": [
+      "Pay close attention to the exact quantifier in the bartender's question: 'Does EVERYONE want a beer?'",
+      "What would the first logician have answered if they personally did NOT want a beer?",
+      "Each subsequent logician hears the previous answers before speaking."
+    ],
+    "keyInsight": "A single counterexample falsifies 'everyone wants a beer,' so any logician who didn't want one would immediately know the answer is 'No'—meaning 'I don't know' reveals 'Yes, I want one, and I'm unsure about the rest.'",
+    "steps": [
+      "<b>Analyze Logician 1:</b> The question is whether <i>all three</i> want a beer. If Logician 1 did not want a beer, the statement \"everyone wants a beer\" would already be false, so Logician 1 would answer \"No.\" Saying <b>\"I don't know\"</b> proves Logician 1 <b>wants a beer</b> (but doesn't know what Logicians 2 and 3 want).",
+      "<b>Analyze Logician 2:</b> Having heard Logician 1 say \"I don't know,\" Logician 2 deduces that Logician 1 wants a beer. If Logician 2 didn't want one, they would answer \"No.\" Saying <b>\"I don't know\"</b> proves Logician 2 also <b>wants a beer</b> (but still doesn't know about Logician 3).",
+      "<b>Analyze Logician 3:</b> Having heard both predecessors say \"I don't know,\" Logician 3 knows for certain that Logicians 1 and 2 both want a beer. Because Logician 3 also <b>wants a beer</b>, all three conditions are met—allowing Logician 3 to answer <b>\"Yes!\"</b>"
+    ],
+    "answer": "All three logicians want a beer. Each 'I don't know' eliminated the possibility that the speaker didn't want one, allowing the third logician to confirm for everyone.",
+    "followUps": [
+      "What happens if the bartender instead asks: 'Does ANYONE want a beer?' and the first two say 'I don't know' before the third says 'No!'?"
+    ],
+    "interviewTip": "Use this puzzle as a reminder in technical interviews to parse universal ('all', 'every') vs. existential ('any', 'at least one') quantifiers carefully—one hidden quantifier flips the logic completely."
+  },
+  {
+    "id": "classic-ants-on-a-stick",
+    "title": "Ants on a Meter Stick",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Microsoft",
+      "Google",
+      "Jane Street"
+    ],
+    "problem": "<p>One hundred ants are placed at arbitrary positions along a <code>1</code>-meter-long narrow stick, each initially facing either left or right. At time <code>t = 0</code>, all ants begin walking forward at a constant speed of <code>1</code> meter per minute. Whenever two ants collide head-on, both instantaneously reverse direction and keep walking at <code>1</code> meter per minute. Whenever an ant reaches either end of the stick, it falls off.</p><p>What is the <b>maximum possible time</b> until all <code>100</code> ants have fallen off the stick?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "summary": "Determine the worst-case time for 100 colliding ants on a 1-meter stick to all walk off the ends, despite arbitrary initial positions and directions.",
+    "hints": [
+      "Tracking individual ant collisions explicitly explodes combinatorially—look for an invariant that ignores which ant is which.",
+      "Imagine each ant carries a tiny flag, and instead of bouncing, when two ants meet they pass right through each other while swapping flags (or identities).",
+      "Without collisions, how long can a single ant stay on a 1-meter stick walking at 1 m/min?"
+    ],
+    "keyInsight": "Because all ants are identical and move at the same speed, an elastic head-on collision where both ants bounce is completely indistinguishable from the two ants passing straight through one another without interacting.",
+    "steps": [
+      "<b>Reframe collisions via identity swapping:</b> Suppose two ants collide at some point, one moving right and one moving left. After bouncing, there is still one ant at that point moving left and one moving right at <code>1</code> m/min.",
+      "<b>Replace bouncing with pass-through:</b> The set of occupied positions and velocity vectors across the stick evolves identically if ants simply <b>pass through each other</b> undisturbed (equivalent to each ant carrying a baton and handing it off on impact).",
+      "<b>Bound each non-interacting ant:</b> An ant that walks straight without turning starts at distance at most <code>1</code> meter from the end it faces. Walking at <code>1</code> meter per minute, it falls off in at most <code>1 / 1 = 1</code> minute.",
+      "<b>Check tightness of the bound:</b> Placing an ant at one extreme end (<code>x = 0</code>) facing the opposite end (<code>x = 1</code>) takes a full <code>1</code> minute to clear the stick, regardless of any collisions along the way."
+    ],
+    "answer": "1 minute (60 seconds).",
+    "followUps": [
+      "How many total collisions can occur in the worst case among 100 ants on the stick?",
+      "Suppose the 100 ants are distinguishable and Ant #1 starts at the very center (0.5 m) facing right—if half face left and half face right randomly, what can you say about Ant #1's exit position?"
+    ],
+    "interviewTip": "State the 'baton-passing' equivalence explicitly; interviewers also often follow up with 'What is the maximum number of collisions?' (C(100, 2) = 4,950, when 50 left-facing ants start to the right of 50 right-facing ants)."
+  },
+  {
+    "id": "classic-bachet-four-weights",
+    "title": "Bachet's Four-Weight Problem",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Goldman Sachs"
+    ],
+    "problem": "<p>A merchant owns a traditional two-pan balance scale and wants to measure any integer weight from <code>1</code> lb up to <code>40</code> lbs in a <b>single weighing</b>. You may place the unknown object on one pan and place your chosen weights on <b>either or both pans</b>.</p><p>If you are allowed to own only <b>four</b> integer-pound weights total, what four weights should you choose—and why is <code>40</code> lbs the exact theoretical limit?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "combinatorics",
+      "symmetry"
+    ],
+    "summary": "Find the four integer weights that can balance every whole-pound weight from 1 to 40 lbs on a two-pan scale, and prove why 40 lbs is the maximum possible range.",
+    "hints": [
+      "Think about how many distinct roles each weight can play in a single weighing.",
+      "A weight can be placed opposite the object (+w), alongside the object (−w), or left off the scale (0)—that gives 3 choices per weight.",
+      "With 4 weights and 3 choices each, how many signed combinations exist in total, and what does symmetry say about the positive ones?"
+    ],
+    "keyInsight": "Each weight has three states (+1, 0, −1), making base-3 (balanced ternary) the optimal encoding: powers of 3 (1, 3, 9, 27) cover every integer up to (3^4 − 1) / 2 = 40 without redundancy.",
+    "steps": [
+      "<b>Count the information-theoretic upper bound:</b> Put the mystery item of weight <code>W</code> on the right pan. Each of your 4 weights <code>w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, w<sub>4</sub></code> has <code>3</code> options: left pan (<code>+1</code>), right pan (<code>-1</code>), or unused (<code>0</code>). That yields <code>3<sup>4</sup> = 81</code> total configurations.",
+      "<b>Account for zero and negative sums:</b> One configuration (all unused) sums to <code>0</code>. By sign symmetry, the remaining <code>80</code> configurations split into at most <code>40</code> positive net weights and <code>40</code> negative mirror images. Therefore, <b>40 lbs is the absolute maximum</b> range any 4 weights can cover.",
+      "<b>Construct the optimal weights inductively:</b> To weigh <code>1</code> lb, you need a <code>1</code> lb weight. Next, using <code>1</code> on the right pan, the smallest uncovered weight is <code>2</code>, which you can balance with a <code>3</code> lb weight (<code>3 - 1 = 2</code>), while also reaching <code>3</code> and <code>3 + 1 = 4</code>.",
+      "<b>Continue to the third and fourth weights:</b> Once you can form every weight in <code>[1, 4]</code>, choosing <code>9</code> lb lets you form <code>9 - 4 = 5</code> up to <code>9 + 4 = 13</code>. Choosing <code>27</code> lb then lets you form <code>27 - 13 = 14</code> up to <code>27 + 13 = 40</code>.",
+      "<b>Verify with balanced ternary:</b> Every integer from <code>1</code> to <code>40</code> has a unique representation as <code>c<sub>0</sub>·1 + c<sub>1</sub>·3 + c<sub>2</sub>·9 + c<sub>3</sub>·27</code> with <code>c<sub>i</sub> ∈ {-1, 0, +1}</code> (for example, <code>20 = 27 - 9 + 3 - 1</code>)."
+    ],
+    "answer": "Choose weights of 1, 3, 9, and 27 lbs. Each weight has 3 states (+1, 0, −1), giving at most (3^4 − 1)/2 = 40 positive distinct sums.",
+    "followUps": [
+      "What 4 weights would you need if weights could ONLY be placed on the opposite pan from the object (no subtracting)?",
+      "What is the minimum number of weights needed to weigh every integer from 1 to 1,000 lbs on a two-pan scale?"
+    ],
+    "interviewTip": "Contrast two-pan vs. one-pan weighing right away: one-pan gives 2 states per weight (binary, powers of 2, max 15 with 4 weights), whereas two-pan gives 3 states per weight (balanced ternary, powers of 3, max 40)."
+  },
+  {
+    "id": "classic-three-cards-paradox",
+    "title": "Bertrand's Three-Card Paradox",
+    "categories": [
+      "Logical"
+    ],
+    "companies": [
+      "Jane Street",
+      "Goldman Sachs"
+    ],
+    "problem": "<p>Three identical-feeling cards sit in a hat:</p><ul><li>Card 1 is <b>Black on both sides</b> (BB).</li><li>Card 2 is <b>White on both sides</b> (WW).</li><li>Card 3 is <b>Black on one side and White on the other</b> (BW).</li></ul><p>You reach in blindly, pull out one card at random, and lay it flat on a table. You look down and see that the visible top face is <b>Black</b>.</p><p>What is the probability that the hidden bottom face of the same card is also <b>Black</b>?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "case-analysis"
+    ],
+    "summary": "Avoid the classic 50/50 trap when conditioning on the visible side of a randomly drawn two-sided card.",
+    "hints": [
+      "Why is 'the card must be either BB or BW, so 1/2' wrong?",
+      "Instead of counting cards, count the equally likely card FACES that could be looking up at you.",
+      "How many black faces exist across all three cards, and how many of those belong to the BB card?"
+    ],
+    "keyInsight": "You did not sample uniformly from the two cards {BB, BW}; you sampled uniformly from the 6 card faces—and 2 of the 3 black faces belong to the BB card, giving 2/3 rather than 1/2.",
+    "steps": [
+      "<b>Enumerate all equally likely face outcomes:</b> There are 3 cards, each with 2 faces that could land facing upward, giving <code>6</code> equally likely visible faces: <code>(BB, face 1)</code>, <code>(BB, face 2)</code>, <code>(BW, black face)</code>, <code>(BW, white face)</code>, <code>(WW, face 1)</code>, and <code>(WW, face 2)</code>.",
+      "<b>Condition on seeing Black on top:</b> Exactly <code>3</code> of the <code>6</code> equally likely faces are Black: <code>(BB, face 1)</code>, <code>(BB, face 2)</code>, and <code>(BW, black face)</code>.",
+      "<b>Check the hidden underside in each case:</b> In <code>2</code> of these <code>3</code> cases—both faces of the BB card—the hidden underside is also Black. In only <code>1</code> case—the black face of the BW card—is the underside White.",
+      "<b>Verify with Bayes' Theorem:</b> <code>P(BB | top = B) = P(top = B | BB)·P(BB) / P(top = B) = (1 · 1/3) / (1/2) = 2/3</code>."
+    ],
+    "answer": "2/3 (about 66.7%), not 1/2.",
+    "followUps": [
+      "How does the answer change if a friend looks at the card first and deliberately places a black face up whenever the card has at least one black face?",
+      "If you repeat this experiment with 1 BB card and N BW cards, what is the probability the underside is black?"
+    ],
+    "interviewTip": "Whenever a conditional probability puzzle feels like '50/50 among two remaining objects,' immediately check whether the observation happened at different rates on those objects—always count atomic outcomes (faces, flips, drawers), not objects."
+  }
+]

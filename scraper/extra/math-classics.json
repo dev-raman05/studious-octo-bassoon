@@ -1,0 +1,401 @@
+[
+  {
+    "id": "classic-chessboard-total-squares",
+    "title": "Total Squares on an 8x8 Chessboard",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft"
+    ],
+    "problem": "<p>How many distinct squares of <b>any size</b> can be found on a standard <code>8x8</code> chessboard?</p><p>Include not only the unit <code>1x1</code> squares, but also <code>2x2</code>, <code>3x3</code>, and larger squares formed along the grid lines up to the full <code>8x8</code> board.</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "combinatorics",
+      "symmetry"
+    ],
+    "summary": "Count all squares of sizes 1x1 through 8x8 on a standard chessboard by summing the number of valid top-left corner placements for each size.",
+    "hints": [
+      "Don't stop at 64—larger squares like 2x2 and 3x3 also exist on the board.",
+      "Count how many positions a k x k square can occupy along one row, then square that count for a 2D grid.",
+      "Sum the squares of integers from 1^2 to 8^2."
+    ],
+    "keyInsight": "A k x k square can be placed in (9 - k) horizontal positions and (9 - k) vertical positions, giving (9 - k)^2 squares of size k, so the total is the sum of k^2 from k = 1 to 8.",
+    "steps": [
+      "Break the count down by square side length k from 1 to 8.",
+      "There are 8 x 8 = 64 squares of size 1x1, 7 x 7 = 49 squares of size 2x2, and in general (9 - k)^2 squares of size k x k.",
+      "List all counts: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1.",
+      "Alternatively, apply the sum-of-squares formula n(n + 1)(2n + 1) / 6 with n = 8: (8 * 9 * 17) / 6 = 204."
+    ],
+    "answer": "204 squares",
+    "followUps": [
+      "How many total squares are on an n x n grid?",
+      "How many squares exist on an m x n rectangular grid where m < n?",
+      "How many cubes of all sizes exist inside an 8 x 8 x 8 cube?"
+    ],
+    "interviewTip": "State the general formula n(n + 1)(2n + 1) / 6 after counting a few small cases (1x1, 2x2, 8x8) to show you can both enumerate systematically and generalize."
+  },
+  {
+    "id": "classic-chessboard-total-rectangles",
+    "title": "Total Rectangles on an 8x8 Chessboard",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Goldman Sachs"
+    ],
+    "problem": "<p>How many distinct axis-aligned rectangles can be formed on a standard <code>8x8</code> chessboard?</p><p>Treat squares as special cases of rectangles, and count every distinct region bounded by the chessboard's grid lines.</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "combinatorics",
+      "geometry"
+    ],
+    "summary": "Determine the total number of rectangles on an 8x8 chessboard by choosing pairs of vertical and horizontal grid lines.",
+    "hints": [
+      "How many vertical grid lines and horizontal grid lines define an 8x8 chessboard?",
+      "Every axis-aligned rectangle is uniquely determined by its left, right, top, and bottom boundary lines.",
+      "Count the ways to choose 2 distinct vertical lines out of 9 and 2 distinct horizontal lines out of 9."
+    ],
+    "keyInsight": "An 8x8 grid has 9 vertical lines and 9 horizontal lines; picking any 2 vertical lines and any 2 horizontal lines uniquely defines one rectangle.",
+    "steps": [
+      "Note that an 8x8 board of cells is bounded by 9 vertical lines and 9 horizontal lines.",
+      "Any rectangle corresponds one-to-one with choosing 2 distinct vertical lines (left and right edges) and 2 distinct horizontal lines (top and bottom edges).",
+      "Compute C(9, 2) = (9 * 8) / 2 = 36 ways to choose the vertical pair, and C(9, 2) = 36 ways to choose the horizontal pair.",
+      "Multiply the independent choices: 36 * 36 = 1296 total rectangles."
+    ],
+    "answer": "1,296 rectangles (1,092 non-square rectangles plus 204 squares)",
+    "followUps": [
+      "How many non-square rectangles are on the 8x8 chessboard?",
+      "What is the formula for total rectangles on an m x n grid?",
+      "Why does the sum of cubes from 1^3 to n^3 equal the number of rectangles on an n x n board?"
+    ],
+    "interviewTip": "Switching perspective from cells to bounding grid lines turns a messy 2D summation into a two-line combinations calculation."
+  },
+  {
+    "id": "classic-gauss-sum-one-to-hundred",
+    "title": "Sum of Integers from 1 to 100",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [],
+    "problem": "<p>Find the exact sum of all integers from <code>1</code> to <code>100</code> inclusive: <code>1 + 2 + 3 + ... + 99 + 100</code>.</p><p>Derive the answer mentally using a clean pairing argument rather than adding sequentially.</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "induction"
+    ],
+    "summary": "Compute the sum of the first 100 positive integers using Gauss's symmetric opposite-end pairing method.",
+    "hints": [
+      "Look at the sum of the first and last numbers: 1 + 100.",
+      "Compare that with 2 + 99 and 3 + 98.",
+      "How many such identical pairs are there from 1 to 100?"
+    ],
+    "keyInsight": "Pairing numbers from opposite ends (1 + 100, 2 + 99, ..., 50 + 51) creates 50 identical pairs that each sum to 101.",
+    "steps": [
+      "Write S = 1 + 2 + ... + 99 + 100 and reverse it: S = 100 + 99 + ... + 2 + 1.",
+      "Add the two equations term by term to get 2S = 101 + 101 + ... + 101 (100 times).",
+      "Compute 2S = 100 * 101 = 10,100.",
+      "Divide by 2 to obtain S = 5,050."
+    ],
+    "answer": "5,050",
+    "followUps": [
+      "What is the sum of integers from a to b inclusive?",
+      "What is the sum of the first n odd positive integers?",
+      "How does this formula appear in finding the missing number in an array of 1..n?"
+    ],
+    "interviewTip": "Even when an answer is famous, walk through the pairing proof explicitly—interviewers often follow up by shifting the range or asking for arithmetic progressions."
+  },
+  {
+    "id": "classic-trailing-zeros-hundred-factorial",
+    "title": "Trailing Zeros of 100 Factorial",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Goldman Sachs",
+      "Jane Street"
+    ],
+    "problem": "<p>How many trailing zeros appear at the end of <code>100!</code> (<code>100 * 99 * 98 * ... * 2 * 1</code>) when written in base 10?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory"
+    ],
+    "summary": "Count the trailing zeros in 100! by finding the exponent of 5 in its prime factorization.",
+    "hints": [
+      "A trailing zero in base 10 comes from a factor of 10 = 2 * 5.",
+      "Are there more factors of 2 or factors of 5 in 100!?",
+      "Be careful with multiples of 25—how many factors of 5 does 25, 50, 75, or 100 contribute?"
+    ],
+    "keyInsight": "Every trailing zero comes from a pair of prime factors (2, 5); since factors of 2 far outnumber factors of 5, we just count total factors of 5 using Legendre's formula.",
+    "steps": [
+      "Each trailing zero equals one factor of 10 = 2 * 5, and factors of 2 are plentiful (at least 50 from even numbers alone), so 5 is the bottleneck.",
+      "Count multiples of 5 from 1 to 100: floor(100 / 5) = 20 numbers contribute at least one factor of 5.",
+      "Count multiples of 25 from 1 to 100: floor(100 / 25) = 4 numbers (25, 50, 75, 100) contribute a second factor of 5.",
+      "Since 5^3 = 125 > 100, there are no higher powers of 5. Total trailing zeros = 20 + 4 = 24."
+    ],
+    "answer": "24 trailing zeros",
+    "followUps": [
+      "How many trailing zeros does 100! have in base 12 or base 16?",
+      "What is the smallest n such that n! has at least 1,000 trailing zeros?",
+      "Why is the answer 24 and not 20, and what happens around n = 25 and n = 125?"
+    ],
+    "interviewTip": "Explicitly justify why factors of 2 are abundant before dropping them, and remember to count higher powers like 25 and 125—skipping multiples of 25 is the most common mistake."
+  },
+  {
+    "id": "classic-lily-pad-doubling",
+    "title": "Lily Pad Doubling on a Pond",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Jane Street"
+    ],
+    "problem": "<p>In a pond, there is a patch of lily pads that <b>doubles in size every day</b>.</p><p>If it takes <code>48</code> days for the patch to cover the entire pond, how many days did it take for the patch to cover <b>half</b> of the pond?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "lateral-thinking"
+    ],
+    "summary": "Resist the linear intuition to halve 48 days and instead step backward one doubling period from full coverage.",
+    "hints": [
+      "Does the lily pad patch grow at a constant number of square meters per day, or exponentially?",
+      "Think backward from Day 48: what fraction of the pond was covered on the day immediately before?"
+    ],
+    "keyInsight": "Because the patch doubles every day, being half full is always exactly one day before being completely full.",
+    "steps": [
+      "Avoid the intuitive trap of dividing 48 days by 2 to get 24 days, which wrongly assumes linear growth.",
+      "On Day 48, the patch covers 100% of the pond.",
+      "Since the area doubles each day, on Day 47 the patch must have covered half of its Day 48 size—meaning 50% of the pond."
+    ],
+    "answer": "47 days",
+    "followUps": [
+      "On which day did the patch cover 1/8 of the pond?",
+      "If you started with two identical lily pad patches instead of one, how many days would it take to cover the pond?"
+    ],
+    "interviewTip": "This is a classic Cognitive Reflection Test question: pause for two seconds on 'obvious' linear answers and check whether the underlying process is exponential."
+  },
+  {
+    "id": "classic-bat-and-ball-cost",
+    "title": "The Bat and Ball Price Riddle",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [],
+    "problem": "<p>A baseball bat and a ball together cost <code>$1.10</code>.</p><p>The bat costs <code>$1.00</code> <b>more than</b> the ball. How much does the ball cost?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "Avoid the snap-$0.10 trap by enforcing the price difference constraint with a quick two-variable equation.",
+    "hints": [
+      "Test what happens if the ball costs $0.10: how much would the bat cost then?",
+      "Set ball = x and bat = x + 1.00, then solve for x."
+    ],
+    "keyInsight": "Saying the bat costs $1.00 'more than' the ball means bat - ball = $1.00, not bat = $1.00.",
+    "steps": [
+      "Notice why $0.10 fails: if the ball is $0.10, a bat costing $1.00 more would be $1.10, making the total $1.20.",
+      "Let the ball cost x dollars. Then the bat costs x + 1.00 dollars.",
+      "Set up the sum: x + (x + 1.00) = 1.10, which simplifies to 2x = 0.10.",
+      "Solve to get x = $0.05 (5 cents) for the ball, and $1.05 for the bat."
+    ],
+    "answer": "$0.05 (5 cents)",
+    "followUps": [
+      "If a bat and ball cost T together and the bat costs D more than the ball, what is the general formula for the ball's price?",
+      "How does this phrasing trick relate to percentage-markup errors in mental math?"
+    ],
+    "interviewTip": "Always sanity-check intuitive mental-math answers back against every condition in the prompt—plugging $0.10 in immediately catches the $1.20 contradiction."
+  },
+  {
+    "id": "classic-missing-dollar-paradox",
+    "title": "The Missing Dollar Hotel Paradox",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Microsoft"
+    ],
+    "problem": "<p>Three travelers check into a hotel room that costs <code>$30</code>, so they each contribute <code>$10</code>.</p><p>Later, the manager realizes the room rate is actually <code>$25</code> and sends the bellhop back with <code>$5</code> in $1 bills. The bellhop pockets <code>$2</code> and gives <code>$1</code> back to each traveler.</p><p>Now each traveler has effectively paid <code>$9</code> (<code>$27</code> total), and the bellhop has <code>$2</code>. Since <code>$27 + $2 = $29</code>, where did the missing dollar go?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "Resolve the classic accounting illusion by separating debits (cash paid) from credits (where the cash ended up).",
+    "hints": [
+      "Track who currently holds every dollar of the original $30.",
+      "Is the bellhop's $2 separate from the $27 the guests paid, or is it already inside that $27?"
+    ],
+    "keyInsight": "The $27 paid by the guests already equals the $25 kept by the hotel plus the $2 kept by the bellhop; adding $2 to $27 double-counts the bellhop's cut instead of subtracting it or adding the $3 refund.",
+    "steps": [
+      "Track the final location of all $30: the hotel has $25, the bellhop has $2, and the three travelers have $3 ($1 each). Total = 25 + 2 + 3 = $30.",
+      "Compute net spending by the travelers: $30 paid minus $3 refunded = $27 net paid.",
+      "Account for where that $27 went: $25 went to the hotel and $2 went to the bellhop (25 + 2 = 27).",
+      "Recognize the sleight of hand: adding $27 + $2 mixes a net outflow ($27) with part of itself ($2). To recover $30, you must add the $3 refund ($27 + $3 = $30), or subtract the bellhop's $2 to get the hotel bill ($27 - $2 = $25)."
+    ],
+    "answer": "There is no missing dollar—the $27 net paid already includes the bellhop's $2 ($25 hotel + $2 bellhop), so adding $2 again double-counts it instead of adding the $3 refund ($27 + $3 = $30).",
+    "followUps": [
+      "How does the arithmetic look if the bellhop keeps $4 and refunds nothing, or keeps $0 and refunds $5?",
+      "What general lesson about double-entry accounting or invariants does this illustrate?"
+    ],
+    "interviewTip": "In paradox questions, replace narrative arithmetic with a conservation table (where every unit starts and ends) to expose the category error immediately."
+  },
+  {
+    "id": "classic-two-lap-average-speed",
+    "title": "Doubling Your Average Speed on a Two-Lap Track",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Jane Street",
+      "Goldman Sachs"
+    ],
+    "problem": "<p>A race car driver must complete two laps around a <code>1</code>-mile circular track (<code>2</code> miles total).</p><p>She completes the first lap at an average speed of <code>30 mph</code>. How fast must she drive the second lap so that her overall average speed across both laps is <code>60 mph</code>?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "summary": "Show why averaging 60 mph across two laps after running the first at 30 mph is impossible because the entire time budget is already spent.",
+    "hints": [
+      "Average speed is total distance divided by total time, not the arithmetic mean of the two lap speeds.",
+      "How much total time is allowed for 2 miles at an average speed of 60 mph?",
+      "How much time did the first 1-mile lap at 30 mph already consume?"
+    ],
+    "keyInsight": "To average 60 mph over 2 miles, you have only 2 minutes total—and driving 1 mile at 30 mph already took all 2 minutes, leaving zero seconds for the second lap.",
+    "steps": [
+      "Calculate the maximum total time allowed to average 60 mph over 2 miles: Time_total = 2 miles / 60 mph = 1/30 hour = 2 minutes.",
+      "Calculate the time already spent on the first 1-mile lap at 30 mph: Time_1 = 1 mile / 30 mph = 1/30 hour = 2 minutes.",
+      "Subtract to find the remaining time for the second lap: Time_2 = 2 minutes - 2 minutes = 0 minutes.",
+      "Since covering 1 mile in 0 time requires infinite speed, achieving a 60 mph overall average is impossible."
+    ],
+    "answer": "Impossible (it would require infinite speed, or zero time, on the second lap)",
+    "followUps": [
+      "What is her overall average speed if she drives the second lap at 60 mph? (Harmonic mean = 40 mph)",
+      "What is the maximum possible overall average speed she could approach as her second-lap speed goes to infinity?",
+      "If instead she drove at 30 mph for 1 minute and wanted to average 60 mph over 2 minutes, what speed would she need in the second minute?"
+    ],
+    "interviewTip": "Whenever a problem asks about average speed over equal distances, immediately write Total Distance / Total Time (harmonic mean) rather than averaging speeds."
+  },
+  {
+    "id": "classic-monkey-and-coconuts",
+    "title": "Five Sailors, a Monkey, and Coconuts",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Jane Street"
+    ],
+    "problem": "<p>Five shipwrecked sailors and a monkey gather a pile of coconuts on an island before going to sleep.</p><ul><li>During the night, the first sailor wakes up, divides the pile into <code>5</code> equal shares with <code>1</code> coconut left over, gives that <code>1</code> coconut to the monkey, hides his single share, and leaves the remaining <code>4</code> shares in the pile.</li><li>Each of the other four sailors wakes up in turn and does the exact same thing with the remaining pile: divides it by <code>5</code>, gives the <code>1</code> leftover coconut to the monkey, hides <code>1/5</code>, and leaves <code>4/5</code>.</li><li>In the morning, all five sailors wake up together and divide the remaining pile evenly among the <code>5</code> of them with <b>no coconuts left over</b>.</li></ul><p>What is the smallest positive number of coconuts that could have been in the original pile?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "number-theory",
+      "work-backwards"
+    ],
+    "summary": "Solve the classic Diophantine coconut division puzzle cleanly by introducing 4 'phantom coconuts' that stay invariant across every night division.",
+    "hints": [
+      "Each night step transforms x into (4/5)(x - 1). Working directly with fractions creates messy constants—can you shift x by a constant so the transformation becomes purely multiplicative?",
+      "Imagine adding 4 'phantom' coconuts to the pile before the sailors start (so N + 4). What happens at the first division?",
+      "With 4 phantom coconuts added, giving 1 real coconut to the monkey plus 4 phantom coconuts makes a full 5th share—so each night step simply multiplies (N + 4) by 4/5."
+    ],
+    "keyInsight": "Using negative/phantom coconuts: if you add 4 coconuts to the pile, each sailor's removal of 1 monkey coconut + 1/5 of (x - 1) removes exactly 1/5 of (x + 4), turning each night step into multiplication by 4/5.",
+    "steps": [
+      "Shift variables by adding 4 phantom coconuts: let Y = N + 4. When a sailor removes 1 coconut for the monkey and 1/5 of (N - 1), the new pile N' = (4/5)(N - 1) satisfies N' + 4 = (4/5)(N - 1) + 4 = (4/5)(N + 4).",
+      "After all 5 sailors act overnight, the remaining pile R satisfies R + 4 = (4/5)^5 * (N + 4) = (1024 / 3125) * (N + 4).",
+      "Because R is an integer and gcd(1024, 3125) = 1, N + 4 must be a multiple of 5^5 = 3125. Write N + 4 = 3125 * k for a positive integer k.",
+      "Then R + 4 = 1024 * k, so the morning pile is R = 1024 * k - 4.",
+      "In the morning, R must be divisible by 5 with no remainder: 1024 * k - 4 ≡ 0 (mod 5). Since 1024 ≡ 4 (mod 5), this gives 4k ≡ 4 (mod 5), so k ≡ 1 (mod 5).",
+      "Choose the smallest positive integer k = 1: N = 3125 * 1 - 4 = 3,121 coconuts (leaving R = 1,020 in the morning, or 204 each)."
+    ],
+    "answer": "3,121 coconuts",
+    "followUps": [
+      "What is the smallest positive answer if the morning division ALSO leaves 1 coconut leftover for the monkey?",
+      "How does the answer generalize to m sailors (with 0 leftover in the morning)?"
+    ],
+    "interviewTip": "In linear recurrence puzzles of the form x_next = a*x + b, find the fixed point x* = a*x* + b (here x* = -4) and change variables to y = x - x* to eliminate the constant term immediately."
+  },
+  {
+    "id": "classic-potato-paradox",
+    "title": "The 99% Water Potato Paradox",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Goldman Sachs",
+      "Jane Street"
+    ],
+    "problem": "<p>You buy <code>100 kg</code> of fresh potatoes that are <code>99%</code> water by weight (the remaining <code>1%</code> is dry solid matter).</p><p>You leave them out to dehydrate until enough water evaporates that the potatoes are now <code>98%</code> water by weight. How much do the potatoes weigh now?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "Track the invariant dry solid mass rather than the changing water percentage to see why a 1% drop in water halves the total weight.",
+    "hints": [
+      "Which component changes during evaporation, and which component stays constant?",
+      "How many kilograms of dry solid matter are in the 100 kg of potatoes initially?",
+      "If the potatoes become 98% water, what percentage of the new weight is dry solid matter?"
+    ],
+    "keyInsight": "The 1 kg of dry solid matter never evaporates; going from 1% of the total weight to 2% of the total weight doubles the solid share and therefore halves the total weight.",
+    "steps": [
+      "Split the initial 100 kg into water and dry solids: 99 kg is water (99%) and 1 kg is dry solid (1%).",
+      "During dehydration, only water evaporates, so the dry solid mass remains constant at 1 kg.",
+      "After drying, the potatoes are 98% water, which means the remaining 2% of the new total weight W is the 1 kg of dry solid.",
+      "Solve 0.02 * W = 1 kg to get W = 1 / 0.02 = 50 kg."
+    ],
+    "answer": "50 kg",
+    "followUps": [
+      "How many kilograms of water evaporated during the process? (50 kg of water, leaving 49 kg of water + 1 kg of solid.)",
+      "What would the final weight be if they dried further to 96% water?"
+    ],
+    "interviewTip": "Whenever percentages shift in a mixture problem, anchor immediately on the invariant quantity (dry weight, pure solute, etc.) instead of reasoning directly about the changing percentage."
+  },
+  {
+    "id": "classic-rope-around-equator",
+    "title": "Rope Around the Equator",
+    "categories": [
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Microsoft",
+      "Google"
+    ],
+    "problem": "<p>Imagine a rope wrapped tightly around Earth's equator (assume Earth is a smooth sphere with radius roughly <code>6,371 km</code>).</p><p>You cut the rope, splice in exactly <code>1 meter</code> of extra length, and lift the entire loop uniformly away from the surface all the way around. Roughly how high above the ground does the rope float—fractions of a millimeter, a few centimeters, or several meters?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "lateral-thinking"
+    ],
+    "summary": "Use the linear relationship between circumference and radius to show that adding 1 meter of rope lifts it ~15.9 cm regardless of Earth's size.",
+    "hints": [
+      "Write down the circumference formula C = 2 * pi * R before plugging in Earth's radius.",
+      "What happens to R when C increases by Delta_C = 1 meter?"
+    ],
+    "keyInsight": "Circumference scales linearly with radius (C = 2*pi*R), so R cancels out completely: adding 1 meter to any circle's circumference increases its radius by 1 / (2*pi) ≈ 15.9 cm, whether it's a basketball or Earth.",
+    "steps": [
+      "Let R be Earth's radius, so the original rope length is C = 2 * pi * R.",
+      "Adding 1 meter creates a new circumference C_new = 2 * pi * R + 1 = 2 * pi * (R + h), where h is the uniform height above the surface.",
+      "Subtract C = 2 * pi * R from both sides: 2 * pi * h = 1 meter.",
+      "Solve for h: h = 1 / (2 * pi) ≈ 0.159 meters ≈ 15.9 cm (about 6.3 inches)."
+    ],
+    "answer": "About 15.9 cm (1 / (2 * pi) meters), completely independent of Earth's radius",
+    "followUps": [
+      "What if instead of lifting uniformly, you pull the 1-meter-longer rope straight up at a single point until it's taut—roughly how high can you lift that point?",
+      "Does the same constant-gap result hold for a square or any convex polygon?"
+    ],
+    "interviewTip": "Resist plugging in huge numbers like 6,371 km too early—keeping variables symbolic often reveals exact cancellation."
+  }
+]

@@ -1,0 +1,341 @@
+[
+  {
+    "id": "6x6-grid-how-many-ways",
+    "difficulty": "easy",
+    "techniques": [
+      "combinatorics",
+      "induction"
+    ],
+    "summary": "Count the distinct routes from the top-left cell to the bottom-right cell of a 6-by-6 grid when every step goes strictly one cell right or one cell down.",
+    "hints": [
+      "Think about how many rightward steps and how many downward steps every valid route must contain.",
+      "Every path from cell (1, 1) to cell (6, 6) has the exact same total length of 10 moves.",
+      "Once you choose which 5 of those 10 moves go right, the remaining 5 downward moves are completely fixed."
+    ],
+    "keyInsight": "Every valid path is just an ordering of 5 rightward steps and 5 downward steps, turning a grid-traversal problem into choosing 5 positions out of 10.",
+    "steps": [
+      "Model the 6-by-6 grid as rows 1 through 6 and columns 1 through 6, starting at <code>(1, 1)</code> and finishing at <code>(6, 6)</code>.",
+      "To increase the column index from 1 to 6 you must take <code>5</code> Right (<code>R</code>) steps, and to increase the row index from 1 to 6 you must take <code>5</code> Down (<code>D</code>) steps.",
+      "Any permutation of five <code>R</code> moves and five <code>D</code> moves traces a unique valid path of length <code>10</code>.",
+      "Count the distinct sequences using the binomial coefficient <code>C(10, 5) = 10! / (5! &times; 5!) = 252</code>.",
+      "Alternatively, fill a 6&times;6 DP table where edge cells have <code>1</code> path and each interior cell equals the sum of its top and left neighbors, arriving at <code>126 + 126 = 252</code>."
+    ],
+    "answer": "There are <b>252</b> distinct paths from the top-left cell to the bottom-right cell.",
+    "followUps": [
+      "What is the formula for an <code>m &times; n</code> grid of cells?",
+      "How does the count change if a specific interior cell is blocked and cannot be visited?",
+      "How many paths stay on or below the main diagonal (Catalan numbers)?"
+    ],
+    "interviewTip": "Always clarify right away whether you are moving between grid squares (<code>(n-1)+(m-1)</code> steps) or grid intersection vertices (<code>n+m</code> steps) so you avoid an off-by-one mistake."
+  },
+  {
+    "id": "weight-heavy-ball",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh"
+    ],
+    "summary": "Determine the fewest two-pan balance weighings guaranteed to isolate a single heavier ball among 2,187 otherwise identical balls.",
+    "hints": [
+      "How many distinct outcomes can one measurement on a two-pan scale produce?",
+      "Because the scale can tip left, tip right, or stay level, each weighing splits the candidates into three buckets rather than two.",
+      "Compare <code>2,187</code> to powers of <code>3</code>: how large is <code>3<sup>7</sup></code>?"
+    ],
+    "keyInsight": "A balance scale provides base-3 (ternary) information on every use, allowing you to eliminate two-thirds of the remaining candidates at each step.",
+    "steps": [
+      "Recognize that one weighing has <code>3</code> possible results (left heavy, right heavy, or balanced), so <code>k</code> weighings can distinguish at most <code>3<sup>k</sup></code> balls.",
+      "Check the power of 3: <code>3<sup>6</sup> = 729</code> and <code>3<sup>7</sup> = 2187</code>, establishing <code>7</code> as the information-theoretic minimum.",
+      "Split the <code>2,187</code> balls into three equal batches of <code>729</code> and weigh the first batch against the second.",
+      "If one pan sinks, that batch holds the heavy ball; if the scale balances, the unweighed third batch holds it.",
+      "Repeat this equal three-way split on the surviving suspect pool—reducing sizes from <code>729 &rarr; 243 &rarr; 81 &rarr; 27 &rarr; 9 &rarr; 3 &rarr; 1</code>—to pinpoint the heavy ball after exactly <code>7</code> weighings."
+    ],
+    "answer": "A minimum of <b>7 weighings</b> is required (since <code>3<sup>7</sup> = 2187</code>).",
+    "followUps": [
+      "How many weighings are needed for an arbitrary count of <code>N</code> balls?",
+      "What changes if you know one ball is defective, but you do not know whether it is heavier or lighter?",
+      "Why would splitting into two halves (binary search) be suboptimal on a balance scale?"
+    ],
+    "interviewTip": "State the <code>3<sup>k</sup> &ge; N</code> information-theory bound before walking through the splits; it immediately proves both optimality and sufficiency."
+  },
+  {
+    "id": "what-are-mathematical-puzzles-and-how-to-solve-them",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis",
+      "combinatorics"
+    ],
+    "summary": "Overview guide introducing general strategies for cracking quantitative interview brainteasers alongside a curated index of 42 classic puzzles (such as Monty Hall, 2 Eggs & 100 Floors, and Poison & Rats).",
+    "hints": [
+      "Treat an unfamiliar puzzle by first classifying its domain: counting, probability, invariants, rate/time, or wordplay.",
+      "Shrink huge numbers like <code>100</code> or <code>1000</code> down to <code>1</code>, <code>2</code>, and <code>3</code> to uncover the underlying pattern.",
+      "Look for conserved quantities, symmetry, or an information-theoretic bound before attempting brute-force casework."
+    ],
+    "keyInsight": "Most seemingly complex math brainteasers collapse once you test tiny base cases (<code>n = 1, 2, 3</code>) and spot the hidden invariant, symmetry, or information limit.",
+    "steps": [
+      "<b>Clarify constraints:</b> Read carefully for hidden assumptions (e.g., whether zero is allowed, whether turns alternate, or whether items can be combined).",
+      "<b>Probe small cases:</b> Solve the problem for <code>n = 1, 2, 3</code> by hand and check if parity, induction, or backward reasoning governs larger inputs.",
+      "<b>Identify core invariants or bounds:</b> Ask what quantity stays unchanged per move or how many bits/outcomes each action reveals.",
+      "<b>Verify edge cases:</b> Before stating a closed-form answer, double-check boundary values and whether multiple valid solutions exist."
+    ],
+    "answer": "This entry is a reference index of <b>42 classic math interview puzzles</b> (including Monty Hall, Bridge &amp; Torch, 2 Eggs &amp; 100 Floors, Poison &amp; Rats, and 1000 Light Bulbs) rather than a single puzzle with one numerical answer.",
+    "followUps": [
+      "How do you tell quickly whether a brainteaser requires formal combinatorics/DP or a lateral-thinking insight?",
+      "Why is backward induction so effective in multi-round game and survival puzzles?",
+      "What should you do in an interview if you already know the answer to a classic puzzle?"
+    ],
+    "interviewTip": "Even if you recognize a classic brainteaser immediately, never blurt out the final number—walk the interviewer through small cases and invariants to demonstrate your reasoning."
+  },
+  {
+    "id": "what-question",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Construct a yes/no question that always has a well-defined true answer, can be answered truthfully by an outside observer, yet cannot possibly be answered correctly by the person being asked.",
+    "hints": [
+      "For a question to trap only the responder, its truth value must depend directly on the responder's own spoken reply.",
+      "Consider self-referential yes/no questions that ask about the exact word the listener is about to say.",
+      "What happens if you ask someone whether their answer to your question will be <code>\"no\"</code>?"
+    ],
+    "keyInsight": "By asking the respondent to predict whether they will reply <code>\"no\"</code>, saying <code>\"yes\"</code> makes the statement false and saying <code>\"no\"</code> makes a truthful denial impossible.",
+    "steps": [
+      "Pose the self-referential question: <i>\"Is 'no' your answer to this question?\"</i>",
+      "Confirm that a definite true answer exists: either the person replies <code>\"no\"</code> (making the true answer <code>\"yes\"</code>) or they do not reply <code>\"no\"</code> (making the true answer <code>\"no\"</code>).",
+      "Test what happens if the respondent answers <code>\"yes\"</code>: by saying <code>\"yes\"</code>, their answer is not <code>\"no\"</code>, so <code>\"yes\"</code> is false.",
+      "Test what happens if the respondent answers <code>\"no\"</code>: by saying <code>\"no\"</code>, their answer actually is <code>\"no\"</code>, so denying it with <code>\"no\"</code> is also false.",
+      "Note that a third party who knows what the respondent will say (or who hears them answer) can state the correct truth value without falling into the contradiction."
+    ],
+    "answer": "Ask: <b>\"Is 'no' your answer to this question?\"</b> (or <b>\"Will your answer to this question be 'no'?\"</b>).",
+    "followUps": [
+      "Does the same trap work with \"Is 'yes' your answer to this question?\" (No—answering \"yes\" would be consistent and true!)",
+      "How does this self-referential construction relate to the Liar Paradox or Gödel's incompleteness theorem?",
+      "What if the respondent is allowed to refuse answering or reply with something other than yes/no?"
+    ],
+    "interviewTip": "Contrast <code>\"Is 'no' your answer?\"</code> with <code>\"Is 'yes' your answer?\"</code>—showing why one forces a contradiction while the other admits a valid fixed point proves rigor."
+  },
+  {
+    "id": "will-sheep-safe",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "game-theory",
+      "parity-invariant"
+    ],
+    "summary": "On a grass-filled island with 100 rational, survival-focused tigers and 1 sheep, any tiger that eats a sheep magically becomes a sheep itself; determine whether the sheep survives.",
+    "hints": [
+      "Do not analyze 100 tigers directly—solve the game for <code>1</code>, <code>2</code>, and <code>3</code> tigers first.",
+      "Remember that every tiger prioritizes staying alive over eating the sheep, and eating transforms the eater into the sole sheep.",
+      "If a tiger eats the sheep when <code>n</code> tigers are present, it immediately creates the <code>(n - 1)</code>-tiger scenario with itself as the sheep."
+    ],
+    "keyInsight": "A tiger will eat the sheep if and only if the sheep survives in the resulting <code>(n - 1)</code>-tiger game, creating a strict odd/even alternation.",
+    "steps": [
+      "Analyze <code>n = 1</code> tiger: with no other predators remaining, the lone tiger safely eats the sheep. Result: <b>eaten</b>.",
+      "Analyze <code>n = 2</code> tigers: whichever tiger eats becomes the sheep in the <code>n = 1</code> scenario and will promptly be eaten by the other tiger. Neither eats. Result: <b>survives</b>.",
+      "Analyze <code>n = 3</code> tigers: a tiger that eats reduces the count to <code>n = 2</code>, where we know the sheep survives—so eating is safe. One tiger eats. Result: <b>eaten</b>.",
+      "By induction, the sheep is eaten whenever <code>n</code> is odd and survives whenever <code>n</code> is even.",
+      "Since <code>n = 100</code> is even, no tiger risks turning into the sheep."
+    ],
+    "answer": "<b>The sheep survives</b>—because 100 is even, no tiger will dare eat it.",
+    "followUps": [
+      "What happens if there are initially <code>99</code> tigers instead of <code>100</code>?",
+      "How does the outcome change if there are <code>2</code> sheep and <code>100</code> tigers?",
+      "What assumptions about common knowledge of rationality are required for this induction to hold?"
+    ],
+    "interviewTip": "Explicitly state the inductive hypothesis—<i>'the sheep survives with n tigers iff n is even'</i>—rather than just listing cases; interviewers love clean base-case-plus-induction framing."
+  },
+  {
+    "id": "where-she-lives",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Find Stephanie's house number <code>m</code> on a street numbered consecutively from <code>1</code> to <code>n</code> (with <code>50 &lt; n &lt; 500</code>) if the sum of house numbers below <code>m</code> equals the sum of house numbers above <code>m</code>.",
+    "hints": [
+      "Express both the sum from <code>1</code> to <code>m - 1</code> and the sum from <code>m + 1</code> to <code>n</code> using the triangular number formula.",
+      "Adding <code>m</code> to the left sum and rearranging the equation simplifies remarkably cleanly to <code>2m<sup>2</sup> = n(n + 1)</code>.",
+      "Test small square-triangular pairs or check which pair puts <code>n</code> strictly between <code>50</code> and <code>500</code>."
+    ],
+    "keyInsight": "Equating the two partial sums cancels the linear <code>m</code> terms and reduces the puzzle to finding integer solutions of <code>2m<sup>2</sup> = n(n + 1)</code> with <code>50 &lt; n &lt; 500</code>.",
+    "steps": [
+      "Write the balance condition: <code>1 + 2 + ... + (m - 1) = (m + 1) + ... + n</code>.",
+      "Rewrite using triangular sums: <code>m(m - 1)/2 = n(n + 1)/2 - m(m + 1)/2</code>.",
+      "Multiply by <code>2</code> and simplify: <code>m<sup>2</sup> - m + m<sup>2</sup> + m = n(n + 1)</code>, which gives <code>2m<sup>2</sup> = n(n + 1)</code>, so <code>m = &radic;(n(n + 1)/2)</code>.",
+      "Because <code>gcd(n, n + 1) = 1</code>, one of <code>n</code> or <code>n + 1</code> is a perfect square and the other is twice a square; generating solutions yields <code>(n, m) = (1, 1), (8, 6), (49, 35), (288, 204), (1681, 1189)</code>.",
+      "Apply the constraint <code>50 &lt; n &lt; 500</code>: only <code>n = 288</code> fits, giving <code>m = 204</code> (check: <code>1..203</code> sums to <code>20,706</code> and <code>205..288</code> also sums to <code>20,706</code>)."
+    ],
+    "answer": "Stephanie's house number is <b>204</b> (on a street with 288 houses).",
+    "followUps": [
+      "How can you generate all valid <code>(n, m)</code> pairs systematically using Pell's equation or continued fractions?",
+      "Why must one of <code>n</code> and <code>n + 1</code> be a square and the other twice a square in <code>2m<sup>2</sup> = n(n + 1)</code>?",
+      "What is the next valid house number after <code>204</code>?"
+    ],
+    "interviewTip": "Use the coprimality of <code>n</code> and <code>n + 1</code> to avoid brute-forcing all 450 values of <code>n</code>—checking only <code>n</code> or <code>n + 1</code> that are squares in <code>(50, 500)</code> (namely <code>64, 81, 100, ..., 484</code> and checking <code>n(n+1)/2</code>) finds <code>288 = 2 &times; 12<sup>2</sup></code> and <code>289 = 17<sup>2</sup></code> in seconds."
+  },
+  {
+    "id": "which-door-to-select",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Two guards stand by two doors—one hiding gold and one a hungry lion; one guard always tells the truth and the other always lies, and you may ask one question to one guard to choose the safe door.",
+    "hints": [
+      "A direct question about the doors gives opposite answers depending on which guard you picked.",
+      "How can you force both guards to pass the question through one truth-teller and one liar?",
+      "Ask either guard what the <i>other</i> guard would point to."
+    ],
+    "keyInsight": "Nesting one guard's hypothetical answer inside the other guard's reply guarantees exactly one lie in the chain, so both guards point to the lion's door.",
+    "steps": [
+      "Walk up to either guard and ask: <i>\"If I asked the other guard which door leads to the gold, which door would he point to?\"</i>",
+      "<b>Case 1 (you asked the truth-teller):</b> He knows the liar would lie and point to the lion door, so he truthfully points to the lion door.",
+      "<b>Case 2 (you asked the liar):</b> He knows the truth-teller would point to the gold door, so he lies and points to the lion door.",
+      "In both cases the indicated door leads to the lion, so select the <b>opposite</b> door."
+    ],
+    "answer": "Ask either guard which door the <i>other</i> guard would say leads to the gold, then pick the <b>opposite</b> door.",
+    "followUps": [
+      "Can you also solve this by asking a single guard a self-nested question (\"If I asked you...?\") without referencing the other guard?",
+      "What if there are three guards: a truth-teller, a liar, and one who answers randomly?",
+      "How would you modify the question if there are three doors instead of two?"
+    ],
+    "interviewTip": "Draw a quick 2-row truth table for both cases (asking the truth-teller vs. asking the liar) to verify aloud that both paths collapse to the exact same output."
+  },
+  {
+    "id": "who-killed-him",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "A wealthy homeowner is murdered on a Friday afternoon; examine the alibis of the five people inside the house—butler, cook, maid, gardener, and wife—to spot the killer.",
+    "hints": [
+      "Compare each person's claimed activity against the exact time the crime happened.",
+      "Look closely at the statements: setting the table, making breakfast, washing dishes, planting flowers, and watching TV.",
+      "Which of those activities makes no sense on a Friday <i>afternoon</i>?"
+    ],
+    "keyInsight": "One suspect's alibi is tied to the wrong time of day, immediately exposing the story as fabricated.",
+    "steps": [
+      "Note the established time of the murder: <b>Friday afternoon</b>.",
+      "Review all five alibis: the butler was setting the table, the maid was washing dishes, the gardener was planting flowers, the wife was watching TV, and the cook claimed to be cooking breakfast.",
+      "Check each claim for temporal consistency—every activity except one can plausibly happen in the afternoon.",
+      "Eliminate the cook's alibi because breakfast is a morning meal, not cooked in the afternoon."
+    ],
+    "answer": "The <b>cook</b> is the killer, because claiming to cook breakfast contradicts the afternoon time of the murder.",
+    "followUps": [
+      "What if the cook worked in a household that served breakfast-for-dinner—what makes this a classic lateral-thinking riddle rather than forensic proof?",
+      "How do you systematically spot contradictions in multi-suspect alibi puzzles?"
+    ],
+    "interviewTip": "In verbal alibi riddles, list the fixed facts first (day, time, weather, physical constraints) and test every suspect's statement directly against that checklist."
+  },
+  {
+    "id": "killed-rohan",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "After a heated gathering at Rohan's brand-new house—where windows open only from the inside—Rohan is murdered later that evening, and friends Mike and Marry give conflicting accounts of finding the body.",
+    "hints": [
+      "Pay close attention to the architectural details mentioned in the opening setup of the story.",
+      "Compare how Mike and Marry claim they entered the house.",
+      "Mike says he looked through a window, opened it, and crawled inside—is that physically possible given the house's design?"
+    ],
+    "keyInsight": "The seemingly minor detail that the windows open exclusively from the inside directly refutes Mike's claim of opening a window from outside to climb in.",
+    "steps": [
+      "Extract the physical constraint from the scene description: Rohan's state-of-the-art windows are built to open <b>only from the inside</b>.",
+      "Read Marry's statement: she claims the front door was already wide open, so she walked in, locked it, found Rohan dead, and saw Mike inside.",
+      "Read Mike's statement: he claims the front door was locked, so he peered through a window, saw Marry with a knife, opened the window from outside, and crawled through.",
+      "Spot the contradiction: Mike could not have opened an unbroken window from the outside, proving he was already inside and fabricated his alibi to frame Marry."
+    ],
+    "answer": "<b>Mike</b> is the murderer, because the windows open only from the inside, making his claim of opening one from outside to crawl in impossible.",
+    "followUps": [
+      "Could Marry's statement still have any suspicious detail (like locking the door after finding it open) if the window constraint weren't there?",
+      "Why do detective riddles often front-load a seemingly decorative setting detail in the very first paragraph?"
+    ],
+    "interviewTip": "Whenever a word problem includes oddly specific background facts (like window mechanisms or appliances), treat every detail as a deliberate constraint rather than flavor text."
+  },
+  {
+    "id": "killed-man-bird-train-move-arrows",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "summary": "A three-part brainteaser set combining a cipher murder clue (<code>kbnft</code>), a classic train-and-bird relative-motion distance puzzle (84 miles at 60 mph vs. 80 mph), and an image-based 3-move arrow rearrangement puzzle.",
+    "hints": [
+      "For Part 1, compare the length and letter shifts of <code>kbnft</code> against the four suspect names (James, Diya, Alice, Lopa).",
+      "For Part 2, avoid summing infinite back-and-forth trips—calculate how long the bird spends flying in total.",
+      "For Part 3, note that the original source relies on external PNG diagrams that are not captured in the scraped text."
+    ],
+    "keyInsight": "Part 1 is a -1 Caesar shift, while Part 2 bypasses an infinite geometric series completely by multiplying the bird's constant speed by the train's total travel time.",
+    "steps": [
+      "<b>Part 1 (Who killed the man?):</b> Shift each letter of <code>kbnft</code> one step backward in the alphabet (<code>k&rarr;J, b&rarr;A, n&rarr;M, f&rarr;E, t&rarr;S</code>) to spell <b>JAMES</b>.",
+      "<b>Part 2 (Bird and the Train):</b> Find the train's travel time between Atena and Barcena: <code>84 miles / 60 mph = 1.4 hours</code> (84 minutes).",
+      "Since the bird flies continuously at <code>80 mph</code> during that entire window, multiply speed by time: <code>80 &times; 1.4 = 112 miles</code>.",
+      "<b>Part 3 (Move the arrows):</b> The third sub-puzzle is a visual spatial-rearrangement challenge asking to convert an arrow pattern in 3 moves, whose diagram images are stored externally and missing from the text."
+    ],
+    "answer": "Part 1: <b>James</b> (shift <code>kbnft</code> back by 1). Part 2: <b>112 miles</b>. Part 3: Visual 3-move arrow puzzle (original diagrams are image-only on the source page).",
+    "followUps": [
+      "Can you verify the 112-mile answer in Part 2 by summing the infinite geometric series of the bird's individual round trips?",
+      "What if the train and a second train approached each other from both ends while the bird flew between them?"
+    ],
+    "interviewTip": "In the bird-and-train puzzle, always compute total elapsed time first—mentioning that you avoided an unnecessary infinite series shows strong problem-simplification instinct."
+  },
+  {
+    "id": "who-was-the-murderer",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "A student is found dead in a classroom on the first day of school after scribbling the numbers <code>1, 4, 9, 10, 11</code> on a calendar; decode the sequence to identify the killer among suspects Oliver, Jason, and Emma.",
+    "hints": [
+      "Why would the victim write the numbers specifically on a <i>calendar</i>?",
+      "Each number lies between <code>1</code> and <code>12</code>—what do numbers 1 through 12 represent on a calendar?",
+      "Take the first letter of the corresponding month for each number."
+    ],
+    "keyInsight": "Interpreting the numbers <code>1, 4, 9, 10, 11</code> as calendar months and taking their initial letters spells out the murderer's name.",
+    "steps": [
+      "Notice the surface medium used for the clue: a <b>calendar</b>, and notice all five numbers fall in the range <code>1..12</code>.",
+      "Map each number to its corresponding month of the year: <code>1 &rarr; January</code>, <code>4 &rarr; April</code>, <code>9 &rarr; September</code>, <code>10 &rarr; October</code>, <code>11 &rarr; November</code>.",
+      "Extract the initial letter of each month in order: <b>J - A - S - O - N</b>.",
+      "Match the decoded name against the suspects to identify <b>Jason</b>."
+    ],
+    "answer": "<b>Jason</b> is the murderer (<code>1, 4, 9, 10, 11</code> map to the initials of January, April, September, October, November).",
+    "followUps": [
+      "Does the clue still uniquely identify Jason if you use <code>6</code> instead of <code>1</code> (June vs. January)?",
+      "Why wouldn't standard A1Z26 letter indexing (<code>1=A, 4=D, 9=I, 10=J, 11=K</code>) produce a valid name?"
+    ],
+    "interviewTip": "When numbers are constrained to a specific domain—like 1–12 on a calendar or 1–26 in text—check domain-specific mappings before trying arithmetic patterns."
+  },
+  {
+    "id": "who-wins-the-race-on-a-square-field-abcd-of-40-acres",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "rate-time-work"
+    ],
+    "summary": "On a 40-acre square field <code>ABCD</code>, point <code>E</code> sits on side <code>AD</code> 110 yards from <code>D</code>; Adam runs straight along <code>A &rarr; D</code> while Brown runs <code>B &rarr; E &rarr; D</code>, and when Brown reaches <code>E</code>, Adam is 30 yards past <code>E</code>—find the winner and winning margin.",
+    "hints": [
+      "Convert <code>40 acres</code> to square yards (<code>1 acre = 4,840 yd<sup>2</sup></code>) to determine the side length of square <code>ABCD</code>.",
+      "Use the Pythagorean theorem on right triangle <code>BAE</code> to find the length of <code>BE</code>.",
+      "Compare the distances both runners have covered at the exact instant Brown reaches <code>E</code> to establish their constant speed ratio."
+    ],
+    "keyInsight": "Right triangle <code>BAE</code> is a scaled <code>3-4-5</code> triangle giving <code>BE = 550 yd</code>, so Brown finishes the remaining <code>110 yd</code> in <code>1/5</code> of the time already elapsed—while Adam covers only <code>1/5 &times; 360 = 72 yd</code> of his remaining <code>80 yd</code>.",
+    "steps": [
+      "Convert area to square yards: <code>40 &times; 4,840 = 193,600 yd<sup>2</sup></code>, so the square's side length is <code>&radic;193,600 = 440 yd</code>.",
+      "Compute segments on side <code>AD</code>: since <code>ED = 110 yd</code>, we have <code>AE = 440 - 110 = 330 yd</code>.",
+      "Apply the Pythagorean theorem to right triangle <code>BAE</code> (<code>AB = 440</code>, <code>AE = 330</code>, a <code>3:4:5</code> triangle scaled by <code>110</code>): <code>BE = &radic;(330<sup>2</sup> + 440<sup>2</sup>) = 550 yd</code>.",
+      "At the moment Brown reaches <code>E</code> (having run <code>550 yd</code>), Adam is <code>30 yd</code> ahead of <code>E</code> toward <code>D</code>, so Adam has run <code>330 + 30 = 360 yd</code>.",
+      "Their constant speed ratio is <code>v<sub>Brown</sub> : v<sub>Adam</sub> = 550 : 360 = 55 : 36</code>.",
+      "Brown's full course is <code>550 + 110 = 660 yd</code>, which takes <code>660 / 550 = 1.2</code> times the time he took to reach <code>E</code>.",
+      "In <code>1.2</code> times that duration, Adam runs <code>1.2 &times; 360 = 432 yd</code> out of <code>440 yd</code>, finishing <code>440 - 432 = 8 yd</code> behind."
+    ],
+    "answer": "<b>Brown wins the race by 8 yards.</b>",
+    "followUps": [
+      "What constant speed ratio would make the race end in an exact tie?",
+      "Where should point <code>E</code> be placed along <code>AD</code> if Brown runs at <code>55:36</code> speed and you want a dead heat?"
+    ],
+    "interviewTip": "Notice the <code>330-440-550</code> scaled <code>3-4-5</code> Pythagorean triple early—it avoids squaring large 3-digit numbers under interview time pressure and prevents arithmetic slips."
+  }
+]

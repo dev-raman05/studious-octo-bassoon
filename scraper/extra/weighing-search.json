@@ -1,0 +1,422 @@
+[
+  {
+    "id": "classic-12-coins-3-weighings",
+    "title": "12 Coins in 3 Weighings (Unknown Heavy or Light)",
+    "categories": [
+      "Logical",
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Jane Street",
+      "Goldman Sachs"
+    ],
+    "problem": "<p>You have <b>12 visually identical coins</b>. Eleven of them have the exact same genuine weight, and <b>one counterfeit coin</b> has a slightly different weight—but you do <b>not</b> know whether the counterfeit coin is heavier or lighter than a genuine coin.</p><p>Using a standard two-pan balance scale at most <b>3 times</b>, how can you guarantee identifying both which coin is counterfeit and whether it is heavier or lighter?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis",
+      "symmetry"
+    ],
+    "summary": "Identify one counterfeit coin among 12—and determine whether it is heavier or lighter—in just 3 balance weighings.",
+    "hints": [
+      "Each balance weighing has 3 outcomes (left heavy, right heavy, balanced), giving 3^3 = 27 total decision leaves to distinguish 12 x 2 = 24 possibilities.",
+      "Split into three groups of 4 for the first weighing: {1,2,3,4} vs {5,6,7,8}, leaving {9,10,11,12} off the scale. Notice why 6 vs 6 would fail: it leaves 12 possibilities after 1 weighing, exceeding 3^2 = 9.",
+      "If the first weighing tilts (say {1,2,3,4} > {5,6,7,8}), you now have 4 heavy-suspects, 4 light-suspects, and 4 guaranteed genuine coins {9,10,11,12}. Mix suspects from both sides and rotate them across pans in weighing 2."
+    ],
+    "keyInsight": "Information theory bounds each branch to at most 9 possibilities after weighing 1 (so 4 vs 4 is forced), and after an unbalanced first weighing, swapping and mixing heavy-suspects, light-suspects, and known genuine coins partitions the 8 remaining states into 3, 3, and 2.",
+    "steps": [
+      "Label the coins 1 through 12. Weighing 1: place {1, 2, 3, 4} on the left pan and {5, 6, 7, 8} on the right pan, leaving {9, 10, 11, 12} aside.",
+      "Case A (Balanced): Coins {1..8} are all genuine; the counterfeit is in {9, 10, 11, 12}. Weighing 2: compare {9, 10, 11} against {1, 2, 3} (known genuine).",
+      "In Case A, if weighing 2 balances, coin 12 is counterfeit; Weighing 3 compares 12 vs 1 to learn if 12 is heavy or light. If {9, 10, 11} tilts heavier (or lighter), Weighing 3 compares 9 vs 10: if balanced, 11 is the heavy (or light) coin; otherwise the tilted coin matches the direction from weighing 2.",
+      "Case B (Unbalanced, WLOG {1, 2, 3, 4} > {5, 6, 7, 8}; the opposite tilt is symmetric by swapping group labels): Either one of {1, 2, 3, 4} is heavy or one of {5, 6, 7, 8} is light, and {9, 10, 11, 12} are genuine.",
+      "For Case B, Weighing 2 compares {1, 2, 5} on the left pan against {3, 6, 9} on the right pan (using genuine coin 9 to balance pan counts).",
+      "Subcase B1 (Weighing 2 balances): Counterfeit is among {4 (heavy), 7 (light), 8 (light)}. Weighing 3 compares 7 vs 8: if balanced, 4 is heavy; if tilted, the lighter pan identifies 7 or 8 as light.",
+      "Subcase B2 (Left pan {1, 2, 5} > Right pan {3, 6, 9}): Tilt stayed in the same direction, eliminating 5 (can't be light on the heavy pan) and 3 (can't be heavy on the light pan), leaving {1 (heavy), 2 (heavy), 6 (light)}. Weighing 3 compares 1 vs 2: if balanced, 6 is light; otherwise the heavier coin is heavy.",
+      "Subcase B3 (Left pan {1, 2, 5} < Right pan {3, 6, 9}): Tilt reversed, leaving only {3 (heavy), 5 (light)}. Weighing 3 compares 3 vs genuine 9: if 3 > 9 then 3 is heavy; if balanced then 5 is light."
+    ],
+    "answer": "Split into three groups of 4. Weigh {1,2,3,4} vs {5,6,7,8}. If balanced, weigh {9,10,11} vs {1,2,3} and resolve the remaining 1–3 coins in weighing 3. If {1,2,3,4} > {5,6,7,8}, weigh {1,2,5} vs {3,6,9} (with genuine 9): balanced leaves {4H, 7L, 8L} (weigh 7 vs 8); left-heavy leaves {1H, 2H, 6L} (weigh 1 vs 2); right-heavy leaves {3H, 5L} (weigh 3 vs 9).",
+    "followUps": [
+      "What if you only need to identify the counterfeit coin without knowing whether it is heavy or light—can you solve 13 coins in 3 weighings?",
+      "If you are given one extra known genuine reference coin up front, what is the maximum number of coins solvable in 3 weighings when you must also report heavy vs. light?",
+      "Can you design a non-adaptive (predetermined) schedule of 3 weighings for 12 coins where the weighings don't depend on earlier outcomes?"
+    ],
+    "interviewTip": "Always start by counting states (24) vs. scale capacity (3^3 = 27). Explaining why 6 vs 6 fails immediately shows the interviewer you understand information-theoretic pruning before even constructing the tree."
+  },
+  {
+    "id": "classic-bachet-weights-1-to-40",
+    "title": "Four Weights to Measure 1 to 40 kg",
+    "categories": [
+      "Analytical / Mathematical",
+      "Logical"
+    ],
+    "companies": [
+      "Microsoft",
+      "Google"
+    ],
+    "problem": "<p>You run a spice shop with a <b>two-pan balance scale</b> and want to measure any exact integer weight from <b>1 kg to 40 kg</b> (1, 2, 3, ..., 40 kg). You may place your reference weights on <b>either pan</b>—including on the same pan as the item being weighed.</p><p>What is the <b>minimum number of weights</b> you need, and what should their individual masses be?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "greedy",
+      "induction"
+    ],
+    "summary": "Find the minimum set of reference weights needed on a two-pan balance scale to measure every integer mass from 1 kg to 40 kg.",
+    "hints": [
+      "For each weight you own, how many distinct choices do you have when weighing an item?",
+      "A weight can go on the opposite pan (+w), on the same pan as the item (-w), or stay off the scale (0)—three states per weight.",
+      "With k weights, there are 3^k configurations, which pair up into +m and -m plus the 0 configuration. Solve (3^k - 1)/2 >= 40."
+    ],
+    "keyInsight": "Because weights can sit on either pan, each weight acts as a balanced ternary digit in {-1, 0, +1}, so k weights can distinguish at most (3^k - 1)/2 positive integer masses.",
+    "steps": [
+      "Model each weight w_i on the two-pan scale using a coefficient c_i in {-1, 0, +1}: +1 if placed opposite the item, -1 if placed alongside the item, and 0 if unused.",
+      "With k weights, there are 3^k total assignments. Subtracting the all-zero assignment (0 kg) and dividing by 2 (since flipping all signs negates the net weight) gives at most (3^k - 1)/2 measurable positive integers.",
+      "To cover 1 through 40, we need (3^k - 1)/2 >= 40, which means 3^k >= 81, so k >= 4 weights are required.",
+      "Prove inductively that powers of 3—{1, 3, 9, 27}—achieve every integer up to (3^k - 1)/2. With {1}, we measure 1. Adding 3 lets us form 3 - 1 = 2, 3, and 3 + 1 = 4 (covering 1..4).",
+      "Adding 9 lets us measure 9 - m (for m in 1..4, giving 5..8), 9, and 9 + m (giving 10..13), covering 1..13.",
+      "Adding 27 covers 27 - m (for m in 1..13, giving 14..26), 27, and 27 + m (giving 28..40). For instance, 17 kg is measured as 27 - 9 - 1 (place 27 kg opposite the item, and 9 kg + 1 kg with the item)."
+    ],
+    "answer": "Minimum 4 weights: 1 kg, 3 kg, 9 kg, and 27 kg.",
+    "followUps": [
+      "What if weights can ONLY be placed on the opposite pan from the item (a single-pan scale equivalent)—how many weights are needed for 1 to 40 kg?",
+      "If a 40 kg stone breaks into 4 integer pieces that can measure 1..40 kg on a two-pan scale, are {1, 3, 9, 27} the unique solution?",
+      "How do you algorithmically convert any integer N in 1..40 into its balanced ternary pan placement?"
+    ],
+    "interviewTip": "Contrast powers of 2 (two states per weight: on or off) with powers of 3 (three states per weight: left, right, or off). Mentioning balanced ternary immediately connects the puzzle to computer arithmetic."
+  },
+  {
+    "id": "classic-find-two-missing-numbers",
+    "title": "Find Two Missing Numbers in 1 to n",
+    "categories": [
+      "Analytical / Mathematical",
+      "Logical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Amazon"
+    ],
+    "problem": "<p>You are given an unsorted stream of <code>n - 2</code> distinct integers chosen from <code>{1, 2, ..., n}</code>, meaning exactly <b>two numbers</b> from <code>1..n</code> are missing.</p><p>Using only <b>O(1) extra memory</b> and without modifying or sorting the input, how can you find both missing numbers in linear time—even when <code>n</code> is large enough that <code>n^3</code> would overflow 64-bit integers?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "bit-manipulation",
+      "parity-invariant"
+    ],
+    "summary": "Recover two missing distinct integers from 1..n in O(n) time and O(1) space without integer overflow.",
+    "hints": [
+      "With one missing number, summing or XORing gives the answer. With two missing numbers a and b, one equation gives a + b (or a XOR b), so you need a way to separate a from b.",
+      "An algebraic approach computes both the sum and sum of squares—but sum of squares is O(n^3), which risks overflow. What bitwise invariant separates two distinct numbers without growing in magnitude?",
+      "Compute X = a XOR b. Since a != b, X has at least one 1-bit. That bit position differs between a and b!"
+    ],
+    "keyInsight": "Because the two missing numbers a and b are distinct, their XOR (a XOR b) is nonzero; any set bit in (a XOR b) partitions {1..n} into two buckets where a and b land in different buckets, reducing the problem to two independent single-missing-number XOR scans.",
+    "steps": [
+      "Method 1 (Algebraic warm-up): Sum the stream to get a + b = n(n+1)/2 - sum(stream), and sum squares to get a^2 + b^2 = n(n+1)(2n+1)/6 - sum(x^2). Then (a - b)^2 = 2(a^2 + b^2) - (a + b)^2 lets you solve for a and b—but squaring risks overflow.",
+      "Method 2 (Overflow-safe XOR): Initialize xorAll = 0. XOR every integer from 1 to n into xorAll, and also XOR every element from the input stream into xorAll.",
+      "Every present number cancels itself out (x XOR x = 0), leaving xorAll = a XOR b.",
+      "Since a != b, xorAll != 0. Isolate any set bit of xorAll, such as its lowest set bit: mask = xorAll & -xorAll.",
+      "Make a second linear pass over {1..n} and the input stream, maintaining two accumulators: xorZero (for numbers with (x & mask) == 0) and xorOne (for numbers with (x & mask) != 0).",
+      "Because a and b differ at the bit position in mask, one falls into xorZero and the other into xorOne, while every present number cancels itself inside its bucket. At the end, xorZero and xorOne are the two missing numbers."
+    ],
+    "answer": "XOR the stream and {1..n} to obtain X = a XOR b, pick a set bit mask = X & -X where a and b differ, then partition {1..n} and the stream by that bit and XOR each partition separately to recover a and b in O(n) time and O(1) space with no overflow.",
+    "followUps": [
+      "If the problem strictly allows only ONE streaming pass (no second pass over the array), how would you solve it—and what is the bit-width needed?",
+      "How does the single-pass average-pivot trick work: find pivot = floor((a + b) / 2), then sum elements <= pivot?",
+      "What if the two missing numbers could be duplicates or up to 3 numbers are missing?"
+    ],
+    "interviewTip": "Give the sum + sum-of-squares idea briefly to show math fluency, then immediately pivot to the XOR bit-partition solution to demonstrate production engineering awareness around integer overflow."
+  },
+  {
+    "id": "classic-find-duplicate-read-only",
+    "title": "Find a Duplicate Number in O(1) Space",
+    "categories": [
+      "Logical",
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Bloomberg"
+    ],
+    "problem": "<p>You are given a <b>read-only</b> array <code>A</code> of <code>n + 1</code> integers, where every value lies in <code>{1, 2, ..., n}</code>. Some numbers in <code>1..n</code> may be missing entirely, and a repeated number may appear two or more times.</p><p>Without modifying the array and using only <b>O(1) extra space</b>, how can you guarantee finding a duplicate value in <code>O(n log n)</code> time? (Can you also find it in <code>O(n)</code> time?)</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-search",
+      "pigeonhole"
+    ],
+    "summary": "Find a repeated integer in a read-only array of n+1 numbers from 1..n using O(1) space via pigeonhole binary search.",
+    "hints": [
+      "Why do sum and XOR fail here? Because some integers in 1..n might not appear at all while a single duplicate appears three or more times.",
+      "You cannot sort the array or use a hash set, so instead of binary searching on array indices, try binary searching on the value range [1, n].",
+      "Pick mid = floor((lo + hi) / 2) and scan the array to count how many elements are <= mid. What does the pigeonhole principle say if count > mid?"
+    ],
+    "keyInsight": "Although the array is unsorted, the value space [1, n] is ordered: counting how many array elements fall in [1, mid] applies the pigeonhole principle to narrow the duplicate's value range by half each pass.",
+    "steps": [
+      "Maintain a value search range [lo, hi] initialized to [1, n].",
+      "While lo < hi, compute mid = floor((lo + hi) / 2).",
+      "Scan the entire array once (in O(n) time, O(1) space) and count c = number of elements x in A with x <= mid.",
+      "If c > mid, there are strictly more than mid elements squeezed into the mid values {1, ..., mid}; by the pigeonhole principle, at least one duplicate lies in [lo, mid], so set hi = mid.",
+      "Otherwise (c <= mid), at least (n + 1) - mid > n - mid elements lie in {mid + 1, ..., n}, so by the pigeonhole principle a duplicate must exist in [mid + 1, n]; set lo = mid + 1.",
+      "After O(log n) iterations, lo == hi and equals a duplicate number. Total runtime is O(n log n) with O(1) extra space and zero array mutations."
+    ],
+    "answer": "Binary search over the value range [1, n]: in each step, count elements <= mid in O(n) time; if count > mid, narrow to [lo, mid], else narrow to [mid + 1, n]. This takes O(n log n) time and O(1) space. (For O(n) time, treat A[i] as a linked-list next pointer from index 0 and run Floyd's Tortoise and Hare cycle detection.)",
+    "followUps": [
+      "How does Floyd's Tortoise and Hare algorithm solve the exact same read-only constraint in O(n) time and O(1) space?",
+      "Why is index 0 guaranteed not to be part of the cycle when all array values are in 1..n?",
+      "What changes if values are in 0..n - 1 instead of 1..n?"
+    ],
+    "interviewTip": "Clearly state why sum/XOR fails when multiple copies or missing values are allowed. Presenting the pigeonhole binary search first and then upgrading to Floyd's cycle detection is a textbook strong interview answer."
+  },
+  {
+    "id": "classic-unknown-subset-counterfeit-bags",
+    "title": "Find All Counterfeit Coin Bags in One Weighing",
+    "categories": [
+      "Analytical / Mathematical",
+      "Logical"
+    ],
+    "companies": [
+      "Google",
+      "Jane Street"
+    ],
+    "problem": "<p>You have <b>10 open bags</b> of gold coins, each holding 1,000 coins. A genuine coin weighs <b>10 grams</b>, and a counterfeit coin weighs <b>11 grams</b>. Each bag is either entirely genuine or entirely counterfeit—and <b>any subset</b> of the 10 bags (from 0 bags up to all 10 bags) may be counterfeit.</p><p>Using a precise digital scale <b>only once</b>, how can you determine the exact subset of bags that are counterfeit?</p>",
+    "source": "classic",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-encoding",
+      "bit-manipulation"
+    ],
+    "summary": "Identify an arbitrary subset of counterfeit bags among 10 bags in a single digital scale weighing using powers of two.",
+    "hints": [
+      "Taking 1, 2, 3, ..., 10 coins works when exactly ONE bag is counterfeit, but fails here: an excess of 3 grams could be bag 3 alone OR bags 1 and 2 together.",
+      "To avoid collisions between different subsets of bags, every subset must produce a unique sum of sample counts.",
+      "Think in binary: what sample sizes guarantee that every subset sum is uniquely decodable?"
+    ],
+    "keyInsight": "Choosing powers of two (2^0, 2^1, ..., 2^9) as the coin counts turns the scale's excess weight in grams directly into a 10-bit integer whose bits indicate which bags are counterfeit.",
+    "steps": [
+      "Label the bags 0 through 9.",
+      "Take 2^i coins from bag i: 1 coin from bag 0, 2 from bag 1, 4 from bag 2, ..., and 512 coins from bag 9 (each bag has 1,000 coins, so 512 <= 1,000 is feasible).",
+      "Total coins placed on the scale is 1 + 2 + 4 + ... + 512 = 1,023 coins.",
+      "If all coins were genuine, the total weight would be 1,023 x 10 = 10,230 grams.",
+      "Read the actual weight W on the digital scale and compute the excess delta = W - 10,230. Because each counterfeit coin adds exactly 1 gram, delta equals the sum of 2^i over all counterfeit bags i.",
+      "Write delta in binary: bag i is counterfeit if and only if the i-th bit of delta is 1."
+    ],
+    "answer": "Take 2^i coins from bag i (1, 2, 4, ..., 512 coins; 1,023 total) and weigh them once. Subtract 10,230 g from the reading to get delta; the 1-bits in the binary representation of delta uniquely identify every counterfeit bag.",
+    "followUps": [
+      "What if each bag could have THREE types of coins: light (9 g), genuine (10 g), or heavy (11 g)—what sample counts let you decode every bag in one weighing?",
+      "What if each bag only contains 100 coins instead of 1,000, so taking 512 coins from bag 9 is impossible—how many weighings do you need then?"
+    ],
+    "interviewTip": "Explicitly point out why the classic 1, 2, 3, ..., 10 trick breaks as soon as more than one bag can be counterfeit, and mention the connection to binary bitmasks (and powers of 3 if weights can be 9g, 10g, or 11g)."
+  },
+  {
+    "id": "classic-find-heavy-and-light-min-max",
+    "title": "Find Both Heaviest and Lightest Coins Efficiently",
+    "categories": [
+      "Logical",
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Microsoft",
+      "Amazon"
+    ],
+    "problem": "<p>You are given <b>100 coins</b> of distinct weights and a two-pan balance scale. Finding just the heaviest coin takes 99 weighings, and finding the lightest separately would take another 98 or 99 weighings.</p><p>How can you guarantee finding <b>both</b> the heaviest and the lightest coin in at most <b>148 weighings</b> (general formula: <code>ceil(3n/2) - 2</code>)?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "symmetry",
+      "greedy"
+    ],
+    "summary": "Find both the maximum and minimum among 100 coins in 148 balance weighings instead of 197 by pairing coins first.",
+    "hints": [
+      "After weighing two coins a and b, suppose a > b. Which of the two can still be the overall heaviest, and which can still be the overall lightest?",
+      "Weighing 50 disjoint pairs partitions the 100 coins into 50 'winners' and 50 'losers'.",
+      "Can the overall heaviest coin be among the losers? Can the overall lightest be among the winners?"
+    ],
+    "keyInsight": "Comparing elements in disjoint pairs gives two bits of elimination per weighing: the heavier coin is eliminated from being the minimum, and the lighter coin is eliminated from being the maximum.",
+    "steps": [
+      "Divide the 100 coins into 50 disjoint pairs and weigh each pair (50 weighings).",
+      "In each pair, put the heavier coin into the Winners group (50 coins) and the lighter coin into the Losers group (50 coins).",
+      "Every coin in Losers lost at least once, so the overall heaviest coin MUST be in Winners. Find the heaviest coin among the 50 Winners in 50 - 1 = 49 weighings.",
+      "Every coin in Winners won at least once, so the overall lightest coin MUST be in Losers. Find the lightest coin among the 50 Losers in 50 - 1 = 49 weighings.",
+      "Total weighings = 50 + 49 + 49 = 148 (and for general even n, n/2 + (n/2 - 1) + (n/2 - 1) = 3n/2 - 2)."
+    ],
+    "answer": "Pair the 100 coins into 50 pairs and weigh each pair (50 weighings). Find the heaviest among the 50 winners (49 weighings) and the lightest among the 50 losers (49 weighings), totaling 148 weighings.",
+    "followUps": [
+      "How do you handle an odd number of coins n (say n = 101) to achieve ceil(3n/2) - 2 = 150 weighings?",
+      "Prove via an adversary argument that ceil(3n/2) - 2 comparisons is strictly optimal (no algorithm can beat it)."
+    ],
+    "interviewTip": "Walk through the adversary lower bound if asked why 148 is optimal: every coin except the final max must lose at least once, and every coin except the final min must win at least once, requiring 2n - 2 win/loss marks—and only a fresh pair gives 2 marks in 1 weighing."
+  },
+  {
+    "id": "classic-median-of-5-in-6-weighings",
+    "title": "Find the Median of 5 Balls in 6 Weighings",
+    "categories": [
+      "Logical",
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Google",
+      "Jane Street"
+    ],
+    "problem": "<p>You have <b>5 balls</b> (<code>A, B, C, D, E</code>) of all-different weights and a two-pan balance scale. You want to identify the <b>median ball</b> (the 3rd heaviest ball—not necessarily sorting all 5).</p><p>Show how to guarantee finding the median in at most <b>6 weighings</b>.</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis",
+      "state-search"
+    ],
+    "summary": "Identify the 3rd heaviest among 5 distinct balls in just 6 balance comparisons without fully sorting them.",
+    "hints": [
+      "Start with a 4-ball tournament on A, B, C, D: weigh A vs B, C vs D, and then the two heavier balls against each other (3 weighings).",
+      "Suppose after 3 weighings you have A > B and A > C > D. Notice A is heavier than 3 balls, so A is guaranteed to be 1st or 2nd heaviest—never the median!",
+      "What should weighing 4 compare? Try comparing B against E (not C against E, which can leave a 3-way tie for 3rd place!)."
+    ],
+    "keyInsight": "After a 3-weighing partial bracket gives A > C > D and A > B, comparing the unranked ball E against B (A's weaker partner) locks in two top contenders and reduces the remaining search to a single final comparison.",
+    "steps": [
+      "Weighing 1: A vs B (relabel so A > B). Weighing 2: C vs D (relabel so C > D).",
+      "Weighing 3: Compare the two winners A vs C (relabel pairs if needed so A > C). Now A > B and A > C > D, so A is heavier than at least 3 balls (rank 1 or 2) and cannot be the median.",
+      "Weighing 4: Weigh B vs E (do NOT weigh C vs E, or C > E would leave {B, D, E} unresolved in 2 more weighings).",
+      "Case 1 (B > E): We now have A > B > E and A > C > D. Weighing 5: Compare B vs C.",
+      "In Case 1, if B > C, then A > B > {C, E} and C > D, so rank 3 is max(C, E) -> Weighing 6: C vs E (heavier is median). If C > B, then A > C > {B, D} and B > E, so rank 3 is max(B, D) -> Weighing 6: B vs D (heavier is median).",
+      "Case 2 (E > B): Now both A and E are heavier than B, and A > C > D. Weighing 5: Compare E vs C.",
+      "In Case 2, if E > C, then both A and E are heavier than {B, C, D}, so {A, E} are the top 2 and rank 3 is max(B, C) (since C > D) -> Weighing 6: B vs C (heavier is median). If C > E, then A > C > {D, E} and E > B, so rank 3 is max(D, E) -> Weighing 6: D vs E (heavier is median)."
+    ],
+    "answer": "6 weighings: (1) A vs B [A>B], (2) C vs D [C>D], (3) A vs C [A>C], (4) B vs E. If B>E, weigh B vs C and then C vs E (if B>C) or B vs D (if C>B). If E>B, weigh E vs C and then B vs C (if E>C) or D vs E (if C>E).",
+    "followUps": [
+      "How many weighings does it take to sort all 5 balls in the worst case? (Hint: 5! = 120 <= 2^7 = 128.)",
+      "Why does this 6-comparison median-of-5 primitive matter in the classic linear-time O(n) Median-of-Medians selection algorithm?"
+    ],
+    "interviewTip": "Draw the partial order DAG (arrows pointing from heavier to lighter) as you talk through weighings 3 and 4—interviewers love seeing why B vs E creates clean symmetry whereas C vs E fails."
+  },
+  {
+    "id": "classic-search-sorted-2d-matrix",
+    "title": "Search a Row-and-Column Sorted Grid",
+    "categories": [
+      "Logical",
+      "Analytical / Mathematical"
+    ],
+    "companies": [
+      "Microsoft",
+      "Amazon",
+      "Google"
+    ],
+    "problem": "<p>You have an <code>n x n</code> grid of numbers where every row is sorted in ascending order from left to right, and every column is sorted in ascending order from top to bottom. You want to check whether a target number <code>x</code> appears anywhere in the grid.</p><p>How can you guarantee finding <code>x</code> (or proving it is absent) by inspecting at most <code>2n - 1</code> cells?</p>",
+    "source": "classic",
+    "difficulty": "easy",
+    "techniques": [
+      "greedy",
+      "case-analysis",
+      "symmetry"
+    ],
+    "summary": "Locate a target value in an n x n row-and-column sorted matrix in at most 2n - 1 comparisons via saddleback search.",
+    "hints": [
+      "If you inspect the top-left corner and see a value smaller than x, x could be either right or down—nothing is eliminated.",
+      "Is there a corner where one direction strictly increases values and the other direction strictly decreases them?",
+      "Check the top-right corner (or bottom-left corner): moving left decreases, while moving down increases!"
+    ],
+    "keyInsight": "Starting at the top-right (or bottom-left) corner creates a monotonic decision fork where every comparison unambiguously discards an entire remaining row or an entire remaining column.",
+    "steps": [
+      "Start at the top-right cell: row r = 0, column c = n - 1.",
+      "Compare grid[r][c] against the target x.",
+      "If grid[r][c] == x, you found the target—stop.",
+      "If grid[r][c] > x, every cell below it in column c is even larger (> x), so x cannot exist anywhere in column c. Eliminate column c by moving left (c = c - 1).",
+      "If grid[r][c] < x, every cell to its left in row r is even smaller (< x), so x cannot exist anywhere in row r. Eliminate row r by moving down (r = r + 1).",
+      "Each step shrinks the active search rectangle by 1 row or 1 column, so the walk terminates in at most (n - 1) + (n - 1) + 1 = 2n - 1 cell inspections."
+    ],
+    "answer": "Start at the top-right corner (0, n - 1). If the value is greater than x, move left; if smaller than x, move down. Each step eliminates one full row or column, finishing in at most 2n - 1 inspections.",
+    "followUps": [
+      "Can you beat O(n) worst-case comparisons on an n x n sorted grid using divide-and-conquer? (Check whether T(n) = 3T(n/2) + O(log n) helps or hurts!)",
+      "What if the grid is rectangular m x n with m << n—when is binary searching each of the m rows in O(m log n) faster than O(m + n)?"
+    ],
+    "interviewTip": "Explicitly explain why top-left and center fail (ambiguous 3-quadrant recursion) while top-right/bottom-left act as a true binary decision point."
+  },
+  {
+    "id": "classic-ulam-liar-search-1-to-16",
+    "title": "Guess a Number When the Friend Can Lie Once",
+    "categories": [
+      "Analytical / Mathematical",
+      "Logical"
+    ],
+    "companies": [
+      "Jane Street",
+      "Google"
+    ],
+    "problem": "<p>Your friend secretly picks an integer from <b>1 to 16</b> (inclusive). You may ask yes/no questions of the form \"Is your number in set <code>S</code>?\" Your friend must answer truthfully—except they are allowed to <b>lie at most once</b> during the entire game.</p><p>What is the <b>minimum number of questions</b> required to guarantee identifying your friend's number?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "binary-encoding",
+      "pigeonhole",
+      "bit-manipulation"
+    ],
+    "summary": "Determine the minimum yes/no subset questions needed to identify a secret in 1..16 when the responder can lie at most once.",
+    "hints": [
+      "Without lies, 4 questions suffice (2^4 = 16). With 1 allowed lie in q questions, how many different answer transcripts can a single secret number x produce?",
+      "For each secret x, the responder could tell the truth every time (1 transcript) or lie on any one of the q questions (q transcripts), giving q + 1 possible transcripts per secret.",
+      "Apply the Hamming sphere-packing bound: 16 * (q + 1) <= 2^q. Check q = 6 vs q = 7."
+    ],
+    "keyInsight": "Each secret number corresponds to a Hamming ball of radius 1 (size q + 1) in {0, 1}^q; packing 16 disjoint balls requires 16(q + 1) <= 2^q (so q >= 7), and the classic (7, 4) Hamming error-correcting code hits 16 * 8 = 128 = 2^7 with zero slack.",
+    "steps": [
+      "Establish the lower bound: in q yes/no questions, there are 2^q possible sequences of Yes/No answers.",
+      "Any fixed secret x can legally generate 1 truthful answer sequence plus q sequences with a single bit flipped (1 lie), for q + 1 distinct valid answer sequences.",
+      "For the secret to be uniquely identifiable, the 16 balls of size q + 1 must be disjoint: 16 * (q + 1) <= 2^q. For q = 6, 16 * 7 = 112 > 64 (impossible). For q = 7, 16 * 8 = 128 = 2^7, so q >= 7.",
+      "Achieve q = 7 non-adaptively using the (7, 4) Hamming code: map 1..16 (as 4-bit integers 0..15) to the 16 7-bit Hamming codewords (4 data bits + 3 even-parity check bits), where any two codewords differ in at least 3 positions.",
+      "Ask 7 questions—for i = 1..7, ask: 'Is bit i of your number's 7-bit Hamming codeword equal to 1?'",
+      "Because every 7-bit response string is within Hamming distance <= 1 of a unique codeword among the 16, compute the 3 parity syndromes on the received 7 bits: 000 means no lie occurred, and a nonzero syndrome points directly to the lied bit to flip back, uniquely recovering the 4-bit secret."
+    ],
+    "answer": "7 questions (achieved tightly via the (7, 4) Hamming error-correcting code, matching 16 x (7 + 1) = 128 = 2^7).",
+    "followUps": [
+      "If you use adaptive questions instead of predetermined ones, what is the maximum range 1..N solvable in 7 questions with 1 lie? (Surprisingly, 16 is still tight for q = 7!)",
+      "What if the friend can ONLY ask comparison questions ('Is x <= k?') instead of arbitrary subsets?"
+    ],
+    "interviewTip": "Quant interviewers love the Hamming bound + error-correcting code connection. State the volume bound 16(q + 1) <= 2^q clearly before constructing the (7, 4) Hamming code."
+  },
+  {
+    "id": "classic-asymmetric-cost-binary-search",
+    "title": "Asymmetric-Cost Guessing Game (Fibonacci Search)",
+    "categories": [
+      "Analytical / Mathematical",
+      "Logical"
+    ],
+    "companies": [
+      "Jane Street",
+      "Citadel"
+    ],
+    "problem": "<p>You want to guess a secret integer in <code>{1, 2, ..., n}</code>. Each guess <code>g</code> reveals whether the secret is less than, equal to, or greater than <code>g</code>, with asymmetric penalties:</p><ul><li>Guessing <b>exact</b> (<code>g == secret</code>): costs <b>$0</b> and the game ends.</li><li>Guessing <b>too high</b> (<code>g &gt; secret</code>): costs <b>$2</b>.</li><li>Guessing <b>too low</b> (<code>g &lt; secret</code>): costs <b>$1</b>.</li></ul><p>With a worst-case budget of <b>$6</b>, what is the largest <code>n</code> for which you can guarantee finding the secret number?</p>",
+    "source": "classic",
+    "difficulty": "hard",
+    "techniques": [
+      "binary-search",
+      "induction",
+      "work-backwards"
+    ],
+    "summary": "Find the largest search range solvable within a $6 budget when guessing too high costs $2 and guessing too low costs $1.",
+    "hints": [
+      "Because 'too high' is twice as expensive as 'too low', standard midpoint binary search is suboptimal—you should bias your probes below the midpoint.",
+      "Define M(b) as the largest range size {1..M(b)} guaranteed solvable with remaining budget b. What are M(0) and M(1)?",
+      "With budget b >= 2, probing g splits into {1..g-1} (budget b - 2 left) and {g+1..n} (budget b - 1 left), giving M(b) = 1 + M(b - 2) + M(b - 1)."
+    ],
+    "keyInsight": "Asymmetric probe costs turn binary search into a Fibonacci recurrence M(b) = 1 + M(b - 1) + M(b - 2), where each probe balances a cheaper upper subtree against a costlier lower subtree.",
+    "steps": [
+      "Let M(b) be the maximum size of a contiguous integer interval guaranteed solvable with worst-case budget $b.",
+      "Base case b = 0: you cannot afford any wrong guess, so you can only solve an interval of size 1 (guess the sole element for $0). Thus M(0) = 1.",
+      "Base case b = 1: you cannot afford a 'too high' ($2) mistake, so your first guess must be the smallest element, 1. If the secret is larger, you pay $1 and have $0 left, solving M(0) = 1 more element. Thus M(1) = 1 + M(0) = 2.",
+      "General recurrence (b >= 2): if you probe g, 'too high' leaves {1..g-1} with budget b - 2 (at most M(b - 2) elements), and 'too low' leaves {g+1..n} with budget b - 1 (at most M(b - 1) elements). Maximizing gives M(b) = 1 + M(b - 2) + M(b - 1).",
+      "Compute sequentially: M(2) = 1 + 1 + 2 = 4; M(3) = 1 + 2 + 4 = 7; M(4) = 1 + 4 + 7 = 12; M(5) = 1 + 7 + 12 = 20; M(6) = 1 + 12 + 20 = 33.",
+      "Notice M(b) = F_{b+3} - 1 (shifted Fibonacci numbers minus 1). For budget $6 on {1..33}, your optimal first guess is g = 1 + M(4) = 13."
+    ],
+    "answer": "n = 33 (with optimal first guess 13). In general, budget $b solves up to M(b) = F_{b+3} - 1 numbers.",
+    "followUps": [
+      "How does this recurrence differ from the classic Two-Eggs-and-100-Floors puzzle, where you have a total cap of 2 'too high' breaks rather than a combined additive dollar budget?",
+      "If 'too high' costs $3 and 'too low' costs $1, what recurrence replaces Fibonacci numbers?"
+    ],
+    "interviewTip": "Work backwards from small budgets ($0, $1, $2) instead of trying to optimize ratios via calculus—the exact discrete recurrence immediately reveals the shifted Fibonacci sequence and gives the exact optimal first probe."
+  }
+]

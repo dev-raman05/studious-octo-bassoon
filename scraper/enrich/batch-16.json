@@ -1,0 +1,341 @@
+[
+  {
+    "id": "joint-family-of-seven-persons-l-m-n-o-p-q-and-r",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "summary": "Deduce the family tree, genders, and professions of a seven-member household containing two married couples from a set of relational clues. Determine how L relates to O and count the total number of male family members.",
+    "hints": [
+      "Start by anchoring the explicitly stated marriage between N and M to fix their genders and generation.",
+      "Use the constraint that there are exactly two married couples to pair up the older generation.",
+      "Once the two couples are identified, propagate sibling and child relationships to assign every remaining gender."
+    ],
+    "keyInsight": "Because the household contains only two married couples and N is already married to M, O (N's father-in-law) and R (the housewife grandmother) must form the second couple—locking down all three generations.",
+    "steps": [
+      "From N being M's wife, establish Couple 1: <b>M (male)</b> and <b>N (female)</b>.",
+      "Since O is N's father-in-law, <b>O (male)</b> must be M's father; because O is also P's father and P shares M's gender, <b>P (male)</b> is M's brother.",
+      "With only two married couples in total, R (a housewife with a lawyer husband) cannot form a third couple—so <b>R (female)</b> is married to <b>O (male, lawyer)</b>.",
+      "L is R's granddaughter and Q is both L's brother and M's son, placing both children in the third generation under M and N, with <b>L (female)</b> and <b>Q (male)</b>.",
+      "Tally the genders across all seven members: four males (<b>O, M, P, Q</b>) and three females (<b>R, N, L</b>), with L as O's granddaughter."
+    ],
+    "answer": "<b>L is O's granddaughter</b>, and there are <b>4 males</b> in the family (O, M, P, and Q).",
+    "followUps": [
+      "What is P's exact relationship to Q and L, and what is R's relationship to N?",
+      "If the constraint 'two married couples' were removed, could R belong to a different branch of the family?"
+    ],
+    "interviewTip": "Draw a quick tiered family tree using standard symbols (e.g., <code>+</code> for marriage, <code>=</code> or brackets for siblings, and <code>M/F</code> tags) so you never lose track of generational boundaries."
+  },
+  {
+    "id": "king-and-his-elephant-power",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "summary": "Allocate 15 indivisible elephants among three heirs where the eldest gets half of the total, the second gets three-quarters of what remains, and the youngest gets half of the leftover group—leaving none unallocated.",
+    "hints": [
+      "Compute the actual fraction of the original herd given away if you add the three sequential shares together.",
+      "Half plus three-eighths plus one-sixteenth sums to 15/16, not 1—meaning 1/16 of the total is unaccounted for.",
+      "Temporarily borrow one extra elephant so the herd size becomes divisible by 16, distribute the shares, and see what remains."
+    ],
+    "keyInsight": "The sequential shares represent 1/2 + 3/8 + 1/16 = 15/16 of the base amount, not 100%; temporarily adding 1 dummy elephant yields a clean multiple of 16 whose 15/16 distributed portion equals all 15 real elephants.",
+    "steps": [
+      "Compute each heir's effective share of the starting total <code>T</code>: the first receives <code>T/2</code>, the second receives <code>(3/4)(T/2) = 3T/8</code>, and the third receives <code>(1/2)(T/8) = T/16</code>.",
+      "Notice the shares sum to <code>8/16 + 6/16 + 1/16 = 15/16</code>, leaving <code>1/16</code> undistributed.",
+      "Temporarily introduce <b>1 borrowed elephant</b> so the pool becomes <b>16</b>.",
+      "Hand out whole-number shares from 16: the first son receives <code>16 × 1/2 = <b>8</b></code> (leaving 8), the second receives <code>8 × 3/4 = <b>6</b></code> (leaving 2), and the third receives <code>2 × 1/2 = <b>1</b></code>.",
+      "Because <code>8 + 6 + 1 = 15</code>, every original elephant is cleanly distributed and the single remaining elephant is the borrowed one returned intact."
+    ],
+    "answer": "Temporarily add 1 borrowed elephant to make <b>16</b>, then give <b>8</b>, <b>6</b>, and <b>1</b> elephants to the first, second, and third sons respectively (totaling 15) and return the 16th.",
+    "followUps": [
+      "Why do all three sons still accept this outcome even though they divided 16 instead of 15?",
+      "Can you construct a similar 4-heir inheritance puzzle for 23 items using a borrowed item?"
+    ],
+    "interviewTip": "Always check whether the stated fractions actually sum to 1 before attempting integer workarounds—that algebraic check immediately explains why the 'imaginary item' trick works instead of making it look like magic."
+  },
+  {
+    "id": "know-average-salary-without-disclosing-individual-salaries",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "summary": "Design a communication protocol for three coworkers to compute their exact average salary without any individual ever revealing their personal pay to the others.",
+    "hints": [
+      "To compute the average, the group only needs the total sum of all three salaries without exposing any single term.",
+      "How can the first person pass a masked value to the second without leaking their real salary?",
+      "If everyone adds a private random offset on a first pass around a ring, they can strip those offsets away one by one on a second pass."
+    ],
+    "keyInsight": "Using additive blinding in a two-lap ring protocol hides every individual salary behind private random noise during accumulation and strips each mask only after all salaries have been mixed into one aggregate total.",
+    "steps": [
+      "Arrange the three coworkers (say A, B, and C) in a circle; each secretly chooses a large random integer mask <code>r_A, r_B, r_C</code>.",
+      "<b>Pass 1 (Mask & Accumulate):</b> A computes <code>s_A + r_A</code> and tells B; B adds <code>s_B + r_B</code> and tells C; C adds <code>s_C + r_C</code> and sends the masked total <code>S + r_A + r_B + r_C</code> back to A.",
+      "<b>Pass 2 (Unmask):</b> A subtracts <code>r_A</code> and passes <code>S + r_B + r_C</code> to B; B subtracts <code>r_B</code> and passes <code>S + r_C</code> to C.",
+      "C subtracts <code>r_C</code> to recover the true sum <code>S = s_A + s_B + s_C</code>, divides by 3, and shares the average with everyone.",
+      "Verify privacy: no single participant ever observes another's unmasked salary or partial sum free of at least one unknown random offset."
+    ],
+    "answer": "Run a two-pass ring protocol: on pass 1 each person adds their salary plus a secret random offset; on pass 2 each subtracts their own offset, leaving the exact three-person sum to divide by 3.",
+    "followUps": [
+      "What happens if two of the three coworkers collude—can they deduce the third coworker's salary even with a secure protocol?",
+      "Why should the random masks be drawn from a wide range (or modular arithmetic over a large prime) rather than small positive integers?"
+    ],
+    "interviewTip": "Mention the fundamental 3-party limitation upfront: even an ideal protocol lets any two colluding members compute the third salary from <code>3 × average - (s_1 + s_2)</code>, and note modular arithmetic prevents range-based leaks."
+  },
+  {
+    "id": "label-the-fruit-boxes",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "Three opaque boxes contain apples only, oranges only, or a mix of both, and every box carries an incorrect label. Determine which single box to sample one fruit from so you can uniquely fix all three labels.",
+    "hints": [
+      "Notice that pulling an apple from the box labeled 'Oranges' still leaves ambiguity about whether that box holds only apples or a mix.",
+      "Which label guarantees that the box inside cannot be mixed?",
+      "Every label is wrong, so the box labeled 'Apples and Oranges' must hold a single fruit type."
+    ],
+    "keyInsight": "Because no label is accurate, the box tagged 'Apples and Oranges' cannot be a mixture—so drawing just one fruit from it immediately identifies its pure contents and forces the other two labels by elimination.",
+    "steps": [
+      "Reach into the box labeled <b>\"Apples and Oranges\"</b> and pull out one piece of fruit.",
+      "Because every label is wrong, this box cannot contain a mixture; whatever fruit you draw tells you the <b>sole</b> type inside it.",
+      "<b>Case 1 (Apple drawn):</b> This box is pure <b>Apples</b>. The box labeled \"Oranges\" cannot hold only oranges (wrong label) or only apples (already assigned), so it must be <b>Apples and Oranges</b>, leaving the box labeled \"Apples\" as pure <b>Oranges</b>.",
+      "<b>Case 2 (Orange drawn):</b> Symmetrically, this box is pure <b>Oranges</b>; the box labeled \"Apples\" must be <b>Apples and Oranges</b>, and the box labeled \"Oranges\" must be pure <b>Apples</b>."
+    ],
+    "answer": "Pick one fruit from the box labeled <b>\"Apples and Oranges\"</b>. That box contains only the fruit you drew, forcing the remaining two boxes uniquely by elimination.",
+    "followUps": [
+      "Why does picking from the box labeled 'Apples' fail to guarantee a solution in one draw?",
+      "How does the minimum number of draws change if labels might be right instead of guaranteed wrong?"
+    ],
+    "interviewTip": "Explicitly prove why the other two boxes are bad first draws (each could yield a fruit consistent with both remaining possibilities) before presenting the 'Mixed' box choice."
+  },
+  {
+    "id": "last-palindrome-data",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "symmetry",
+      "greedy"
+    ],
+    "summary": "Given that October 2, 2001 (10022001) reads the same forward and backward in MMDDYYYY format, find the most recent calendar date before it that also forms an 8-digit palindrome.",
+    "hints": [
+      "In an 8-digit palindrome MMDDYYYY, the 4-digit year uniquely locks the 2-digit month and 2-digit day.",
+      "Work downward from the year 2000: which leading year digits produce a valid 2-digit day when reversed?",
+      "Years in the 1300s reverse to day 31—remember to verify that the resulting month actually has 31 days."
+    ],
+    "keyInsight": "Reversing the four digits of the year fixes both the month and day; since years 1400–2000 produce impossible days (00 or 41–91), the latest valid candidate sits in the 1300s (day 31) with the highest 31-day month reversed—August (08 → 80).",
+    "steps": [
+      "Write the 8-digit date as <code>M1 M2 D1 D2 Y1 Y2 Y3 Y4</code>; for it to be a palindrome, <code>Y1 Y2 = D2 D1</code> and <code>Y3 Y4 = M2 M1</code>.",
+      "Check years below 2001 greedily from highest to lowest: <code>2000</code> reverses to month <code>00</code> (invalid), and <code>1400–1999</code> have <code>Y1=1</code> and <code>Y2</code> in <code>4..9</code>, forcing day <code>D1 D2</code> to be <code>41–91</code>, all impossible.",
+      "The largest valid <code>Y1 Y2</code> below 20 is therefore <b>13</b>, corresponding to day <b>31</b>.",
+      "To maximize the year <code>13 Y3 Y4</code>, we need the highest valid <code>Y3 Y4</code> such that <code>M1 M2 = Y4 Y3</code> is a month with <b>31 days</b>.",
+      "Trying <code>Y3 = 9, Y4 = 0</code> gives <code>1390</code> → <code>09/31/1390</code>, which fails because September only has 30 days; the next largest <code>Y3</code> is <code>8</code> (<code>Y4 = 0</code>), giving <code>1380</code> → <b>08/31/1380</b> (August has 31 days)."
+    ],
+    "answer": "<b>August 31, 1380</b> (<code>08311380</code>).",
+    "followUps": [
+      "What is the first palindrome date in MMDDYYYY format after 10/02/2001, and how many occur in the 21st century?",
+      "How does the answer change if the date uses DDMMYYYY format instead?"
+    ],
+    "interviewTip": "Double-check month lengths when reversing digits—<code>09/31/1390</code> is the classic trap in this puzzle."
+  },
+  {
+    "id": "tcs-digital-puzzle-lateral-thinking",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "summary": "Starting from a standard 2×2 matchstick grid made of 12 sticks (forming four unit squares inside one outer 2×2 square), relocate exactly three matchsticks so that the resulting figure forms precisely three squares with no leftover sticks.",
+    "hints": [
+      "With 12 matchsticks total, forming three completely separate unit squares takes 4 × 3 = 12 sticks—so none of your final squares can share an edge.",
+      "If you keep two diagonally opposite unit squares intact (8 sticks), how many sticks remain?",
+      "Instead of forcing all sticks inside the original 2×2 outline, leave one outer corner stick anchored and build the third square extending outward."
+    ],
+    "keyInsight": "Three non-edge-sharing unit squares require all 12 matchsticks (3 × 4 = 12), so keeping two diagonal unit squares in place leaves 4 sticks—one of which stays put as a wall for a third square constructed outside the original 2×2 boundary.",
+    "steps": [
+      "Label the 12 matchsticks of the 2×2 grid as four unit squares: top-left, top-right, bottom-left, and bottom-right.",
+      "Keep the <b>top-left</b> and <b>bottom-right</b> unit squares completely untouched (8 sticks, sharing only the center corner so no extra 2×2 square remains).",
+      "Look at the remaining 4 sticks: the two outer edges of the bottom-left corner and the two outer edges of the top-right corner.",
+      "Leave the <b>top-right vertical stick</b> in place as the left side of a new square extending outside the original 2×2 grid.",
+      "Move the other <b>3 sticks</b> (the top-right horizontal stick and both outer sticks of the bottom-left corner) outward to form the top, right, and bottom edges attached to that anchored vertical stick, creating 3 disjoint unit squares."
+    ],
+    "answer": "Keep two diagonally opposite unit squares (e.g., top-left and bottom-right) plus one outer corner stick (e.g., the top-right vertical edge), and move the other <b>3</b> outer corner sticks outward to complete a third unit square touching at corners.",
+    "followUps": [
+      "Could you solve the puzzle using only 2 moved matchsticks if leftover/dangling sticks were not allowed? Why or why not?",
+      "How would you rearrange 4 matchsticks instead of 3 to end up with 3 squares of two different sizes?"
+    ],
+    "interviewTip": "Use a quick counting argument first: 12 sticks forming 3 squares of side 1 with no shared edges means <code>12 / 4 = 3</code>—proving immediately that the two kept squares must be diagonally opposite rather than adjacent."
+  },
+  {
+    "id": "life-and-luck",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "game-theory",
+      "case-analysis"
+    ],
+    "summary": "Two prisoners each hold a card from a standard 52-card deck without seeing their own card, while one prisoner can see the other's card, and each must guess their own card to survive. Analyze their survival probabilities and clarify why the scraped solution's odds are inverted.",
+    "hints": [
+      "Check how many unknown cards remain in the deck from each prisoner's perspective.",
+      "If guesses are independent and silent, seeing your partner's card eliminates exactly one card from your search space.",
+      "What changes if the two prisoners can strategize beforehand and the observer announces their guess aloud first?"
+    ],
+    "keyInsight": "Under independent guessing, only the prisoner who can see the other's card gains information (1/51 vs 1/52, opposite to the scraped solution's claim); if they instead speak sequentially with a pre-agreed code, the observer can sacrifice no odds (1/51) while encoding the partner's card for a guaranteed 100% rescue.",
+    "steps": [
+      "Note first that the scraped solution reverses the logic: a blind player who cannot see either card does not gain certainty from being observed.",
+      "<b>Case 1 (Simultaneous / No Signaling):</b> Suppose A sees B's card and B sees nothing. Because the two cards are distinct draws from 52, A rules out B's card and guesses uniformly from 51 choices (probability <b>1/51</b>), while B guesses blindly from 52 (probability <b>1/52</b>)—so A has the strictly higher chance.",
+      "<b>Case 2 (Sequential Public Guesses with Pre-Agreement):</b> Fix a cyclic ordering of all 52 cards beforehand and have A (the observer) guess first.",
+      "A names the card immediately following B's card in the cyclic order; since that card differs from B's, it still has a <b>1/51</b> chance of matching A's own card.",
+      "B hears A's announcement, steps one position backward in the cycle, and names B's exact card with probability <b>1</b>."
+    ],
+    "answer": "Without communication, the <b>observer</b> has the higher survival probability (<b>1/51</b> vs <b>1/52</b>, correcting the scraped solution). If guesses are spoken aloud sequentially with a pre-arranged cyclic code, the observer still has <b>1/51</b> odds while the other prisoner survives with probability <b>1</b>.",
+    "followUps": [
+      "If both prisoners could see each other's cards and only needed at least one correct guess to both go free, how can they guarantee survival 100% of the time?",
+      "Does the cyclic coding trick still work if cards are drawn with replacement from two separate decks?"
+    ],
+    "interviewTip": "Whenever a puzzle asks about prisoners guessing hidden items, immediately clarify whether players can hear each other's guesses and agree on a convention beforehand—that single rule distinguishes a basic conditional probability question from a coding-strategy puzzle."
+  },
+  {
+    "id": "light-all-the-bulbs",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "case-analysis"
+    ],
+    "summary": "A circle holds 2014 light bulbs with exactly 2 initially ON, and selecting any bulb toggles the states of its two immediate neighbors. Determine exactly when it is possible to turn all 2014 bulbs ON—correcting the scraped solution's false restriction.",
+    "hints": [
+      "Number the bulbs 1 through 2014 around the circle and check whether picking a bulb ever mixes odd-numbered and even-numbered positions.",
+      "Because 2014 is even, odd positions and even positions split into two completely independent cycles of 1007 bulbs each.",
+      "Compare the parity (even vs. odd) of the count of ON bulbs in each sub-circle initially versus the all-ON target of 1007."
+    ],
+    "keyInsight": "Because 2014 is even, toggling a bulb's two neighbors only ever flips two bulbs of the same index parity—preserving the parity of ON bulbs in the odd (1007) and even (1007) sub-circles independently, so all-ON is achievable if and only if the two initial ON bulbs have opposite parities (not merely adjacent, as the scraped solution wrongly claims).",
+    "steps": [
+      "Index the bulbs <code>B_1, B_2, ..., B_2014</code> around the circle; pressing <code>B_i</code> flips <code>B_{i-1}</code> and <code>B_{i+1}</code>, which always belong to the same index-parity class (odd or even).",
+      "Thus the circle decomposes into two decoupled 1007-bulb sub-circles: odd indices <code>O</code> and even indices <code>E</code>, where each move toggles two adjacent elements inside one sub-circle.",
+      "Because every move changes the number of ON bulbs in its sub-circle by +2, 0, or −2, both <code>|ON ∩ O| mod 2</code> and <code>|ON ∩ E| mod 2</code> are strict invariants.",
+      "The all-ON goal requires <b>1007</b> (odd) bulbs ON in <code>O</code> and <b>1007</b> (odd) bulbs ON in <code>E</code>.",
+      "<b>Same-parity start (e.g., <code>B_1, B_3</code>):</b> One sub-circle starts with 2 ON bulbs (even) and the other with 0 (even), so reaching odd counts is <b>impossible</b>.",
+      "<b>Opposite-parity start (any odd-distance pair, e.g., <code>B_1, B_2</code> or <code>B_1, B_4</code>):</b> Both sub-circles start with 1 ON bulb (odd), leaving 1006 OFF bulbs (503 consecutive pairs) in each sub-circle; toggling the bulb between each consecutive OFF pair inside <code>O</code> and inside <code>E</code> turns all 2014 bulbs ON (refuting the scraped claim that non-adjacent opposite-parity pairs like <code>1001</code> fail)."
+    ],
+    "answer": "<b>Possible if and only if the two initially ON bulbs have opposite index parities</b> (separated by an even number of OFF bulbs, i.e., odd circular distance—not limited to adjacent bulbs). Pair up the remaining 1006 OFF bulbs in each parity sub-circle into 503 consecutive pairs and toggle the bulb between each pair.",
+    "followUps": [
+      "What changes if the circle has an odd number of bulbs (say 2015 instead of 2014) with 2 initially ON?",
+      "If 2014 bulbs start in an arbitrary configuration, what is the exact necessary and sufficient condition to reach all-ON?"
+    ],
+    "interviewTip": "Whenever a circular toggle operation skips the chosen element and flips its two neighbors on an even-length cycle, immediately split the indices into odd and even sub-problems to expose hidden parity invariants."
+  },
+  {
+    "id": "light-all-the-bulbs-2",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "case-analysis"
+    ],
+    "summary": "Given 2014 bulbs arranged in a ring with 2 initially lit and an operation that flips both neighbors of any chosen bulb, establish the exact solvability condition and constructive method to light the entire ring.",
+    "hints": [
+      "Notice that pressing bulb k flips k−1 and k+1, which always share the same parity (both odd or both even).",
+      "Count how many bulbs sit in the odd-numbered sub-ring versus the even-numbered sub-ring when N = 2014.",
+      "Check whether parity allows reaching 1007 lit bulbs in each sub-ring from two same-parity vs. two opposite-parity starting bulbs."
+    ],
+    "keyInsight": "With an even ring of 2014 bulbs, odd and even positions never interact and each sub-ring has 1007 (an odd number) bulbs; since every move preserves ON-count parity in each sub-ring, all-ON is reachable whenever the two starting bulbs sit at an odd circular distance (1 odd, 1 even), contrary to the scraped text's adjacency-only claim.",
+    "steps": [
+      "Label positions <code>1</code> to <code>2014</code>; choosing position <code>k</code> toggles <code>k−1</code> and <code>k+1</code> (mod 2014), which both lie in the same parity group.",
+      "This splits the puzzle into two independent cycles of size <b>1007</b>: odd positions and even positions, where toggling any two consecutive nodes in a sub-cycle is done by pressing the bulb between them.",
+      "In each 1007-node sub-cycle, the parity of lit bulbs never changes, and the all-ON target needs <b>1007 ≡ 1 (mod 2)</b> lit bulbs in each.",
+      "If both starting lit bulbs share the same parity (even circular step distance), the sub-cycles begin with (2, 0) lit bulbs—both even—so all-ON is <b>impossible</b>.",
+      "If the starting lit bulbs have opposite parities (any odd circular step distance, including non-adjacent positions like 1 and 4), each sub-cycle has 1 lit bulb and 1006 dark bulbs, which partition into 503 adjacent pairs within that sub-cycle; flipping every pair turns all 2014 bulbs ON."
+    ],
+    "answer": "Solvable <b>if and only if</b> the two initially lit bulbs lie at an <b>odd circular distance</b> (one at an odd index, one at an even index). Flip the bulb between each of the 503 consecutive pairs of dark bulbs inside the odd sub-cycle and inside the even sub-cycle.",
+    "followUps": [
+      "How many button presses are needed in the worst-case solvable starting configuration?",
+      "If N = 2016 instead of 2014 (so N/2 = 1008 is even), can you reach all-ON from 2 initially lit bulbs?"
+    ],
+    "interviewTip": "Don't stop after checking small examples like 1100 and 1010—explicitly test a separated opposite-parity case (like 1001 in length 6 or 8) to avoid falsely ruling out solvable states."
+  },
+  {
+    "id": "luxury-cars",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "summary": "A father leaves 17 luxury cars to three sons with fractional shares of 1/2, 1/3, and 1/9, but cars cannot be split into pieces. Determine how to allocate all 17 whole cars while honoring the stipulated fractions.",
+    "hints": [
+      "Check the sum 1/2 + 1/3 + 1/9—does it actually add up to 1 whole?",
+      "Notice the common denominator of the three fractions is 18, just one more than 17.",
+      "Borrowing 1 temporary car brings the pool to 18 so every fraction yields an integer."
+    ],
+    "keyInsight": "The three bequeathed fractions sum to 17/18 rather than 1, so borrowing a single temporary car raises the count to 18—making all shares exact integers (9, 6, 2) that total 17 and leave the borrowed car untouched.",
+    "steps": [
+      "Compute the sum of the specified fractions: <code>1/2 + 1/3 + 1/9 = 9/18 + 6/18 + 2/18 = 17/18</code>, meaning <code>1/18</code> of the estate was never assigned.",
+      "Temporarily add <b>1 extra car</b> (e.g., lent by a bystander) to create a working total of <b>18 cars</b>.",
+      "Compute each son's whole-number share out of 18: eldest gets <code>18 × 1/2 = <b>9</b></code>, middle gets <code>18 × 1/3 = <b>6</b></code>, and youngest gets <code>18 × 1/9 = <b>2</b></code>.",
+      "Sum the distributed cars: <code>9 + 6 + 2 = 17</code>, matching the original 17 cars while giving every son slightly more than their literal fractional share of 17.",
+      "Return the untouched 18th car to its owner."
+    ],
+    "answer": "Temporarily borrow 1 car to divide <b>18</b> instead of 17, giving <b>9</b>, <b>6</b>, and <b>2</b> cars to the three sons (17 total), then return the borrowed car.",
+    "followUps": [
+      "Could this trick work if the fractions had been 1/2, 1/3, and 1/6 on 17 cars? Why not?",
+      "Construct an analogous puzzle starting with 11 items instead of 17."
+    ],
+    "interviewTip": "Frame the solution around the missing <code>1/18</code> of the estate rather than presenting the extra car as a mystery—interviewers love seeing the exact arithmetic reason why nothing is lost."
+  },
+  {
+    "id": "place-numbers-1-to-9-in-a-circle-such-that-sum-of-every-triplet-in-straight-line-is-15",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "number-theory"
+    ],
+    "summary": "Arrange the digits 1 through 9 onto a circle (eight points around the circumference plus one at the center) so that every straight line passing through three points sums to 15.",
+    "hints": [
+      "A straight line can intersect a circle's circumference at most twice, so every three-point line must pass through the center.",
+      "Sum all four diameter lines together to solve algebraically for the center digit.",
+      "Once the center digit is fixed, every opposite pair on the rim must sum to the same complement."
+    ],
+    "keyInsight": "Every collinear triplet must lie on a diameter through the center; summing all four diameters counts the center digit four times and every rim digit once, forcing the center to be 5 and pairing opposite rim numbers to sum to 10.",
+    "steps": [
+      "Because no chord of a circle contains three boundary points, all four collinear triplets are diameters passing through the center value <code>c</code>.",
+      "Summing the four diameter equations gives <code>4c + (1 + 2 + ... + 9 − c) = 4 × 15</code>, so <code>3c + 45 = 60</code>, proving <code>c = <b>5</b></code>.",
+      "Each opposite pair on the circumference must therefore sum to <code>15 − 5 = <b>10</b></code>.",
+      "Partition the remaining eight digits into four complementary pairs: <code>(1, 9)</code>, <code>(2, 8)</code>, <code>(3, 7)</code>, and <code>(4, 6)</code>.",
+      "Place <b>5</b> at the center and place each pair at diametrically opposite spots around the circle in any angular order."
+    ],
+    "answer": "Place <b>5</b> at the center and place the complementary pairs <b>(1, 9)</b>, <b>(2, 8)</b>, <b>(3, 7)</b>, and <b>(4, 6)</b> at diametrically opposite positions on the circumference.",
+    "followUps": [
+      "How many distinct circular arrangements exist up to rotation and reflection?",
+      "Could you place the numbers 1 to 11 (one at center, ten on the rim) so every diameter sums to 18?"
+    ],
+    "interviewTip": "Prove why the center number must be 5 with the quick <code>3c + 45 = 60</code> equation rather than guessing the midpoint by intuition."
+  },
+  {
+    "id": "magic-alphabets",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Solve six compact alphabet-reasoning puzzles (analogies, sequence completions, and odd-one-out checks) by converting letters A–Z to their 1–26 numeric positions and spotting arithmetic or product invariants.",
+    "hints": [
+      "Map A=1, B=2, ..., Z=26 to translate each letter into an integer.",
+      "Look for constant pair sums (like 27), constant differences, squares, triangular increments, or products of letter values.",
+      "For alternating sequences, separate odd-indexed and even-indexed terms into two independent progressions."
+    ],
+    "keyInsight": "Translating letters into 1-based alphabet indices turns seemingly cryptic letter patterns into elementary integer relationships—complementary sums to 27, powers of 2 products, squares, increasing steps, interleaved progressions, and constant gaps.",
+    "steps": [
+      "Convert letters using <code>A=1, B=2, ..., Z=26</code>.",
+      "<b>Sub-puzzle 1 (<code>L:O, R:I, E:V, M:?</code>):</b> Each pair sums to 27 (<code>12+15, 18+9, 5+22</code>); for <code>M=13</code>, <code>27−13 = 14</code> gives <b>N</b>.",
+      "<b>Sub-puzzle 2 (Odd one out: <code>BHHP, DPHD, DDHH, PPBD</code>):</b> Multiply the four indices—<code>BHHP</code>, <code>DPHD</code>, and <code>PPBD</code> all equal <b>2048</b>, whereas <code>DDHH = 4×4×8×8 = 1024</code>, making <b>c) DDHH</b> the outlier.",
+      "<b>Sub-puzzle 3 (<code>A, D, ?, P, Y</code>):</b> Indices <code>1, 4, ?, 16, 25</code> are consecutive squares <code>1²..5²</code>, so <code>3² = 9</code> gives <b>I</b>.",
+      "<b>Sub-puzzle 4 (<code>A, C, ?, J, O, U</code>):</b> Indices <code>1, 3, ?, 10, 15, 21</code> increase by +2, +3, +4, +5, +6, so <code>3+3 = 6</code> gives <b>F</b>.",
+      "<b>Sub-puzzle 5 (<code>A, Z, ?, X, E, V, G, T</code>):</b> Odd terms ascend by +2 (<code>1, ?, 5, 7</code>) while even terms descend by −2 (<code>26, 24, 22, 20</code>), so index 3 gives <b>C</b>.",
+      "<b>Sub-puzzle 6 (Odd one out: <code>CO, ZN, FR, JS</code>):</b> Absolute differences are <code>|3−15|=12</code>, <code>|26−14|=12</code>, <code>|6−18|=12</code>, and <code>|10−19|=9</code>, making <b>d) JS</b> the outlier."
+    ],
+    "answer": "1) <b>N</b>; 2) <b>c) DDHH</b> (product 1024 vs. 2048); 3) <b>I</b> (squares); 4) <b>F</b> (step +3); 5) <b>C</b> (interleaved +2/−2); 6) <b>d) JS</b> (difference 9 vs. 12).",
+    "followUps": [
+      "In sub-puzzle 5, notice that each adjacent pair (AZ, CX, EV, GT) also sums to 27—how can you use that as a cross-check?",
+      "If an alphabet sequence wraps past Z (26) back to A (1), how would you adapt difference checks using modulo 26?"
+    ],
+    "interviewTip": "In timed aptitude rounds, memorize landmark letter indices (<code>E=5, J=10, O=15, T=20, Y=25</code>, plus <code>M=13, N=14</code>) so you can convert any letter to a number in under a second."
+  }
+]

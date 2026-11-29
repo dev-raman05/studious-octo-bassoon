@@ -1,0 +1,355 @@
+[
+  {
+    "id": "magical-matrix",
+    "difficulty": "medium",
+    "techniques": [
+      "game-theory",
+      "symmetry",
+      "state-search"
+    ],
+    "summary": "Two players take turns claiming unused integers from <code>1</code> through <code>9</code>, aiming to be the first to hold any three numbers whose sum equals <code>15</code>. Determine whether the opening player can force a victory under optimal play.",
+    "hints": [
+      "List every distinct three-number subset of {1, ..., 9} that totals 15—there are surprisingly few of them.",
+      "Count how many winning triples exist: there are exactly eight, matching the number of winning lines on a 3×3 board.",
+      "Arrange the digits 1 through 9 into a 3×3 magic square so every row, column, and diagonal sums to 15.",
+      "Once mapped to that grid, picking a number is identical to marking a square in standard Tic-Tac-Toe."
+    ],
+    "keyInsight": "Placing the digits <code>1–9</code> into a 3×3 Lo Shu magic square creates an exact isomorphism with Tic-Tac-Toe, because its 8 winning rows, columns, and diagonals are the only triples summing to <code>15</code>.",
+    "steps": [
+      "Enumerate all subsets of three distinct numbers from <code>{1, 2, ..., 9}</code> that add up to <code>15</code>: <code>{1,5,9}</code>, <code>{2,5,8}</code>, <code>{3,5,7}</code>, <code>{4,5,6}</code>, <code>{1,6,8}</code>, <code>{2,4,9}</code>, <code>{2,6,7}</code>, and <code>{3,4,8}</code>.",
+      "Notice there are exactly <b>8 winning triples</b>, with <code>5</code> appearing in four of them, each even digit appearing in three, and each odd non-5 digit appearing in two.",
+      "Arrange the nine digits into the classic 3×3 magic square: top row <code>8, 1, 6</code>; middle row <code>3, 5, 7</code>; bottom row <code>4, 9, 2</code>.",
+      "Verify that every row, column, and main diagonal in this grid sums to <code>15</code>, establishing a one-to-one correspondence between winning 15-triples and three-in-a-row lines.",
+      "Translate optimal Tic-Tac-Toe play back to numbers: because a skilled second player can always block every threat on a 3×3 board, the first player cannot guarantee a win."
+    ],
+    "answer": "No. The game is mathematically identical to 3×3 Tic-Tac-Toe on a magic square, so optimal defense by the second player always forces at least a draw.",
+    "followUps": [
+      "If the first player opens with <code>5</code> (the center cell), what must the second player choose to avoid losing?",
+      "How does the winning-strategy answer change on a 4×4 magic square (numbers 1–16, target sum 34 for four numbers)?",
+      "Write a quick algorithm to check if a player already holds a winning triple in O(1) time."
+    ],
+    "interviewTip": "Whenever a combinatorial number-picking game has small symmetric winning sets, test whether it is isomorphic to a familiar board game like Tic-Tac-Toe or Nim."
+  },
+  {
+    "id": "man-fell-in-well-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "rate-time-work"
+    ],
+    "summary": "A person trapped at the bottom of a <code>50 m</code> shaft ascends <code>4 m</code> during each day and slides back <code>3 m</code> each night. Calculate the exact day on which he escapes.",
+    "hints": [
+      "Compute the net height gained after one full day-and-night cycle.",
+      "Be careful near the top: once he reaches 50 m during a daytime climb, he is already out and cannot slide back down.",
+      "Find the height reached just before his final daytime climb so that adding 4 m clears the rim."
+    ],
+    "keyInsight": "You cannot divide <code>50</code> by the net daily gain of <code>1 m</code>, because the final <code>4 m</code> daytime climb finishes the escape without any overnight slip.",
+    "steps": [
+      "Each complete 24-hour cycle yields a net upward gain of <code>4 - 3 = 1 m</code>.",
+      "Identify the last threshold before escaping: he needs to start a day at <code>50 - 4 = 46 m</code> so that one daytime climb reaches the top.",
+      "After <b>46 full days and nights</b>, his height is <code>46 × 1 = 46 m</code> (on Day 46 he climbed from <code>45 m</code> to <code>49 m</code>, still short of <code>50 m</code>, and slipped to <code>46 m</code>).",
+      "On <b>Day 47</b>, he climbs <code>4 m</code> from <code>46 m</code> to <code>50 m</code>, clears the edge, and stops slipping."
+    ],
+    "answer": "47 days.",
+    "followUps": [
+      "Generalize the formula for a well of depth <code>H</code>, daytime climb <code>U</code>, and nighttime slip <code>D</code> (with <code>U &gt; D</code>).",
+      "What happens if the well depth is <code>51 m</code> or if <code>U &lt;= H</code> is violated (e.g., <code>H = 3 m, U = 4 m</code>)?",
+      "How does the answer change if he climbs continuously at a uniform speed during the 12-hour day and rests at night?"
+    ],
+    "interviewTip": "State the boundary condition explicitly—separating the final non-slipping step from the repeating net-gain cycles—and offer the closed-form formula <code>ceil((H - U) / (U - D)) + 1</code> for <code>H &gt; U</code>."
+  },
+  {
+    "id": "marriage-party",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Exactly <code>100</code> guests attend a feast and finish <code>100</code> plates with no leftovers across three guest types: Type 1 uses <code>4</code> plates per person, Type 2 uses <code>2</code> plates per person, and Type 3 shares <code>1</code> plate among <code>4</code> people. Find all valid breakdowns of guests and plates.",
+    "hints": [
+      "Assign variables to the plates consumed by each group (or to the headcounts) and write two linear equations: one for total plates and one for total guests.",
+      "Eliminating the middle variable reduces the system to a single Diophantine relation between Type 1 and Type 3.",
+      "Use positivity bounds and divisibility rules (Type 1 plates must be divisible by 4; Type 2 plates must be even) to narrow down the integer candidates."
+    ],
+    "keyInsight": "Although two linear equations in three unknowns leave one free parameter, combining strict positivity with divisibility constraints cuts the entire search space down to just two valid solutions.",
+    "steps": [
+      "Let <code>x</code>, <code>y</code>, and <code>z</code> denote the number of <b>plates</b> used by Type 1, Type 2, and Type 3 guests, so their headcounts are <code>x/4</code>, <code>y/2</code>, and <code>4z</code>.",
+      "Write the two conservation equations: total plates <code>x + y + z = 100</code> and total guests <code>x/4 + y/2 + 4z = 100</code>.",
+      "Multiply the guest equation by <code>2</code> to get <code>x/2 + y + 8z = 200</code>, then subtract the plate equation to eliminate <code>y</code>: <code>7z - x/2 = 100</code>, or <code>x = 14z - 200</code>.",
+      "Substitute <code>x = 14z - 200</code> into <code>x + y + z = 100</code> to express <code>y</code> in terms of <code>z</code>: <code>y = 300 - 15z</code>.",
+      "Enforce positive counts (<code>x &gt; 0</code> and <code>y &gt; 0</code>): <code>14z &gt; 200</code> implies <code>z &gt;= 15</code>, and <code>15z &lt; 300</code> implies <code>z &lt;= 19</code>.",
+      "Apply integer-guest divisibility: <code>4 | x</code> and <code>2 | y</code>. Since <code>x = 2(7z - 100)</code> and <code>y = 300 - 15z</code>, both conditions hold if and only if <code>z</code> is <b>even</b>, leaving <code>z = 16</code> and <code>z = 18</code>.",
+      "Evaluate both candidates: <code>z = 16</code> gives plates <code>(24, 60, 16)</code> and guests <code>(6, 30, 64)</code>; <code>z = 18</code> gives plates <code>(52, 30, 18)</code> and guests <code>(13, 15, 72)</code>."
+    ],
+    "answer": "Two all-positive solutions exist: <b>(6 Type 1, 30 Type 2, 64 Type 3)</b> guests using (24, 60, 16) plates, or <b>(13 Type 1, 15 Type 2, 72 Type 3)</b> guests using (52, 30, 18) plates. (If zero Type 2 guests is permitted, 20 Type 1 and 80 Type 3 also works.)",
+    "followUps": [
+      "Why do <code>z = 15, 17, 19</code> fail even though they give positive plate counts?",
+      "If an extra constraint requires Type 1 guests to outnumber Type 2 guests, which solution survives?",
+      "How would you solve the same style of puzzle if there were 100 coins and three item denominations?"
+    ],
+    "interviewTip": "Clearly state what your variables represent—plates vs. people—before writing equations, and check divisibility right away to prune odd candidates without brute-force substitution."
+  },
+  {
+    "id": "matchstick-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "summary": "Form four equilateral triangles using exactly six identical, unbroken matchsticks.",
+    "hints": [
+      "If you lay all six matchsticks flat on a table, how many distinct full-length triangles can share edges?",
+      "In 2D, sharing every edge cleanly hits a limit—consider adding a dimension.",
+      "Think of the simplest three-dimensional polyhedron whose faces are all equilateral triangles."
+    ],
+    "keyInsight": "The puzzle implicitly lures you into thinking in 2D; lifting three matchsticks into 3D turns 6 edges into the skeleton of a regular tetrahedron with 4 congruent triangular faces.",
+    "steps": [
+      "Notice that in a flat plane, making four congruent equilateral triangles of side length 1 requires at least 9 edges unless sticks overlap or form smaller half-size subtriangles.",
+      "Expand into three dimensions and examine a <b>regular tetrahedron</b>, which has 4 vertices, 6 equal edges, and 4 congruent equilateral triangular faces.",
+      "Use 3 matchsticks on the flat surface to build one equilateral triangle as the base.",
+      "Stand the remaining 3 matchsticks upward from the three base corners so their top tips meet at a single apex directly above the center.",
+      "Confirm that the base plus the three slanted sides form 4 identical equilateral triangles."
+    ],
+    "answer": "Build a 3D regular tetrahedron: place 3 matchsticks in a flat equilateral base triangle and lean the other 3 from its vertices to meet at a single apex.",
+    "followUps": [
+      "If you are strictly confined to a 2D plane and allowed to have smaller triangles, how can 6 matchsticks still create 4 equilateral triangles?",
+      "How many matchsticks are needed to build an octahedron (8 equilateral triangles) in 3D?",
+      "Can you form 4 congruent squares with 12 matchsticks in 3D? What about 6 squares?"
+    ],
+    "interviewTip": "Whenever a geometric constraint feels impossible on paper, ask aloud whether 3D space is permitted—recognizing hidden dimensional assumptions is the core test."
+  },
+  {
+    "id": "mathematical-puzzles",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "number-theory",
+      "case-analysis"
+    ],
+    "summary": "Solve a classic five-puzzle interview set covering Monty Hall's three doors, measuring <code>4 L</code> with <code>3 L</code> and <code>5 L</code> jugs, toggling <code>100</code> doors, crossing a bridge in <code>15</code> minutes, and deducing a birthday from a New Year's age clue.",
+    "hints": [
+      "For Monty Hall, compare the odds of your initial pick holding a goat versus holding the car.",
+      "For the 100 doors, count how many times door k is toggled by pairing its divisors.",
+      "For the bridge, pair the two slowest walkers together so their times overlap, and for the birthday clue, think about a conversation happening on January 1."
+    ],
+    "keyInsight": "Each of these five staples hinges on reframing the problem: conditioning on the opening choice, tracking divisor parity, overlapping bottlenecks, or anchoring calendar transitions across New Year's Eve.",
+    "steps": [
+      "<b>1. Monty Hall:</b> Your initial door has a <code>1/3</code> chance of hiding the car and a <code>2/3</code> chance of hiding a goat. Because the host knowingly reveals a goat behind another door, switching wins whenever your first pick was a goat—raising your win probability to <code>2/3</code>.",
+      "<b>2. 4 L from 3 L &amp; 5 L jugs:</b> Fill the <code>5 L</code> jug, pour into the <code>3 L</code> jug (leaving <code>2 L</code>), empty the <code>3 L</code> jug, transfer the <code>2 L</code> into it, refill the <code>5 L</code> jug, and pour <code>1 L</code> to top up the <code>3 L</code> jug—leaving exactly <code>4 L</code> in the <code>5 L</code> jug.",
+      "<b>3. 100 Toggled Doors:</b> Door <code>k</code> is toggled once per divisor of <code>k</code>. Non-square numbers have divisors in pairs <code>(d, k/d)</code> (even count, ending closed), whereas perfect squares have an unpaired square root (odd count, ending open)—leaving doors <code>1, 4, 9, 16, 25, 36, 49, 64, 81, 100</code> open.",
+      "<b>4. Torch &amp; Bridge (1, 2, 5, 8 min):</b> Send <code>A &amp; B</code> across (<code>2</code> min), return <code>A</code> (<code>1</code> min), send <code>C &amp; D</code> across together (<code>8</code> min), return <code>B</code> (<code>2</code> min), and send <code>A &amp; B</code> across again (<code>2</code> min) for a total of <code>15</code> minutes.",
+      "<b>5. Birthday Riddle:</b> Assume the speaker is talking on <b>January 1</b>. Two days earlier (December 30) he was <code>25</code>; on December 31 he turned <code>26</code>; later this same year on December 31 he will turn <code>27</code>; next year on December 31 he will turn <code>28</code>—making his birthday <b>December 31</b>."
+    ],
+    "answer": "<b>1)</b> Switch (win probability 2/3). <b>2)</b> Fill 5L → pour to 3L → empty 3L → move 2L to 3L → refill 5L → top up 3L leaving 4L. <b>3)</b> The 10 perfect squares (1, 4, 9, ..., 100). <b>4)</b> 15 minutes via <code>AB → A → CD → B → AB</code>. <b>5)</b> December 31 (spoken on January 1).",
+    "followUps": [
+      "In Monty Hall, what happens to the switching probability if there are <code>N</code> doors and the host opens <code>k</code> goat doors?",
+      "In the bridge puzzle, when is it faster to ferry everyone using only the single fastest person <code>A</code> versus pairing the two slowest?",
+      "In the birthday riddle, could there be any leap-year interpretation or another date where the statement holds?"
+    ],
+    "interviewTip": "In rapid-fire puzzle rounds, state the governing invariant or bottleneck in one sentence before walking through numbers—interviewers value structured reasoning over memorized answers."
+  },
+  {
+    "id": "mathematics-operation",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "summary": "Solve four short arithmetic challenges: turn <code>101 - 102 = 1</code> into a true equation, construct <code>31</code> using six <code>2</code>s, construct <code>30</code> using five <code>2</code>s, and construct <code>30</code> using five <code>3</code>s.",
+    "hints": [
+      "In the first equation, operators do not have to sit strictly between terms—formatting a digit as an exponent is valid.",
+      "For the 2s puzzles, notice that 32 is a power of 2 that sits right next to both 31 and 30.",
+      "For five 3s totaling 30, aim near 27 (3 × 9 or 3³) and adjust with the remaining 3s."
+    ],
+    "keyInsight": "Using exponentiation or digit concatenation unlocks powers like <code>10<sup>2</sup> = 100</code> and <code>(2 + 2)<sup>2</sup> × 2 = 32</code>, immediately putting you within 1 or 2 of the target.",
+    "steps": [
+      "<b>Challenge 1 (<code>101 - 102 = 1</code>):</b> Elevate the trailing <code>2</code> into an exponent to turn <code>102</code> into <code>10<sup>2</sup></code>, giving <code>101 - 10<sup>2</sup> = 101 - 100 = 1</code>.",
+      "<b>Challenge 2 (six <code>2</code>s → <code>31</code>):</b> Build <code>32</code> using four <code>2</code>s via <code>(2 + 2)<sup>2</sup> × 2 = 16 × 2 = 32</code>, then subtract <code>2 / 2 = 1</code> with the last two <code>2</code>s: <code>(2 + 2)<sup>2</sup> × 2 - 2 / 2 = 31</code>.",
+      "<b>Challenge 3 (five <code>2</code>s → <code>30</code>):</b> Reuse <code>(2 + 2)<sup>2</sup> × 2 = 32</code> and subtract the fifth <code>2</code>: <code>(2 + 2)<sup>2</sup> × 2 - 2 = 30</code> (alternatively, using concatenation: <code>22 + 2 × 2 × 2 = 30</code>).",
+      "<b>Challenge 4 (five <code>3</code>s → <code>30</code>):</b> Group three <code>3</code>s to make <code>9</code>, multiply by a fourth <code>3</code> to get <code>27</code>, and add the fifth: <code>(3 + 3 + 3) × 3 + 3 = 30</code> (or with concatenation: <code>33 - 3 + 3 - 3 = 30</code>)."
+    ],
+    "answer": "<b>1)</b> <code>101 - 10^2 = 1</code>; <b>2)</b> <code>(2 + 2)^2 * 2 - 2 / 2 = 31</code>; <b>3)</b> <code>(2 + 2)^2 * 2 - 2 = 30</code>; <b>4)</b> <code>(3 + 3 + 3) * 3 + 3 = 30</code>.",
+    "followUps": [
+      "Can you make <code>31</code> from six <code>2</code>s without using exponentiation (only <code>+ - × ÷</code> and concatenation)?",
+      "How can you form <code>101 - 102 = 1</code> by moving a single digit rather than changing formatting?",
+      "Given four <code>4</code>s, what is the standard way to construct <code>0</code> through <code>10</code>?"
+    ],
+    "interviewTip": "Always clarify allowed operations up front (exponents, concatenation, factorials, square roots) so you do not waste time guessing hidden rules."
+  },
+  {
+    "id": "maximize-probability-of-white-ball",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "greedy",
+      "case-analysis"
+    ],
+    "summary": "You must place all <code>50</code> white and <code>50</code> black balls across two jars. A jar is then selected at random (<code>50%</code> each) and one ball is drawn from it; find the allocation that maximizes the chance of drawing white.",
+    "hints": [
+      "An even 25/25 split in both jars gives only 50%—to do better, make one jar strongly biased toward white.",
+      "Can both jars exceed 50% white simultaneously? Since total white equals total black, at least one jar must stay at or below 50%.",
+      "Try isolating a tiny guaranteed-white jar (100% white) while leaving almost half of the remaining balls white in the other jar."
+    ],
+    "keyInsight": "Isolating a single white ball in Jar 1 locks in a guaranteed <code>50%</code> win whenever Jar 1 is picked, while barely diluting Jar 2's near-50% white ratio (<code>49/99</code>).",
+    "steps": [
+      "Place <b>1 white ball</b> by itself in Jar 1, and put the remaining <b>49 white and 50 black balls</b> (99 balls total) into Jar 2.",
+      "Compute the win probability by conditioning on the jar chosen: <code>P(White) = (1/2) × P(White | Jar 1) + (1/2) × P(White | Jar 2)</code>.",
+      "Evaluate the two terms: <code>P(White | Jar 1) = 1/1 = 1</code> and <code>P(White | Jar 2) = 49/99</code>, giving <code>P(White) = 1/2 + 49/198 = 74/99 ≈ 0.7475</code>.",
+      "Prove optimality: fix any jar sizes <code>n<sub>1</sub> &lt; 50</code> and <code>n<sub>2</sub> = 100 - n<sub>1</sub></code>. Total probability <code>0.5 · (w<sub>1</sub>/n<sub>1</sub> + (50 - w<sub>1</sub>)/(100 - n<sub>1</sub>))</code> is linear in <code>w<sub>1</sub></code> with positive slope, so it peaks at <code>w<sub>1</sub> = n<sub>1</sub></code> (zero black balls in Jar 1).",
+      "Substituting <code>w<sub>1</sub> = n<sub>1</sub></code> gives <code>0.5 · (1 + (50 - n<sub>1</sub>)/(100 - n<sub>1</sub>))</code>, which decreases strictly as <code>n<sub>1</sub></code> grows—confirming <code>n<sub>1</sub> = 1</code> is uniquely optimal."
+    ],
+    "answer": "Put <b>1 white ball</b> in Jar 1 and the remaining <b>49 white + 50 black balls</b> in Jar 2, achieving a maximum probability of <code>74/99</code> (about <b>74.75%</b>).",
+    "followUps": [
+      "Would leaving one jar completely empty be valid, and how would the probability change if re-picking were defined?",
+      "Generalize the optimal probability for <code>W</code> white balls, <code>B</code> black balls, and <code>k</code> jars.",
+      "What if the objective were reversed—to <b>minimize</b> the probability of drawing a white ball?"
+    ],
+    "interviewTip": "Show both the intuitive asymmetric split and the two-line linearity argument proving why putting 2 or more white balls in Jar 1 is strictly worse."
+  },
+  {
+    "id": "maximum-chocolates",
+    "difficulty": "easy",
+    "techniques": [
+      "greedy",
+      "induction",
+      "number-theory"
+    ],
+    "summary": "With <code>₹15</code> to spend on chocolates priced at <code>₹1</code> each, and a promotion granting <code>1</code> free chocolate for every <code>3</code> empty wrappers returned, find the maximum number of chocolates you can eat.",
+    "hints": [
+      "Do not stop after the first trade-in—the bonus chocolates also produce new wrappers.",
+      "Track both redeemed chocolates and leftover unspent wrappers after each round.",
+      "Notice that trading 3 wrappers returns 1 chocolate plus 1 new wrapper, so each bonus chocolate costs only 2 wrappers net."
+    ],
+    "keyInsight": "Every redemption turns <code>3</code> wrappers into <code>1</code> chocolate plus <code>1</code> fresh wrapper, meaning each extra chocolate has a net cost of <code>2</code> wrappers as long as you still end with at least <code>1</code> wrapper.",
+    "steps": [
+      "Spend all <code>₹15</code> to buy and eat <b>15 chocolates</b>, leaving you with <code>15</code> wrappers.",
+      "Exchange <code>15</code> wrappers for <code>15 / 3 = 5</code> chocolates; eating them yields <code>5</code> wrappers.",
+      "Exchange <code>3</code> of those <code>5</code> wrappers for <b>1 chocolate</b> (keeping <code>2</code> wrappers aside); eating it gives <code>2 + 1 = 3</code> wrappers.",
+      "Exchange those final <code>3</code> wrappers for <b>1 more chocolate</b>, leaving <code>1</code> leftover wrapper (not enough to trade again).",
+      "Sum all chocolates eaten: <code>15 + 5 + 1 + 1 = 22</code> (matching the closed form <code>15 + floor((15 - 1) / (3 - 1)) = 22</code>)."
+    ],
+    "answer": "22 chocolates.",
+    "followUps": [
+      "Generalize the total chocolates for budget <code>M</code>, price <code>P</code>, and exchange rate <code>W</code> wrappers per chocolate.",
+      "If the shopkeeper lets you borrow 1 wrapper temporarily (and return it immediately after eating), how many chocolates can you eat with ₹15?",
+      "Write an iterative loop and an O(1) formula for arbitrary <code>(M, P, W)</code>."
+    ],
+    "interviewTip": "Give the step-by-step simulation first for clarity, then impress the interviewer with the O(1) invariant formula <code>N + floor((N - 1) / (W - 1))</code>."
+  },
+  {
+    "id": "maximum-number-kings-chessboard-without-check",
+    "difficulty": "easy",
+    "techniques": [
+      "pigeonhole",
+      "symmetry"
+    ],
+    "summary": "Determine the largest number of chess kings that can sit on a standard <code>8×8</code> chessboard so that no two kings threaten one another.",
+    "hints": [
+      "A king attacks every square within its surrounding 3×3 neighborhood, including diagonals.",
+      "Try tiling the 8×8 board into small identical squares where any two squares inside the same tile are mutually adjacent.",
+      "Use 2×2 blocks as pigeonholes, then verify whether one king per block can actually be placed without cross-block attacks."
+    ],
+    "keyInsight": "Partitioning the <code>8×8</code> board into <code>16</code> disjoint <code>2×2</code> blocks caps each block at <code>1</code> king by the Pigeonhole Principle, and placing every king on the same relative corner of its block achieves all <code>16</code> safely.",
+    "steps": [
+      "Divide the <code>8×8</code> chessboard into <code>4 × 4 = 16</code> non-overlapping <code>2×2</code> sub-boards.",
+      "Observe that every cell inside a <code>2×2</code> block is adjacent (horizontally, vertically, or diagonally) to all other cells in that block, so at most <b>1 king</b> can inhabit any <code>2×2</code> block.",
+      "By the Pigeonhole Principle, placing <code>17</code> or more kings forces at least two kings into the same <code>2×2</code> block, causing a check—proving <code>16</code> is an upper bound.",
+      "Construct a valid placement of <code>16</code> kings by placing one at every odd-row, odd-column coordinate: <code>(1,1), (1,3), ..., (7,7)</code>.",
+      "Verify that every pair of placed kings differs by at least <code>2</code> in row or column, so no two kings attack each other."
+    ],
+    "answer": "16 kings (and on an <code>n×n</code> board, <code>ceil(n / 2)^2</code> kings).",
+    "followUps": [
+      "What is the maximum number of non-attacking kings on an <code>n×n</code> board when <code>n</code> is odd, such as <code>7×7</code>?",
+      "How many distinct valid configurations achieve the maximum of 16 kings on an <code>8×8</code> board?",
+      "What happens to the bound on a toroidal chessboard (where edges wrap around)?"
+    ],
+    "interviewTip": "Always pair a Pigeonhole Principle upper bound with an explicit legal construction—proving impossibility beyond 16 alone is only half the proof."
+  },
+  {
+    "id": "maximum-run-in-cricket",
+    "difficulty": "easy",
+    "techniques": [
+      "greedy",
+      "case-analysis"
+    ],
+    "summary": "In a <code>50</code>-over ODI cricket innings (<code>300</code> legal balls) with no extras or overthrows, find the highest score a single batsman can achieve by retaining strike across overs.",
+    "hints": [
+      "On normal deliveries, hitting a six maximizes runs while keeping the striker on strike.",
+      "At the end of an over, the batting ends swap—unless the batsman scores an odd number of runs on the 6th ball.",
+      "You only need to retain strike after overs 1 through 49; the 50th over is the last over of the match."
+    ],
+    "keyInsight": "To face every single delivery, the batsman sacrifices 3 runs on the final ball of each of the first 49 overs (running 3 instead of hitting 6) so he retains strike, then hits six sixes in the 50th over.",
+    "steps": [
+      "For each of overs <b>1 through 49</b>, hit sixes on the first <code>5</code> balls: <code>5 × 6 = 30</code> runs.",
+      "On the <code>6</code>th ball of overs <code>1–49</code>, take <b>3 runs</b> (the maximum odd running score without overthrows) so the same batsman stays on strike for the next over.",
+      "Compute the score across the first 49 overs: <code>49 × (30 + 3) = 49 × 33 = 1617</code> runs.",
+      "In the <b>50th over</b>, keeping strike afterward no longer matters, so hit sixes on all <code>6</code> deliveries: <code>6 × 6 = 36</code> runs.",
+      "Add both parts together: <code>1617 + 36 = 1653</code> runs."
+    ],
+    "answer": "1653 runs.",
+    "followUps": [
+      "What is the maximum score in a 20-over (T20) innings under the same assumptions?",
+      "If the non-striker does not have to face balls only because the striker runs 3 on the last ball, could a team total exceed 1653 if both batsmen hit 6s (ignoring single-batsman record)?",
+      "How would wide balls or no-balls with free hits change the problem if capped or uncapped?"
+    ],
+    "interviewTip": "Explicitly state the cricket assumption that running 3 is the realistic maximum odd run without overthrows, and highlight the boundary condition on the final over."
+  },
+  {
+    "id": "mean-of-fourth-powers-of-first-n-natural-numbers",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "induction"
+    ],
+    "summary": "Given a positive integer <code>N</code>, compute the arithmetic mean of the fourth powers of the first <code>N</code> natural numbers (<code>1<sup>4</sup> + 2<sup>4</sup> + ... + N<sup>4</sup></code> divided by <code>N</code>) in <code>O(1)</code> time.",
+    "hints": [
+      "A direct loop computes the sum in O(N) time; look for a closed-form polynomial for the sum of fourth powers (Faulhaber's formula).",
+      "Sum of k⁴ from 1 to N is a degree-5 polynomial divisible by N, so dividing by N yields a degree-4 polynomial.",
+      "Test your formula against small cases like N = 1 (mean 1), N = 2 (mean 8.5), and N = 3 (mean 98/3 ≈ 32.6667)."
+    ],
+    "keyInsight": "Using Faulhaber's closed form <code>&Sigma;k<sup>4</sup> = N(N + 1)(2N + 1)(3N<sup>2</sup> + 3N - 1) / 30</code> cancels the factor of <code>N</code> directly when dividing by <code>N</code>, yielding an <code>O(1)</code> formula.",
+    "steps": [
+      "Recall (or derive via telescoping <code>(k + 1)<sup>5</sup> - k<sup>5</sup></code>) the sum of fourth powers: <code>S<sub>4</sub>(N) = (6N<sup>5</sup> + 15N<sup>4</sup> + 10N<sup>3</sup> - N) / 30</code>.",
+      "Factor out <code>N</code> to write <code>S<sub>4</sub>(N) = N(N + 1)(2N + 1)(3N<sup>2</sup> + 3N - 1) / 30</code>.",
+      "Divide by <code>N</code> to obtain the mean: <code>Mean(N) = (6N<sup>4</sup> + 15N<sup>3</sup> + 10N<sup>2</sup> - 1) / 30</code> (or <code>(N + 1)(2N + 1)(3N<sup>2</sup> + 3N - 1) / 30</code>).",
+      "Sanity-check small values: for <code>N = 3</code>, <code>(6·81 + 15·27 + 10·9 - 1) / 30 = 980 / 30 = 32.6667</code>; for <code>N = 5</code>, <code>(1 + 16 + 81 + 256 + 625) / 5 = 979 / 5 = 195.8</code> (correcting a misprinted <code>12</code> in the scraped note)."
+    ],
+    "answer": "<code>(6N^4 + 15N^3 + 10N^2 - 1) / 30</code> (equivalently <code>(N + 1)(2N + 1)(3N^2 + 3N - 1) / 30</code>) in <code>O(1)</code> time and space.",
+    "followUps": [
+      "How do you derive the sum of fourth powers from scratch using the identity <code>(k + 1)^5 - k^5</code> and known formulas for lower powers?",
+      "If <code>N</code> is up to <code>10^5</code>, how do you avoid 64-bit integer overflow when evaluating the polynomial?",
+      "Why is the result of dividing by <code>N</code> still not necessarily an integer (e.g., <code>N = 2</code> gives <code>8.5</code>)?"
+    ],
+    "interviewTip": "When presenting polynomial power-sum formulas in code, note integer-overflow risks for large <code>N</code> and show how to verify the constants quickly on <code>N = 1, 2, 3</code>."
+  },
+  {
+    "id": "measure-4l-using-given-3-buckets",
+    "difficulty": "easy",
+    "techniques": [
+      "state-search",
+      "work-backwards"
+    ],
+    "summary": "Measure exactly <code>4 L</code> of water using three unmarked buckets of capacities <code>8 L</code>, <code>5 L</code>, and <code>3 L</code> with unlimited water available.",
+    "hints": [
+      "First clarify whether pouring water onto the ground is allowed; with dumping allowed, 5 L - 3 L = 2 L repeated twice solves it immediately.",
+      "Without wasting a drop (filling the 8 L bucket once at the start), track states as triples (A, B, C) summing to 8.",
+      "Think backwards from (1, 4, 3): to leave 4 L in the 5 L bucket after filling the 3 L bucket, the 3 L bucket must start that pour holding 2 L."
+    ],
+    "keyInsight": "When dumping is forbidden, keeping the total fixed at <code>8 L</code> and shuffling between the <code>5 L</code> and <code>3 L</code> vessels produces <code>2 L</code> in the <code>3 L</code> bucket, allowing a final <code>1 L</code> top-up from a full <code>5 L</code> bucket to leave <code>4 L</code>.",
+    "steps": [
+      "<b>Case A — Pouring water out is allowed (4 actions):</b> Fill the <code>5 L</code> bucket, pour into the <code>3 L</code> bucket (leaving <code>2 L</code>), empty the <code>3 L</code> bucket, and transfer the <code>2 L</code> into the <code>8 L</code> bucket. Repeat this sequence once more to accumulate <code>2 + 2 = 4 L</code> in the <code>8 L</code> bucket.",
+      "<b>Case B — No water may be wasted (fill 8 L once, then 6 transfers):</b> Start by filling the <code>8 L</code> bucket to reach state <code>(8, 0, 0)</code>.",
+      "Pour <code>8 L → 5 L</code> to reach <code>(3, 5, 0)</code>, then pour <code>5 L → 3 L</code> to reach <code>(3, 2, 3)</code>.",
+      "Pour <code>3 L → 8 L</code> to reach <code>(6, 2, 0)</code>, then move the <code>2 L</code> from <code>5 L → 3 L</code> to reach <code>(6, 0, 2)</code>.",
+      "Pour <code>8 L → 5 L</code> to refill the <code>5 L</code> bucket, reaching <code>(1, 5, 2)</code>.",
+      "Finally, pour <code>5 L → 3 L</code> (which has <code>1 L</code> of room left) to reach <code>(1, 4, 3)</code>, leaving exactly <code>4 L</code> in the <code>5 L</code> bucket."
+    ],
+    "answer": "If wasting water is disallowed, fill the 8L bucket once and follow <code>(8,0,0) → (3,5,0) → (3,2,3) → (6,2,0) → (6,0,2) → (1,5,2) → (1,4,3)</code> to isolate <b>4 L</b> in the 5L bucket. If dumping is allowed, extract <code>5 - 3 = 2 L</code> twice into the 8L bucket.",
+    "followUps": [
+      "Can you also split 8 L into two equal 4 L halves using a slightly different pour order starting with <code>8 L → 3 L</code>?",
+      "If the bucket sizes were <code>10 L</code>, <code>6 L</code>, and <code>4 L</code>, could you measure <code>5 L</code>? Why or why not?",
+      "How does BFS over <code>(a, b, c)</code> states find the minimum number of pours for arbitrary bucket capacities?"
+    ],
+    "interviewTip": "Ask immediately whether discarding water is allowed—solving the stricter zero-waste version shows stronger state-space reasoning and covers both interpretations."
+  }
+]

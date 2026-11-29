@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Dojo — Interactive Interview Puzzle Trainer</title>
+  <meta name="description" content="Master 400+ interview puzzles from GeeksforGeeks and top tech/quant classics with progressive hints, step-by-step mental models, spaced repetition, and 19 interactive simulators.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bgLogo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c5cff"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="#0d101b"/>
+          <path d="M22 20h10a5 5 0 0 1 0 10h-2v6h6a5 5 0 0 1 0 10H22V36h6v-6h-6V20z" fill="url(#bgLogo)"/>
+          <circle cx="44" cy="24" r="4" fill="#22d3ee"/>
+        </svg>
+        <span>Puzzle Dojo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" data-nav="/" href="#/">Home</a>
+        <a class="nav-link" data-nav="/puzzles" href="#/puzzles">Puzzles</a>
+        <a class="nav-link" data-nav="/learn" href="#/learn">How to Solve</a>
+        <a class="nav-link" data-nav="/practice" href="#/practice">Mock Interview</a>
+        <a class="nav-link" data-nav="/flashcards" href="#/flashcards">Flashcards</a>
+        <a class="nav-link" data-nav="/sims" href="#/sims">Simulators</a>
+        <a class="nav-link" data-nav="/companies" href="#/companies">Companies</a>
+        <a class="nav-link" data-nav="/progress" href="#/progress">Progress</a>
+        <a class="nav-link" data-nav="/about" href="#/about">About</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="theme-toggle" class="btn btn-sm btn-ghost">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1"></main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a data-nav="/" href="#/"><span>🏠</span>Home</a>
+    <a data-nav="/puzzles" href="#/puzzles"><span>📚</span>Puzzles</a>
+    <a data-nav="/learn" href="#/learn"><span>🧭</span>Learn</a>
+    <a data-nav="/practice" href="#/practice"><span>🎯</span>Mock</a>
+    <a data-nav="/sims" href="#/sims"><span>⚡</span>Sims</a>
+    <a data-nav="/progress" href="#/progress"><span>📈</span>Stats</a>
+  </nav>
+
+  <!-- Core & Store -->
+  <script src="js/core.js"></script>
+  <script src="js/store.js"></script>
+
+  <!-- Data -->
+  <script src="data/guide.js"></script>
+  <script src="data/index.js"></script>
+
+  <!-- Interactive Simulators -->
+  <script src="js/sims/monty-hall.js"></script>
+  <script src="js/sims/bridge-torch.js"></script>
+  <script src="js/sims/water-jug.js"></script>
+  <script src="js/sims/egg-drop.js"></script>
+  <script src="js/sims/horse-race.js"></script>
+  <script src="js/sims/poison-binary.js"></script>
+  <script src="js/sims/balance-scale.js"></script>
+  <script src="js/sims/burning-rope.js"></script>
+  <script src="js/sims/bulb-toggle.js"></script>
+  <script src="js/sims/river-crossing.js"></script>
+  <script src="js/sims/hat-parity.js"></script>
+  <script src="js/sims/pirates.js"></script>
+  <script src="js/sims/camel-banana.js"></script>
+  <script src="js/sims/coin-game.js"></script>
+  <script src="js/sims/tower-of-hanoi.js"></script>
+  <script src="js/sims/mutilated-chessboard.js"></script>
+  <script src="js/sims/gold-bar.js"></script>
+  <script src="js/sims/ants-triangle.js"></script>
+  <script src="js/sims/birthday-paradox.js"></script>
+
+  <!-- Router, Views & App Init -->
+  <script src="js/router.js"></script>
+  <script src="js/views-home.js"></script>
+  <script src="js/views-browse.js"></script>
+  <script src="js/views-detail.js"></script>
+  <script src="js/views-learn.js"></script>
+  <script src="js/views-practice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

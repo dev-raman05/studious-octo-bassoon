@@ -1,0 +1,340 @@
+[
+  {
+    "id": "minimum-cut-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "binary-encoding",
+      "lateral-thinking"
+    ],
+    "summary": "Determine the fewest cuts needed on a 5-unit gold bar so you can settle a worker's daily 1-unit wage at the close of each of 5 consecutive days.",
+    "hints": [
+      "A payment does not have to be one-way; you can ask the worker to return pieces from earlier days as change.",
+      "With one cut, you only get two pieces (1 and 4), which fails on day 2 because 4 minus 1 leaves the worker with 3 instead of 2.",
+      "Think about splitting the bar into powers of two—specifically pieces of lengths 1, 2, and 2."
+    ],
+    "keyInsight": "Because previously paid segments can be traded back as change, cutting the bar into sizes <b>1, 2, and 2</b> lets the worker's cumulative holdings increment by 1 each day using just <b>2 cuts</b>.",
+    "steps": [
+      "Check whether 1 cut suffices: paying 1 unit on day 1 forces a piece of size 1, leaving a 4-unit piece. On day 2, giving the 4-unit piece and taking back 1 leaves the worker with 3 units, so 1 cut fails.",
+      "Make 2 cuts to divide the 5-unit bar into pieces of sizes <code>1</code>, <code>2</code>, and <code>2</code>.",
+      "<b>Day 1:</b> Hand over the <code>1</code>-unit piece (worker holds <code>1</code>).",
+      "<b>Day 2:</b> Hand over a <code>2</code>-unit piece and take back the <code>1</code>-unit piece (worker holds <code>2</code>).",
+      "<b>Day 3:</b> Hand back the <code>1</code>-unit piece (worker holds <code>2 + 1 = 3</code>).",
+      "<b>Day 4:</b> Hand over the second <code>2</code>-unit piece and take back the <code>1</code>-unit piece (worker holds <code>2 + 2 = 4</code>).",
+      "<b>Day 5:</b> Hand over the remaining <code>1</code>-unit piece (worker holds <code>2 + 2 + 1 = 5</code>)."
+    ],
+    "answer": "<b>2 cuts</b>, splitting the bar into segments of <code>1</code>, <code>2</code>, and <code>2</code> units.",
+    "followUps": [
+      "What is the minimum number of cuts for a 7-unit bar over 7 days? (Still 2 cuts, producing 1, 2, and 4.)",
+      "How many days can you cover with <code>k</code> cuts in general? (<code>2^(k+1) - 1</code> days using pieces <code>1, 2, 4, ..., 2^k</code>.)"
+    ],
+    "interviewTip": "Always test the strict lower bound (why 1 cut fails) before presenting your 2-cut construction, then frame the piece sizes around binary representation."
+  },
+  {
+    "id": "minimum-distance-for-lizard",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "lateral-thinking"
+    ],
+    "summary": "Find the shortest path a lizard must crawl along the surface of a cube of side length <code>a</code> to travel from one corner to the diametrically opposite corner.",
+    "hints": [
+      "The lizard cannot tunnel through the interior, so any valid route must stay on the cube's outer faces.",
+      "A straight line is always shortest on a flat plane—try unfolding the faces the lizard crosses into 2D.",
+      "Unfolding two adjacent faces that share an edge creates a flat rectangle of dimensions <code>2a &times; a</code>."
+    ],
+    "keyInsight": "Unfolding two adjacent cube faces onto a single plane turns the 3D surface path into the diagonal of a <b><code>2a &times; a</code> rectangle</b>, whose length is <b><code>a&radic;5</code></b>.",
+    "steps": [
+      "Recognize that the starting corner and opposite corner do not share a face, so the lizard must cross at least two faces.",
+      "Unfold any two adjacent faces lying along a route between the two corners into a flat 2D rectangle of width <code>2a</code> and height <code>a</code>.",
+      "On this flat net, the shortest route between the opposite corners is a straight line segment.",
+      "Apply the Pythagorean theorem: <code>d = &radic;(a&sup2; + (2a)&sup2;) = &radic;(5a&sup2;) = a&radic;5</code>.",
+      "Check the sample values: for <code>a = 5</code>, <code>5&radic;5 &approx; 11.1803</code>; for <code>a = 2</code>, <code>2&radic;5 &approx; 4.47214</code>."
+    ],
+    "answer": "<b><code>a&radic;5</code></b> (approximately <code>11.1803</code> when <code>a = 5</code>, and <code>4.47214</code> when <code>a = 2</code>).",
+    "followUps": [
+      "How many distinct shortest paths exist between two diagonally opposite corners of a cube? (Six, corresponding to the six 2-face unfoldings.)",
+      "What is the shortest surface distance on a rectangular cuboid of dimensions <code>l &times; w &times; h</code>? (<code>min(&radic;((l+w)&sup2;+h&sup2;), &radic;((l+h)&sup2;+w&sup2;), &radic;((w+h)&sup2;+l&sup2;))</code>.)"
+    ],
+    "interviewTip": "Explicitly justify why crossing three faces cannot beat two faces, and mention the general cuboid formula to demonstrate you can extend the unfolding trick."
+  },
+  {
+    "id": "minimum-number-of-apples-to-be-collected-from-trees-to-guarantee-m-red-apples",
+    "difficulty": "medium",
+    "techniques": [
+      "greedy",
+      "pigeonhole",
+      "case-analysis"
+    ],
+    "summary": "Each tree in four cardinal directions holds <code>K</code> indistinguishable apples under different color guarantees; find the minimum picks required to guarantee at least <code>M</code> red apples, or <code>-1</code> if impossible.",
+    "hints": [
+      "Evaluate the worst-case number of red apples you could encounter in each direction before picking.",
+      "South trees contain only red apples, while North trees contain zero red apples. What about East trees that only guarantee 'some green apples'?",
+      "If an East tree only promises at least one green apple, it could have zero red apples in the worst case; meanwhile, each West tree promises at least one red apple, so harvesting all <code>K</code> apples from a West tree guarantees 1 red apple."
+    ],
+    "keyInsight": "Prioritize pure-red <b>South</b> trees (1 pick per red apple), ignore <b>North</b> and <b>East</b> trees (which can have zero red apples in the worst case), and fall back to harvesting entire <b>West</b> trees (<code>K</code> picks per guaranteed red apple).",
+    "steps": [
+      "Classify each direction by its worst-case red-apple guarantee per tree: <b>South (<code>S</code>)</b> has <code>K</code> red apples per tree; <b>North (<code>N</code>)</b> has <code>0</code>; <b>East (<code>E</code>)</b> only guarantees some green apples so its worst case is <code>0</code> red; <b>West (<code>W</code>)</b> guarantees at least <code>1</code> red apple per tree (worst case <code>1</code> red and <code>K - 1</code> green).",
+      "Compute the maximum guaranteed red apples across all reliable trees: <code>S &times; K + W</code>.",
+      "<b>Case 1 (<code>M &le; S &times; K</code>):</b> Pick <code>M</code> apples exclusively from South trees; every pick is guaranteed red, so the answer is <code>M</code>.",
+      "<b>Case 2 (<code>S &times; K &lt; M &le; S &times; K + W</code>):</b> First collect all <code>S &times; K</code> red apples from the South. For the remaining <code>M - S &times; K</code> red apples, you must exhaust <code>M - S &times; K</code> West trees (<code>K</code> apples each) to overcome the worst case where the red apple is last, giving <code>S &times; K + (M - S &times; K) &times; K</code>.",
+      "<b>Case 3 (<code>M &gt; S &times; K + W</code>):</b> No picking strategy can guarantee <code>M</code> red apples, so return <code>-1</code>."
+    ],
+    "answer": "<code>M</code> if <code>M &le; S&middot;K</code>; <code>S&middot;K + (M - S&middot;K)&middot;K</code> if <code>S&middot;K &lt; M &le; S&middot;K + W</code>; and <code>-1</code> otherwise.",
+    "followUps": [
+      "How does the formula change if East trees are guaranteed to have both at least one red and at least one green apple? (Then East trees match West trees in the worst case, replacing <code>W</code> with <code>W + E</code>.)",
+      "What if each West tree is guaranteed to contain at least <code>R</code> red apples instead of just 1? (You would need <code>K - R + 1</code> picks from a West tree to guarantee 1 red apple, or all <code>K</code> picks to collect all <code>R</code> of them.)"
+    ],
+    "interviewTip": "In adversarial worst-case problems, clarify ambiguous phrasing upfront—specifically noting that 'some green apples' does not guarantee any red apples unless the interviewer confirms otherwise."
+  },
+  {
+    "id": "minimum-number-of-moves-required-to-solve-a-jigsaw-assembly-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "induction",
+      "lateral-thinking"
+    ],
+    "summary": "Starting with <code>n</code> separate pieces of a jigsaw puzzle, each move joins two individual pieces or already-assembled sections into one connected section; find the minimum moves to complete the puzzle.",
+    "hints": [
+      "Try small cases: <code>n = 1</code> needs 0 moves, <code>n = 2</code> needs 1 move, and <code>n = 3</code> needs 2 moves.",
+      "Does it matter whether you build one big cluster piece-by-piece or merge medium clusters together?",
+      "Track the total number of disconnected components after every single move."
+    ],
+    "keyInsight": "Every move merges two separate sections into one, reducing the count of disconnected components by <b>exactly 1</b>—so going from <code>n</code> components to <code>1</code> always takes <b><code>n - 1</code> moves</b> regardless of strategy.",
+    "steps": [
+      "Model the puzzle state by the number of disconnected pieces or sections, starting at <code>n</code> separate components.",
+      "Observe that a completed puzzle consists of exactly <code>1</code> single connected component.",
+      "In each move, you connect two distinct components into one combined section, which strictly decreases the component count by <code>1</code>.",
+      "Since every valid move drops the count by 1 (and base case <code>n = 1</code> requires <code>0</code> moves), reducing <code>n</code> components down to <code>1</code> requires <code>n - 1</code> moves in every possible assembly order."
+    ],
+    "answer": "<b><code>n - 1</code> moves</b> (every valid assembly sequence takes the exact same number of moves).",
+    "followUps": [
+      "What if the puzzle is an <code>R &times; C</code> grid and joining two sections of sizes <code>a</code> and <code>b</code> costs <code>min(a, b)</code>? (It still takes <code>RC - 1</code> merges, though the cost now depends on the merge tree.)",
+      "How does this relate to Kruskal's algorithm or a spanning tree? (Assembling <code>n</code> pieces into 1 connected component with minimal merges forms a tree on <code>n</code> vertices, which always has <code>n - 1</code> edges.)"
+    ],
+    "interviewTip": "When a problem asks for a 'minimum' but the answer is invariant across all valid paths, explicitly point out that invariance—it immediately turns a search problem into a one-line proof."
+  },
+  {
+    "id": "minimum-removal-of-k-equal-elements-required-to-empty-an-array",
+    "difficulty": "easy",
+    "techniques": [
+      "greedy",
+      "number-theory"
+    ],
+    "summary": "Given an integer array of size <code>N</code> where each operation deletes up to <code>K</code> identical elements, find the minimum operations needed to empty the entire array.",
+    "hints": [
+      "Can elements with two different values ever be deleted in the same operation?",
+      "Since distinct values are completely independent, focus on how many steps are required to clear all copies of a single value.",
+      "If a value appears <code>f</code> times and you remove up to <code>K</code> copies per turn, the minimum turns for that value is <code>&lceil;f / K&rceil;</code>."
+    ],
+    "keyInsight": "Because different values cannot share an operation, each distinct value with frequency <code>f</code> requires independently <b><code>&lceil;f / K&rceil;</code></b> removals, which can be summed in one pass using a frequency map.",
+    "steps": [
+      "Note that every operation can only target equal elements, so clearing one distinct value never helps or hinders clearing another.",
+      "Build a hash map counting the frequency <code>f(v)</code> of each distinct value <code>v</code> in the array in <code>O(N)</code> time.",
+      "For a value appearing <code>f</code> times, greedily removing <code>K</code> copies at a time takes <code>&lceil;f / K&rceil;</code> (computable in integers as <code>(f + K - 1) / K</code>) operations.",
+      "Sum <code>&lceil;f(v) / K&rceil;</code> across all distinct values in the frequency map and return the total (<code>O(N)</code> time, <code>O(N)</code> space)."
+    ],
+    "answer": "<code>&sum; &lceil;freq[v] / K&rceil;</code> over all distinct elements <code>v</code> in the array.",
+    "followUps": [
+      "How could you solve this in <code>O(1)</code> auxiliary space if modifying the input is allowed? (Sort the array in <code>O(N log N)</code> time and count contiguous runs of equal elements.)",
+      "What if each operation allowed removing up to <code>K</code> elements of <i>any</i> values, with at most <code>D</code> distinct values per step?"
+    ],
+    "interviewTip": "Use integer ceiling division <code>(f + K - 1) // K</code> instead of floating-point <code>ceil</code> to avoid precision issues in code, and mention the time-vs-space tradeoff against sorting."
+  },
+  {
+    "id": "minimum-time-required-to-make-n-pancakes",
+    "difficulty": "medium",
+    "techniques": [
+      "greedy",
+      "case-analysis",
+      "rate-time-work"
+    ],
+    "summary": "Cook <code>N</code> (<code>&ge; 1</code>) pancakes on both sides on a griddle that holds at most 2 pancakes at once, where each side takes 1 minute; find the minimum total cooking time.",
+    "hints": [
+      "Count total pancake-sides to cook: <code>N</code> pancakes have <code>2N</code> sides, and the pan can cook at most 2 sides per minute.",
+      "That gives a lower bound of <code>N</code> minutes—except when <code>N = 1</code>, where one pancake cannot cook both sides simultaneously.",
+      "For <code>N = 3</code>, you do not have to finish two pancakes before starting the third; try rotating a half-cooked pancake off the pan."
+    ],
+    "keyInsight": "With <code>2N</code> sides to cook at most 2 per minute, the theoretical floor is <b><code>N</code> minutes</b> (for <code>N &ge; 2</code>)—and even odd counts achieve it by interleaving 3 pancakes in a <b>3-minute cycle</b>.",
+    "steps": [
+      "<b>Lower bound:</b> <code>N</code> pancakes require <code>2N</code> side-minutes of cooking. Since at most 2 sides fit on the pan at once, you need at least <code>2N / 2 = N</code> minutes (and at least <code>2</code> minutes when <code>N = 1</code>, as one pancake's two sides are sequential).",
+      "<b>Base case (<code>N = 1</code>):</b> Cook side A in minute 1 and side B in minute 2, taking <code>2</code> minutes.",
+      "<b>Even <code>N</code>:</b> Pair the pancakes into <code>N / 2</code> groups and cook each pair for 2 minutes (1 minute per side), taking <code>N</code> minutes total.",
+      "<b>Case <code>N = 3</code>:</b> Cook <code>(P1-A, P2-A)</code> in minute 1, swap <code>P2</code> for <code>P3</code> to cook <code>(P1-B, P3-A)</code> in minute 2, then finish <code>(P2-B, P3-B)</code> in minute 3—total <code>3</code> minutes.",
+      "<b>Odd <code>N &gt; 3</code>:</b> Cook the first 3 pancakes in <code>3</code> minutes as above, then cook the remaining even <code>N - 3</code> pancakes in pairs in <code>N - 3</code> minutes, totaling <code>N</code> minutes."
+    ],
+    "answer": "<b><code>2</code> minutes</b> if <code>N = 1</code>, and <b><code>N</code> minutes</b> for every <code>N &ge; 2</code>.",
+    "followUps": [
+      "What is the minimum time if the pan holds <code>K</code> pancakes at once instead of 2? (<code>2</code> minutes if <code>N &le; K</code>, and <code>&lceil;2N / K&rceil;</code> minutes for <code>N &gt; K</code>.)",
+      "Does the answer change if swapping a half-cooked pancake off and back onto the pan incurs a small cooldown?"
+    ],
+    "interviewTip": "State the side-minutes capacity bound (<code>2N / 2 = N</code>) first—it proves optimality immediately once you demonstrate the 3-minute schedule for <code>N = 3</code>."
+  },
+  {
+    "id": "mislabeled-jars",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "Three opaque jars labeled 'Candies', 'Sweets', and 'Candies and Sweets' all bear wrong labels; determine the fewest single-item draws needed to relabel every jar accurately.",
+    "hints": [
+      "Picking from a jar labeled 'Candies' or 'Sweets' is inconclusive—if you draw the opposite item, that jar could still be either pure or mixed.",
+      "Think about what 'all labels are incorrect' forces the jar labeled 'Candies and Sweets' to contain.",
+      "Because the mixed label is wrong, that jar must hold only one kind of treat."
+    ],
+    "keyInsight": "Draw <b>1 item from the jar labeled 'Candies and Sweets'</b>: since its label is wrong, it cannot be mixed, so one sample reveals its sole contents and forces the other two jars by elimination.",
+    "steps": [
+      "Choose the jar labeled <b>'Candies and Sweets'</b> and draw <code>1</code> item.",
+      "Because every label is guaranteed wrong, this jar cannot contain a mix—it holds exclusively whichever item you drew.",
+      "<b>Suppose you draw a Candy:</b> This jar is <b>Candies only</b>. Now examine the jar labeled 'Sweets': it cannot be Sweets (wrong label) and cannot be Candies (already taken), so it must be <b>Candies and Sweets (mixed)</b>.",
+      "The remaining jar (labeled 'Candies') must then be <b>Sweets only</b>.",
+      "<b>By symmetry, if you draw a Sweet:</b> The 'Candies and Sweets' jar is <b>Sweets only</b>, the 'Candies' jar must be <b>Mixed</b>, and the 'Sweets' jar must be <b>Candies only</b>."
+    ],
+    "answer": "<b>1 pick</b>, taken from the jar labeled <b>'Candies and Sweets'</b>.",
+    "followUps": [
+      "Why does picking from the jar labeled 'Candies' fail to guarantee a solution in 1 pick? (If you draw a Sweet, that jar could be either Sweets-only or Mixed.)",
+      "What if at least one label might be correct instead of all three being guaranteed wrong?"
+    ],
+    "interviewTip": "Explicitly explain why sampling the single-item labels is ambiguous before showing how the 'Mixed' label acts as a deterministic pivot."
+  },
+  {
+    "id": "monty-hall-problem",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "case-analysis"
+    ],
+    "summary": "After you pick one of three closed doors (one hiding a car, two hiding goats), the host knowingly opens another door revealing a goat and offers a switch; decide whether to stay or switch.",
+    "hints": [
+      "The host does not open a door blindly—he specifically avoids the car.",
+      "Consider the probability that your very first pick was wrong (<code>2/3</code>) versus right (<code>1/3</code>).",
+      "Whenever your initial pick is a goat, what must be behind the single unopened door the host leaves closed?"
+    ],
+    "keyInsight": "Your initial door keeps its <b><code>1/3</code></b> chance of hiding the car, while the host's deliberate reveal concentrates the entire <b><code>2/3</code></b> probability of the two unchosen doors onto the remaining closed door—so <b>always switch</b>.",
+    "steps": [
+      "Initially, the car is equally likely to be behind any of the 3 doors, so your first choice has a <code>1/3</code> chance of being the car and a <code>2/3</code> chance of being a goat.",
+      "<b>Case 1 (probability <code>1/3</code>):</b> Your initial door hides the car. The host opens one of the two goat doors, so switching loses.",
+      "<b>Case 2 (probability <code>2/3</code>):</b> Your initial door hides a goat. Because the host knows where the car is and must open a goat door, he is forced to open the <i>other</i> goat door—leaving the car behind the single remaining closed door, so switching wins.",
+      "Summing the cases, staying wins with probability <code>1/3</code> while switching wins with probability <code>2/3</code>."
+    ],
+    "answer": "<b>Always switch</b>—switching doubles your probability of winning the car from <code>1/3</code> to <code>2/3</code>.",
+    "followUps": [
+      "How would intuition change with 100 doors where you pick 1 and the host opens 98 goat doors? (Staying stays at <code>1/100</code> while switching jumps to <code>99/100</code>.)",
+      "What happens if the host opened a door at random and <i>happened</i> to reveal a goat without knowing where the car was? (Conditioning on a random goat leaves staying and switching at <code>1/2</code> each.)"
+    ],
+    "interviewTip": "If the interviewer pushes back on why it isn't 50/50, immediately invoke the 100-door thought experiment and emphasize that the host's knowledge breaks symmetry."
+  },
+  {
+    "id": "muddy-heads",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "summary": "Two children each have mud on their foreheads, can see only their sibling's face, and hear their mother announce that at least one is muddy; predict their simultaneous yes/no answers across two rounds of questioning.",
+    "hints": [
+      "First ask what each child would know if only ONE of them actually had mud.",
+      "In round 1, both children already see mud on their sibling—does that alone tell either child about their own forehead?",
+      "Once both answer 'No' in round 1, each child can eliminate the possibility that the sibling saw a clean forehead."
+    ],
+    "keyInsight": "In Round 1 both say <b>'No'</b> because seeing mud on the sibling already satisfies the mother's statement; hearing the sibling say 'No' rules out having a clean face oneself, so both say <b>'Yes'</b> in Round 2.",
+    "steps": [
+      "<b>Setup:</b> Both the boy and the girl are muddy. Each sees mud on the other, and both know the mother's statement ('at least one of you is muddy') is common knowledge.",
+      "<b>Round 1:</b> The boy sees mud on the girl, so whether his own forehead is muddy or clean, at least one child is muddy. Unable to determine his own state, he answers <b>'No'</b>. By symmetry, the girl also answers <b>'No'</b>.",
+      "<b>Deduction after Round 1:</b> The boy reasons: 'If my forehead were clean, my sister would have seen a clean forehead on me, deduced she must be the muddy one from Mom's statement, and answered Yes in Round 1. Since she said No, I must be muddy.'",
+      "The girl performs the exact same symmetric deduction upon hearing her brother answer 'No'.",
+      "<b>Round 2:</b> Both children now know for certain they have muddy foreheads and simultaneously answer <b>'Yes'</b>."
+    ],
+    "answer": "<b>Round 1:</b> Both answer <b>'No'</b>.<br><b>Round 2:</b> Both answer <b>'Yes'</b>.",
+    "followUps": [
+      "What happens with <code>k</code> muddy children in a group of <code>n</code> children when asked simultaneously round after round? (By induction, all <code>k</code> muddy children answer 'No' for <code>k - 1</code> rounds and 'Yes' on round <code>k</code>.)",
+      "Why was the mother's announcement needed when both children already saw a muddy forehead? (It creates <i>common knowledge</i> that at least one child is muddy—everyone knows that everyone knows it.)"
+    ],
+    "interviewTip": "Walk through the 1-muddy-child counterfactual explicitly ('If I were clean, what would my sibling have done in Round 1?')—it makes epistemic induction crystal clear."
+  },
+  {
+    "id": "neighbors-in-a-round-table",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "combinatorics",
+      "symmetry"
+    ],
+    "summary": "Six people are seated uniformly at random around a circular table; find the probability that two specific individuals who share the same name end up sitting next to each other.",
+    "hints": [
+      "Use symmetry to fix the first same-named person in any chair without loss of generality.",
+      "How many empty chairs remain for the second same-named person?",
+      "Out of those remaining chairs, how many are adjacent to the first person?"
+    ],
+    "keyInsight": "Once you seat one of the two same-named people anywhere by circular symmetry, <b>2 of the 5 remaining seats</b> (immediate left and immediate right) sit adjacent to them, giving probability <b><code>2/5</code></b>.",
+    "steps": [
+      "Place the first same-named person at any seat around the 6-person round table (all positions are equivalent by rotational symmetry).",
+      "Count the remaining available seats for the second same-named person: there are <code>6 - 1 = 5</code> equally likely seats.",
+      "Identify the favorable seats: only the seat immediately to the left and the seat immediately to the right make them neighbors (<code>2</code> seats).",
+      "Compute the probability as <code>2 / 5 = 0.4</code> (equivalently via circular permutations: <code>(4! &times; 2!) / 5! = 48 / 120 = 2/5</code>)."
+    ],
+    "answer": "<b><code>2/5</code></b> (or <b><code>0.4</code></b>).",
+    "followUps": [
+      "What is the probability for <code>n</code> people around a round table? (<code>2 / (n - 1)</code> for <code>n &ge; 3</code>.)",
+      "How does the answer change if the 6 people sit in a straight row instead of a circle? (<code>2 &times; 5! / 6! = 1/3</code>, because end seats only have one neighbor.)"
+    ],
+    "interviewTip": "Lead with the 1-line conditional-seat argument (fixing one person), and offer the factorial permutation ratio only as a quick sanity check."
+  },
+  {
+    "id": "newspaper-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "number-theory"
+    ],
+    "summary": "A 64-page newspaper is made of 16 large sheets folded in half (4 pages per sheet, starting with 1, 2, 63, 64 on the outermost sheet); find the other three pages on the sheet containing page 45.",
+    "hints": [
+      "Every page printed on the front of a half-sheet has the next or previous page printed directly on its back.",
+      "Look at the outermost sheet (1, 2, 63, 64): notice what <code>1 + 64</code> and <code>2 + 63</code> add up to.",
+      "On any folded sheet of an <code>N</code>-page booklet, opposing pages always sum to <code>N + 1</code>."
+    ],
+    "keyInsight": "Page <code>45</code> shares its side of the sheet with page <code>46</code> on the back, and every opposite page pair on a folded 64-page sheet sums to <b><code>65</code></b>, revealing pages <b><code>19</code> and <code>20</code></b> on the other half.",
+    "steps": [
+      "Examine the page-pairing invariant on the outermost sheet (pages <code>1, 2, 63, 64</code>): each nested sheet moves 2 pages inward from both ends, so opposite pages across the fold always sum to <code>1 + 64 = 65</code>.",
+      "Determine the back of page <code>45</code>: since odd-numbered pages lie on the front (recto) of a leaf, the reverse side of page <code>45</code> is page <code>46</code>.",
+      "Apply the constant-sum rule (<code>p + opposite = 65</code>) to page <code>45</code>: its opposite page on the other half of the sheet is <code>65 - 45 = 20</code>.",
+      "Apply the rule to page <code>46</code>: its opposite page is <code>65 - 46 = 19</code>.",
+      "Verify: sheet 10 (out of 16) contains pages <code>19, 20</code> on the first half and <code>45, 46</code> on the second half."
+    ],
+    "answer": "Pages <b><code>19</code>, <code>20</code>, and <code>46</code></b> (the full sheet holds <code>19, 20, 45, 46</code>).",
+    "followUps": [
+      "Write a closed-form list of all 4 pages on the <code>k</code>-th sheet (<code>1 &le; k &le; S</code>) of a <code>4S</code>-page newspaper. (<code>2k - 1</code>, <code>2k</code>, <code>4S + 1 - 2k</code>, <code>4S + 2 - 2k</code>.)",
+      "What happens if a page number isn't divisible cleanly into 4-page sheets, e.g., a 62-page booklet? (The total number of pages in a folded saddle-stitched booklet must always be a multiple of 4, leaving 2 blank pages.)"
+    ],
+    "interviewTip": "Verify odd/even leaf pairing on sheet 1 first (`1` backs onto `2`, not `64` or `0`) so you don't accidentally pair `45` with `44` instead of `46`."
+  },
+  {
+    "id": "number-of-containers-that-can-be-filled-in-the-given-time",
+    "difficulty": "medium",
+    "techniques": [
+      "rate-time-work",
+      "symmetry"
+    ],
+    "summary": "Unit-capacity containers are stacked in an <code>N</code>-level pyramid where liquid pours into the top at 1 unit per second and overflows split equally left and right; count how many containers are completely full after <code>X</code> seconds.",
+    "hints": [
+      "Over <code>X</code> seconds, a total of <code>X</code> units of liquid enter the topmost container.",
+      "Because liquid only flows downward and each container holds at most 1 unit, you can push all <code>X</code> units into the apex at once and propagate excess level by level.",
+      "If container <code>(i, j)</code> receives <code>V &ge; 1</code> units, it stays full and sends <code>(V - 1) / 2</code> units to both <code>(i + 1, j)</code> and <code>(i + 1, j + 1)</code>."
+    ],
+    "keyInsight": "Instead of simulating second-by-second, inject all <b><code>X</code> units</b> into the top container and propagate each container's excess <b><code>(amount - 1) / 2</code></b> downward row by row like a Pascal's triangle.",
+    "steps": [
+      "Index the pyramid as a 2D table <code>flow[i][j]</code> for level <code>1 &le; i &le; N</code> and position <code>1 &le; j &le; i</code>, initialized to <code>0</code>.",
+      "At rate 1 unit/sec for <code>X</code> seconds, total liquid entering the top is <code>X</code> units; set <code>flow[1][1] = X</code>.",
+      "Iterate downward row by row (<code>i = 1..N</code>) and across each row (<code>j = 1..i</code>).",
+      "Whenever <code>flow[i][j] &ge; 1</code>, increment the filled-container counter by <code>1</code>, compute <code>excess = flow[i][j] - 1</code>, and if <code>i &lt; N</code> add <code>excess / 2</code> to both <code>flow[i + 1][j]</code> and <code>flow[i + 1][j + 1]</code>.",
+      "Trace <code>N = 3, X = 5</code>: level 1 gets <code>5</code> (1 full, excess 4 &rarr; 2, 2); level 2 gets <code>2, 2</code> (3 full, each sends 0.5 to neighbors); level 3 gets <code>0.5, 1.0, 0.5</code> (4 full total)."
+    ],
+    "answer": "Simulate Pascal-style top-down overflow starting with <code>flow[1][1] = X</code>, counting every container with <code>flow[i][j] &ge; 1</code> and passing <code>(flow[i][j] - 1) / 2</code> to its two children (<code>O(N&sup2;)</code> time).",
+    "followUps": [
+      "Can you optimize the memory from <code>O(N&sup2;)</code> to <code>O(N)</code>? (Yes, each level only depends on the previous level, so a single 1D array updated right-to-left or two 1D rows suffices.)",
+      "How does this relate to LeetCode's Champagne Tower problem? (It is the exact same recurrence, except here we count full containers instead of returning the fill fraction of one target cup.)"
+    ],
+    "interviewTip": "Explicitly justify why dumping all <code>X</code> units at the top upfront matches continuous pouring: flow is strictly acyclic and monotonic downward, so the final steady state depends only on total volume poured."
+  }
+]

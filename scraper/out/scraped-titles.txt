@@ -1,0 +1,354 @@
+the-burning-candles :: The Burning Candles
+algorithm-to-solve-rubiks-cube :: Algorithm to solve Rubik's Cube
+find-the-fastest-3-horses :: Find the fastest 3 horses
+torch-and-bridge :: Torch and Bridge
+poison-and-rat :: Poison and Rat
+2-eggs-and-100-floors :: 2 Eggs and 100 Floors
+water-jug-problem :: Water Jug Problem
+number-of-legs-in-palace :: Number of legs in palace
+six-houses-p-q-r-s-t-and-u :: Six Houses P, Q, R, S, T, and U
+balls-problem :: 8 balls problem
+100-prisoners-with-redblack-hats :: 100 Prisoners with Red/Black Hats
+brain-teaser-puzzle :: "Rocky and Sam's Avian Puzzle: A Feathery Conundrum"
+balls-in-5-lines :: 10 Balls in 5 Lines
+10-coins-puzzle :: 10 Coins Puzzle
+stack-of-10-coins :: 10 Stack of 10 Coins
+hundred-coin-puzzle :: 100 coins
+cows-and-milk :: 100 Cows And Milk
+100-doors :: 100 Doors
+wrong-statements :: 100 wrong statements
+1000-coins-and-10-bags :: 1000 Coins and 10 Bags
+light-bulbs-switched-on-off-by-1000-persons-passing-by :: 1000 light bulbs switched on/off by 1000 people passing by
+3-ants-and-triangle :: 3 Ants and Triangle
+3-bulbs-and-3-switches :: 3 Bulbs and 3 Switches
+cuts-cut-round-cake-8-equal-pieces :: 3 cuts to cut round cake into 8 equal pieces
+glass-10-coins :: 3 Glass and 10 Coins
+priests-3-devils-puzzle :: 3 Priests and 3 devils Puzzle
+35-mathematical-riddles-with-answers :: 35 Mathematical Riddles with Answers
+matchstick-problem :: 4 Matchstick Problem
+5-pirates-and-100-gold-coins :: 5 Pirates and 100 Gold Coins
+red-marbles-and-50-blue-marbles :: 50 red marbles and 50 blue marbles
+bricks-of-size-1x1x4-in-6x6x6-sized-cube :: 53 bricks of size 1x1x4 in 6x6x6 sized cube
+priests-temple :: 57| Priests in Temple
+friends-ages :: 58 | Friends after ages
+catch-the-thief :: 59 | Catch the Thief
+colliding-stars :: 60 | Colliding Stars
+cake-and-my-freind :: 61| Cake and my friend
+students-and-red-black-hats :: 9 Students and Red Black Hats
+a-c-puzzle-2 :: A C Puzzle
+a-man-with-medical-condition-and-2-pills :: A Man with Medical Condition and 2 Pills
+random-seating :: Airplane Seat Probability
+ali-and-8-loaves :: Ali and 8 Loaves
+amount-of-rice :: Amount of Rice
+an-aeroplane-takes-a-round-trip-in-the-wind :: An Aeroplane Takes a Round-trip in the Wind
+analytical-reasoning-non-verbal-reasoning :: Analytical Reasoning Questions: Concepts, Syllabus Topics, Examples
+basketball-shots :: Basketball shots
+bilateral-conversations :: Bilateral Conversations
+birbal-a-fruits-trader :: Birbal: A Fruits Trader
+birthday-puzzle :: Birthday Paradox
+black-white-balls :: Black and White Balls
+blind-games :: Blind Games
+blind-man-and-pills :: Blind man and Pills
+blow-hot-blow-cold :: Blow hot and blow cold
+blue-eyed-island-puzzle :: Blue Eyes
+boy-with-marbles :: Boy with Marbles
+broken-clock :: Broken Clock
+brothers-sisters :: Brothers and Sisters
+c-program-find-direction-growth-stack :: C Program to find direction of growth of stack
+c-program-print-string-without-quote-singe-double-program :: C program to print a string without any quote (single or double) in the program
+c-program-print-characters-without-using-format-specifiers :: C program to print characters without using format specifiers
+c-program-to-print-numbers-from-1-to-n-without-using-semicolon :: C Program to print numbers from 1 to N without using semicolon?
+c-cpp-tricky-programs :: C/C++ Tricky Programs
+camel-and-banana-puzzle :: Camel and Banana Puzzle
+camel-and-banana-puzzle-dp :: Camel and Banana Puzzle | DP
+camels-and-travellers :: Camels and Travelers
+can-2-persons-be-with-same-number-of-hairs-on-their-heads :: Can 2 persons be with same number of hairs on their heads?
+can-a-knight-reach-bottom-from-top-by-visiting-all-squares :: Can a Knight reach bottom from top by visiting all squares
+car-and-helium-balloon-motion :: Car and Helium Balloon motion
+car-wheel-puzzle :: Car Wheel Puzzle
+cat-and-rat-puzzle :: Cat and Rat
+cat-mice-and-4-boxes :: Cat, Mice and 4 Boxes
+chain-link-puzzle :: Chain Link Puzzle
+chameleons-go-on-a-date :: Chameleons go on a date
+chances-second-boy-child-problem :: Chances Of Second boy Child Problem
+chaos-in-the-bus :: Chaos in the bus
+check-if-a-number-can-be-represented-as-the-sum-of-numbers-with-at-least-one-digit-equal-to-k :: Check if a number can be represented as the sum of numbers with at least one digit equal to K
+survival :: Check if it is possible to survive on Island
+check-whether-jigsaw-puzzle-solveable-or-not :: Check whether jigsaw puzzle solvable or not
+chemical-mystery :: Chemical Mystery
+cheryls-birthday-puzzle-and-solution :: Cheryl’s Birthday
+25chessboard-and-dominos :: Chessboard and dominos
+chinchillas-relation :: Chinchillas Relations
+chocolate-love :: Chocolate love
+choose-the-game-of-rolling-dice :: Choose the game of Rolling Dice
+maximum-pieces-that-can-be-cut-from-a-circle-using-6-straight-lines :: Circle Division by Six Straight Lines
+city-truth-lies :: City of Truth and Lies (Fork in the Road)
+completion-of-task :: Completion of Task
+connect-9-circles-each-arranged-at-center-of-a-matrix-using-3-straight-lines :: Connect 9 circles each arranged at center of a Matrix using 3 straight lines
+correct-number-to-save-life :: Correct Number to save life
+count-of-1s-after-flipping-the-bits-at-multiples-from-1-to-n :: Count of 1's after flipping the bits at multiples from 1 to N
+count-of-smaller-rectangles-that-can-be-placed-inside-a-bigger-rectangle :: Count of smaller rectangles that can be placed inside a bigger rectangle
+count-ways-to-reach-the-nth-stair-set-2 :: Count ways to reach the Nth stair | Set-2
+couples-crossing-river :: Couples crossing the river
+crack-plan :: Crack The Plan
+create-a-monty-hall-game-in-vanilla-javascript :: Create a Monty Hall game in Vanilla JavaScript
+cut-blue-painted-cube :: Cut Blue Painted Cube
+cylindrical-glass-and-water-measurement :: Cylindrical Glass and Water Measurement
+david-goliath :: David and Goliath
+days-of-month-using-2-dice :: Days of month using 2 dice
+death-in-a-desert :: Death in a Desert
+designing-algorithm-to-solve-ball-sort-puzzle :: Designing algorithm to solve Ball Sort Puzzle
+different-pairings :: Different Pairings
+puzzles-direction :: Direction Sense
+disclosing-secret :: Disclosing Secret
+diseases-and-tests :: Diseases and Tests
+distribute-the-water :: Distribute the Water
+divide-a-square-into-5-parts-such-that-4-parts-among-them-are-equal :: Divide a Square into 5 parts such that 4 parts among them are equal
+divide-crescent-moon-6-parts-just-two-straight-lines :: Divide crescent moon into 6 parts in just two straight lines
+divide-square-land-among-4-sons :: Divide square land among 4 sons
+dividing-a-square-into-n-smaller-squares :: Dividing a Square into N smaller squares
+dividing-the-rectangle-into-n-right-angled-triangles :: Dividing the rectangle into n right-angled triangles
+draw-4-straight-line-33-matrix-9-dots :: Draw 4 straight line in 3*3 matrix (9 dots)
+egg-dropping-puzzle-dp-11 :: Egg Dropping Puzzle | DP-11
+eggs-dropping-puzzle-set-2 :: Eggs dropping puzzle | Set 2
+evil-wizard :: Evil Wizard
+execute-else-statements-cc-simultaneously :: Execute both if and else statements in C/C++ simultaneously
+farmer-crossing-river :: Farmer crossing river
+farmer-goat-wolf-cabbage :: Farmer, Goat, Wolf and Cabbage
+fill-brackets-30 :: Fill Brackets ( )+( )+( )+( )+( ) = 30
+fill-the-jug :: Fill the Jug
+find-index-after-traversing-a-permutation-array-of-1-to-n-by-k-steps :: Find index after traversing a permutation Array of 1 to N by K steps
+find-missing-row-in-excel :: Find missing Row in Excel
+find-number-matches :: Find Number of matches
+find-odd-stone :: Find Odd Stone
+find-position-in-globe :: Find Position in Globe
+find-ages-of-daughters :: Find the ages of daughters
+find-the-box-which-contains-box-of-11-gm-cigarettes :: Find the box which contains 11 gm Cigarettes
+find-cat :: Find the cat
+find-the-culprit :: Find the Culprit
+how-much-he-had-initially :: Find the Initial Money
+find-the-jar-with-contaminated-pills :: Find the Jar with Contaminated Pills
+find-last-ball-remain-entire-process :: Find the last ball
+find-the-overweight-islander :: Find the overweight islander
+find-the-probability-of-distance-in-a-square :: Find The Probability of Distance in a Square
+find-time-hour-minute-hands-superimpose :: Find time when hour and minute hands superimpose
+finding-the-injection-for-anesthesia :: Finding the Injection for Anesthesia
+fit-triangle :: Fit Triangle
+five-friends :: Five Friends
+five-friends-and-birthday-puzzle :: Five Friends and Birthday Puzzle
+flawed-clock :: Flawed Clock
+form-three-equilateral-triangles :: Form Three Equilateral Triangles
+four-adventurers-and-a-small-canoe :: Four Adventurers and a Small Canoe
+four-alternating-knights :: Four Alternating Knights
+four-card-a-d-3-6-the-famous-four-card-task :: Four Card (A, D, 3, 6) | The Famous Four Card Task
+four-friends-and-their-hobbies :: Four Friends and Their Hobbies
+four-glasses-blindfold :: Four Glasses and Blindfold
+four-painter :: Four Painter
+four-people-rickety-bridge :: Four People on a Rickety Bridge
+fun-facts-about-mathematical-paradoxes :: Fun Facts about Mathematical Paradoxes
+dollars-with-cashier :: Geek and Cashier
+gem-in-pockets :: Gem in Pockets
+gift-box :: Gift in a Box
+gold-or-silver :: Gold or Silver
+good-processor :: Good Processor
+greek-cross-and-square :: Greek Cross And Square
+guess-color-of-hat :: Guess Color of Hat
+guess-the-bit-string :: Guess the bit string
+guess-the-total-number-of-coins :: Guess the total number of coins
+guess-the-victim :: Guess the victim
+gun-missile-robot :: Gun, Missile and Robot
+handshake :: Handshakes
+hats-off :: Hats Off
+haunted-house-escape :: Haunted House Escape
+heaven-hell :: Heaven and Hell
+height-building :: Height of Building
+help-women-cross-river :: Help the Women, Cross the River
+hourglasses-puzzle :: Hourglasses Puzzle
+how-long-was-he-walking :: How long was he walking
+how-many-chickens-were-sold-by-the-farmer :: How many Chickens were sold by the farmer?
+how-much-money-did-the-man-have-before-entering-the-bank :: How much money did the man have before entering the bank?
+clear-console-c-language :: How to clear console in C language?
+print-number-100-times-without-using-loop-recursion-c :: How to print a number 100 times without using loop and recursion in C?
+how-to-print-a-variable-name-in-c :: How to print a variable name in C?
+write-running-c-code-without-main :: How to write a running C code without main()?
+human-zombie :: Human Zombie
+hungry-worm-and-old-tree-riddle-puzzle :: Hungry Worm and Old Tree Riddle
+identical-bottles-pills :: Identical bottles of pills
+if-one-child-is-a-boy-what-is-the-probability-the-other-is-a-boy :: If one child is a boy, what is the probability the other is a boy?
+intelligent-women :: Intelligent Women
+inverted-matrix :: Inverted Matrix
+japanese-ship-mystery :: Japanese Ship mystery
+joint-family-of-seven-persons-l-m-n-o-p-q-and-r :: Joint family of seven persons
+king-and-his-elephant-power :: King and his Elephants
+know-average-salary-without-disclosing-individual-salaries :: Know Average Salary without Disclosing Salaries
+label-the-fruit-boxes :: Label The Fruit Boxes
+last-palindrome-data :: Last Palindrome
+tcs-digital-puzzle-lateral-thinking :: Lateral Thinking
+life-and-luck :: Life and Luck
+light-all-the-bulbs :: Light all the bulbs
+light-all-the-bulbs-2 :: Light all the bulbs
+luxury-cars :: Luxury Cars
+place-numbers-1-to-9-in-a-circle-such-that-sum-of-every-triplet-in-straight-line-is-15 :: Magic Circle Puzzle
+magic-alphabets :: Magic of alphabets
+magical-matrix :: Magical Matrix
+man-fell-in-well-puzzle :: Man fell in well
+marriage-party :: Marriage Party
+matchstick-puzzle :: Matchstick
+mathematical-puzzles :: Mathematical Puzzles
+mathematics-operation :: Mathematics Operation
+maximize-probability-of-white-ball :: Maximize probability of White Ball
+maximum-chocolates :: Maximum Chocolates
+maximum-number-kings-chessboard-without-check :: Maximum number of Kings on Chessboard without under check
+maximum-run-in-cricket :: Maximum Run in Cricket
+mean-of-fourth-powers-of-first-n-natural-numbers :: Mean of fourth powers of first N natural numbers
+measure-4l-using-given-3-buckets :: Measure 4L using given 3 buckets
+how-to-measure-45-minutes-using-two-identical-wires :: Measuring 45 Minutes with Two Burning Wires
+measuring-6l-water-4l-9l-buckets :: Measuring 6L water from 4L and 9L buckets
+measuring-block :: Measuring Block
+melting-candles-puzzle :: Melting Candles
+melting-candles-puzzle-2 :: Melting Candles
+message-spreading :: Message Spreading
+minimize-number-of-cuts-required-to-break-n-length-stick-into-n-unit-length-sticks :: Minimize number of cuts required to break N length stick into N unit length sticks
+minimize-operations-to-make-both-arrays-equal-by-decrementing-a-value-from-either-or-both :: Minimize operations to make both arrays equal by decrementing a value from either or both
+minimize-swaps-to-rearrange-array-such-that-remainder-of-any-element-and-its-index-with-3-are-same :: Minimize swaps to rearrange Array such that remainder of any element and its index with 3 are same
+find-minimum-elements-considering-possible-transformations :: Minimum after considering all possible transformations
+minimum-colors-required-to-color-a-chessboard-with-no-two-given-pair-threatening-each-other :: Minimum colors required to color a chessboard with no two given pair threatening each other
+minimum-cost-to-make-every-kth-element-in-array-equal :: Minimum cost to make every Kth element in Array equal
+minimum-cut-puzzle :: Minimum cut Puzzle
+minimum-distance-for-lizard :: Minimum distance for Lizard
+minimum-number-of-apples-to-be-collected-from-trees-to-guarantee-m-red-apples :: Minimum number of Apples to be collected from trees to guarantee M red apples
+minimum-number-of-moves-required-to-solve-a-jigsaw-assembly-puzzle :: Minimum number of moves required to solve a Jigsaw Assembly Puzzle
+minimum-removal-of-k-equal-elements-required-to-empty-an-array :: Minimum removal of K equal elements required to empty an array
+minimum-time-required-to-make-n-pancakes :: Minimum time required to make N Pancakes
+mislabeled-jars :: Mislabeled Jars
+monty-hall-problem :: Monty Hall problem
+muddy-heads :: Muddy Heads
+neighbors-in-a-round-table :: Neighbors in a round table
+newspaper-puzzle :: Newspaper folded in half
+number-of-containers-that-can-be-filled-in-the-given-time :: Number of containers that can be filled in the given time
+number-pentagons-hexagons-football :: Number of Pentagons and Hexagons on a Football
+number-of-subarrays-with-at-least-k-size-and-elements-not-greater-than-m :: Number of subarrays with at-least K size and elements not greater than M
+numbers-in-geometrical-figure :: Numbers in Geometrical Figure
+octopus-empire :: Octopus Empire
+king-octopus-and-servants :: Octopus Empire
+one-mile-on-the-globe-mcq :: One Mile on the Globe
+paper-ball-and-three-friends :: Paper ball and three friends
+paradox-dragons :: Paradox Dragons
+pay-an-employee-using-a-gold-rod-of-7-units :: Pay an employee using a gold rod of 7 units ?
+pirates-gems :: Pirates and Gems
+pizza-puzzle :: Pizza
+placing-the-numbers :: Placing the numbers
+planning-an-exhibition :: Planning an Exhibition
+print-hello-world-c-without-using-header-file :: Print "Hello World" in C/C++ without using any header file
+print-number-100-times-without-using-loop-recursion-macro-expansion-c :: Print a number 100 times without using loop, recursion and macro expansion in C?
+prisoner-and-policeman-puzzle :: Prisoner and Policeman Puzzle
+prisoners-hat :: Prisoner's Hat
+probability-truck-passing :: Probability of a Truck Passing
+probability-of-finding-a-job :: Probability of finding a job
+probability-of-seeing-a-car-in-10-minutes-30-minutes :: Probability of Seeing a Car in 10 Minutes & 30 Minutes
+program-for-employee-management-system :: Program for Employee Management System
+puzzles-age-time-distance-guess-word-mystery :: Puzzles | (Age, Time and Distance, Guess the Word, Mystery)
+puzzles-cryptanalysis-bottles-problem-dinner-time-mystery :: Puzzles | (Cryptanalysis, Bottles Problem, Dinner Time, Mystery)
+puzzles-river-crossing-starting-money-earrings-matching-pair :: Puzzles | (River Crossing, Starting Money, Earrings, Matching Pair)
+rat-and-poisonous-milk-bottles :: Rat and Poisonous Milk Bottles
+ratio-of-area-of-one-circle-to-the-equilateral-triangle-when-three-equal-circles-are-placed-inside-an-equilateral-triangle :: Ratio of area of one circle to the equilateral triangle when three equal circles are placed inside an equilateral triangle
+rectangular-cardboard :: Rectangular Cardboard
+red-hat-vs-blue-hat :: Red Hat vs Blue Hat
+true-or-false :: Rich or Poor
+river-crossing :: River Crossing
+rope-escape :: Rope Escape
+round-table-coin-game :: Round table coin game
+secret-mail-problem :: Secret Mail Problem
+secret-word :: Secret Word
+selling-chocolates :: Selling Chocolates
+similarities :: Similarities
+single-elimination-tournament :: Single Elimination Tournament
+sitting-arrangement :: Sitting Arrangement
+six-colored-cube :: Six colored cube
+six-matches-right-foot-forward :: Six Matches
+snail-and-wall :: Snail and Wall
+solve-quick :: Solve Quick
+something-marmalade-number-game :: Something for the marmalade , Number Game
+splitting-a-cake-with-a-missing-piece-in-two-equal-portion :: Splitting a Cake with a Missing Piece in two equal portion
+square-right-angles-ladder :: Square and Right angles, Up the Ladder
+strategy-for-a-2-player-coin-game :: Strategy for a 2 Player Coin Game
+strict-pill-schedule :: Strict Pill Schedule Problem
+supersonic-bee-and-trains :: Supersonic Bee and Trains
+surround-the-villages :: Surround the Villages
+swapping-four-variables-without-temporary-variable :: Swapping four variables without temporary variable
+switches :: Switches
+table-and-coins :: Table and coins
+tcs-digital-puzzle-lateral-thinking-2 :: TCS DIGITAL PUZZLE | Lateral Thinking 2
+thats-impossible :: That's impossible
+the-apocalypse :: The Apocalypse
+the-better-choice :: The better choice
+the-boat-wreckage :: The Boat Wreckage
+ratio-of-boys-and-girls-in-a-country-where-people-want-only-boys :: The Boy Preference Ratio Riddle
+the-bridge-riddle :: The Bridge Riddle
+the-card-game :: The Card Game
+the-circle-of-lights :: The Circle of Lights
+the-counterfeit-coin :: The Counterfeit Coin
+the-counters-and-board :: The Counters and Board
+the-counters-and-rectangular-board :: The Counters and Rectangular Board
+egg-vendor-eggs :: The Egg Vendor and his Eggs
+rs-500-note-puzzle :: The Fake Note Puzzle
+interview-puzzle-the-shopkeeper-and-the-lady-who-made-a-purchase-of-rs-200-with-fake-note :: The Fake Note Puzzle
+the-flower-garden :: The Flower Garden
+the-four-friends :: The Four Friends
+the-fox-the-duck-and-a-circular-pond :: The Fox, The Duck and a Circular Pond
+the-hands-of-a-clock-first-overlap :: The Hands of a Clock First Overlap
+the-lion-and-the-unicorn :: The Lion and the Unicorn
+the-lost-bus-number :: The lost bus Number
+the-neighbour :: The neighbour
+the-number-game :: The Number Game
+pizza-trouble :: The Pizza Trouble
+pot-beans :: The Pot of Beans
+the-rabbit-population :: The rabbit population
+the-remaining-numbers :: The Remaining Numbers
+the-staircase-race :: The Staircase Race
+the-stolen-necklace :: The Stolen Necklace
+the-symbols :: The symbols
+the-three-pile-trick :: The Three Pile Trick
+thief-treasure-and-2-doors :: Thief, Treasure and 2 Doors
+three-aliens-riddle :: Three Aliens Riddle
+three-brothers-travelled-by-road :: Three Brothers Travelled by Road
+three-squares :: Three Squares
+three-thief-crossing-river :: Three Thief crossing river
+tic-tac-toe-puzzle :: Tic Tac Toe Puzzle
+tic-tac-toe :: Tic Tac Toe revisited
+toggling-prison-cell :: Toggling prison cell
+tom-and-jerry :: Tom and Jerry
+calculate-total-distance-travelled-by-bee :: Total distance travelled by bee
+tower-of-hanoi-set-2 :: Tower of Hanoi | Set 2
+analytical-puzzle-with-solution :: Train Compartment
+transferring-the-tourists :: Transferring the tourists
+tricky-matchstick-problem-move-3-matchsticks-to-get-3-squares :: Tricky Matchstick Problem (move 3 matchsticks to get 3 squares)
+truth-lie :: Truth and Lie
+girl-or-boy :: Tuesday Boy Paradox
+twiddled-bolts :: Twiddled Bolts
+two-brothers-and-facebook :: Two Brothers and Facebook
+two-creepers-climbing-a-tree :: Two Creepers Climbing a Tree
+two-poles-and-cable-puzzle :: Two Poles and Cable Puzzle
+two-sided-coin-flipping :: Two Sided Coin Flipping
+upside-glasses :: Upside-Down Glasses
+village-of-demons-and-sleeping-man-puzzle :: Village of demons and sleeping man | Puzzle
+walk-to-office :: Walk to Office
+walking-down-the-hill :: Walking down the hill
+6x6-grid-how-many-ways :: Ways to Reach Bottom Right in 6x6 Grid
+weight-heavy-ball :: Weight of Heavy Ball
+what-are-mathematical-puzzles-and-how-to-solve-them :: What are Mathematical Puzzles and How to solve them?
+what-question :: What Question?
+will-sheep-safe :: When will the sheep be safe
+where-she-lives :: Where She Lives
+which-door-to-select :: Which Door to Select
+who-killed-him :: Who killed him?
+killed-rohan :: Who killed Rohan?
+killed-man-bird-train-move-arrows :: Who killed the man?, Bird and the Train, Move the arrows
+who-was-the-murderer :: Who was the murderer ?
+who-wins-the-race-on-a-square-field-abcd-of-40-acres :: Who wins the race on a square field ABCD of 40 acres
+why-are-negative-numbers-stored-as-2s-complement :: Why are negative numbers stored as 2's complement?
+wise-men :: Wise Men
+women-murder :: Women Murder
+write-a-c-program-to-print-geeks-for-geeks-without-using-a-semicolon :: Write a C program to print "Geeks for Geeks" without using a semicolon
+write-c-program-print-gfg-repeatedly-without-using-loop-recursion-control-structure :: Write a C program to print "GfG" repeatedly without using loop, recursion and any control structure?
+yesterday-tomorrow :: Yesterday Was Tomorrow

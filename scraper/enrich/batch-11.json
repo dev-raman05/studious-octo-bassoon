@@ -1,0 +1,301 @@
+[
+  {
+    "id": "find-missing-row-in-excel",
+    "difficulty": "easy",
+    "techniques": ["number-theory", "bit-manipulation"],
+    "summary": "A spreadsheet column holds 49 distinct integers drawn from 1 through 50 in arbitrary order. Devise a clean method to pinpoint the single omitted integer.",
+    "hints": [
+      "Sorting works, but you can avoid altering the order or allocating extra lookup space.",
+      "Think about an aggregate property of the complete sequence 1..50 that is invariant to shuffling.",
+      "Compare the theoretical total of all 50 integers against the actual total of the 49 entries present."
+    ],
+    "keyInsight": "Because addition is commutative, the difference between the closed-form sum of 1..n and the observed sum of the remaining entries immediately isolates the absent value in O(n) time and O(1) space.",
+    "steps": [
+      "Compute the expected total for an intact list from 1 to 50 using Gauss's formula: <code>50 * (50 + 1) / 2 = 1275</code>.",
+      "Scan the spreadsheet column once and accumulate the sum of all 49 recorded numbers.",
+      "Subtract the accumulated sum from 1275; the remainder is the missing integer.",
+      "Alternatively, XOR every integer from 1 to 50 together with every entry in the sheet—matching pairs cancel out, leaving only the missing value without any risk of integer overflow."
+    ],
+    "answer": "Compute <code>1275 - sum(present_values)</code> (or XOR all integers 1..50 with all present entries) to obtain the missing integer in one linear pass.",
+    "followUps": [
+      "How would you adapt your solution if two integers from 1..n were missing instead of one?",
+      "Why might bitwise XOR be safer than summation when n is very large (for example, 10^9)?"
+    ],
+    "interviewTip": "Present the arithmetic sum approach first for clarity, then proactively mention XOR to show awareness of integer overflow and follow-up generalizations."
+  },
+  {
+    "id": "find-number-matches",
+    "difficulty": "easy",
+    "techniques": ["lateral-thinking", "combinatorics"],
+    "summary": "In a single-elimination knockout tournament with 100 entrants spanning 7 rounds (with byes whenever an odd number of competitors remain), determine the total number of matches played to crown one champion.",
+    "hints": [
+      "You can trace each round directly, accounting for byes when a round has an odd count of players.",
+      "Before summing round by round, ask what every single match accomplishes regardless of the bracket.",
+      "Each match removes exactly one contender from contention—how many contenders must be removed?"
+    ],
+    "keyInsight": "Instead of simulating rounds and byes, focus on eliminations: every match knocks out one player, so crowning a single winner out of <code>N</code> participants always takes <code>N - 1</code> matches.",
+    "steps": [
+      "Trace the 100-player bracket round by round as a sanity check: Round 1 pairs 100 players into 50 matches (50 advance).",
+      "Round 2 plays 25 matches (25 advance); Round 3 plays 12 matches with 1 bye (13 advance); Round 4 plays 6 matches with 1 bye (7 advance).",
+      "Round 5 plays 3 matches with 1 bye (4 advance); Round 6 plays 2 matches (2 advance); Round 7 plays the final 1 match.",
+      "Summing all rounds gives <code>50 + 25 + 12 + 6 + 3 + 2 + 1 = 99</code> matches.",
+      "Confirm with the invariant: starting with 100 players and ending with 1 champion requires exactly <code>100 - 1 = 99</code> eliminations, one per match."
+    ],
+    "answer": "<b>99 matches</b> (or in general, <code>N - 1</code> matches for any single-elimination tournament with <code>N</code> entrants).",
+    "followUps": [
+      "How many matches are needed in a double-elimination tournament where the champion may also lose once?",
+      "If each match requires a best-of-3 series, what are the minimum and maximum total games played?"
+    ],
+    "interviewTip": "Give the crisp <code>N - 1</code> elimination argument right away, then verify one concrete case round-by-round to show both intuition and rigor."
+  },
+  {
+    "id": "find-odd-stone",
+    "difficulty": "medium",
+    "techniques": ["divide-and-weigh", "case-analysis"],
+    "summary": "Out of 12 visually identical stones, 11 share the same weight and 1 is heavier. Note that solving 12 stones in 3 weighings requires a two-pan balance scale (a single pass/fail reading can distinguish at most 2^3 = 8 items); show how to locate the heavy stone in three balance weighings.",
+    "hints": [
+      "A two-pan balance has three outcomes per use: left heavier, right heavier, or equal.",
+      "Three ternary outcomes yield <code>3^3 = 27</code> distinguishable states—try splitting the stones into three equal piles.",
+      "Once a group of 4 is isolated, halve it on the second weighing and test the surviving pair on the third."
+    ],
+    "keyInsight": "Partitioning suspects into three equal groups on a two-pan balance eliminates two-thirds of the candidates on every weighing, shrinking 12 -> 4 -> 2 -> 1 in three steps.",
+    "steps": [
+      "Split the 12 stones into three groups of 4: <b>A</b>, <b>B</b>, and <b>C</b>.",
+      "<b>Weighing 1:</b> Place group <b>A</b> against group <b>B</b>. If they balance, the heavy stone lies in <b>C</b>; otherwise, it lies on whichever pan sinks lower.",
+      "Take the 4 suspect stones and split them into two pairs of 2.",
+      "<b>Weighing 2:</b> Weigh one pair against the other; the heavier pan identifies the pair containing the odd stone.",
+      "<b>Weighing 3:</b> Weigh the 2 remaining stones 1 against 1; the stone on the heavier pan is the odd heavy stone."
+    ],
+    "answer": "Divide into three groups of 4, weigh two groups to isolate 4 suspects, split 2 vs. 2 to isolate 2 suspects, and weigh 1 vs. 1 to pinpoint the heavier stone in 3 balance weighings.",
+    "followUps": [
+      "What if you were not told whether the odd stone is heavier or lighter—can 12 stones still be solved in 3 weighings?",
+      "How does the maximum number of solvable stones scale with <code>k</code> weighings when the odd stone is known to be heavier?"
+    ],
+    "interviewTip": "Clarify scale assumptions early—pointing out why 3 binary measurements cap at 8 stones while a 3-state balance handles up to 27 demonstrates information-theoretic precision."
+  },
+  {
+    "id": "find-position-in-globe",
+    "difficulty": "medium",
+    "techniques": ["geometry", "case-analysis"],
+    "summary": "From a point on Earth's surface, you walk 1 mile south, 1 mile west, and 1 mile north, returning exactly to your starting spot. Identify every possible starting location.",
+    "hints": [
+      "The North Pole is the classic answer, because every path away from it goes south.",
+      "Think about latitudes near the South Pole where walking 1 mile west completes full circles.",
+      "If a parallel of latitude has circumference <code>1/k</code> miles for any positive integer <code>k</code>, where would you need to start?"
+    ],
+    "keyInsight": "Beyond the single point at the North Pole, spherical geometry creates infinitely many valid starting rings just north of the South Pole wherever 1 mile of westward travel wraps an integer number of times around Earth's axis.",
+    "steps": [
+      "<b>Solution 1 (North Pole):</b> Starting at the North Pole, walking 1 mile south reaches a parallel 1 mile away, walking 1 mile west stays on that parallel, and walking 1 mile north returns straight to the North Pole.",
+      "<b>Solution 2 (Rings near the South Pole):</b> Consider any circle of latitude near the South Pole whose circumference is exactly <code>1/k</code> miles for a positive integer <code>k >= 1</code> (about <code>1/(2*pi*k)</code> miles north of the South Pole).",
+      "Start anywhere on a ring located <b>1 mile north</b> of such a <code>1/k</code>-mile parallel (so roughly <code>1 + 1/(2*pi*k)</code> miles from the South Pole).",
+      "Walk 1 mile south to land on the <code>1/k</code>-mile parallel, walk 1 mile west to loop cleanly around the South Pole <code>k</code> times back to the same spot, then walk 1 mile north to retrace your path to the start.",
+      "Exclude starting exactly 1 mile north of the South Pole itself, because stepping 1 mile south lands directly on the South Pole where heading west is undefined."
+    ],
+    "answer": "Either the <b>North Pole</b>, or any point on the infinitely many circles of latitude located <b>1 mile north of a South Pole parallel of circumference <code>1/k</code> miles</b> (for every integer <code>k >= 1</code>).",
+    "followUps": [
+      "Why isn't the circle exactly 1 mile north of the South Pole a valid starting location?",
+      "What changes if the walk order is reversed to 1 mile north, 1 mile west, 1 mile south?"
+    ],
+    "interviewTip": "Interviewers ask this specifically to see if you stop at the obvious North Pole or probe edge-case geometry near the South Pole."
+  },
+  {
+    "id": "find-ages-of-daughters",
+    "difficulty": "medium",
+    "techniques": ["number-theory", "case-analysis"],
+    "summary": "Someone has three daughters whose integer ages multiply to 72. A friend learns the product, then learns the sum equals a visible house number—yet still cannot deduce the ages until told the eldest daughter likes strawberry ice cream.",
+    "hints": [
+      "List every triplet of positive integers <code>(a, b, c)</code> with <code>a * b * c = 72</code>.",
+      "Compute the sum of each triplet and ask why knowing the house number wasn't enough to decide.",
+      "If the sum failed to resolve the puzzle, that sum must appear more than once in your list."
+    ],
+    "keyInsight": "Knowing the house number leaves ambiguity only when multiple factorizations share the same sum—and among all triplets multiplying to 72, only <code>(2, 6, 6)</code> and <code>(3, 3, 8)</code> tie at sum 14.",
+    "steps": [
+      "Enumerate all non-decreasing positive integer triplets whose product is 72 along with their sums: <code>(1,1,72)->74</code>, <code>(1,2,36)->39</code>, <code>(1,3,24)->28</code>, <code>(1,4,18)->23</code>, <code>(1,6,12)->19</code>, <code>(1,8,9)->18</code>, <code>(2,2,18)->22</code>, <code>(2,3,12)->17</code>, <code>(2,4,9)->15</code>, <code>(2,6,6)->14</code>, <code>(3,3,8)->14</code>, <code>(3,4,6)->13</code>.",
+      "Observe that 10 of the 12 sums are unique; only sum <b>14</b> occurs twice, for <code>(2, 6, 6)</code> and <code>(3, 3, 8)</code>.",
+      "Because the friend saw the house number and remained unsure, the house number must be 14, narrowing candidates to those two triplets.",
+      "The final statement mentions <i>\"the oldest girl\"</i>, implying a single unique maximum age—which eliminates <code>(2, 6, 6)</code> where twins tie at age 6."
+    ],
+    "answer": "The three daughters are <b>3, 3, and 8</b> years old.",
+    "followUps": [
+      "What if the product were 36 instead of 72 under the exact same dialogue?",
+      "Could the third clue have been phrased as 'the youngest girl' instead—and would that still uniquely solve product 72?"
+    ],
+    "interviewTip": "Explicitly explain why you don't need to be told the house number: the friend's state of uncertainty itself encodes which sum must be duplicated."
+  },
+  {
+    "id": "find-the-box-which-contains-box-of-11-gm-cigarettes",
+    "difficulty": "easy",
+    "techniques": ["divide-and-weigh", "number-theory"],
+    "summary": "You have 10 boxes, each holding 10 items. Nine boxes contain standard 10 g items while one box holds 11 g items, and you may use a digital scale only once to pinpoint the heavier box.",
+    "hints": [
+      "A single measurement can encode which box is defective if each box contributes a distinct weight.",
+      "Try sampling a unique count of items from every box before placing them all on the scale together.",
+      "What happens if box <code>i</code> contributes <code>i</code> items?"
+    ],
+    "keyInsight": "Sampling a distinct quantity <code>i</code> from each box <code>i</code> encodes the box index directly into the single combined weight reading as a <code>+1 g</code> per-item surplus.",
+    "steps": [
+      "Number the boxes from <code>1</code> through <code>10</code>.",
+      "Draw <code>i</code> items from box <code>i</code> for each <code>i</code> from 1 to 10, collecting <code>1 + 2 + ... + 10 = 55</code> items in total.",
+      "Place all 55 sampled items onto the digital scale in one measurement.",
+      "If every item weighed 10 g, the scale would read <code>55 * 10 = 550 g</code>.",
+      "Since box <code>k</code> contributes <code>k</code> items that are each 1 g heavier, the reading will be <code>550 + k</code> grams, so <code>measured_weight - 550</code> directly gives the target box number <code>k</code>."
+    ],
+    "answer": "Take <code>i</code> items from box <code>i</code> (1 to 10) and weigh all 55 together; the target box number is <code>measured_weight - 550</code>.",
+    "followUps": [
+      "How would you solve this if each box only contained 5 items instead of 10?",
+      "What if two boxes contained 11 g items and you still only had one weighing?"
+    ],
+    "interviewTip": "Check boundary feasibility out loud—confirming that box 10 actually holds at least 10 items makes the weighted-sampling trick completely airtight."
+  },
+  {
+    "id": "find-cat",
+    "difficulty": "medium",
+    "techniques": ["parity-invariant", "case-analysis", "state-search"],
+    "summary": "A cat hides in one of 5 boxes numbered 1 to 5 in a line. Each night it hops to an adjacent box, and each morning you may inspect one box—design a sequence of inspections that guarantees catching the cat.",
+    "hints": [
+      "Every nightly move flips the parity of the cat's box number (odd <-> even).",
+      "If you track only where the cat could possibly be, try eliminating an entire parity class first.",
+      "Suppose the cat starts in an even box (2 or 4). What short sequence traps it?"
+    ],
+    "keyInsight": "Because each nightly hop alternates between odd and even boxes, checking <code>2, 3, 4</code> catches any cat on an even-parity schedule—and repeating <code>2, 3, 4</code> flips your parity alignment to catch the odd-starting case.",
+    "steps": [
+      "<b>Case 1 (Cat starts on an even box: 2 or 4):</b> Inspect box <code>2</code> on Day 1. If missed, the cat was in box 4 and moves to 3 or 5 on Night 1.",
+      "Inspect box <code>3</code> on Day 2. If missed, the cat was in box 5 and is forced into box 4 on Night 2.",
+      "Inspect box <code>4</code> on Day 3—if it started even, you are guaranteed to find it by Day 3.",
+      "<b>Case 2 (Cat starts on an odd box: 1, 3, or 5):</b> After missing on Days 1, 2, and 3 (3 nights elapsed), an odd-starting cat has flipped parity three times (odd -> even -> odd -> even) and must occupy box <code>2</code> or <code>4</code> on Day 4.",
+      "Run the exact same sweep again on Days 4, 5, and 6—inspecting <code>2, 3, 4</code> (or mirrored <code>4, 3, 2</code>)—to trap the cat with certainty by Day 6."
+    ],
+    "answer": "Yes—open boxes in the sequence <b>2, 3, 4, 2, 3, 4</b> (or <b>2, 3, 4, 4, 3, 2</b>) over 6 days to guarantee finding the cat.",
+    "followUps": [
+      "How would you generalize this strategy to <code>n</code> boxes in a line?",
+      "Is capture still guaranteed if the cat is allowed to stay in the same box overnight?"
+    ],
+    "interviewTip": "Walk through the parity flip explicitly—stating that <code>2, 3, 4</code> solves the even half and flips parity for the second pass makes the 6-day proof effortless to follow."
+  },
+  {
+    "id": "find-the-culprit",
+    "difficulty": "easy",
+    "techniques": ["lateral-thinking", "geometry"],
+    "summary": "A careless host keeps his wallet in his right pocket and often drops items when pulling it out. Playing a board game clockwise around a square table (Joe -> Paul -> Leena -> Andrew -> Joe), someone steals his debit card and cash after he pays the winner—who is the thief?",
+    "hints": [
+      "Map out everyone's exact seats around the square table relative to Joe.",
+      "Pay attention to which pocket holds the wallet whenever Joe pulls it out.",
+      "If something slips from Joe's right side while seated, who is directly positioned to see and pocket it unnoticed?"
+    ],
+    "keyInsight": "In a clockwise seating loop <code>Joe -> Paul -> Leena -> Andrew</code>, Paul sits to Joe's left and Andrew sits immediately to Joe's right—directly beside the pocket where Joe's wallet sits.",
+    "steps": [
+      "Sketch the square table in clockwise order: Joe at bottom, Paul on the left, Leena across at the top, and Andrew on the right.",
+      "Note Joe's habit of carrying his wallet in his right pocket and accidentally dropping cash or cards when pulling it out.",
+      "When Joe reached into his right pocket to pay the game bet, any dropped debit card would fall to his right side.",
+      "Because Andrew was seated immediately to Joe's right—and already knew the PIN like the rest of the circle—Andrew was uniquely positioned to quietly grab the fallen card and use it at the ATM."
+    ],
+    "answer": "<b>Andrew</b>, because clockwise seating puts him immediately to Joe's right, directly facing Joe's right pocket.",
+    "followUps": [
+      "What single change in the story (such as counterclockwise seating) would shift suspicion to Paul?",
+      "Why was the masked ATM footage insufficient on its own despite narrowing the suspects to three?"
+    ],
+    "interviewTip": "Draw a quick four-seat diagram out loud; spatial puzzles become trivial and error-free once clockwise vs. left/right orientation is anchored."
+  },
+  {
+    "id": "how-much-he-had-initially",
+    "difficulty": "easy",
+    "techniques": ["work-backwards"],
+    "summary": "A traveler visits 4 temples in sequence. Upon entering each temple his money doubles, and upon leaving he donates Rs. 100, leaving him with zero money after the fourth temple—how much did he start with?",
+    "hints": [
+      "Tracing forward introduces nested parentheses, whereas reversing from the final empty pocket is pure arithmetic.",
+      "To invert one temple visit, undo the Rs. 100 donation first (add 100), then undo the doubling (divide by 2).",
+      "Apply that reverse step four times starting from 0."
+    ],
+    "keyInsight": "Reversing the operations from the known final balance of zero turns an algebraic equation into four trivial <code>(balance + 100) / 2</code> steps.",
+    "steps": [
+      "Start at the end after exiting Temple 4 with <code>0</code>.",
+      "<b>Reverse Temple 4:</b> Add back the Rs. 100 donation to get <code>100</code>, then halve it -> <code>Rs. 50</code> entering Temple 4.",
+      "<b>Reverse Temple 3:</b> <code>(50 + 100) / 2 = Rs. 75</code> entering Temple 3.",
+      "<b>Reverse Temple 2:</b> <code>(75 + 100) / 2 = Rs. 87.50</code> entering Temple 2.",
+      "<b>Reverse Temple 1:</b> <code>(87.50 + 100) / 2 = Rs. 93.75</code> initially (matching <code>16x - 1500 = 0</code>)."
+    ],
+    "answer": "<b>Rs. 93.75</b> (or <code>1500 / 16</code>).",
+    "followUps": [
+      "What is the general closed-form initial amount for <code>n</code> temples and donation <code>D</code>?",
+      "What starting amount keeps the traveler's balance completely unchanged after every temple visit?"
+    ],
+    "interviewTip": "Use backward inversion to reach the answer quickly without sign mistakes, and optionally state the closed form <code>D * (1 - 2^-n)</code> to impress."
+  },
+  {
+    "id": "find-the-jar-with-contaminated-pills",
+    "difficulty": "easy",
+    "techniques": ["divide-and-weigh", "number-theory"],
+    "summary": "Five jars each hold equal counts of pills: four contain normal 10 g pills while one holds 9 g defective pills. Using a digital scale just once, identify the defective jar.",
+    "hints": [
+      "Weighing one pill per jar won't distinguish which jar was 1 g short.",
+      "Assign each jar a distinct sample size so its missing weight leaves a unique signature.",
+      "Take 1, 2, 3, 4, and 5 pills from jars 1 through 5 respectively."
+    ],
+    "keyInsight": "Varying the number of sampled pills per jar converts a single scalar weight into a unique identifier: the gram shortfall from <code>150 g</code> equals the defective jar's index.",
+    "steps": [
+      "Label the five jars <code>1</code> through <code>5</code>.",
+      "Take <code>i</code> pills from jar <code>i</code>: 1 from jar 1, 2 from jar 2, 3 from jar 3, 4 from jar 4, and 5 from jar 5 (15 pills total).",
+      "Weigh all 15 pills together on the digital scale in one shot.",
+      "Compute the baseline normal weight: <code>15 * 10 = 150 g</code>.",
+      "Subtract the measured weight from 150 g; since each defective pill is 1 g lighter, a deficit of <code>k</code> grams means jar <code>k</code> holds the contaminated pills."
+    ],
+    "answer": "Take <code>i</code> pills from jar <code>i</code> (1 to 5) and weigh all 15 together; jar number <code>150 - measured_weight</code> is contaminated.",
+    "followUps": [
+      "What if the defective pills weighed 9.5 g instead of 9 g—does the same method still work?",
+      "How could you still identify the jar if one jar had <i>either</i> 9 g or 11 g pills (unknown direction)?"
+    ],
+    "interviewTip": "Point out that this technique requires the scale's precision to exceed the per-pill defect multiplied by 1—a good practical detail to mention."
+  },
+  {
+    "id": "find-last-ball-remain-entire-process",
+    "difficulty": "medium",
+    "techniques": ["parity-invariant"],
+    "summary": "A bag holds 20 Red and 16 Blue balls. Repeatedly draw two balls: replace a matching pair with one Blue ball, or a mixed pair with one Red ball, until a single ball remains—determine its color.",
+    "hints": [
+      "Total ball count drops by 1 each turn, so the process must end after 35 steps regardless of choices.",
+      "Write down how the counts of Red and Blue balls change under all three possible draws.",
+      "Look closely at whether the number of Red balls ever changes from even to odd."
+    ],
+    "keyInsight": "Every replacement rule changes the Red ball count by either <code>-2</code> or <code>0</code>, so the parity of Red balls is strictly conserved throughout the entire process.",
+    "steps": [
+      "List all three possible draws and their effect on the Red count <code>R</code>:",
+      "<b>Red + Red -> Blue:</b> removes 2 Red balls (<code>R</code> changes by <code>-2</code>, parity preserved).",
+      "<b>Blue + Blue -> Blue:</b> removes 0 Red balls (<code>R</code> changes by <code>0</code>, parity preserved).",
+      "<b>Red + Blue -> Red:</b> removes 1 Red and adds 1 Red back (<code>R</code> changes by <code>0</code>, parity preserved).",
+      "Since <code>R</code> starts at <code>20</code> (even) and every step preserves parity, <code>R</code> must remain even when 1 ball is left—meaning <code>R = 0</code> and the lone survivor is Blue."
+    ],
+    "answer": "<b>Blue</b> (in general, the last ball is Red iff the initial Red count is odd, regardless of Blue count).",
+    "followUps": [
+      "What happens if the bag starts with 21 Red balls and 16 Blue balls instead?",
+      "Could this process be modeled as an XOR sum over ball labels (e.g., Red = 1, Blue = 0)?"
+    ],
+    "interviewTip": "Framing Red as bit <code>1</code> and Blue as bit <code>0</code> under XOR immediately proves order-independence—any sequence of draws yields the exact same final parity."
+  },
+  {
+    "id": "find-the-overweight-islander",
+    "difficulty": "hard",
+    "techniques": ["divide-and-weigh", "case-analysis"],
+    "summary": "Among 12 islanders, 11 have identical weight while 1 has a slightly different weight (either heavier or lighter, unknown which). Using a two-pan seesaw at most three times, identify the odd islander and determine whether they are heavier or lighter.",
+    "hints": [
+      "With 12 suspects and 2 possible directions, there are 24 outcomes—just within the <code>3^3 = 27</code> outcomes of three seesaw weighings.",
+      "Start with a 4 vs. 4 weighing so all three outcomes leave at most 8 or 9 directional possibilities.",
+      "If the first weighing tilts, carefully swap and mix suspects from both pans on the second weighing while holding known-normal islanders aside."
+    ],
+    "keyInsight": "Three ternary weighings give 27 leaves to resolve 24 possibilities: after an initial 4-vs-4 split, either a 3-vs-3 test against verified normals (on a tie) or a cross-pan rearrangement (on a tilt) cuts candidates down to at most 3 resolved by one final 1-vs-1 check.",
+    "steps": [
+      "Label islanders <code>1..12</code> and split them into <b>A</b>=<code>{1,2,3,4}</code>, <b>B</b>=<code>{5,6,7,8}</code>, and <b>C</b>=<code>{9,10,11,12}</code>.",
+      "<b>Weighing 1:</b> Weigh <b>A</b> against <b>B</b> (4 vs. 4).",
+      "<b>If A == B:</b> All of <b>A</b> and <b>B</b> are normal, so the odd islander is in <b>C</b>. For <b>Weighing 2</b>, weigh <code>{9,10,11}</code> against three known normals <code>{1,2,3}</code>.",
+      "If <code>{9,10,11} == {1,2,3}</code>, islander <code>12</code> is odd—<b>Weighing 3</b> tests <code>12</code> vs. <code>1</code> to reveal heavier or lighter. If unbalanced, the tilt fixes the direction (say heavier) among <code>{9,10,11}</code>, and <b>Weighing 3</b> tests <code>9</code> vs. <code>10</code> (the tilted one is odd, or <code>11</code> if tied).",
+      "<b>If A != B:</b> Without loss of generality assume <b>A > B</b> (so either one of <code>{1,2,3,4}</code> is heavier or one of <code>{5,6,7,8}</code> is lighter; <b>C</b> is normal).",
+      "<b>Weighing 2 (tilt case):</b> Weigh <code>{1,2,5}</code> against <code>{3,4,6}</code> (leaving <code>{7,8}</code> off the seesaw).",
+      "If balanced, either <code>7</code> or <code>8</code> is lighter—<b>Weighing 3</b> tests <code>7</code> vs. <code>8</code> (lighter pan is odd). If <code>{1,2,5} > {3,4,6}</code>, either <code>1</code> or <code>2</code> is heavier or <code>6</code> is lighter—<b>Weighing 3</b> tests <code>1</code> vs. <code>2</code> (heavier pan is odd, or <code>6</code> is lighter if tied). If <code>{1,2,5} < {3,4,6}</code>, either <code>3</code> or <code>4</code> is heavier or <code>5</code> is lighter—<b>Weighing 3</b> tests <code>3</code> vs. <code>4</code> (heavier pan is odd, or <code>5</code> is lighter if tied)."
+    ],
+    "answer": "Split into three groups of 4, weigh <code>{1..4}</code> vs. <code>{5..8}</code>; on a tie, test <code>{9,10,11}</code> vs. normals <code>{1,2,3}</code> and resolve the survivor; on a tilt (say <code>A > B</code>), test <code>{1,2,5}</code> vs. <code>{3,4,6}</code> to narrow to 2 heavier or 1 lighter candidate resolved on the third weighing.",
+    "followUps": [
+      "Why is 13 islanders impossible to solve completely (including direction) in 3 weighings, even though <code>2 * 13 = 26 <= 27</code>?",
+      "Could you adapt this to an oblivious (non-adaptive) schedule where all three weighings are fixed in advance?"
+    ],
+    "interviewTip": "In an interview, prove feasibility with the 24-vs-27 information bound first, then keep track of suspect signs ('heavy suspect' vs. 'light suspect') when designing the second weighing."
+  }
+]

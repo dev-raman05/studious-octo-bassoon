@@ -1,0 +1,101 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DOCS = path.join(ROOT, 'docs');
+const DATA = path.join(DOCS, 'data');
+const CONTENT = path.join(DATA, 'content');
+const SIMS = path.join(DOCS, 'js', 'sims');
+
+const errors = [];
+
+// 1. Evaluate docs/data/index.js in vm
+const indexCode = fs.readFileSync(path.join(DATA, 'index.js'), 'utf8');
+const ctx = { window: {}, PD: { content: () => {} } };
+ctx.window = ctx;
+vm.runInNewContext(indexCode, ctx);
+
+const index = ctx.PD_INDEX;
+if (!Array.isArray(index) || index.length === 0) {
+  errors.push('PD_INDEX is empty or not an array');
+}
+
+const ids = new Set();
+const simIdsUsed = new Set();
+
+for (const p of index || []) {
+  if (!p.id) errors.push('Entry missing id');
+  if (ids.has(p.id)) errors.push(`Duplicate id: ${p.id}`);
+  ids.add(p.id);
+
+  if (p.sim) simIdsUsed.add(p.sim);
+
+  const cPath = path.join(CONTENT, `${p.id}.js`);
+  if (!fs.existsSync(cPath)) {
+    errors.push(`Missing content file: ${cPath}`);
+    continue;
+  }
+
+  let loadedId = null;
+  let loadedObj = null;
+  const cCtx = {
+    PD: {
+      content(id, obj) {
+        loadedId = id;
+        loadedObj = obj;
+      },
+    },
+  };
+  try {
+    vm.runInNewContext(fs.readFileSync(cPath, 'utf8'), cCtx);
+  } catch (e) {
+    errors.push(`Syntax/eval error in ${p.id}.js: ${e.message}`);
+    continue;
+  }
+  if (loadedId !== p.id || !loadedObj) {
+    errors.push(`Content mismatch in ${p.id}.js`);
+    continue;
+  }
+  if (!Array.isArray(loadedObj.hints) || loadedObj.hints.length === 0) {
+    errors.push(`No hints in ${p.id}.js`);
+  }
+  if (!Array.isArray(loadedObj.steps) || loadedObj.steps.length === 0) {
+    errors.push(`No steps in ${p.id}.js`);
+  }
+  if (!loadedObj.answer) {
+    errors.push(`No answer in ${p.id}.js`);
+  }
+}
+
+// 2. Check all sim files & index.html script tags
+const indexHtml = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+const simFiles = fs.existsSync(SIMS) ? fs.readdirSync(SIMS).filter((f) => f.endsWith('.js')) : [];
+
+for (const sid of simIdsUsed) {
+  const sFile = path.join(SIMS, `${sid}.js`);
+  if (!fs.existsSync(sFile)) {
+    errors.push(`Missing simulator file for sim="${sid}": ${sFile}`);
+    continue;
+  }
+  const src = fs.readFileSync(sFile, 'utf8');
+  if (!src.includes(`PD.sims.register('${sid}'`) && !src.includes(`PD.sims.register("${sid}"`)) {
+    errors.push(`Simulator ${sid}.js does not call PD.sims.register('${sid}')`);
+  }
+}
+
+for (const f of simFiles) {
+  if (!indexHtml.includes(`js/sims/${f}`)) {
+    errors.push(`docs/index.html does not reference js/sims/${f}`);
+  }
+}
+
+if (errors.length) {
+  console.error('CHECK FAILED with', errors.length, 'errors:');
+  for (const e of errors.slice(0, 30)) console.error(' -', e);
+  process.exit(1);
+}
+
+console.log(`OK: ${index.length} puzzles, ${simFiles.length} sims verified cleanly.`);

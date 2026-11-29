@@ -1,0 +1,79 @@
+{
+  "monty-hall": [
+    "monty-hall-problem"
+  ],
+  "bridge-torch": [
+    "torch-and-bridge",
+    "four-people-rickety-bridge",
+    "the-bridge-riddle"
+  ],
+  "water-jug": [
+    "water-jug-problem",
+    "measure-4l-using-given-3-buckets",
+    "measuring-6l-water-4l-9l-buckets"
+  ],
+  "egg-drop": [
+    "2-eggs-and-100-floors",
+    "egg-dropping-puzzle-dp-11",
+    "eggs-dropping-puzzle-set-2"
+  ],
+  "horse-race": [
+    "find-the-fastest-3-horses"
+  ],
+  "poison-binary": [
+    "poison-and-rat",
+    "rat-and-poisonous-milk-bottles"
+  ],
+  "balance-scale": [
+    "balls-problem",
+    "the-counterfeit-coin",
+    "weight-heavy-ball",
+    "classic-12-coins-3-weighings"
+  ],
+  "burning-rope": [
+    "the-burning-candles",
+    "melting-candles-puzzle",
+    "melting-candles-puzzle-2"
+  ],
+  "bulb-toggle": [
+    "100-doors",
+    "light-bulbs-switched-on-off-by-1000-persons-passing-by"
+  ],
+  "river-crossing": [
+    "farmer-goat-wolf-cabbage"
+  ],
+  "hat-parity": [
+    "100-prisoners-with-redblack-hats",
+    "students-and-red-black-hats",
+    "prisoners-hat",
+    "red-hat-vs-blue-hat"
+  ],
+  "pirates": [
+    "5-pirates-and-100-gold-coins",
+    "pirates-gems"
+  ],
+  "camel-banana": [
+    "camel-and-banana-puzzle",
+    "camel-and-banana-puzzle-dp"
+  ],
+  "coin-game": [
+    "strategy-for-a-2-player-coin-game"
+  ],
+  "tower-of-hanoi": [
+    "tower-of-hanoi-set-2",
+    "classic-tower-of-hanoi-adjacent"
+  ],
+  "mutilated-chessboard": [
+    "25chessboard-and-dominos"
+  ],
+  "gold-bar": [
+    "pay-an-employee-using-a-gold-rod-of-7-units"
+  ],
+  "ants-triangle": [
+    "3-ants-and-triangle"
+  ],
+  "birthday-paradox": [
+    "birthday-puzzle",
+    "classic-shared-birthday-23"
+  ]
+}

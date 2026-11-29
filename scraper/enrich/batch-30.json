@@ -1,0 +1,170 @@
+[
+  {
+    "id": "why-are-negative-numbers-stored-as-2s-complement",
+    "difficulty": "easy",
+    "techniques": [
+      "binary-encoding",
+      "bit-manipulation"
+    ],
+    "summary": "Explain the hardware and mathematical reasons computers store signed integers in two's complement format rather than sign-magnitude or one's complement.",
+    "hints": [
+      "Compare how zero is represented in sign-magnitude and one's complement versus two's complement.",
+      "Think about what happens inside an Arithmetic Logic Unit (ALU) when adding a positive number to a negative one.",
+      "Consider how modular arithmetic modulo 2^n allows subtraction to reuse the exact same binary adder circuit as addition."
+    ],
+    "keyInsight": "Two's complement assigns a unique bit pattern to zero and aligns signed arithmetic with modulo 2^n addition, letting a single unsigned-style adder handle both positive and negative numbers without extra sign logic.",
+    "steps": [
+      "Identify the <b>double-zero flaw</b> in simpler encodings: both sign-magnitude and one's complement allocate two patterns for zero (<code>+0</code> and <code>-0</code>), wasting a bit pattern and forcing hardware to check two values for equality to zero.",
+      "Observe that two's complement reserves only <code>0000...0</code> for zero, freeing the leftover pattern (such as <code>10000000</code> in 8 bits) to represent one extra negative value and yielding an asymmetric range of <code>[-2^(n-1), 2^(n-1) - 1]</code>.",
+      "Examine addition and subtraction hardware: because <code>-x</code> is defined as <code>2^n - x</code> (computed as bitwise NOT plus one, <code>~x + 1</code>), adding <code>a + (-b)</code> naturally computes <code>a - b</code> modulo <code>2^n</code> once the carry-out bit is discarded.",
+      "Contrast this with one's complement (which requires an extra <b>end-around carry</b> step) and sign-magnitude (which needs separate magnitude-comparison and sign-branching circuits).",
+      "Note that sign extension is also straightforward: duplicating the most significant bit preserves the numeric value across wider bit widths."
+    ],
+    "answer": "Computers use two's complement because it guarantees a single representation for zero (maximizing the representable range) and allows the CPU to perform signed addition and subtraction with the exact same unsigned binary adder circuit without special sign-handling or end-around carry logic.",
+    "followUps": [
+      "What is the exact range of a 16-bit or 32-bit two's complement integer, and why is there no positive counterpart to the minimum negative value?",
+      "What happens in C or hardware if you negate the most negative two's complement integer (such as -128 in 8 bits)?",
+      "How does signed overflow detection differ from unsigned carry-out detection in a binary adder?"
+    ],
+    "interviewTip": "Illustrate your explanation with a quick 4-bit example (e.g., 5 + (-5) = 0101 + 1011 = 10000 -> 0000 after dropping the carry bit) so the hardware simplicity is immediately obvious."
+  },
+  {
+    "id": "wise-men",
+    "difficulty": "hard",
+    "techniques": [
+      "symmetry",
+      "binary-encoding"
+    ],
+    "summary": "Fifty prisoners can confer once before being isolated and called individually in a random order into a room holding a glass initially upright. Devise a protocol allowing one prisoner to safely announce when all 50 have visited the room at least once.",
+    "hints": [
+      "With identical roles for all 50 prisoners, no one can track global progress; start by breaking symmetry.",
+      "Designate a single counter while treating the glass orientation as a one-bit signal controlled by strict rules.",
+      "Restrict each non-counter to flipping the glass from upright to upside-down at most once across all their visits.",
+      "Have the counter reset any upside-down glass back to upright and tally how many resets occur."
+    ],
+    "keyInsight": "By electing one dedicated counter and limiting every other wise man to flipping an upright glass upside-down at most once, each reset performed by the counter corresponds to a unique colleague's first visit.",
+    "steps": [
+      "During the initial meeting, break symmetry by choosing <b>one wise man as the Counter</b> and the remaining <b>49 as Signalers</b>. Agree that only the Counter will ever make the declaration; everyone else stays silent.",
+      "Establish the rule for each <b>Signaler</b>: on any visit, if the glass is <b>bottom down</b> and this Signaler has never flipped it before, they turn it <b>bottom up</b> and mentally mark themselves as done.",
+      "If a Signaler sees the glass already bottom up, or has already performed their one-time flip on an earlier visit, they leave the glass untouched.",
+      "Establish the rule for the <b>Counter</b>: whenever they enter and see the glass <b>bottom up</b>, they turn it back <b>bottom down</b> and increment a private tally by 1; if it is already bottom down, they do nothing.",
+      "Because the glass started bottom down, it can only become bottom up through a first-time flip by a distinct Signaler. Once the Counter's tally reaches <b>49</b>, every Signaler has visited at least once and the Counter is currently present, so the Counter declares that all 50 have been called."
+    ],
+    "answer": "Elect 1 Counter and 49 Signalers. Each Signaler flips the glass from bottom down to bottom up at most once (on their first visit seeing it bottom down). The Counter flips any bottom-up glass back to bottom down and increments a tally; upon reaching 49 resets, the Counter safely announces that all 50 wise men have visited.",
+    "followUps": [
+      "How must the protocol change if the initial orientation of the glass is unknown beforehand?",
+      "What happens if the sultan calls wise men with a bias, or stops calling one wise man forever?",
+      "Can the expected number of turns to finish be reduced if the prisoners use a multi-stage or timed counting protocol?"
+    ],
+    "interviewTip": "Explicitly verify the base case (initial glass state) and state why each flip represents a distinct person—if the initial state were unknown, waiting for 49 resets would no longer be safe without having Signalers flip twice."
+  },
+  {
+    "id": "women-murder",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "A woman fatally attacked near a bank leaves five suspects (Honey, Maicle, Jason, Janos, and Sofia) and scribbles the numbers 6, 4, 9, 10, 11 onto a nearby calendar. Decode the numeric sequence to identify the killer.",
+    "hints": [
+      "Notice that the clue was written specifically on a calendar rather than on a blank sheet of paper.",
+      "Translate each number into the corresponding month of the year.",
+      "Look at the initial letters of those five months in the exact sequence written."
+    ],
+    "keyInsight": "Because the clue appears on a calendar, each number represents a calendar month whose starting letters spell out the murderer's name in sequence.",
+    "steps": [
+      "Recognize that the medium matters: writing <code>6, 4, 9, 10, 11</code> on a <b>calendar</b> points directly to months of the year.",
+      "Convert each number to its English month name in order: <code>6</code> → <b>June</b>, <code>4</code> → <b>April</b>, <code>9</code> → <b>September</b>, <code>10</code> → <b>October</b>, and <code>11</code> → <b>November</b>.",
+      "Extract the first letter of each month: <b>J</b>, <b>A</b>, <b>S</b>, <b>O</b>, <b>N</b>.",
+      "Read the letters together to form <b>JASON</b>, matching one of the five suspects."
+    ],
+    "answer": "Jason is the killer. Mapping the calendar numbers 6, 4, 9, 10, 11 to June, April, September, October, and November gives the initials J-A-S-O-N.",
+    "followUps": [
+      "Which other suspect names could be encoded using month numbers (for example, can Janos be spelled the same way)?",
+      "How might a similar riddle encode a suspect's name using days of the week or keyboard layouts?"
+    ],
+    "interviewTip": "When solving word or cipher riddles in an interview, call out environmental details in the prompt—here, the calendar immediately narrows the decoding domain to months or dates."
+  },
+  {
+    "id": "write-a-c-program-to-print-geeks-for-geeks-without-using-a-semicolon",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Write a complete C program that outputs \"Geeks for Geeks\" without using a single semicolon anywhere in the source file.",
+    "hints": [
+      "Every standalone expression statement in C requires a trailing semicolon, so avoid writing standalone statements.",
+      "Check the return value of printf(): it returns an integer equal to the number of characters written.",
+      "Place the printf() call inside the controlling condition of an if, while, or switch block with an empty body {}."
+    ],
+    "keyInsight": "In C, control constructs like <code>if (...) {}</code> and <code>switch (...) {}</code> evaluate their condition expression without needing a semicolon, and <code>printf()</code> returns a non-zero character count.",
+    "steps": [
+      "Recall that <code>int printf(const char *format, ...)</code> returns the total number of characters printed—<code>15</code> for <code>\"Geeks for Geeks\"</code>—making it a valid expression inside conditions.",
+      "Use an <code>if</code> statement with an empty compound body: <code>int main() { if (printf(\"Geeks for Geeks\")) {} }</code>. Neither the condition nor <code>{}</code> requires a semicolon, and in C99+ <code>main</code> implicitly returns <code>0</code>.",
+      "Alternatively, use a <code>switch</code> statement: <code>switch (printf(\"Geeks for Geeks\")) {}</code>, which evaluates the call once and jumps past the empty block.",
+      "If using a <code>while</code> loop, negate the return value—<code>while (!printf(\"Geeks for Geeks\")) {}</code>—so the non-zero return becomes false and the loop exits after printing once instead of running forever."
+    ],
+    "answer": "Wrap the call inside a condition with an empty block inside main, such as: <code>#include &lt;stdio.h&gt;<br>int main() { if (printf(\"Geeks for Geeks\")) {} }</code> (or equivalently <code>switch (printf(\"Geeks for Geeks\")) {}</code> or <code>while (!printf(\"Geeks for Geeks\")) {}</code>).",
+    "followUps": [
+      "What would go wrong if you wrote while (printf(\"Geeks for Geeks\")) {} without the logical NOT operator?",
+      "How would you solve this in older C89/C90 if the compiler warns about reaching the end of a non-void main without return 0;?",
+      "Can you also print a literal semicolon without writing ';' directly in the source code (hint: ASCII code 59 with %c)?"
+    ],
+    "interviewTip": "Highlight why <code>while (!printf(...))</code> needs the negation while <code>if</code> and <code>switch</code> do not—interviewers love seeing that you actually traced the return value of <code>printf</code>."
+  },
+  {
+    "id": "write-c-program-print-gfg-repeatedly-without-using-loop-recursion-control-structure",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "Write a C program that repeatedly prints \"GfG\" forever without using any loops, function recursion, or conditional/branching control structures.",
+    "hints": [
+      "If C's in-process looping, recursion, and branching keywords are all forbidden, look outside the language syntax to the operating system.",
+      "How can a running program start another execution of itself from scratch?",
+      "Consider the standard library function system() from <stdlib.h> and remember to flush stdout before invoking it."
+    ],
+    "keyInsight": "Instead of repeating work inside the same process via loops or recursion, a program can ask the operating system shell to launch its own compiled executable again using <code>system()</code>.",
+    "steps": [
+      "Include <code>&lt;stdio.h&gt;</code> and <code>&lt;stdlib.h&gt;</code>, and define <code>int main(int argc, char *argv[])</code> (or <code>int main()</code> if referencing a fixed executable name).",
+      "Print the target text using <code>printf(\"GfG \");</code>.",
+      "Call <code>fflush(stdout);</code> immediately afterward so buffered characters appear on the console before a child process takes over.",
+      "Invoke <code>system(argv[0]);</code> (or pass the compiled binary name such as <code>\"./a.out\"</code> / <code>\"main.exe\"</code>) so the OS spawns a fresh instance of the program, repeating the sequence endlessly without any C loop, recursion, or <code>if</code>/<code>goto</code>."
+    ],
+    "answer": "Print <code>\"GfG\"</code>, flush <code>stdout</code>, and re-invoke the compiled executable via <code>system(argv[0])</code> (or the binary's filename) from <code>&lt;stdlib.h&gt;</code>: each process prints once and spawns the next instance via the OS shell.",
+    "followUps": [
+      "Why is calling system(argv[0]) dangerous in production compared to a real while(1) loop (hint: process creation overhead and stack/PID exhaustion)?",
+      "What happens if you forget fflush(stdout) before calling system() when output is redirected to a file?",
+      "What security risks arise if argv[0] contains spaces or shell metacharacters when passed to system()?"
+    ],
+    "interviewTip": "Mention both <code>fflush(stdout)</code> and the OS-level trade-off: spawning nested processes via <code>system()</code> is a clever puzzle workaround, not an O(1)-space replacement for an infinite loop, because parent processes stay alive waiting on children."
+  },
+  {
+    "id": "yesterday-tomorrow",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "case-analysis"
+    ],
+    "summary": "A friend remarks, \"If yesterday had been tomorrow, today would be Friday.\" Determine which day of the week the friend actually made this statement.",
+    "hints": [
+      "Let T represent the true day today, so true yesterday is T - 1 and true tomorrow is T + 1.",
+      "Test what 'today' would be if the day that is actually yesterday (T - 1) took the role of tomorrow.",
+      "Also check whether the phrasing can be read the other way around—treating actual tomorrow (T + 1) as yesterday."
+    ],
+    "keyInsight": "Swapping the roles of yesterday and tomorrow shifts the timeline by two days; anchoring the hypothetical 'today' to Friday lets you step two days forward (or backward depending on grammar) to recover the true day.",
+    "steps": [
+      "Let <b>T</b> be the actual day today. Then actual yesterday is <b>T - 1</b> and actual tomorrow is <b>T + 1</b>.",
+      "<b>Primary reading</b> (\"If actual yesterday [T - 1] were tomorrow\"): if <code>T - 1</code> is tomorrow, then hypothetical today is one day earlier, i.e., <code>(T - 1) - 1 = T - 2</code>.",
+      "Set <code>T - 2 = Friday</code> and step forward two days: <code>T = Sunday</code>. Verify: on Sunday, yesterday was Saturday; if Saturday were tomorrow, today would indeed be Friday.",
+      "<b>Alternative reading</b> (\"If yesterday had been what actual tomorrow [T + 1] is\"): if <code>T + 1</code> is yesterday, then hypothetical today is <code>(T + 1) + 1 = T + 2</code>.",
+      "Set <code>T + 2 = Friday</code> and step backward two days: <code>T = Wednesday</code>. Verify: on Wednesday, tomorrow is Thursday; if yesterday had been Thursday, today would be Friday."
+    ],
+    "answer": "Sunday (standard answer; under the reverse grammatical interpretation of the phrasing, Wednesday also satisfies the statement).",
+    "followUps": [
+      "Why do two different days (Sunday and Wednesday) satisfy different readings of the English sentence, and how would you reword the puzzle to make the answer unique?",
+      "If the riddle said \"If the day before yesterday had been tomorrow, today would be Monday,\" what day would it be?"
+    ],
+    "interviewTip": "State <b>Sunday</b> as your primary answer and verify it aloud by plugging it back into the sentence, then briefly mention <b>Wednesday</b> as the symmetric grammatical reading—showing precision with ambiguous wording."
+  }
+]

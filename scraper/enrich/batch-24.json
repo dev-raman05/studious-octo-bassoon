@@ -1,0 +1,339 @@
+[
+  {
+    "id": "surround-the-villages",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "number-theory"
+    ],
+    "summary": "Settlements shaped as equilateral quadrilaterals with equal diagonals (squares) of integer side lengths 1 through 15 form clusters of three around shared triangular clearings. Assuming each valid triple encloses a unique right-angled clearing, compute the combined area of all such clearings.",
+    "hints": [
+      "Identify the exact quadrilateral implied by four equal straight edges and two equal-length diagonals.",
+      "Because each clearing is bounded by one edge from three distinct settlements, look for integer side triples up to 15 that form right triangles.",
+      "Remember to include scaled multiples of primitive Pythagorean triples whose largest side does not exceed 15."
+    ],
+    "keyInsight": "A quadrilateral with four congruent sides and equal diagonals must be a square, reducing the problem to summing areas of right triangles whose integer side lengths all lie between 1 and 15.",
+    "steps": [
+      "Translate the geometric clues: four equal straight sides give a rhombus, and equal diagonals force all corner angles to be 90 degrees, meaning every settlement is a square.",
+      "Interpret each special three-settlement cluster as a right-angled triangular clearing whose legs and hypotenuse satisfy <code>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></code> with integer lengths in <code>[1, 15]</code>.",
+      "List all primitive Pythagorean triples with hypotenuse at most 15: <code>(3, 4, 5)</code> and <code>(5, 12, 13)</code>.",
+      "Include scalar multiples of <code>(3, 4, 5)</code> within the upper bound of 15: <code>2 &times; (3, 4, 5) = (6, 8, 10)</code> and <code>3 &times; (3, 4, 5) = (9, 12, 15)</code>.",
+      "Compute each right triangle's area using <code>(1/2) &times; leg<sub>1</sub> &times; leg<sub>2</sub></code>: <code>6</code>, <code>30</code>, <code>24</code>, and <code>54</code>.",
+      "Sum the four unique areas: <code>6 + 30 + 24 + 54 = 114</code>."
+    ],
+    "answer": "<b>114</b> square units, coming from the four right-angled Pythagorean triples up to 15: (3, 4, 5), (5, 12, 13), (6, 8, 10), and (9, 12, 15).",
+    "followUps": [
+      "How would the total change if non-right integer triangles were also counted?",
+      "What is the total area if the side length cap increases from 15 to 25?"
+    ],
+    "interviewTip": "Whenever a geometry puzzle avoids naming a shape directly, translate every property (equal sides, equal diagonals) into formal constraints before searching for numeric solutions."
+  },
+  {
+    "id": "swapping-four-variables-without-temporary-variable",
+    "difficulty": "easy",
+    "techniques": [
+      "bit-manipulation",
+      "induction"
+    ],
+    "summary": "Rotate the values of four variables <code>a, b, c, d</code> left by one position so <code>(a, b, c, d)</code> becomes <code>(b, c, d, a)</code> without allocating any extra variable.",
+    "hints": [
+      "First make sure you know how to exchange just two variables in place using arithmetic or bitwise XOR.",
+      "Think about how a sequence of adjacent two-element swaps propagates an element across an array.",
+      "If you move the original value of <code>a</code> rightward one step at a time, every other variable shifts left by one."
+    ],
+    "keyInsight": "A 4-cycle left rotation decomposes cleanly into three consecutive adjacent swaps: swapping <code>(a, b)</code>, then <code>(b, c)</code>, then <code>(c, d)</code>.",
+    "steps": [
+      "Start with initial values <code>(A, B, C, D)</code> stored in <code>(a, b, c, d)</code>.",
+      "Swap <code>a</code> and <code>b</code> in place (using <code>a = a ^ b; b = a ^ b; a = a ^ b</code> or addition/subtraction), yielding <code>(B, A, C, D)</code>.",
+      "Swap <code>b</code> and <code>c</code> in place, moving <code>A</code> rightward to produce <code>(B, C, A, D)</code>.",
+      "Swap <code>c</code> and <code>d</code> in place, placing <code>A</code> into <code>d</code> and resulting in <code>(B, C, D, A)</code>."
+    ],
+    "answer": "Perform three sequential in-place swaps—<code>swap(a, b)</code>, <code>swap(b, c)</code>, <code>swap(c, d)</code>—using either bitwise XOR (<code>^</code>) or <code>+</code>/<code>-</code> arithmetic.",
+    "followUps": [
+      "Why is bitwise XOR generally safer than addition/subtraction for integer types, and when can XOR still fail?",
+      "How many in-place swaps are needed to cyclically shift <code>n</code> variables?"
+    ],
+    "interviewTip": "Explicitly call out edge cases in interviews: addition can cause signed integer overflow, while XOR fails if two references point to the exact same memory location (zeroing it out)."
+  },
+  {
+    "id": "switches",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Three switches outside a closed room include exactly one connected to an interior light bulb. Identify which switch operates the bulb if you may inspect the room only once without touching switches from inside.",
+    "hints": [
+      "Observing only whether the bulb is lit or unlit gives two outcomes, which is not enough to distinguish three switches.",
+      "An incandescent bulb emits another physical signal besides light after running for a while.",
+      "Use time to encode a third state before you open the door."
+    ],
+    "keyInsight": "Combining light (on/off) with residual heat (warm/cool) gives four possible physical states, plenty to uniquely identify all three switches in one trip.",
+    "steps": [
+      "Flip the first switch ON and wait several minutes so the filament heats up if it is the live switch.",
+      "Turn the first switch back OFF, immediately flip the second switch ON, and leave the third switch OFF.",
+      "Walk into the room once and examine both illumination and temperature of the bulb.",
+      "Conclude switch 2 controls the bulb if it is glowing, switch 1 if it is dark yet warm to the touch, or switch 3 if it is dark and cold."
+    ],
+    "answer": "Run switch 1 for a few minutes, turn it off, turn switch 2 on, and enter: <b>lit</b> means switch 2, <b>dark and warm</b> means switch 1, and <b>dark and cool</b> means switch 3.",
+    "followUps": [
+      "How would you solve this if there were four switches and one room entry?",
+      "Does this approach still work if the room contains a low-heat LED bulb?"
+    ],
+    "interviewTip": "When pure information theory says one binary check cannot distinguish three cases, pause and question whether physical properties like heat, sound, or wear offer an extra bit."
+  },
+  {
+    "id": "table-and-coins",
+    "difficulty": "medium",
+    "techniques": [
+      "game-theory",
+      "symmetry",
+      "geometry"
+    ],
+    "summary": "Two players alternate placing identical non-overlapping coins on a flat table until no valid space remains, at which point the player unable to move loses. Determine a size-independent winning strategy and the exact geometric conditions under which it succeeds or breaks.",
+    "hints": [
+      "In impartial placement games, look for a pairing strategy where every legal opponent move has a unique, guaranteed counter-move.",
+      "Which geometric symmetry maps every valid coin center inside the table to another valid coin center?",
+      "Think carefully about the single fixed point of that symmetry transformation—and what happens if that spot is missing."
+    ],
+    "keyInsight": "If the table has central (180-degree) symmetry and contains its center <code>O</code>, Player 1 claims <code>O</code> first and mirrors every subsequent move across <code>O</code>; the center coin guarantees mirrored pairs never collide.",
+    "steps": [
+      "Require the table to be centrally (point) symmetric about some center <code>O</code>—meaning rotating the table 180 degrees around <code>O</code> maps it onto itself (e.g., circle, ellipse, rectangle)—and assume a coin fits centered at <code>O</code>.",
+      "Player 1 opens by placing a coin centered exactly at <code>O</code>.",
+      "Whenever Player 2 places a coin centered at any valid point <code>P</code>, Player 1 places a coin at <code>P'</code>, the reflection of <code>P</code> through <code>O</code>.",
+      "Verify validity: central symmetry ensures <code>P'</code> lies inside the table just as <code>P</code> does, and prior moves are mirrored in pairs so <code>P'</code> cannot overlap previously placed coins.",
+      "Check self-overlap: since <code>P</code> does not overlap the coin of radius <code>r</code> at <code>O</code>, distance <code>|OP| &ge; 2r</code>, which forces <code>|PP'| = 2|OP| &ge; 4r &gt; 2r</code>, so <code>P</code> and <code>P'</code> never touch.",
+      "Identify failure cases: Player 1 loses this guarantee if the table lacks central symmetry (e.g., an equilateral triangle) or has a center hole blocking <code>O</code> (e.g., a wide ring/annulus), in which case Player 2 steals the mirroring win."
+    ],
+    "answer": "Player 1 wins on any <b>centrally symmetric</b> table whose center <code>O</code> can hold a coin: take <code>O</code> first, then mirror every opponent placement across <code>O</code>. Without central symmetry the guarantee fails, and on a centrally symmetric table with an empty center hole (annulus), Player 2 wins by mirroring.",
+    "followUps": [
+      "Why does an equilateral triangle fail even though it has 120-degree rotational symmetry?",
+      "What happens on a ring-shaped table if the inner hole is smaller than a coin's diameter?"
+    ],
+    "interviewTip": "Distinguish carefully between general rotational symmetry and 180-degree point symmetry, and always prove the center-gap inequality (<code>|PP'| &ge; 4r</code>) to show a mirrored coin cannot collide with the opponent's just-played coin."
+  },
+  {
+    "id": "tcs-digital-puzzle-lateral-thinking-2",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "summary": "Connect all nine dots arranged in a 3&times;3 square grid using the fewest possible straight line segments drawn continuously without lifting the pen.",
+    "hints": [
+      "Keeping every vertex strictly inside the 3&times;3 bounding square forces at least five lines.",
+      "Nothing in the rules says your turns must happen on top of a dot or inside the grid.",
+      "Try extending a horizontal or vertical segment one unit past the grid boundary before angling back through two remaining dots."
+    ],
+    "keyInsight": "No rule confines the lines to the 3&times;3 square's boundary; overshooting past the outer dots lets diagonal segments align with two previously unvisited dots at once.",
+    "steps": [
+      "Place the 3&times;3 dots at integer grid coordinates <code>(0..2, 0..2)</code>, numbered <code>1</code>–<code>9</code> row by row from top-left <code>(0,0)</code> to bottom-right <code>(2,2)</code>.",
+      "Segment 1: start at bottom-right dot <code>9 (2,2)</code> and draw diagonally through <code>5 (1,1)</code> to top-left <code>1 (0,0)</code>.",
+      "Segment 2: draw horizontally right through <code>2 (1,0)</code> and <code>3 (2,0)</code>, continuing outside the grid to <code>(3,0)</code>.",
+      "Segment 3: angle down-left through <code>6 (2,1)</code> and <code>8 (1,2)</code>, extending outside the bottom edge to <code>(0,3)</code>.",
+      "Segment 4: draw straight up through <code>7 (0,2)</code> and <code>4 (0,1)</code>, finishing back at <code>1 (0,0)</code>."
+    ],
+    "answer": "<b>4 continuous straight lines</b>, achieved by turning at two points outside the 3&times;3 grid (dot order: <code>9 &rarr; 5 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; [overshoot] &rarr; 6 &rarr; 8 &rarr; [overshoot] &rarr; 7 &rarr; 4 &rarr; 1</code>).",
+    "followUps": [
+      "Can you solve it in 3 straight lines if the dots are physical circles with non-zero radius rather than mathematical points?",
+      "How could a single straight line pass through all nine dots?"
+    ],
+    "interviewTip": "State the implicit assumption you are breaking—here, staying inside the convex hull—and sketch exact coordinates so the interviewer can verify collinearity immediately."
+  },
+  {
+    "id": "thats-impossible",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "geometry",
+      "case-analysis"
+    ],
+    "summary": "A classic trick-puzzle set (whose scraped text omitted the diagrams) presents algebraic and geometric setups that look solvable via routine formulas but actually encode mathematical contradictions. Spot the impossibility behind the three underlying constraints.",
+    "hints": [
+      "Before computing an answer, check whether the given constraints can coexist simultaneously.",
+      "For a right triangle with hypotenuse <code>c</code>, remember that the right-angle vertex must lie on a semicircle of diameter <code>c</code>.",
+      "For coupled linear sums, add pairs of equations to eliminate variables and test whether all variables can remain distinct."
+    ],
+    "keyInsight": "Each sub-puzzle hides an overconstrained system—contradictory equations, an altitude exceeding the Thales semicircle radius <code>c/2</code>, or forced duplicate values—so the true answer is recognizing why no valid instance exists.",
+    "steps": [
+      "Check the single-variable contradiction: <code>x + 7 = 46</code> demands <code>x = 39</code>, whereas <code>x - 7 = 30</code> demands <code>x = 37</code>, an impossible clash.",
+      "Check the right-triangle area trap: plugging a hypotenuse <code>c</code> and an altitude <code>h</code> into <code>(1/2) &times; c &times; h</code> fails whenever <code>h &gt; c / 2</code>, because by Thales' theorem the right vertex lies on a semicircle of radius <code>c / 2</code>.",
+      "Check the 6-variable sum system: <code>p + r + t = q + u + s</code> (Eq. 1), <code>r + p + q = t + s + u</code> (Eq. 2), and <code>p + q + u = r + t + s</code> (Eq. 3).",
+      "Add Eq. 1 and Eq. 2 to get <code>2p + 2r + q + t = 2s + 2u + q + t</code>, simplifying to <code>p + r = s + u</code>.",
+      "Add Eq. 1 and Eq. 3 to cancel <code>r + t + q + u</code>, forcing <code>2p = 2s</code> (<code>p = s</code>), which also forces <code>r = u</code> and <code>q = t</code>—making any assignment of six distinct numbers impossible."
+    ],
+    "answer": "All three setups are <b>impossible</b>: the linear pair forces <code>39 = 37</code>, a right triangle's altitude cannot exceed half its hypotenuse (<code>h &le; c/2</code>), and the 6-variable system forces <code>p = s</code>, <code>r = u</code>, and <code>q = t</code>.",
+    "followUps": [
+      "For a right triangle with hypotenuse 10, what is the maximum possible area?",
+      "If duplicates are allowed in the 6-variable system, what is the full parametric family of solutions?"
+    ],
+    "interviewTip": "In quantitative interviews, sanity-check boundary and feasibility constraints before blindly substituting numbers into memorized formulas like <code>(1/2) &times; base &times; height</code>."
+  },
+  {
+    "id": "the-apocalypse",
+    "difficulty": "medium",
+    "techniques": [
+      "expected-value",
+      "probability"
+    ],
+    "summary": "Under a strict population rule, every couple keeps having children until a daughter is born, then stops permanently. Assuming each birth is independently 50% girl and 50% boy, find the resulting gender ratio in the new generation.",
+    "hints": [
+      "Compute the expected number of daughters and sons for a single family separately.",
+      "Model each family's children as coin tosses stopping at the first Heads (girl), and sum the infinite geometric series for tails (boys).",
+      "Alternatively, ignore family boundaries altogether and inspect every individual birth event across the entire population."
+    ],
+    "keyInsight": "A stopping rule cannot bias independent fair coin flips: every single birth still has an equal 50% chance of being a boy or a girl, and each family averages exactly 1 girl and 1 boy.",
+    "steps": [
+      "Observe that by policy, every family ends up with exactly <code>1</code> girl (<code>E[girls] = 1</code>).",
+      "List the probability of having <code>k</code> boys before the first girl: <code>P(k boys) = (1/2)<sup>k+1</sup></code> for <code>k = 0, 1, 2, ...</code>.",
+      "Compute the expected number of boys per family: <code>E[boys] = &Sigma;<sub>k=0..&infin;</sub> k &middot; (1/2)<sup>k+1</sup> = 0(1/2) + 1(1/4) + 2(1/8) + ... = 1</code>.",
+      "Confirm by global symmetry: stacking every birth across all families into one long stream gives independent 50/50 Bernoulli trials, yielding equal counts of boys and girls in expectation."
+    ],
+    "answer": "The expected gender ratio is <b>1 : 1</b> (50% girls and 50% boys).",
+    "followUps": [
+      "How does the ratio change if the probability of a boy at each birth is <code>p</code> instead of <code>0.5</code>?",
+      "What happens if families stop at a daughter OR after at most 3 children?"
+    ],
+    "interviewTip": "Give the fast intuition first (individual births remain fair 50/50 coin flips regardless of when parents stop), then back it up cleanly with the <code>E[boys] = 1</code> geometric series."
+  },
+  {
+    "id": "the-better-choice",
+    "difficulty": "easy",
+    "techniques": [
+      "estimation",
+      "induction"
+    ],
+    "summary": "Two job candidates are offered alternative 30-day April payouts: a lump sum of &#8377;10 crore versus &#8377;1 on day 1 that doubles every single day through day 30. Determine which offer pays more and by how much.",
+    "hints": [
+      "Use the binary power benchmark <code>2<sup>10</sup> = 1024 &approx; 10<sup>3</sup></code> to estimate <code>2<sup>30</sup></code> quickly without multiplying 30 times.",
+      "Sum the geometric progression <code>1 + 2 + 4 + ... + 2<sup>29</sup></code>.",
+      "Recall that the sum of powers of 2 from <code>2<sup>0</sup></code> to <code>2<sup>n-1</sup></code> equals <code>2<sup>n</sup> - 1</code>."
+    ],
+    "keyInsight": "Exponential doubling over 30 days totals <code>2<sup>30</sup> - 1</code>, which is over &#8377;107 crore—more than ten times the &#8377;10 crore lump sum.",
+    "steps": [
+      "Convert the lump-sum offer to standard digits: 10 crore equals <code>100,000,000</code> rupees (<code>10<sup>8</sup></code>).",
+      "Express the daily doubling payouts for April's 30 days as the geometric series <code>&Sigma;<sub>k=0..29</sub> 2<sup>k</sup></code>.",
+      "Apply the geometric sum identity to get <code>2<sup>30</sup> - 1 = (2<sup>10</sup>)<sup>3</sup> - 1 = 1024<sup>3</sup> - 1 = 1,073,741,823</code> rupees.",
+      "Subtract the lump sum to find the net advantage: <code>1,073,741,823 - 100,000,000 = 973,741,823</code> rupees."
+    ],
+    "answer": "The <b>daily doubling option</b> is far better, earning <b>&#8377;1,073,741,823</b>—a gain of <b>&#8377;973,741,823</b> (~&#8377;97.37 crore) over the &#8377;10 crore lump sum.",
+    "followUps": [
+      "On which day of April does the cumulative doubling payout first exceed &#8377;10 crore?",
+      "How would the result change in a 28-day February?"
+    ],
+    "interviewTip": "Memorizing <code>2<sup>10</sup> &approx; 10<sup>3</sup></code> and <code>2<sup>20</sup> &approx; 10<sup>6</sup></code> lets you evaluate exponential growth puzzles mentally in seconds."
+  },
+  {
+    "id": "the-boat-wreckage",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "greedy"
+    ],
+    "summary": "Fifteen non-swimmers are stranded on a leaking boat that will sink in 20 minutes, with only a 5-person raft available. If one round trip to the nearest shore and back takes 9 minutes, how many people are left behind when the boat goes under?",
+    "hints": [
+      "Remember that the raft does not return by itself—someone must row it back after each drop-off.",
+      "Calculate the net number of people permanently transferred to shore per 9-minute round trip.",
+      "Check what happens right after the second round trip finishes with 2 minutes left on the clock."
+    ],
+    "keyInsight": "Each round trip nets only 4 rescued passengers (5 go, 1 rows back), while the final group of 5 can abandon the sinking boat before minute 20 without needing a return trip.",
+    "steps": [
+      "Count the total passengers: Ankur plus 14 companions equals <code>15</code> people on the boat.",
+      "Round trip 1 (minutes <code>0</code>–<code>9</code>): 5 board the raft, 4 disembark on shore, and 1 rows back. Now <code>4</code> are ashore, <code>11</code> remain, and <code>11</code> minutes are left.",
+      "Round trip 2 (minutes <code>9</code>–<code>18</code>): 5 board, 4 stay ashore, and 1 rows back. Now <code>8</code> are ashore, <code>7</code> remain on the boat, and <code>2</code> minutes are left.",
+      "Final departure (minutes <code>18</code>–<code>20</code>): 5 people board the raft and push away from the boat before it sinks at minute 20 (they no longer need the boat or a return rower).",
+      "Subtract all <code>4 + 4 + 5 = 13</code> people who escaped onto shore or raft from the original <code>15</code>, leaving <code>2</code> stranded on the sinking boat."
+    ],
+    "answer": "<b>2 people</b> remain trapped on the sinking boat (13 escape across three raft departures: 4 + 4 + 5).",
+    "followUps": [
+      "How many people would be left behind if everyone had to physically step onto the shore within the 20-minute window (not just leave the sinking boat)?",
+      "What is the minimum raft capacity needed to rescue all 15 people in 20 minutes?"
+    ],
+    "interviewTip": "Be careful to state the standard assumption explicitly: the final 5 only need to depart the sinking vessel before 20 minutes elapse (since a one-way crossing takes 4.5 minutes)."
+  },
+  {
+    "id": "ratio-of-boys-and-girls-in-a-country-where-people-want-only-boys",
+    "difficulty": "medium",
+    "techniques": [
+      "expected-value",
+      "probability"
+    ],
+    "summary": "In a nation where every family continues having children until a boy is born and then stops, assuming equal 50% odds for a boy or girl on every independent birth, what is the expected boy-to-girl ratio across the population?",
+    "hints": [
+      "How many boys does each family contribute to the population?",
+      "Express the number of girls in a family as a geometric random variable counting failures before the first success.",
+      "Think about whether stopping rules alter the 50/50 probability of any single newborn."
+    ],
+    "keyInsight": "Because each birth is an independent 50/50 trial, stopping after the first boy yields an expected 1 girl per family to match the 1 boy per family—leaving the overall ratio completely balanced.",
+    "steps": [
+      "Note that every family has children until its first boy, so each family produces exactly <code>1</code> boy (<code>E[boys] = 1</code>).",
+      "Calculate the probability of having <code>k</code> girls followed by 1 boy: <code>(1/2)<sup>k+1</sup></code> for <code>k &ge; 0</code>.",
+      "Sum the expected number of girls per family: <code>E[girls] = &Sigma;<sub>k=0..&infin;</sub> k &middot; (1/2)<sup>k+1</sup> = 1/4 + 2/8 + 3/16 + ... = 1</code>.",
+      "Divide expected boys by expected girls across all families: <code>1 / 1</code>, giving a population ratio of <code>1 : 1</code>."
+    ],
+    "answer": "The expected ratio of boys to girls is <b>1 : 1</b> (50% boys, 50% girls).",
+    "followUps": [
+      "Does the expected ratio change if a cap of at most <code>N</code> children per family is enforced?",
+      "While the ratio of total boys to total girls is 1:1, is the average fraction of boys <i>within a single family</i> also 0.5?"
+    ],
+    "interviewTip": "A sharp follow-up distinction to know: the ratio of totals <code>E[B]/E[G] = 1</code>, whereas the average per-family proportion <code>E[B/(B+G)]</code> is actually greater than <code>0.5</code> (namely <code>ln 2 &approx; 0.693</code>)!"
+  },
+  {
+    "id": "the-bridge-riddle",
+    "difficulty": "medium",
+    "techniques": [
+      "greedy",
+      "state-search",
+      "case-analysis"
+    ],
+    "summary": "Four people—taking 1, 2, 5, and 10 minutes individually—must cross a narrow dark bridge with a single lamp before danger arrives in 17 minutes. At most two may cross together at the slower person's pace, and the lamp must be carried on every trip.",
+    "hints": [
+      "If the 1-minute runner simply escorts everyone across one by one, the total time is 19 minutes—too slow.",
+      "To beat 17 minutes, you must avoid paying the 5-minute crossing cost separately from the 10-minute crossing.",
+      "Send the two slowest travelers across together, and make sure someone fast is already waiting on the far side to bring the lamp back."
+    ],
+    "keyInsight": "Pairing the 5-minute and 10-minute travelers hides the 5-minute penalty inside the 10-minute crossing, provided the 2-minute traveler was staged on the far side to ferry the lamp back.",
+    "steps": [
+      "Trip 1 (forward): the two fastest (1-min and 2-min) cross together in <code>2</code> minutes (elapsed: <code>2</code>).",
+      "Trip 2 (return): the 1-min person runs back with the lamp in <code>1</code> minute (elapsed: <code>3</code>).",
+      "Trip 3 (forward): the two slowest (5-min and 10-min) cross together in <code>10</code> minutes (elapsed: <code>13</code>).",
+      "Trip 4 (return): the 2-min person waiting on the far bank brings the lamp back in <code>2</code> minutes (elapsed: <code>15</code>).",
+      "Trip 5 (forward): the 1-min and 2-min travelers make the final crossing together in <code>2</code> minutes (elapsed: <code>17</code>)."
+    ],
+    "answer": "All four cross safely in exactly <b>17 minutes</b>: <code>(1,2) &rarr; 1 returns &rarr; (5,10) &rarr; 2 returns &rarr; (1,2)</code>.",
+    "followUps": [
+      "For general crossing times <code>t<sub>1</sub> &le; t<sub>2</sub> &le; ... &le; t<sub>n</sub></code>, when is it better to send <code>(t<sub>1</sub>, t<sub>2</sub>)</code> twice vs. using <code>t<sub>1</sub></code> as a shuttle for the two slowest?",
+      "What is the minimum crossing time if the bridge holds up to 3 people at once?"
+    ],
+    "interviewTip": "Compare the naive greedy strategy (fastest person shuttles everyone: <code>1 + 2 + 1 + 5 + 10 = 19</code> min) against pairing the slowest two so the interviewer sees why naive greedy fails."
+  },
+  {
+    "id": "the-card-game",
+    "difficulty": "medium",
+    "techniques": [
+      "symmetry",
+      "combinatorics",
+      "lateral-thinking"
+    ],
+    "summary": "A shuffled 52-card deck has 15 face-down cards and 37 face-up cards mixed invisibly in the dark. Without seeing the faces, partition the deck into two piles (not necessarily equal in size) guaranteed to contain the exact same number of face-down cards.",
+    "hints": [
+      "Notice the problem explicitly allows the two piles to have different total sizes.",
+      "You are also allowed to turn cards over as you form a pile.",
+      "If you pick a pile of size 15 containing <code>x</code> face-down cards, how many face-up cards are in that pile—and how many face-down cards remain in the other pile?"
+    ],
+    "keyInsight": "Separating any 15 cards forces the complement pile to hold <code>15 - x</code> face-down cards, which equals the exact number of face-up cards in your 15-card pile—so flipping every card in the 15-card pile equalizes both counts.",
+    "steps": [
+      "Take any <code>15</code> cards from the deck to form Pile A, leaving the remaining <code>37</code> cards as Pile B.",
+      "Let <code>x</code> be the unknown count of face-down cards inside Pile A (where <code>0 &le; x &le; 15</code>).",
+      "Because the entire deck holds <code>15</code> face-down cards, Pile B must contain <code>15 - x</code> face-down cards, and Pile A must contain <code>15 - x</code> face-up cards.",
+      "Flip every card in Pile A over: its <code>x</code> face-down cards turn face-up, while its <code>15 - x</code> face-up cards turn face-down.",
+      "Verify that Pile A now holds <code>15 - x</code> face-down cards—matching Pile B for every possible value of <code>x</code>."
+    ],
+    "answer": "Count out <b>any 15 cards</b> into one pile, leave the other <b>37 cards</b> in the second pile, and <b>flip every card in the 15-card pile</b>; both piles will then contain the exact same number of face-down cards.",
+    "followUps": [
+      "Can you generalize this method if an <code>N</code>-card deck contains <code>K</code> face-down cards?",
+      "What if you are asked to equalize the number of <i>face-up</i> cards instead?"
+    ],
+    "interviewTip": "Introduce a single variable <code>x</code> for the unknown count in the small pile—algebra immediately exposes the complement symmetry <code>15 - x</code> without needing casework."
+  }
+]

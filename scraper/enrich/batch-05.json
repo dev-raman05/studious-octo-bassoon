@@ -1,0 +1,334 @@
+[
+  {
+    "id": "black-white-balls",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant"
+    ],
+    "summary": "A bag holds 20 white and 13 black balls. On each turn, you remove two balls: return a white ball if both share a color, or return a black ball if they differ. Determine the color of the single ball remaining at the end.",
+    "hints": [
+      "Track how the total number of balls changes after each draw—the process is guaranteed to stop at one ball.",
+      "Ignore the white ball count for a moment and examine how each of the three possible pairs affects the number of black balls.",
+      "Check the parity (even or odd) of the black ball count before and after every possible draw."
+    ],
+    "keyInsight": "Every move changes the black ball count by either 0 or -2, so its parity never changes; starting with an odd count of 13 black balls guarantees that 1 black ball must remain when only one ball is left.",
+    "steps": [
+      "Note that each draw removes two balls and inserts one, reducing the total count from 33 by 1 per turn until exactly 1 ball remains.",
+      "Examine all three outcomes for a pair of drawn balls:<br>• <b>Two white balls</b>: replaced by one white ball, changing black balls by <code>0</code>.<br>• <b>Two black balls</b>: replaced by one white ball, changing black balls by <code>-2</code>.<br>• <b>One white, one black</b>: replaced by one black ball, changing black balls by <code>0</code>.",
+      "Observe that the parity of the black ball count (<code>black % 2</code>) is an invariant across every possible move.",
+      "Because the bag begins with 13 black balls (an odd integer), the black ball count stays odd after every turn.",
+      "When only 1 ball remains, the count must be <code>(0 white, 1 black)</code> since <code>1</code> is the only odd non-negative integer at most 1."
+    ],
+    "answer": "The final remaining ball must be black.",
+    "followUps": [
+      "What happens if the bag starts with 20 white and 12 black balls instead?",
+      "Does the order in which you pick pairs affect the final ball's color?",
+      "Can you model the replacement rule as a bitwise XOR operation where white is 0 and black is 1?"
+    ],
+    "interviewTip": "Whenever a process shrinks a collection step by step toward a single element, test modular invariants—especially parity or XOR—before simulating paths."
+  },
+  {
+    "id": "blind-games",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "summary": "In complete darkness, 50 coins lie on a table with exactly 10 showing tails and 40 showing heads. Split them into two groups and flip any subset so that both groups end up with the exact same number of tails.",
+    "hints": [
+      "The two groups do not need to contain equal numbers of coins.",
+      "What happens if you make one group's total coin count equal to the known total number of tails?",
+      "If a 10-coin group contains k tails, how many tails are left in the 40-coin group—and how many heads are inside the 10-coin group?"
+    ],
+    "keyInsight": "Forming a pile of size 10 creates a complementary balance: every tail missing from the 10-coin pile is a head inside that pile, and inverting all 10 coins converts those heads directly into tails.",
+    "steps": [
+      "Without looking or feeling faces, move any 10 coins into Pile A and leave the remaining 40 coins in Pile B.",
+      "Let <code>k</code> be the unknown count of tails in Pile A (where <code>0 ≤ k ≤ 10</code>).",
+      "Since all 10 tails on the table are split between the two piles, Pile B must currently hold <code>10 - k</code> tails.",
+      "Meanwhile, Pile A has <code>10</code> coins total and <code>k</code> tails, so it holds <code>10 - k</code> heads.",
+      "Flip every single coin in Pile A: its <code>k</code> tails become heads, and its <code>10 - k</code> heads become tails.",
+      "Both Pile A and Pile B now contain exactly <code>10 - k</code> tails."
+    ],
+    "answer": "Set aside any 10 coins into a second pile and flip every coin in that 10-coin pile.",
+    "followUps": [
+      "How would you generalize the strategy for N total coins containing T tails?",
+      "What if the table has 10 tails and 40 heads, and you must instead make both piles have an equal number of heads?"
+    ],
+    "interviewTip": "State the invariant algebraically with a single unknown <code>k</code>; interviewers love seeing a two-line proof rather than testing boundary cases by hand."
+  },
+  {
+    "id": "blind-man-and-pills",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "summary": "A sightless survivor has two red pills and two blue pills that feel identical, and must swallow exactly one of each color today and tomorrow without making a fatal mistake.",
+    "hints": [
+      "You do not have to consume whole pills in a single piece.",
+      "What happens if every single pill contributes equally to today's dose and tomorrow's dose?",
+      "Try dividing each of the four pills into two equal halves and keeping the matching halves separated."
+    ],
+    "keyInsight": "Splitting every pill in half turns an unknown ordering of four whole pills into two identical sets of four halves, automatically guaranteeing one full red and one full blue pill per day.",
+    "steps": [
+      "Pick up the four pills one by one in any arbitrary order.",
+      "Break each pill cleanly into two equal halves.",
+      "Consume (or place in Day 1's cup) one half of that pill, and place its matching second half into Day 2's cup so halves from the same pill never enter the same cup.",
+      "After processing all four pills, Day 1 contains <code>2 × (1/2) = 1</code> red pill and <code>2 × (1/2) = 1</code> blue pill.",
+      "Day 2's cup holds the complementary halves, giving the exact same safe dosage for tomorrow."
+    ],
+    "answer": "Break each of the four pills in half, take one half from every pill today, and save the four remaining halves for tomorrow.",
+    "followUps": [
+      "What if the survivor needs to take the same ratio over 3 days with 3 red and 3 blue pills?",
+      "Could this still work if you were forbidden from breaking pills, or if only 1 pill could be broken?"
+    ],
+    "interviewTip": "Remember to explicitly specify keeping the two halves of each broken pill separated into distinct daily containers so they cannot be mixed back together."
+  },
+  {
+    "id": "blow-hot-blow-cold",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "geometry"
+    ],
+    "summary": "Given that water freezes at 0°C (32°F) and boils at 100°C (212°F), find the exact temperature at which the Celsius and Fahrenheit scales display the same numerical reading.",
+    "hints": [
+      "Compare the size of a 1°C step against a 1°F step between freezing and boiling.",
+      "Write the linear equation connecting F and C, then set both variables equal to T.",
+      "Think geometrically: at 0°C, Fahrenheit is 32 units higher, and dropping by 1°C lowers Fahrenheit by 1.8°F—when do the lines intersect?"
+    ],
+    "keyInsight": "Fahrenheit changes at 9/5 the rate of Celsius starting 32 units ahead at 0°C, so moving downward closes the gap by 4/5 unit per degree Celsius until both scales meet at -40°.",
+    "steps": [
+      "Compute the conversion slope from the two reference points: a span of <code>100°C</code> equals <code>212 - 32 = 180°F</code>, so each <code>1°C</code> step equals <code>9/5 = 1.8°F</code>.",
+      "Write the linear relation anchored at freezing: <code>F = (9/5)C + 32</code>.",
+      "Set <code>F = C = T</code> to find where the line intersects <code>F = C</code>: <code>T = (9/5)T + 32</code>.",
+      "Rearrange to solve for <code>T</code>: <code>-(4/5)T = 32</code>, giving <code>T = -32 × (5/4) = -40</code>.",
+      "Verify: <code>(9/5)(-40) + 32 = -72 + 32 = -40</code>."
+    ],
+    "answer": "-40° (-40°C equals -40°F).",
+    "followUps": [
+      "Is there a temperature where Kelvin and Fahrenheit have the same numerical reading?",
+      "Can Celsius and Kelvin ever display the same number?"
+    ],
+    "interviewTip": "In addition to solving the algebra, doing a quick sanity check via relative rates (closing a 32-unit offset at 0.8 units per degree gives 40 degrees below zero) makes the answer memorable and error-proof."
+  },
+  {
+    "id": "blue-eyed-island-puzzle",
+    "difficulty": "hard",
+    "techniques": [
+      "induction",
+      "game-theory"
+    ],
+    "summary": "On an island of perfectly logical people who can see everyone else's eye color but not their own, a visitor publicly announces that at least one person has blue eyes and all blue-eyed residents must leave on the nightly 8 PM flight as soon as they know. If there are N blue-eyed islanders, when do they depart?",
+    "hints": [
+      "Start with the smallest possible case: what happens if N = 1?",
+      "Now test N = 2: each blue-eyed person sees one blue-eyed peer and waits to see what happens on the first evening.",
+      "Use mathematical induction: assume N - 1 blue-eyed people always leave together on evening N - 1, and ask what each of N blue-eyed people expects to observe."
+    ],
+    "keyInsight": "Each blue-eyed islander sees N - 1 blue-eyed peers and initially assumes there might only be N - 1 total; when everyone stays past evening N - 1, that silence proves there must be at least one more blue-eyed person—themselves.",
+    "steps": [
+      "<b>Base case (N = 1):</b> The lone blue-eyed islander sees zero blue-eyed peers. Relying on the visitor's public claim that at least one exists, they immediately deduce their eyes are blue and board the flight on Evening 1.",
+      "<b>Case N = 2:</b> Both blue-eyed islanders see one blue-eyed peer and reason: \"If my eyes aren't blue, that person sees zero blue eyes and will leave on Evening 1.\" When nobody leaves on Evening 1, both realize their premise was false and depart together on Evening 2.",
+      "<b>Inductive hypothesis:</b> Assume that whenever there are <code>k</code> blue-eyed people, all <code>k</code> depart simultaneously on Evening <code>k</code>.",
+      "<b>Inductive step (N = k + 1):</b> Each of the <code>k + 1</code> blue-eyed islanders sees <code>k</code> blue-eyed peers. If they themselves lacked blue eyes, there would be <code>k</code> total, who by hypothesis would all leave on Evening <code>k</code>.",
+      "Seeing no departures on Evening <code>k</code> refutes that hypothesis for all <code>k + 1</code> blue-eyed islanders at once, so every one of them boards the flight on Evening <code>k + 1</code>."
+    ],
+    "answer": "All N blue-eyed islanders leave together on the N-th evening.",
+    "followUps": [
+      "If N >= 2, everyone already knew someone had blue eyes before the visitor spoke—so why does the visitor's announcement change anything?",
+      "What happens to the non-blue-eyed islanders after Evening N?"
+    ],
+    "interviewTip": "Be ready to explain <b>common knowledge</b>: for N >= 2, the announcement doesn't give new first-order facts, but it makes \"at least one blue-eyed person exists\" nestedly known to arbitrarily deep levels (\"everyone knows that everyone knows...\"), which starts the induction clock."
+  },
+  {
+    "id": "boy-with-marbles",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "parity-invariant"
+    ],
+    "summary": "A boy starts with n marbles and visits 20 friends sequentially. At each stop, he hands over half of his current marbles (never encountering an odd count) and receives 1 marble in return, finishing the 20th visit with 2 marbles. Find n.",
+    "hints": [
+      "Instead of guessing n and stepping forward 20 times, invert the operation at the last house.",
+      "If he enters a house with x marbles, write an equation for how many marbles he holds when leaving.",
+      "Check what happens when you solve x/2 + 1 = 2."
+    ],
+    "keyInsight": "The single-visit transition x -> x/2 + 1 has a unique fixed point at x = 2, so working backwards from 2 after the 20th house returns 2 at every single step.",
+    "steps": [
+      "Model one visit: entering with <code>x</code> marbles means giving away <code>x/2</code>, keeping <code>x/2</code>, and gaining <code>1</code>, leaving <code>x/2 + 1</code> marbles.",
+      "After the 20th house, he holds 2 marbles, so set <code>x/2 + 1 = 2</code> to find his count just before the 20th visit.",
+      "Solving yields <code>x/2 = 1</code>, hence <code>x = 2</code>.",
+      "Because the output <code>2</code> equals the input <code>2</code>, reversing all 19 earlier visits produces <code>2</code> at every stage back to the beginning.",
+      "Verify forward: starting with <code>n = 2</code>, he always holds an even count (2) before halving, gives 1, gets 1 back, and finishes all 20 visits with 2 marbles."
+    ],
+    "answer": "n = 2 marbles.",
+    "followUps": [
+      "What if he finished with 3 marbles after 20 houses—would any integer starting count n exist?",
+      "How does the starting count n behave if he receives k marbles instead of 1 at each house?"
+    ],
+    "interviewTip": "Point out that the mapping <code>f(x) = x/2 + 1</code> is strictly increasing (one-to-one), which proves <code>n = 2</code> is not just one valid answer but the <i>unique</i> solution."
+  },
+  {
+    "id": "broken-clock",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "summary": "A faulty 12-hour clock shows the exact correct time twice every 24 hours and lacks an AM/PM indicator, and you are permitted to set it accurately just once. Analyze how—and under what physical model of \"broken\"—you can determine the true time.",
+    "hints": [
+      "Think carefully about what kind of defect makes a 12-hour clock accurate exactly twice in 24 hours.",
+      "Consider both standard interpretations: a completely stopped clock vs. a clock running at a constant wrong speed (such as 2x).",
+      "Check whether a 12-hour analog face alone can ever distinguish AM from PM without external cues."
+    ],
+    "keyInsight": "The prompt as commonly stated is underspecified: a stopped clock matches true time twice daily but freezes whenever you set it, whereas a clock running at a steady 2x rate (also right twice daily) lets you recover true time after one calibration via elapsed-time scaling—though neither dial reveals AM vs. PM on its own.",
+    "steps": [
+      "Identify the flaw in naive heuristics (such as setting the clock to 12:00 and watching whether hands tick forward or backward): mechanical direction on a 12-hour dial carries zero information about real time or AM/PM.",
+      "Examine what \"right twice a day\" physically implies on a 12-hour face:<br>• <b>Case 1 — Stopped clock:</b> Frozen hands match real time once in AM and once in PM. However, setting a stopped clock once requires already knowing the time, and afterward its frozen face cannot track later elapsed time.",
+      "• <b>Case 2 — Constant wrong speed (e.g., 2x speed):</b> A clock gaining 12 hours every 12 real hours coincides with real time twice per 24 hours. Calibrating it once to a known time <code>T0</code> lets you compute later time from its reading <code>T_clock</code> as <code>T_true = T0 + (T_clock - T0) / 2</code> (modulo 12 hours).",
+      "Note the AM/PM limitation: without a 24-hour hand or external observation (daylight, waiting across a 12-hour boundary), no pure 12-hour dial setting can distinguish AM from PM."
+    ],
+    "answer": "As stated, the puzzle is underspecified (a 12-hour dial cannot distinguish AM/PM alone, and a stopped clock stops tracking time once set); under the runnable 2x-speed interpretation, calibrating once at known time T0 gives true time (mod 12h) as T0 + (T_clock - T0) / 2.",
+    "followUps": [
+      "How many times in 24 hours does a clock running backward at normal 1x speed show the correct time?",
+      "If two clocks drift at different unknown constant rates, how many synchronizations do you need to find both rates?"
+    ],
+    "interviewTip": "When an interview question has missing constraints or a faulty premise, don't force a broken trick—explicitly separate the valid physical interpretations and state exact assumptions before solving."
+  },
+  {
+    "id": "brothers-sisters",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "A family has seven children in total. Every boy has as many brothers as sisters, while every girl has twice as many brothers as sisters. Determine the number of boys and girls.",
+    "hints": [
+      "When a child counts their brothers or sisters, be sure not to count the child themselves.",
+      "Let b be the number of boys and g be the number of girls; translate \"each boy has equal brothers and sisters\" into an equation.",
+      "Substitute b = g + 1 into b + g = 7 and verify against the girls' condition."
+    ],
+    "keyInsight": "Remembering to exclude the speaker turns the two statements into simple sibling-count equations: a boy counts b - 1 brothers, immediately giving b = g + 1.",
+    "steps": [
+      "Let <code>b</code> denote the number of boys and <code>g</code> the number of girls, with <code>b + g = 7</code>.",
+      "From a boy's perspective, he has <code>b - 1</code> brothers and <code>g</code> sisters, so <code>b - 1 = g</code> (or <code>b = g + 1</code>).",
+      "Substitute into the total: <code>(g + 1) + g = 7</code>, which simplifies to <code>2g = 6</code>, giving <code>g = 3</code> and <code>b = 4</code>.",
+      "Check the second condition from a girl's perspective: she has <code>g - 1 = 2</code> sisters and <code>b = 4</code> brothers, and indeed <code>4 = 2 × 2</code>."
+    ],
+    "answer": "4 boys and 3 girls.",
+    "followUps": [
+      "Could you still solve this if the total number of children (7) were not given in the problem?",
+      "What happens if each boy has one more sister than brother, and each girl has twice as many brothers as sisters?"
+    ],
+    "interviewTip": "Notice that <code>b - 1 = g</code> and <code>b = 2(g - 1)</code> already form a complete two-equation system yielding <code>g = 3, b = 4</code>; mentioning that the total of 7 is redundant confirmation shows sharp algebraic intuition."
+  },
+  {
+    "id": "c-program-find-direction-growth-stack",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "summary": "Write a C program that detects at runtime whether the system call stack grows toward higher or lower memory addresses.",
+    "hints": [
+      "Why is comparing the addresses of two local variables declared inside the same function unreliable?",
+      "Think about how a function call creates a new stack frame relative to its caller's stack frame.",
+      "Pass the address of a caller's local variable into a helper function and compare it against a local inside the callee."
+    ],
+    "keyInsight": "Compilers may arrange variables in any order within a single stack frame, so you must compare a local variable in a caller frame against a local variable inside a non-inlined callee frame.",
+    "steps": [
+      "Declare an integer <code>outer</code> inside <code>main()</code> so it resides in the caller's stack frame.",
+      "Call a separate helper function <code>checkStack(int *outerPtr)</code> (mark it non-inlined or prevent optimization so a distinct stack frame is created) passing <code>&amp;outer</code>.",
+      "Inside <code>checkStack</code>, declare a local variable <code>inner</code> in the newer stack frame.",
+      "Cast both pointers to <code>uintptr_t</code> from <code>&lt;stdint.h&gt;</code> and compare <code>(uintptr_t)&amp;inner &lt; (uintptr_t)outerPtr</code> (avoiding direct <code>&lt;</code> on unrelated pointers, which is unspecified in strict C).",
+      "If <code>&amp;inner</code> has a smaller address, the stack grows downward (typical on x86/ARM); if larger, it grows upward."
+    ],
+    "answer": "Compare the address of a caller's local variable against a local variable inside a non-inlined callee (via uintptr_t): a smaller callee address means downward growth; a larger address means upward growth.",
+    "followUps": [
+      "Why could compiler optimization like inlining break this check, and how do you prevent it?",
+      "Why does strict ISO C prefer casting pointers to uintptr_t before using < or > on two distinct variables?"
+    ],
+    "interviewTip": "Mentioning both why same-function locals fail (arbitrary frame layout) and how compiler inlining or pointer-comparison rules affect the result elevates a textbook C trick into a strong systems answer."
+  },
+  {
+    "id": "c-program-print-string-without-quote-singe-double-program",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "summary": "Print a fixed text string in C or C++ without reading from standard input and without using any single or double quote characters anywhere in the source file.",
+    "hints": [
+      "In C/C++, quotes normally create character or string literals—what runs before the compiler parses literals?",
+      "Recall the C preprocessor's unary operators inside function-like macros.",
+      "The stringizing operator # turns a macro argument token directly into a quoted string literal during preprocessing."
+    ],
+    "keyInsight": "Using the C preprocessor's stringizing operator (#x) converts an unquoted token into a compiler-level string literal after preprocessing, eliminating quote characters from the source code.",
+    "steps": [
+      "Include <code>&lt;stdio.h&gt;</code> using angle brackets so no quotes appear in preprocessor directives.",
+      "Define a stringizing macro: <code>#define STR(x) #x</code>.",
+      "Inside <code>main()</code>, invoke <code>puts(STR(hello));</code> (preferring <code>puts</code> over <code>printf</code> so accidental <code>%</code> characters cannot trigger format-string bugs).",
+      "During preprocessing, <code>STR(hello)</code> expands to <code>\"hello\"</code>, and the compiled program prints <code>hello</code>."
+    ],
+    "answer": "Define #define STR(x) #x and pass the unquoted token to puts(STR(word)) so the preprocessor generates the string literal without quotes in source.",
+    "followUps": [
+      "How could you print a sentence containing spaces using the # macro operator?",
+      "Can you achieve the same result without macros by constructing ASCII bytes via integer arithmetic?"
+    ],
+    "interviewTip": "Prefer <code>puts(STR(word))</code> over <code>printf(STR(word))</code> and mention why: passing raw strings directly as the format argument to <code>printf</code> is a classic format-string vulnerability if the text contains <code>%</code>."
+  },
+  {
+    "id": "c-program-print-characters-without-using-format-specifiers",
+    "difficulty": "easy",
+    "techniques": [
+      "binary-encoding",
+      "lateral-thinking"
+    ],
+    "summary": "Output specific characters in C without using format specifiers such as %c or %s inside printf().",
+    "hints": [
+      "Does printf() actually require a % specifier if you aren't substituting runtime variables?",
+      "You can represent any ASCII character inside a literal using hexadecimal or octal escape sequences, or bypass printf() entirely.",
+      "Look at functions like putchar() / puts() as well as escape sequences like \\x47."
+    ],
+    "keyInsight": "Format specifiers are only needed to format runtime arguments; fixed characters can be embedded as hex/octal ASCII escape codes in string literals or printed directly via non-formatting APIs like putchar() and puts().",
+    "steps": [
+      "<b>Approach 1 (ASCII escape sequences in <code>printf</code>):</b> Encode each character's ASCII value in hex (<code>\\x47</code> for <code>'G'</code>) or octal (<code>\\107</code>) inside the string literal: <code>printf(\"\\x47\\n\");</code>.",
+      "<b>Approach 2 (Direct character/string functions):</b> Call <code>putchar(71);</code> or <code>putchar('G');</code>, which takes a character value directly with zero format parsing.",
+      "<b>Approach 3 (Plain string literals):</b> Call <code>puts(\"G\");</code> or <code>printf(\"G\\n\");</code> directly—neither uses any <code>%</code> format specifier."
+    ],
+    "answer": "Print characters using hex/octal ASCII escape sequences (e.g., printf(\"\\x47\\n\")) or non-formatting output functions such as putchar('G') or puts(\"G\").",
+    "followUps": [
+      "What happens if you pass a dynamically built string containing '%' to printf(str) without a '%s' format specifier?",
+      "Why is putchar() generally faster and safer than printf() for single characters?"
+    ],
+    "interviewTip": "Give the expected ASCII escape-sequence trick first, then contrast it with <code>putchar()</code>/<code>puts()</code> to show awareness of idiomatic and safe C I/O."
+  },
+  {
+    "id": "c-program-to-print-numbers-from-1-to-n-without-using-semicolon",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "induction"
+    ],
+    "summary": "Write a C program that prints every integer from 1 to N without using a single semicolon anywhere in the code.",
+    "hints": [
+      "In C, statements and declarations end with semicolons—where can you evaluate expressions without a trailing semicolon?",
+      "Control-flow headers like if (...), while (...), and switch (...) allow full expressions inside parentheses and empty {} bodies.",
+      "Check what printf() returns so you can chain comparisons, printing, and increments with && inside a condition."
+    ],
+    "keyInsight": "Because printf() returns the positive count of characters printed, you can chain the loop bound, output call, and counter update using short-circuit && inside an empty-bodied while or if condition—and C99+ main() requires no return statement.",
+    "steps": [
+      "Avoid variable declaration semicolons by using the standard <code>main(int n, char *argv[])</code> parameter <code>n</code> as the counter (or initializing <code>n = 1</code> inside an <code>if ((n = 1))</code> wrapper so command-line arguments cannot shift the starting value).",
+      "Take advantage of the fact that <code>printf(\"%d \", n)</code> returns a non-zero integer (number of characters written), making it truthy in boolean expressions.",
+      "<b>Iterative version:</b> Write <code>if ((n = 1)) while (n &lt;= N &amp;&amp; printf(\"%d \", n) &amp;&amp; n++) {}</code>.",
+      "<b>Recursive version:</b> When run with no extra CLI arguments (so <code>n == 1</code>), write <code>if (n &lt;= N &amp;&amp; printf(\"%d \", n) &amp;&amp; main(n + 1, argv)) {}</code>.",
+      "Because C99 and later implicitly return <code>0</code> upon reaching the end of <code>main()</code>, no <code>return 0;</code> semicolon is needed."
+    ],
+    "answer": "Chain the range check, printf(\"%d \", n), and increment (or recursive main(n + 1, argv) call) with && inside an empty-bodied while or if statement in main().",
+    "followUps": [
+      "Why does the recursive version fail if the user passes command-line arguments to the executable, and how does the iterative if ((n = 1)) wrapper fix it?",
+      "Why is calling main() recursively valid in C but forbidden in standard C++?"
+    ],
+    "interviewTip": "Highlight the standard-C subtlety: <code>int main(int argc, char *argv[])</code> with <code>if ((n = 1))</code> works regardless of CLI arguments and avoids undefined behavior from a missing return value in non-<code>main</code> functions."
+  }
+]
