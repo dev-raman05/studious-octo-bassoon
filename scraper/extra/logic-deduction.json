@@ -9,7 +9,7 @@
       "Google",
       "Microsoft"
     ],
-    "problem": "<p>Five houses stand in a row, numbered 1 to 5 from left to right. Each house is painted a different color, and its owner has a distinct nationality, favorite drink, pet, and favorite brand of tea-leaf blend (or vintage cigar):</p><ul><li>The Englishman lives in the red house.</li><li>The Spaniard owns the dog.</li><li>Coffee is drunk in the green house.</li><li>The Ukrainian drinks tea.</li><li>The green house is immediately to the right of the ivory house.</li><li>The Old Gold smoker owns snails.</li><li>Kools are smoked in the yellow house.</li><li>Milk is drunk in the middle house (house 3).</li><li>The Norwegian lives in the first house (house 1).</li><li>The person who smokes Chesterfields lives next to the person with the fox.</li><li>Kools are smoked in the house next to the house where the horse is kept.</li><li>The Lucky Strike smoker drinks orange juice.</li><li>The Japanese smokes Parliaments.</li><li>The Norwegian lives next to the blue house.</li></ul><p>Assuming every clue holds simultaneously, <b>who drinks water</b> and <b>who owns the zebra</b>?</p>",
+    "problem": "<p>Five houses stand in a row, numbered <code>1</code> to <code>5</code> from left to right. Each house is painted a distinct color, and its owner has a distinct nationality, favorite drink, pet, and cigarette brand (one owner drinks water and one owns a zebra):</p><ul><li>The Englishman lives in the red house.</li><li>The Spaniard owns the dog.</li><li>Coffee is drunk in the green house.</li><li>The Ukrainian drinks tea.</li><li>The green house is immediately to the right of the ivory house.</li><li>The Old Gold smoker owns snails.</li><li>Kools are smoked in the yellow house.</li><li>Milk is drunk in the middle house (house 3).</li><li>The Norwegian lives in the first house (house 1).</li><li>The person who smokes Chesterfields lives next to the person with the fox.</li><li>Kools are smoked in the house next to the house where the horse is kept.</li><li>The Lucky Strike smoker drinks orange juice.</li><li>The Japanese smokes Parliaments.</li><li>The Norwegian lives next to the blue house.</li></ul><p>Assuming every clue holds simultaneously, <b>who drinks water</b> and <b>who owns the zebra</b>?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -20,13 +20,13 @@
     "hints": [
       "Start with clues that pin down absolute positions: House 1 has the Norwegian and House 3 has milk.",
       "Combining the Norwegian in House 1 with the clue about the blue house immediately fixes House 2's color.",
-      "Look at where the adjacent pair (ivory immediately left of green) can fit given that House 2 is blue and House 3 drinks milk.",
+      "Since House 2 is blue, the adjacent pair (ivory immediately left of green) can only be Houses (3, 4) or (4, 5); test (3, 4) to see why it leads to a contradiction.",
       "Once the house colors are locked in, propagate the yellow/Kools, horse, and orange-juice/Lucky Strike constraints."
     ],
-    "keyInsight": "Anchoring absolute positions first (House 1 = Norwegian, House 3 = Milk) collapses the adjacency chain for colors—forcing Ivory/Green into Houses 4–5—after which every remaining attribute falls like dominoes.",
+    "keyInsight": "Anchoring House 1 (Norwegian) and House 2 (Blue) narrows the Ivory–Green pair to (3, 4) or (4, 5); eliminating (3, 4) via a quick contradiction locks all five house colors and triggers a chain of forced assignments.",
     "steps": [
       "<b>Pin absolute positions:</b> House 1 houses the <b>Norwegian</b>, and House 3 drinks <b>milk</b>. Because the Norwegian lives next to the blue house, House 2 must be <b>blue</b>.",
-      "<b>Place the ivory–green pair:</b> Green is immediately right of ivory, and green drinks coffee. Since House 2 is blue and House 3 drinks milk, (ivory, green) cannot be (1,2), (2,3), or (3,4) (which would put green on milk). Thus House 4 is <b>ivory</b> and House 5 is <b>green</b> (coffee).",
+      "<b>Place the ivory–green pair:</b> Green is immediately right of ivory, and green drinks coffee. Since House 2 is blue, <code>(ivory, green)</code> can only be <code>(3, 4)</code> or <code>(4, 5)</code>. Suppose <code>(ivory, green) = (3, 4)</code>: then Houses 1 and 5 are red and yellow; since House 1 is Norwegian (not Englishman/red), House 1 is <b>yellow</b> (Kools), House 5 is <b>red</b> (Englishman), and House 2 has the <b>horse</b> (next to Kools). House 1 cannot drink tea (Ukrainian) or orange juice (Lucky Strike, since House 1 smokes Kools), so House 1 drinks water; House 5 (Englishman) cannot drink tea (Ukrainian), forcing House 5 to drink orange juice (Lucky Strike) and House 2 to be the Ukrainian (tea). Then House 2 (Ukrainian, horse) cannot smoke Old Gold (snails) or Parliaments (Japanese), forcing House 2 to smoke Chesterfields—leaving Old Gold (snails) and Parliaments for Houses 3 and 4 alongside Spaniard (dog) and Japanese (Parliaments), a contradiction because neither the Spaniard (dog) nor the Japanese (Parliaments) can smoke Old Gold and own snails. Thus House 4 must be <b>ivory</b> and House 5 <b>green</b> (coffee).",
       "<b>Finish house colors:</b> The Englishman lives in the red house, and House 1 is already taken by the Norwegian, so House 1 cannot be red. Therefore House 3 is <b>red</b> (Englishman) and House 1 is <b>yellow</b>.",
       "<b>Lock in Kools and the horse:</b> Kools are smoked in the yellow house (House 1). Since Kools are next to the horse, House 2 must keep the <b>horse</b>.",
       "<b>Assign drinks and remaining nationalities:</b> House 1 (Norwegian) cannot drink tea (Ukrainian), milk (House 3), coffee (House 5), or orange juice (Lucky Strike, since House 1 smokes Kools). Hence the <b>Norwegian drinks water</b>. The remaining drinks are tea (Ukrainian) and orange juice (Lucky Strike); since the Spaniard owns the dog and House 2 has the horse, House 2 cannot be the Spaniard, so House 2 is the <b>Ukrainian</b> (tea) and House 4 is <b>orange juice</b> (Lucky Strike).",
@@ -38,7 +38,8 @@
       "How would you model this puzzle cleanly as a Constraint Satisfaction Problem (CSP) with arc consistency (AC-3)?",
       "If the clue 'the Norwegian lives in the first house' were removed, how many valid solutions would exist?"
     ],
-    "interviewTip": "Draw a 5×5 grid (Houses 1–5 as columns, attributes as rows) right away and cross off impossible entries systematically instead of tracking constraints in your head."
+    "interviewTip": "Draw a 5×5 grid (Houses 1–5 as columns, attributes as rows) right away and cross off impossible entries systematically instead of tracking constraints in your head.",
+    "mockReady": true
   },
   {
     "id": "classic-knights-and-knaves",
@@ -73,7 +74,8 @@
       "If Carol had instead said \"Exactly one of us is a knight,\" would there still be a unique solution?",
       "Can any islander on Knights and Knaves Island ever utter the sentence \"I am a knave\"? Why or why not?"
     ],
-    "interviewTip": "Look for self-referential or group-quantifier statements first ('at least one of us is a knave', 'all of us are knaves'), as one contradiction check often eliminates half the truth table immediately."
+    "interviewTip": "Look for self-referential or group-quantifier statements first ('at least one of us is a knave', 'all of us are knaves'), as one contradiction check often eliminates half the truth table immediately.",
+    "mockReady": true
   },
   {
     "id": "classic-100-prisoners-100-boxes",
@@ -85,7 +87,7 @@
       "Jane Street",
       "Google"
     ],
-    "problem": "<p>One hundred prisoners, numbered <code>1</code> through <code>100</code>, face a warden's game. Inside a closed room sit <code>100</code> identical closed boxes labeled <code>1</code> to <code>100</code> on the outside. Inside the boxes are slips of paper containing a random permutation of the numbers <code>1</code> to <code>100</code> (one unique number per box).</p><p>The prisoners enter the room <b>one at a time</b> and may open at most <code>50</code> boxes to search for their own number. After looking, they must close every box exactly as they found it and leave without communicating with the remaining prisoners. If <b>every single prisoner</b> finds their own number, all 100 are pardoned; if even one fails, all are executed.</p><p>Before the first prisoner enters, the group can agree on a strategy. If everyone chooses boxes randomly, their collective survival chance is <code>(1/2)^100 ≈ 7.9 × 10^-31</code>. Devise a strategy that gives them over a <b>30% chance</b> of survival.</p>",
+    "problem": "<p>One hundred prisoners, numbered <code>1</code> through <code>100</code>, face a warden's game. Inside a closed room sit <code>100</code> closed boxes, labeled <code>1</code> through <code>100</code> on the outside. Inside the boxes are slips of paper containing a uniformly random permutation of the numbers <code>1</code> to <code>100</code> (one unique number per box).</p><p>The prisoners enter the room <b>one at a time</b> and may open at most <code>50</code> boxes to search for their own number. After looking, they must close every box and leave the room without leaving any mark or communicating with the remaining prisoners. If <b>every single prisoner</b> finds their own number, all 100 are pardoned; if even one fails, all are executed.</p><p>Before the first prisoner enters, the group can agree on a strategy. If everyone chooses boxes randomly, their collective survival chance is <code>(1/2)^100 ≈ 7.9 × 10^-31</code>. Devise a strategy that gives them over a <b>30% chance</b> of survival.</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -105,14 +107,15 @@
       "<b>Why it always finds the target along a cycle:</b> Because each box holds one unique slip and each slip belongs to one box, the mapping <code>box → slip</code> decomposes into disjoint directed cycles. Box <code>i</code> lies on the exact same cycle as the slip <code>i</code> (specifically, the box pointing into <code>i</code> precedes Box <code>i</code> on that cycle).",
       "<b>Convert individual checks into a single global condition:</b> Prisoner <code>i</code> finds slip <code>i</code> within 50 steps if and only if the cycle containing <code>i</code> has length <code>≤ 50</code>. Therefore, <b>all 100 prisoners succeed together</b> if and only if the permutation has <b>no cycle of length &gt; 50</b>.",
       "<b>Count permutations with a long cycle of length k &gt; 50:</b> Because <code>k &gt; 50</code>, there can be at most one cycle of length <code>k</code> in a 100-element permutation. Pick the <code>k</code> elements in <code>C(100, k)</code> ways, arrange them in a single cycle in <code>(k - 1)!</code> ways, and permute the remaining <code>100 - k</code> elements in <code>(100 - k)!</code> ways. Dividing by <code>100!</code> gives probability exactly <code>1 / k</code>.",
-      "<b>Compute the exact survival probability:</b> Summing the mutually exclusive probabilities of having a cycle of length <code>k ∈ {51, 52, ..., 100}</code> gives failure probability <code>Σ<sub>k=51..100</sub> (1 / k) ≈ ln(2) ≈ 0.6882</code>, so the survival probability is <code>1 - 0.6882 = 31.18%</code>."
+      "<b>Compute the exact survival probability:</b> Summing the mutually exclusive probabilities of having a cycle of length <code>k ∈ {51, 52, ..., 100}</code> gives failure probability <code>Σ<sub>k=51..100</sub> (1 / k) ≈ 0.6882</code> (close to <code>ln(2) ≈ 0.6931</code>), so the survival probability is <code>1 - 0.6882 = 31.18%</code>."
     ],
     "answer": "Each prisoner starts at the box matching their own number and follows the slip numbers as pointers from box to box. They all survive whenever the longest cycle has length ≤ 50, yielding a survival probability of 1 − (1/51 + 1/52 + ... + 1/100) ≈ 31.18%.",
     "followUps": [
       "What happens if the warden suspects the strategy and deliberately places the slips in a 100-cycle—and how could the prisoners counter that?",
       "As N → ∞ with N/2 guesses allowed, what does the survival probability converge to?"
     ],
-    "interviewTip": "Explicitly explain why a malicious warden can be defeated if the prisoners agree on a shared random relabeling π beforehand (opening box π(i) and following π(slip)), restoring the uniform cycle distribution."
+    "interviewTip": "Explicitly explain why a malicious warden can be defeated if the prisoners agree on a shared random relabeling π beforehand (opening box π(i) and following π(slip)), restoring the uniform cycle distribution.",
+    "mockReady": true
   },
   {
     "id": "classic-josephus-survivor",
@@ -124,7 +127,7 @@
       "Google",
       "Microsoft"
     ],
-    "problem": "<p>One hundred people stand in a circle, numbered <code>1</code> through <code>100</code> in clockwise order. Person <code>1</code> holds a sword, eliminates Person <code>2</code>, and passes the sword to Person <code>3</code>. Person <code>3</code> eliminates Person <code>4</code> and passes the sword to Person <code>5</code>, and this process continues around the circle—each holder eliminates the next living person clockwise and passes the sword to the person after that—until only one survivor remains.</p><p>Which starting position survives at the end? Can you also state the general closed-form position <code>J(N)</code> for any <code>N ≥ 1</code>?</p>",
+    "problem": "<p>One hundred people stand in a circle, numbered <code>1</code> through <code>100</code> in clockwise order. Person <code>1</code> holds a sword, eliminates Person <code>2</code>, and passes the sword to Person <code>3</code>. Person <code>3</code> eliminates Person <code>4</code> and passes the sword to Person <code>5</code>, and this process continues around the circle—each holder eliminates the next living person clockwise and passes the sword to the next living person clockwise after that—until only one survivor remains.</p><p>Which starting position survives at the end? Can you also state the general closed-form position <code>J(N)</code> for any <code>N ≥ 1</code>?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -152,7 +155,8 @@
       "What changes if every k-th person (e.g., k = 3) is eliminated instead of every 2nd person?",
       "In the k = 2 case, who is the second-to-last survivor?"
     ],
-    "interviewTip": "Work out N = 1 through 8 by hand in 20 seconds to spot the 1, 1, 3, 1, 3, 5, 7, 1 reset at powers of 2—interviewers love seeing pattern discovery before the formal induction proof."
+    "interviewTip": "Work out N = 1 through 8 by hand in 20 seconds to spot the 1, 1, 3, 1, 3, 5, 7, 1 reset at powers of 2—interviewers love seeing pattern discovery before the formal induction proof.",
+    "mockReady": true
   },
   {
     "id": "classic-tower-of-hanoi-adjacent",
@@ -163,7 +167,7 @@
     "companies": [
       "Microsoft"
     ],
-    "problem": "<p>You are given three pegs in a line—<b>A</b> (left), <b>B</b> (middle), and <b>C</b> (right)—and <code>N</code> disks of distinct sizes stacked on Peg A in decreasing size from bottom to top. The goal is to move the entire stack to Peg C under the classic rules (move one disk at a time, never place a larger disk on a smaller disk), <b>with one added restriction</b>:</p><ul><li>Every move must be between <b>adjacent pegs</b> only (<code>A ↔ B</code> or <code>B ↔ C</code>). Direct moves between <code>A</code> and <code>C</code> are forbidden.</li></ul><p>What is the minimum number of moves required for <code>N</code> disks, and specifically for <code>N = 4</code>?</p>",
+    "problem": "<p>You are given three pegs in a line—<b>A</b> (left), <b>B</b> (middle), and <b>C</b> (right)—and <code>N</code> disks of distinct sizes stacked on Peg A in decreasing size from bottom to top. The goal is to move the entire stack to Peg C under the classic rules (move only one top disk at a time, and never place a larger disk on top of a smaller disk), <b>with one added restriction</b>:</p><ul><li>Every move must be between <b>adjacent pegs</b> only (<code>A ↔ B</code> or <code>B ↔ C</code>). Direct moves between <code>A</code> and <code>C</code> are forbidden.</li></ul><p>What is the minimum number of moves required for <code>N ≥ 1</code> disks, and specifically for <code>N = 4</code>?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -190,7 +194,8 @@
       "Why does this optimal sequence visit every single one of the 3^N valid configurations without ever repeating a state?",
       "What is the minimum number of moves if direct moves are forbidden only from A to C, but C to A is allowed?"
     ],
-    "interviewTip": "Point out the state-space upper bound as a sanity check: each of N disks can sit on 3 pegs (3^N total valid states), so 3^N − 1 transitions is the longest possible simple path—meaning the recursive plan is provably optimal."
+    "interviewTip": "Prove optimality with a bottleneck argument: to move Disk N from A to B, all N − 1 smaller disks must sit on C; to then move Disk N from B to C, all N − 1 smaller disks must sit on A—forcing three full A ↔ C traversals of size T(N − 1) plus 2 moves for Disk N. As a bonus, 3^N − 1 moves visits every single one of the 3^N valid configurations.",
+    "mockReady": true
   },
   {
     "id": "classic-sum-and-product-puzzle",
@@ -201,7 +206,7 @@
     "companies": [
       "Jane Street"
     ],
-    "problem": "<p>Two integers <code>x</code> and <code>y</code> are chosen such that <code>1 &lt; x &lt; y</code> and <code>x + y ≤ 100</code>. Sam is privately told their sum <code>S = x + y</code>, and Peter is privately told their product <code>P = x · y</code>. Neither knows the other's number, and both are perfect logicians. They have the following conversation:</p><ul><li><b>Sam:</b> \"I know that you don't know <code>x</code> and <code>y</code>.\"</li><li><b>Peter:</b> \"Before you said that, I didn't know them—but now I do!\"</li><li><b>Sam:</b> \"Now I know them too!\"</li></ul><p>What are the two numbers <code>x</code> and <code>y</code>?</p>",
+    "problem": "<p>Two integers <code>x</code> and <code>y</code> are chosen such that <code>1 &lt; x &lt; y</code> and <code>x + y ≤ 100</code>. Sam is privately told their sum <code>S = x + y</code>, and Peter is privately told their product <code>P = x · y</code>. Neither knows the other's number. Everything above is common knowledge between them, and both are perfect logicians. They have the following conversation:</p><ul><li><b>Sam:</b> \"I know that you don't know <code>x</code> and <code>y</code>.\"</li><li><b>Peter:</b> \"Before you said that, I didn't know them—but now I do!\"</li><li><b>Sam:</b> \"Now I know them too!\"</li></ul><p>What are the two numbers <code>x</code> and <code>y</code>?</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -217,19 +222,20 @@
     ],
     "keyInsight": "Sam's opening assertion restricts S to odd numbers of the form 2 + composite that cannot be written as two primes or as p + q with a forced unique factorization—leaving a tiny candidate list (starting at 11, 17, 23, 27, 29...) where only S = 17 isolates a single valid product P = 52.",
     "steps": [
-      "<b>Decode Sam's first statement:</b> Sam knows Peter cannot deduce <code>(x, y)</code> from <code>P</code>. Thus for <b>every</b> split <code>S = a + b</code> (<code>1 &lt; a &lt; b</code>), the product <code>ab</code> must have at least two valid factorizations. By Goldbach's conjecture (checked up to 100), every even <code>S ≥ 6</code> can be written as the sum of two primes (<code>p + q</code>, or <code>2 + 2</code> excluded by <code>a &lt; b</code>), except wait—two primes <code>p, q</code> have unique product <code>pq</code>! Thus <code>S</code> must be <b>odd</b>, and cannot equal <code>2 + p</code> for any prime <code>p</code>.",
+      "<b>Decode Sam's first statement:</b> Sam knows Peter cannot deduce <code>(x, y)</code> from <code>P</code>. Thus for <b>every</b> split <code>S = a + b</code> (<code>1 &lt; a &lt; b</code>), the product <code>ab</code> must have at least two valid factorizations. Sums <code>S = 5</code> (<code>2 + 3 → 6</code>) and <code>S = 6</code> (<code>2 + 4 → 8</code>) each allow a unique factorization; every even <code>S ≥ 8</code> up to <code>100</code> can be written (by Goldbach's conjecture, verified up to 100) as the sum of two distinct primes <code>p + q</code>, whose product <code>pq</code> factors uniquely. Thus <code>S</code> must be <b>odd</b>, and cannot equal <code>2 + p</code> for any prime <code>p</code>.",
       "<b>Eliminate large prime splits:</b> If <code>S &gt; 54</code>, then any prime <code>p ≥ 53</code> in a split <code>S = p + (S - p)</code> forces <code>2p &gt; 100</code>, preventing a second factorization within <code>a + b ≤ 100</code>. Checking the remaining odd non-(2 + prime) sums up to 53 (eliminating sums like 51 where <code>17 + 34</code> has unique valid factorization <code>17·34</code>) leaves exactly <code>S ∈ {11, 17, 23, 27, 29, 35, 37, 41, 47, 53}</code>.",
       "<b>Decode Peter's response:</b> Peter factors <code>P</code> into all valid pairs <code>(a, b)</code> with <code>a + b ≤ 100</code> and checks which pairs have <code>a + b</code> in the surviving set above. Because Peter now knows <code>(x, y)</code>, <b>exactly one</b> factorization of <code>P</code> has its sum in that set.",
       "<b>Test candidate sums for Sam's final deduction:</b> Sam must now be able to identify a <b>unique</b> split <code>S = a + b</code> whose product <code>P = ab</code> passes Step 3.",
       "<b>Check S = 11 (eliminated):</b> For <code>S = 11</code>, split <code>(2, 9)</code> gives <code>P = 18 = 2·9 = 3·6</code> (sums <code>11, 9</code>—only <code>11</code> is valid!), and split <code>(4, 7)</code> gives <code>P = 28 = 4·7 = 2·14</code> (sums <code>11, 16</code>—only <code>11</code> is valid!). Because both <code>P = 18</code> and <code>P = 28</code> would let Peter answer \"now I do,\" Sam could not deduce the pair if <code>S = 11</code>.",
-      "<b>Check S = 17 (unique survivor!):</b> Testing all splits of <code>17</code>: <code>(2,15) → 30</code> (sums <code>17, 13, 11</code>: two valid), <code>(3,14) → 42</code> (sums <code>17, 23</code>: two valid), <code>(5,12) → 60</code> (sums <code>17, 23</code>: two valid), <code>(6,11) → 66</code> (sums <code>17, 35</code>: two valid), <code>(7,10) → 70</code> (sums <code>17, 37</code>: two valid), <code>(8,9) → 72</code> (sums <code>17, 27</code>: two valid). Only <code>(4, 13)</code> gives <code>P = 52 = 4·13 = 2·26</code> (sums <code>17</code> and <code>28</code>, where 28 is even and excluded). All other candidate sums ≥ 23 have at least two valid splits (such as <code>(4, S−4)</code> and <code>(2^k, S−2^k)</code> or <code>(3, S−3)</code>), leaving <code>(4, 13)</code> as the unique answer."
+      "<b>Check S = 17 (unique survivor!):</b> Testing all splits of <code>17</code>: <code>(2,15) → 30</code> (sums <code>17, 13, 11</code>: two valid), <code>(3,14) → 42</code> (sums <code>17, 23</code>: two valid), <code>(5,12) → 60</code> (sums <code>17, 23</code>: two valid), <code>(6,11) → 66</code> (sums <code>17, 35</code>: two valid), <code>(7,10) → 70</code> (sums <code>17, 37</code>: two valid), <code>(8,9) → 72</code> (sums <code>17, 27</code>: two valid). Only <code>(4, 13)</code> gives <code>P = 52 = 4·13 = 2·26</code> (sums <code>17</code> and <code>28</code>, where 28 is even and excluded). Every other candidate sum <code>S ≥ 23</code> also yields multiple surviving splits—for instance, <code>S = 23</code> has <code>(4, 19)</code>, <code>(7, 16)</code>, and <code>(10, 13)</code>, and each <code>S ∈ {27, 29, 35, 37, 41, 47, 53}</code> likewise has at least 7 surviving splits—leaving <code>(4, 13)</code> as the unique answer."
     ],
     "answer": "x = 4 and y = 13 (with sum S = 17 and product P = 52).",
     "followUps": [
       "How does the solution change if the upper bound x + y ≤ 100 is increased to x + y ≤ 200 or x + y ≤ 500?",
       "If Sam had instead said \"I don't know whether you know x and y,\" what would that imply?"
     ],
-    "interviewTip": "Never try to brute-force every pair in an interview; clearly articulate the three epistemic filters in order (Goldbach elimination of even S, unique surviving sum for P, unique surviving product for S) and illustrate the pruning on S = 11 vs. S = 17."
+    "interviewTip": "Never try to brute-force every pair in an interview; clearly articulate the three epistemic filters in order (Goldbach elimination of even S, unique surviving sum for P, unique surviving product for S) and illustrate the pruning on S = 11 vs. S = 17.",
+    "mockReady": true
   },
   {
     "id": "classic-three-logicians-bar",
@@ -238,7 +244,7 @@
       "Logical"
     ],
     "companies": [],
-    "problem": "<p>Three logicians walk into a bar together. The bartender asks the group a single yes-or-no question: <b>\"Does everyone want a beer?\"</b></p><ul><li>The first logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The second logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The third logician immediately replies: <b>\"Yes!\"</b></li></ul><p>None of them can read minds, and each speaks with perfect logic. What does each logician actually want, and how did they reach their answers?</p>",
+    "problem": "<p>Three logicians walk into a bar together. The bartender asks the group a single yes-or-no question: <b>\"Does everyone want a beer?\"</b></p><ul><li>The first logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The second logician thinks for a moment and replies: <b>\"I don't know.\"</b></li><li>The third logician immediately replies: <b>\"Yes!\"</b></li></ul><p>None of them can read minds. Each logician knows only their own preference, hears the preceding replies, speaks with perfect logic, and answers truthfully (saying \"I don't know\" unless \"Yes\" or \"No\" is certain). What does each logician actually want, and how did they reach their answers?</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -261,7 +267,8 @@
     "followUps": [
       "What happens if the bartender instead asks: 'Does ANYONE want a beer?' and the first two say 'I don't know' before the third says 'No!'?"
     ],
-    "interviewTip": "Use this puzzle as a reminder in technical interviews to parse universal ('all', 'every') vs. existential ('any', 'at least one') quantifiers carefully—one hidden quantifier flips the logic completely."
+    "interviewTip": "Use this puzzle as a reminder in technical interviews to parse universal ('all', 'every') vs. existential ('any', 'at least one') quantifiers carefully—one hidden quantifier flips the logic completely.",
+    "mockReady": true
   },
   {
     "id": "classic-ants-on-a-stick",
@@ -274,7 +281,7 @@
       "Google",
       "Jane Street"
     ],
-    "problem": "<p>One hundred ants are placed at arbitrary positions along a <code>1</code>-meter-long narrow stick, each initially facing either left or right. At time <code>t = 0</code>, all ants begin walking forward at a constant speed of <code>1</code> meter per minute. Whenever two ants collide head-on, both instantaneously reverse direction and keep walking at <code>1</code> meter per minute. Whenever an ant reaches either end of the stick, it falls off.</p><p>What is the <b>maximum possible time</b> until all <code>100</code> ants have fallen off the stick?</p>",
+    "problem": "<p>One hundred ants are placed at arbitrary positions along a <code>1</code>-meter-long narrow stick, each initially facing either left or right. At time <code>t = 0</code>, all ants begin walking forward at a constant speed of <code>1</code> meter per minute. Whenever two ants collide head-on, both instantaneously reverse direction and keep walking at <code>1</code> meter per minute. Whenever an ant reaches either end of the stick, it falls off.</p><p>What is the <b>maximum possible time</b> (across all initial positions and directions) until all <code>100</code> ants have fallen off the stick?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -299,7 +306,8 @@
       "How many total collisions can occur in the worst case among 100 ants on the stick?",
       "Suppose the 100 ants are distinguishable and Ant #1 starts at the very center (0.5 m) facing right—if half face left and half face right randomly, what can you say about Ant #1's exit position?"
     ],
-    "interviewTip": "State the 'baton-passing' equivalence explicitly; interviewers also often follow up with 'What is the maximum number of collisions?' (C(100, 2) = 4,950, when 50 left-facing ants start to the right of 50 right-facing ants)."
+    "interviewTip": "State the 'baton-passing' equivalence explicitly; interviewers also often follow up with 'What is the maximum number of collisions?' In the pass-through view, two ants collide only if their ghost trajectories cross, and same-direction ants never cross—so R right-facing ants starting left of (100 − R) left-facing ants yield at most R(100 − R) collisions, maximized at 50 × 50 = 2,500.",
+    "mockReady": true
   },
   {
     "id": "classic-bachet-four-weights",
@@ -310,7 +318,7 @@
     "companies": [
       "Goldman Sachs"
     ],
-    "problem": "<p>A merchant owns a traditional two-pan balance scale and wants to measure any integer weight from <code>1</code> lb up to <code>40</code> lbs in a <b>single weighing</b>. You may place the unknown object on one pan and place your chosen weights on <b>either or both pans</b>.</p><p>If you are allowed to own only <b>four</b> integer-pound weights total, what four weights should you choose—and why is <code>40</code> lbs the exact theoretical limit?</p>",
+    "problem": "<p>You own a traditional two-pan balance scale and want to measure any integer weight from <code>1</code> lb up to <code>40</code> lbs in a <b>single weighing</b>. You may place the unknown object on one pan and place your chosen weights on <b>either or both pans</b>.</p><p>If you are allowed to own only <b>four</b> integer-pound weights total, what four weights should you choose—and why is <code>40</code> lbs the exact theoretical limit?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -337,7 +345,8 @@
       "What 4 weights would you need if weights could ONLY be placed on the opposite pan from the object (no subtracting)?",
       "What is the minimum number of weights needed to weigh every integer from 1 to 1,000 lbs on a two-pan scale?"
     ],
-    "interviewTip": "Contrast two-pan vs. one-pan weighing right away: one-pan gives 2 states per weight (binary, powers of 2, max 15 with 4 weights), whereas two-pan gives 3 states per weight (balanced ternary, powers of 3, max 40)."
+    "interviewTip": "Contrast two-pan vs. one-pan weighing right away: one-pan gives 2 states per weight (binary, powers of 2, max 15 with 4 weights), whereas two-pan gives 3 states per weight (balanced ternary, powers of 3, max 40).",
+    "mockReady": true
   },
   {
     "id": "classic-three-cards-paradox",
@@ -349,7 +358,7 @@
       "Jane Street",
       "Goldman Sachs"
     ],
-    "problem": "<p>Three identical-feeling cards sit in a hat:</p><ul><li>Card 1 is <b>Black on both sides</b> (BB).</li><li>Card 2 is <b>White on both sides</b> (WW).</li><li>Card 3 is <b>Black on one side and White on the other</b> (BW).</li></ul><p>You reach in blindly, pull out one card at random, and lay it flat on a table. You look down and see that the visible top face is <b>Black</b>.</p><p>What is the probability that the hidden bottom face of the same card is also <b>Black</b>?</p>",
+    "problem": "<p>Three identical-feeling cards sit in a hat:</p><ul><li>Card 1 is <b>Black on both sides</b> (BB).</li><li>Card 2 is <b>White on both sides</b> (WW).</li><li>Card 3 is <b>Black on one side and White on the other</b> (BW).</li></ul><p>You reach in blindly, pull out one card uniformly at random, and lay it flat on a table without peeking (so either face is equally likely to land on top). You look down and see that the visible top face is <b>Black</b>.</p><p>What is the probability that the hidden bottom face of the same card is also <b>Black</b>?</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -374,6 +383,7 @@
       "How does the answer change if a friend looks at the card first and deliberately places a black face up whenever the card has at least one black face?",
       "If you repeat this experiment with 1 BB card and N BW cards, what is the probability the underside is black?"
     ],
-    "interviewTip": "Whenever a conditional probability puzzle feels like '50/50 among two remaining objects,' immediately check whether the observation happened at different rates on those objects—always count atomic outcomes (faces, flips, drawers), not objects."
+    "interviewTip": "Whenever a conditional probability puzzle feels like '50/50 among two remaining objects,' immediately check whether the observation happened at different rates on those objects—always count atomic outcomes (faces, flips, drawers), not objects.",
+    "mockReady": true
   }
 ]

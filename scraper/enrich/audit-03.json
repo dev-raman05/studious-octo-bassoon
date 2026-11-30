@@ -1,0 +1,456 @@
+[
+  {
+    "id": "catch-the-thief",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>Three cars—an Alto, a Zen, and a Nano—were stolen by three suspects: Arun, Kartik, and Varun. Each suspect stole exactly one vehicle. When questioned, they make the following statements:</p><ul><li><strong>Arun:</strong> \"Varun stole the Alto.\"</li><li><strong>Kartik:</strong> \"Varun stole the Zen.\"</li><li><strong>Varun:</strong> \"I stole neither the Alto nor the Zen.\"</li></ul><p>The police later discover that the suspect who stole the Alto told the truth. Using only this information, determine which suspect stole which car.</p>",
+    "mockReady": true,
+    "summary": "Identify which of three suspects (Arun, Kartik, Varun) stole which of three cars (Alto, Zen, Nano), given three short statements and the fact that the Alto thief told the truth.",
+    "hints": [
+      "Notice you don't know who lied—only that whoever stole the Alto spoke truthfully.",
+      "Test each of the three suspects as the Alto thief and check whether their statement is consistent with them stealing the Alto.",
+      "Once the Alto thief is pinned down, trust their statement to assign the remaining two cars."
+    ],
+    "keyInsight": "Both Arun and Varun's statements directly deny that they stole the Alto, making it impossible for either of them to be the truthful Alto thief.",
+    "steps": [
+      "Suppose Arun stole the Alto; then Arun's claim ('Varun stole the Alto') would have to be true, a contradiction.",
+      "Suppose Varun stole the Alto; then Varun's claim ('I stole neither the Alto nor the Zen') would have to be true, also a contradiction.",
+      "By elimination, <b>Kartik stole the Alto</b>, which means Kartik told the truth.",
+      "Because Kartik's statement ('Varun stole the Zen') is true, <b>Varun stole the Zen</b>, leaving <b>Arun with the Nano</b>."
+    ],
+    "answer": "<b>Kartik</b> stole the Alto, <b>Varun</b> stole the Zen, and <b>Arun</b> stole the Nano.",
+    "followUps": [
+      "Did we need to assume the other two suspects lied, or does it follow automatically?",
+      "If instead exactly one suspect told the truth (without saying which car), would the solution still be unique?"
+    ],
+    "interviewTip": "Watch out for unstated assumptions—note explicitly to the interviewer that you only used 'the Alto thief told the truth' and never needed to assume the others lied."
+  },
+  {
+    "id": "colliding-stars",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>There are two types of stars in a universe: type <strong>X</strong> and type <strong>Y</strong>. Whenever <code>n</code> type-X stars collide with <code>m</code> type-Y stars in an event called a \"Big Bang\", the following happens:</p><ul><li>The <code>n</code> existing type-X stars are eliminated.</li><li>The <code>m</code> existing type-Y stars transform into type-X stars.</li><li><code>m + n</code> new type-Y stars are formed.</li></ul><p>Collisions follow these rules:</p><ul><li>All existing stars collide together at once.</li><li>Big Bangs happen sequentially—never simultaneously—and each new Big Bang occurs only if all stars produced by the previous Big Bang collide together.</li></ul><p>If the universe initially contained <strong>2 stars</strong> and now has a total of <strong>144 stars</strong>, how many Big Bangs have occurred?</p>",
+    "mockReady": true,
+    "summary": "Stars of type X and Y repeatedly collide in sequential 'Big Bangs' where old X stars vanish, Y stars become X, and X+Y new Y stars form. Starting from 2 stars, how many Big Bangs yield 144 total stars?",
+    "hints": [
+      "Write the update rule for <code>(X_t, Y_t)</code> after one Big Bang in terms of <code>(X_{t-1}, Y_{t-1})</code>.",
+      "Test which starting split of 2 stars—<code>(2,0)</code>, <code>(0,2)</code>, or <code>(1,1)</code>—can grow and actually reach 144.",
+      "Recognize the resulting sequence of star counts as a famous recurrence."
+    ],
+    "keyInsight": "Each Big Bang applies the Fibonacci transition <code>(X, Y) -&gt; (Y, X + Y)</code>, so starting from 1 X-star and 1 Y-star makes the total star count follow the Fibonacci sequence 2, 3, 5, 8, …, 144.",
+    "steps": [
+      "Model the state after step <code>t</code> as <code>(X_t, Y_t)</code>. Each Big Bang eliminates the <code>X</code> stars, turns the <code>Y</code> stars into <code>X</code>, and creates <code>X + Y</code> new <code>Y</code> stars: <code>X_{t+1} = Y_t</code> and <code>Y_{t+1} = X_t + Y_t</code>.",
+      "Check the initial 2 stars: <code>(2, 0)</code> or <code>(0, 2)</code> lacks one type to collide (and even under the formula produces only even numbers 2, 2, 4, 6, 10, 16, 26, 42, 68, 110, 178, skipping 144), so the start must be <code>(1, 1)</code> with total 2.",
+      "Trace the <code>(X, Y)</code> pairs and totals step by step: 0: <code>(1,1)</code>=2; 1: <code>(1,2)</code>=3; 2: <code>(2,3)</code>=5; 3: <code>(3,5)</code>=8; 4: <code>(5,8)</code>=13; 5: <code>(8,13)</code>=21; 6: <code>(13,21)</code>=34; 7: <code>(21,34)</code>=55; 8: <code>(34,55)</code>=89; 9: <code>(55,89)</code>=144.",
+      "Count the transitions from <code>(1, 1)</code> to <code>(55, 89)</code>: it takes exactly <b>9 Big Bangs</b>."
+    ],
+    "answer": "<b>9 Big Bangs</b> occurred (progressing from 1 X and 1 Y star to 55 X and 89 Y stars, totaling 144).",
+    "followUps": [
+      "How many X-type and Y-type stars exist right after the 9th Big Bang?",
+      "If the universe had started with 3 stars—say (1, 2) vs. (2, 1)—how would the count change?",
+      "Can you express the total number of stars after <code>k</code> Big Bangs in closed form or <code>O(log k)</code> time?"
+    ],
+    "interviewTip": "Always check all initial splits of the starting count (here <code>(2,0)</code>, <code>(0,2)</code>, and <code>(1,1)</code>) and show briefly why the others fail before locking onto <code>(1,1)</code>."
+  },
+  {
+    "id": "cake-and-my-freind",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A bakery sells cake pieces only in sealed boxes containing <strong>7</strong>, <strong>11</strong>, or <strong>17</strong> pieces. For example, you can buy exactly 18 pieces by purchasing one box of 7 and one box of 11.</p><p>What is the <strong>largest</strong> number of cake pieces that is impossible to buy exactly using any combination of these boxes?</p>",
+    "mockReady": true,
+    "summary": "A bakery only sells cake pieces in boxes of 7, 11, or 17. Find the largest number of pieces that cannot be purchased exactly using whole boxes.",
+    "hints": [
+      "Any target <code>N</code> is expressible as <code>7a + 11b + 17c</code> if and only if we can first hit <code>N mod 7</code> using only 11- and 17-piece boxes and then add enough 7-piece boxes.",
+      "Find the smallest combination <code>11b + 17c</code> for each remainder <code>0, 1, 2, 3, 4, 5, 6</code> modulo 7.",
+      "Once you find the largest minimum remainder across all 7 residue classes, subtract 7 to get the largest impossible total."
+    ],
+    "keyInsight": "Finding the largest unachievable count reduces to finding the smallest value of <code>11b + 17c</code> in each residue class modulo 7; the worst residue class determines the cutoff where 7 consecutive numbers become achievable.",
+    "steps": [
+      "Note that once any number <code>m</code> is achievable, every <code>m + 7k</code> is achievable by adding boxes of 7—so we only need the smallest reachable sum <code>m_r = 11b + 17c</code> for each remainder <code>r = 0..6 (mod 7)</code>.",
+      "Compute each minimum reachable value: <code>r=0: 0</code>, <code>r=1: 22 (2*11)</code>, <code>r=2: 44 (4*11)</code>, <code>r=3: 17 (1*17)</code>, <code>r=4: 11 (1*11)</code>, <code>r=5: 33 (3*11)</code>, <code>r=6: 34 (2*17)</code>.",
+      "Identify the largest minimum across all residues: <code>44</code> (for <code>r = 2 mod 7</code>), which means <code>44 - 7 = 37</code> cannot be formed.",
+      "Verify that seven consecutive integers from 38 to 44 are all achievable (<code>38=17+3*7</code>, <code>39=11+4*7</code>, <code>40=3*11+7</code>, <code>41=2*17+7</code>, <code>42=6*7</code>, <code>43=2*11+3*7</code>, <code>44=4*11</code>), proving every number &gt;= 38 is possible."
+    ],
+    "answer": "<b>37</b> is the largest number of cake pieces that cannot be bought using boxes of 7, 11, and 17.",
+    "followUps": [
+      "What is the closed-form Frobenius number if only two box sizes (say 7 and 11) were available? (<code>7*11 - 7 - 11 = 59</code>.)",
+      "How would you find the largest impossible number algorithmically for arbitrary box sizes using dynamic programming or Dijkstra's algorithm?",
+      "Which numbers between 30 and 37 are also impossible?"
+    ],
+    "interviewTip": "Use modular residue classes over the smallest box size (7)—it converts an unbounded 3-variable search into a tiny 7-row table and immediately gives a complete proof via 7 consecutive achievable integers."
+  },
+  {
+    "id": "students-and-red-black-hats",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Nine students are sitting in a classroom. A professor enters with a bag of 9 hats and announces:</p><ul><li>Every hat is either <strong>red</strong> or <strong>black</strong>.</li><li>There is <strong>at least one red hat</strong>.</li><li>The number of black hats is <strong>strictly greater</strong> than the number of red hats.</li></ul><p>The professor places one hat on each student's head and leaves. Each student can see everyone else's hat, but not their own, and no communication is allowed.</p><p>The professor returns after 20 minutes, but no student can determine their hat color. He gives them 10 more minutes, and still no one answers. Finally, he gives them 5 more minutes; when he returns after those final 5 minutes, all 9 students correctly determine their own hat colors.</p><p>How many red hats and how many black hats are there, and how did every student deduce their color?</p>",
+    "mockReady": true,
+    "summary": "Nine students wear either a red or black hat, with at least one red hat and strictly more black hats than red ones. After two silent check-ins fail to produce an answer, everyone identifies their own hat color on the third check-in.",
+    "hints": [
+      "Think about what a single red-hatted student would see if there were only one red hat in the room.",
+      "Each round of silence becomes public information that raises the minimum possible count of red hats by one.",
+      "Once the red-hatted students realize their color on the third check-in, their announcement gives the black-hatted students the final clue they need."
+    ],
+    "keyInsight": "Common knowledge grows with every silent interval: $k$ rounds of nobody speaking eliminates every scenario with $k$ or fewer red hats. Once the 3 red-hat wearers deduce their color in round three, the remaining 6 students know there cannot be 4 red hats and deduce they wear black.",
+    "steps": [
+      "Note the initial bounds on red hats $R$ and black hats $B$: $R + B = 9$, $R \\ge 1$, and $B > R$, so $R \\in \\{1, 2, 3, 4\\}$.",
+      "Check round 1 (after 20 minutes): if $R = 1$, that lone student would see 8 black hats and immediately announce red. Nobody speaks, so all students learn $R \\ge 2$.",
+      "Check round 2 (after 10 more minutes): knowing $R \\ge 2$, if $R = 2$, both red-hatted students would see only 1 other red hat and immediately deduce they hold the second one. Silence again proves $R \\ge 3$.",
+      "Check round 3 (after the final 5 minutes): if $R = 3$, each of the 3 red-hatted students sees 2 red hats and 6 black hats; knowing $R \\ge 3$, they deduce their own hat must be red.",
+      "Explain how the 6 black-hat wearers also know: seeing 3 red hats left them unsure between $R = 3$ and $R = 4$ until the 3 red-hat wearers answer on round 3, which rules out $R = 4$ and proves their own hats are black."
+    ],
+    "answer": "There are <b>3 red hats</b> and <b>6 black hats</b>. Each round of silence eliminates $R = 1$ and $R = 2$, allowing the 3 red-hat wearers to deduce their color on the third check-in, which immediately reveals to the remaining 6 students that they wear black.",
+    "followUps": [
+      "What happens if there are $N$ students and $k$ red hats—how many rounds does it take before the first announcements?",
+      "Do the unequal waiting intervals (20, 10, 5 minutes) affect the logic, or could the professor ask immediately each time?",
+      "If the black-hat wearers had to write their answer simultaneously without seeing the red-hat wearers react, could they still be 100% certain?"
+    ],
+    "interviewTip": "Explicitly address the subtle distinction between the red-hat wearers knowing before speaking and the black-hat wearers deducing from the red-hat wearers' response—interviewers often test whether you caught that $R = 3$ vs. $R = 4$ ambiguity."
+  },
+  {
+    "id": "a-man-with-medical-condition-and-2-pills",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A man has a medical condition that requires him to take two kinds of pills, <strong>A</strong> and <strong>B</strong>. Every day, he must take exactly one A pill and exactly one B pill, or he will die. The pills are taken by dissolving them in water.</p><p>One day, while preparing his dose, he drops one A pill into a glass of water, and then accidentally drops <strong>two B pills</strong> into the same glass. All three pills dissolve completely.</p><p>Because the pills are extremely expensive, throwing out the water and starting over is not an option. How can the man still get his exact daily dose without wasting any pills?</p>",
+    "mockReady": true,
+    "summary": "A patient needs one pill A and one pill B dissolved in water daily, but accidentally dissolves one A and two B pills in a single glass. Without wasting any costly medicine, how can he safely consume the exact required dose?",
+    "hints": [
+      "Right now the glass holds 1 A and 2 B, so any fraction of the liquid has the wrong A-to-B ratio.",
+      "You cannot remove dissolved B, but you still have the jar of A pills.",
+      "If you balance the total counts in the glass to an equal multiple of the daily dose, you can divide the solution evenly across days."
+    ],
+    "keyInsight": "Instead of trying to separate the extra B pill, add one more A pill to restore a 1:1 ratio (2 A + 2 B), then split the thoroughly mixed liquid equally across two days.",
+    "steps": [
+      "Drop one more A pill into the same glass and stir until all pills are completely dissolved.",
+      "The glass now holds 2 A pills and 2 B pills distributed uniformly throughout the water.",
+      "Drink exactly half of the solution today, which delivers 1 A pill and 1 B pill.",
+      "Store the remaining half safely and drink it tomorrow for the second day's exact dose of 1 A and 1 B."
+    ],
+    "answer": "Add <b>one more A pill</b> to the glass so it contains 2 A and 2 B pills, mix thoroughly, drink <b>half today</b>, and save the other <b>half for tomorrow</b>.",
+    "followUps": [
+      "How could you measure half the liquid accurately if the glass is unmarked (e.g., using a second identical glass by leveling)?",
+      "What if he had accidentally dropped 2 A pills and 3 B pills into the glass?"
+    ],
+    "interviewTip": "State your physical assumptions explicitly—uniform dissolution, equal volume splitting, and overnight stability—as interviewers value engineering awareness alongside the clever trick."
+  },
+  {
+    "id": "random-seating",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "symmetry",
+      "induction"
+    ],
+    "cleanProblem": "<p>There are <code>n</code> passengers boarding an airplane with <code>n</code> assigned seats. The first passenger forgets their seat number and chooses a seat uniformly at random.</p><p>Every subsequent passenger sits in their own assigned seat if it is unoccupied; otherwise, they choose one of the remaining unoccupied seats uniformly at random.</p><p>What is the probability that the <strong>last passenger</strong> sits in their own assigned seat?</p>",
+    "mockReady": true,
+    "summary": "On a full flight of $n$ passengers ($n \\ge 2$), the first passenger picks a seat uniformly at random, and each subsequent passenger takes their assigned seat if open or a random free seat otherwise. Find the probability that the last passenger gets their own seat.",
+    "hints": [
+      "Test small cases first: what happens for $n = 2$ and $n = 3$?",
+      "Notice that as soon as anyone picks either seat 1 or seat $n$, the final passenger's fate is sealed.",
+      "Whenever a displaced passenger picks randomly among unassigned seats, compare the odds of choosing seat 1 versus seat $n$."
+    ],
+    "keyInsight": "At every random selection, seat 1 (which saves seat $n$ for the final passenger) and seat $n$ (which ruins it) are both unoccupied and equally likely to be chosen, while picking any other seat simply passes the exact same symmetric choice onward.",
+    "steps": [
+      "Label passengers and their assigned seats $1, 2, \\dots, n$ ($n \\ge 2$).",
+      "Passenger 1 chooses randomly among all $n$ seats. If they pick seat 1, everyone else—including passenger $n$—gets their own seat; if they pick seat $n$, passenger $n$ definitely loses theirs.",
+      "If passenger 1 instead takes seat $k$ ($1 < k < n$), passengers $2$ through $k-1$ sit in their own seats, leaving passenger $k$ displaced with seats $\\{1, k+1, \\dots, n\\}$ still available.",
+      "Passenger $k$ now faces the identical situation on a smaller scale: choosing seat 1 guarantees passenger $n$ gets seat $n$, choosing seat $n$ guarantees they do not, and any other choice passes the dilemma forward.",
+      "By symmetry, whenever the choice finally lands on either seat 1 or seat $n$, both have equal probability, leaving a $1/2$ chance that seat $n$ remains open for the last passenger."
+    ],
+    "answer": "<b>$1/2$ (50%)</b> for any $n \\ge 2$ (and $1$ for the trivial $n = 1$ case).",
+    "followUps": [
+      "What is the probability that the $k$-th passenger (say, the second-to-last passenger) sits in their own assigned seat?",
+      "How does the answer change if the first two passengers both lose their boarding passes and pick randomly?"
+    ],
+    "interviewTip": "Start by computing $n = 2$ and $n = 3$ to spot the constant $1/2$ pattern, then use the symmetry between seat 1 and seat $n$ for a crisp, induction-free proof."
+  },
+  {
+    "id": "algorithm-to-solve-rubiks-cube",
+    "difficulty": "hard",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A standard 3×3×3 Rubik's Cube has roughly 43 quintillion possible configurations and consists of 6 fixed center pieces, 8 corner pieces (3 colors each), and 12 edge pieces (2 colors each). Using standard face-turn notation—where <code>R</code>, <code>L</code>, <code>U</code>, <code>F</code> denote 90° clockwise turns of the right, left, top, and front faces, and <code>R'</code>, <code>L'</code>, <code>U'</code>, <code>F'</code> denote counter-clockwise turns—outline a systematic, repeatable algorithm to solve any valid scrambled 3×3×3 Rubik's Cube.</p>",
+    "mockReady": false,
+    "summary": "Outline a systematic, repeatable algorithm to solve any scrambled 3x3x3 Rubik's Cube from any valid starting state using standard face-turn notation.",
+    "hints": [
+      "Solving all 20 movable pieces at once is overwhelming; partition the cube into three horizontal layers and fix them sequentially.",
+      "Center caps never move relative to one another, so they define the target color of each face.",
+      "Short move sequences (commutators and conjugates) let you permute or twist a few top-layer pieces while keeping earlier layers intact.",
+      "Use a layer-by-layer sequence: cross, first-layer corners, middle-layer edges, top cross orientation, top edge alignment, top corner placement, and final corner twists."
+    ],
+    "keyInsight": "Decomposing the 4.3×10<sup>19</sup> state space into three incremental layers—and applying localized move sequences that preserve already-solved regions—reduces the problem to a fixed pipeline of small subgoals.",
+    "steps": [
+      "<b>White Cross & Center Alignment:</b> Choose a base face (conventionally white) and place its four edge pieces around the white center so their side colors match the adjacent lateral centers.",
+      "<b>First-Layer Corners:</b> Position each white corner beneath its target slot and repeat the four-move trigger <code>R U R' U'</code> until all four corners sit solved in the bottom layer.",
+      "<b>Middle-Layer Edges:</b> Flip the white layer to the bottom, locate a top-layer edge lacking yellow, align its front color with its center, and insert it right with <code>U R U' R' U' F' U F</code> or left with <code>U' L' U L U F U' F'</code>.",
+      "<b>Top Cross Orientation:</b> Form a yellow cross on the top face by applying <code>F R U R' U' F'</code> one to three times from the dot, L-shape, or horizontal-line pattern.",
+      "<b>Top Edge Permutation:</b> Align the four yellow-layer edges with their lateral center colors using edge-cycling turns such as Sune (<code>R U R' U R U2 R'</code>).",
+      "<b>Top Corner Positioning:</b> Place a correctly located corner at front-right (if one exists) and cycle the other three corners with <code>U R U' L' U R' U' L</code> until every corner sits in its home slot.",
+      "<b>Final Corner Twist:</b> Keep the cube orientation fixed, move an unoriented corner to front-right, repeat <code>R' D' R D</code> until its yellow sticker faces up, turn only <code>U</code> to bring the next unsolved corner into that slot, and repeat until solved."
+    ],
+    "answer": "Apply the 7-stage Layer-by-Layer Beginner's Method: (1) build and align the white cross, (2) insert white corners (<code>R U R' U'</code>), (3) insert middle-layer edges, (4) orient the yellow cross (<code>F R U R' U' F'</code>), (5) permute top edges (<code>R U R' U R U2 R'</code>), (6) position top corners (<code>U R U' L' U R' U' L</code>), and (7) twist corners in place with <code>R' D' R D</code> while turning only <code>U</code> between corners.",
+    "followUps": [
+      "Why must you rotate only the <code>U</code> layer—never the whole cube—between twisting individual corners in the final step?",
+      "How does CFOP improve move count and speed over the Beginner's Method?",
+      "If you disassemble and randomly reassemble a Rubik's Cube, what fraction of configurations are actually solvable?"
+    ],
+    "interviewTip": "Frame the solution as a hierarchical invariant-preserving search: each phase narrows the remaining degrees of freedom while guaranteeing previous layers return to their solved state."
+  },
+  {
+    "id": "ali-and-8-loaves",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Two travelers sat down to eat together; the first brought <strong>5 loaves</strong> of bread and the second brought <strong>3 loaves</strong>. A third man, Ali, joined them, and the three shared all 8 loaves equally.</p><p>Before departing, Ali gave them <strong>8 coins</strong> in gratitude. The first traveler proposed taking 5 coins and giving his partner 3, but the second objected and demanded an equal split of 4 coins each. When they asked Ali to settle the dispute, Ali told the second man he would be wise to accept the 5–3 offer. When the man still insisted on strict justice, Ali declared: \"Then he who brought 5 loaves shall take 7 coins, and he who brought 3 loaves shall take 1 coin.\"</p><p>Why was Ali's <strong>7-to-1</strong> split completely fair?</p>",
+    "mockReady": true,
+    "summary": "Two travelers bring 5 and 3 loaves of bread respectively, share all 8 loaves equally with a third man Ali, and receive 8 coins from him. Explain why giving 7 coins to the first traveler and 1 coin to the second is the only fair split.",
+    "hints": [
+      "How much bread did each of the three men actually eat?",
+      "Split every loaf into thirds so all quantities become whole numbers.",
+      "Compare each host's initial contribution against the amount he personally consumed."
+    ],
+    "keyInsight": "Compensation should reflect net bread given to Ali rather than gross loaves brought: out of the 8 thirds Ali ate, 7 came from the 5-loaf traveler and only 1 came from the 3-loaf traveler.",
+    "steps": [
+      "Divide each of the 8 loaves into 3 equal pieces, giving $8 \\times 3 = 24$ thirds in total.",
+      "Since all three men ate equal portions, each consumed $24 / 3 = 8$ thirds ($2\\tfrac{2}{3}$ loaves).",
+      "Traveler 1 brought $5 \\times 3 = 15$ thirds and ate 8, so his net contribution to Ali was $15 - 8 = 7$ thirds.",
+      "Traveler 2 brought $3 \\times 3 = 9$ thirds and ate 8, so his net contribution to Ali was $9 - 8 = 1$ third.",
+      "Paying 1 coin per third given to Ali awards 7 coins to the first traveler and 1 coin to the second."
+    ],
+    "answer": "Each person ate $8/3$ loaves. The 5-loaf traveler gave Ali $7/3$ loaves while the 3-loaf traveler gave Ali only $1/3$ loaf, so splitting the 8 coins as <b>7 coins and 1 coin</b> pays each man strictly for what he shared.",
+    "followUps": [
+      "What would the fair split be if the two men brought 6 and 4 loaves instead and Ali paid 10 coins?",
+      "Is there any interpretation under which 5:3 could be argued (e.g., if bread has zero value once eaten)?"
+    ],
+    "interviewTip": "Whenever fractions cause messy divisions across 3 people, scale the unit (here, thirds of a loaf) so every step uses clean integers."
+  },
+  {
+    "id": "amount-of-rice",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "induction"
+    ],
+    "cleanProblem": "<p>A merchant has an unknown quantity of rice and makes the following offer to each customer: if they buy half of the rice he currently has, he will give them an extra <strong>0.5 kg</strong> of rice for free.</p><p>Five customers accept this exact offer one after another. Immediately after the <strong>5th customer</strong> leaves, the merchant has <strong>0 kg</strong> of rice remaining.</p><p>How much rice did the merchant have initially before the first customer arrived?</p>",
+    "mockReady": true,
+    "summary": "A seller offers five consecutive customers half of his remaining rice plus an extra $0.5\\text{ kg}$ bonus, ending with $0\\text{ kg}$ left. Determine how much rice he had before the first customer arrived.",
+    "hints": [
+      "Trying to push a single variable $x$ forward through five rounds creates nested fractions; try reversing the timeline.",
+      "If $r$ kg remains before a sale, how does $r$ relate to the stock $r'$ left right after that sale?",
+      "Look at the sequence of pre-sale amounts from the 5th customer back to the 1st—it follows a familiar powers-of-two pattern."
+    ],
+    "keyInsight": "Reversing each sale turns a messy forward halving-and-subtracting chain into the clean recurrence $r_{\\text{before}} = 2 \\cdot r_{\\text{after}} + 1$, generating $1, 3, 7, 15, 31$.",
+    "steps": [
+      "Model one transaction: starting with $r$, the customer gets $\\frac{r}{2} + \\frac{1}{2}$, leaving $r' = \\frac{r}{2} - \\frac{1}{2}$, which inverts to $r = 2(r' + \\frac{1}{2}) = 2r' + 1$.",
+      "Before the 5th customer (who left $0\\text{ kg}$): $2(0) + 1 = 1\\text{ kg}$.",
+      "Before the 4th customer: $2(1) + 1 = 3\\text{ kg}$.",
+      "Before the 3rd customer: $2(3) + 1 = 7\\text{ kg}$.",
+      "Before the 2nd customer: $2(7) + 1 = 15\\text{ kg}$.",
+      "Before the 1st customer: $2(15) + 1 = 31\\text{ kg}$ (matching the closed form $2^n - 1$ for $n = 5$)."
+    ],
+    "answer": "The seller originally had <b>31 kg</b> of rice.",
+    "followUps": [
+      "What is the general formula if the seller serves $n$ customers in this exact way and ends with $k$ kg remaining?",
+      "If each customer instead received half the remaining rice minus $0.5\\text{ kg}$, what would the reverse step look like?"
+    ],
+    "interviewTip": "When a multi-step process has a known final state and repeated identical operations, always invert one step algebraically and work backwards—and spot the closed form ($2^n - 1$) to verify your arithmetic."
+  },
+  {
+    "id": "an-aeroplane-takes-a-round-trip-in-the-wind",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>An airplane makes a round trip from point <strong>A</strong> to point <strong>B</strong> and straight back to point <strong>A</strong> while a constant wind is blowing (with wind speed strictly less than the airplane's airspeed).</p><p>Is the total round-trip time <strong>shorter</strong>, <strong>longer</strong>, or the <strong>same</strong> compared to making the same trip with no wind?</p>",
+    "mockReady": true,
+    "summary": "An airplane flies from point A to point B and immediately returns to A in a constant wind. Compare the total round-trip duration with wind against the duration in completely still air.",
+    "hints": [
+      "Why don't the tailwind gain and headwind loss cancel each other out?",
+      "Think about how long the plane spends flying with the wind versus flying against the wind over the same distance.",
+      "Write the round-trip time algebraically for one-way distance $d$, airspeed $v$, and headwind/tailwind speed $w$."
+    ],
+    "keyInsight": "Equal distances are flown at $v + w$ and $v - w$, so the plane spends more time crawling against the headwind than speeding with the tailwind—making the average ground speed strictly slower than $v$.",
+    "steps": [
+      "Let one-way distance be $d$, still-air speed be $v$, and wind speed along the flight path be $w$ ($0 < w < v$).",
+      "Without wind, the total round-trip time is $T_0 = \\frac{2d}{v}$.",
+      "With wind aligned along the route, one leg takes $\\frac{d}{v + w}$ and the return leg takes $\\frac{d}{v - w}$.",
+      "Sum both legs: $T_w = d\\left(\\frac{1}{v+w} + \\frac{1}{v-w}\\right) = \\frac{2dv}{v^2 - w^2} = \\frac{2d}{v} \\cdot \\frac{1}{1 - (w/v)^2}$.",
+      "Since $0 < 1 - (w/v)^2 < 1$, we have $T_w > T_0$; even for a crosswind, the perpendicular wind component slows the effective forward speed on both legs, so any steady wind increases round-trip time."
+    ],
+    "answer": "The round-trip time with wind is <b>strictly longer</b> than without wind, because the time lost against the headwind (or crosswind correction) always exceeds the time gained from the tailwind.",
+    "followUps": [
+      "What happens if the wind blows perpendicular to the path between A and B?",
+      "If instead the plane flew for equal <i>times</i> with and against the wind rather than equal <i>distances</i>, would the round trip still take longer?"
+    ],
+    "interviewTip": "Give both the one-line physical intuition (more time is spent at the slower speed, so harmonic mean < arithmetic mean) and the short algebraic proof—and mention crosswinds to show rigor."
+  },
+  {
+    "id": "basketball-shots",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>You are offered a choice between two basketball shooting games:</p><ul><li><strong>Game 1:</strong> You get 1 shot and must make it to win.</li><li><strong>Game 2:</strong> You get 3 shots and must make at least 2 of them to win.</li></ul><p>If <code>p</code> is your probability of making any single shot (independently across attempts), for which values of <code>p</code> should you choose Game 1 versus Game 2?</p>",
+    "mockReady": true,
+    "summary": "You can choose either Game 1 (make 1 shot out of 1 attempt) or Game 2 (make at least 2 shots out of 3 independent attempts), each with single-shot success probability $p$. Determine which game maximizes your chance of winning.",
+    "hints": [
+      "Write down the exact probability of winning Game 2 as a polynomial in $p$ by summing the 2-hit and 3-hit outcomes.",
+      "Set up the inequality $P(\\text{Game 2}) > P(\\text{Game 1})$ and factor out common terms.",
+      "Remember that $0 \\le p \\le 1$, which tells you the sign of factors like $(p - 1)$."
+    ],
+    "keyInsight": "Winning at least 2 of 3 shots has probability $3p^2 - 2p^3$; subtracting $p$ factors cleanly into $p(1 - p)(2p - 1)$, so $p = 0.5$ is the exact tipping point.",
+    "steps": [
+      "Compute the win probability for Game 1: $P_1 = p$.",
+      "Compute the win probability for Game 2 by summing making exactly 2 shots and making all 3 shots: $P_2 = \\binom{3}{2}p^2(1 - p) + p^3 = 3p^2 - 2p^3$.",
+      "Evaluate the difference $P_2 - P_1 = 3p^2 - 2p^3 - p = p(1 - p)(2p - 1)$.",
+      "Since $p(1 - p) > 0$ for all $0 < p < 1$, $P_2 > P_1$ if and only if $2p - 1 > 0$, i.e., $p > 0.5$.",
+      "Conclude that Game 2 is better when $p > 0.5$, Game 1 is better when $p < 0.5$, and both are tied when $p \\in \\{0, 0.5, 1\\}$."
+    ],
+    "answer": "Choose <b>Game 2</b> if $p > 0.5$, choose <b>Game 1</b> if $p < 0.5$, and either game gives equal odds if $p = 0$, $0.5$, or $1$.",
+    "followUps": [
+      "Does the crossover point remain $p = 0.5$ if Game 2 becomes 'make at least $k+1$ out of $2k+1$ shots'?",
+      "How does the threshold shift if Game 2 requires at least 2 out of 4 shots instead?"
+    ],
+    "interviewTip": "Notice the symmetry intuition right after the algebra: when $p = 0.5$, winning a majority of any odd number of independent fair trials is always $0.5$, making $p = 0.5$ an instant sanity check."
+  },
+  {
+    "id": "bilateral-conversations",
+    "difficulty": "hard",
+    "techniques": [
+      "induction",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>There are <code>n</code> students in a class, and each student starts out knowing one unique piece of information (a secret or personality trait) that no one else knows.</p><p>To share everything, the students hold a sequence of one-on-one phone calls. In each call between two students, both participants immediately tell each other <strong>all</strong> the secrets they know up to that moment.</p><p>What is the <strong>minimum number of calls</strong> required to guarantee that all <code>n</code> students learn every secret?</p>",
+    "mockReady": true,
+    "summary": "Each of $n$ students starts with a unique secret. In every one-on-one conversation, both participants share everything they currently know; find the minimum number of conversations needed for all $n$ students to learn every secret.",
+    "hints": [
+      "Work out the exact minimum for small values: $n = 1, 2, 3, 4$.",
+      "Notice that for $n = 4$, only 4 calls suffice if arranged in two parallel pairs followed by cross-pair calls.",
+      "For $n > 4$, designate one student in a core group of 4 as a relay hub who collects from and distributes back to every extra student."
+    ],
+    "keyInsight": "A 4-person core can fully share all secrets in just 4 conversations, and each additional student beyond 4 only needs 2 conversations—one to drop off their secret with a core member before the 4-call exchange, and one to collect the full set afterward.",
+    "steps": [
+      "Handle small base cases directly: $0$ calls for $n = 1$, $1$ call for $n = 2$, and $3$ calls for $n = 3$.",
+      "Solve $n = 4$ in 4 calls using students $A, B, C, D$: run $(A, B)$ and $(C, D)$ first, then run $(A, C)$ and $(B, D)$—now all four know all four secrets.",
+      "For $n > 4$, select $A$ as a hub for the extra $n - 4$ students. First have each of the $n - 4$ outsiders call $A$ once ($n - 4$ calls) so $A$ holds $n - 3$ secrets.",
+      "Next run the 4-call protocol among $\\{A, B, C, D\\}$, leaving all four core members with all $n$ secrets.",
+      "Finally, have $A$ call each of the $n - 4$ outsiders once more ($n - 4$ calls) to deliver the complete set, totaling $4 + 2(n - 4) = 2n - 4$ calls (which is also provably minimal for $n \\ge 4$)."
+    ],
+    "answer": "<b>$2n - 4$</b> conversations for all $n \\ge 4$ (with base cases $0, 1, 3$ for $n = 1, 2, 3$).",
+    "followUps": [
+      "How would you prove that no valid schedule can finish in fewer than $2n - 4$ calls when $n \\ge 4$?",
+      "What changes if conversations are one-way (like emails or texts) instead of two-way exchanges?"
+    ],
+    "interviewTip": "Always separate $n < 4$ from $n \\ge 4$ when presenting the Gossip Problem; stating $2n - 4$ without checking $n = 2$ or $n = 3$ immediately flags an edge-case miss."
+  },
+  {
+    "id": "birbal-a-fruits-trader",
+    "difficulty": "medium",
+    "techniques": [
+      "greedy",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Birbal is a fruit trader traveling with <strong>3 sacks</strong>, each holding <strong>30 fruits</strong> (and each sack has a maximum capacity of 30 fruits). On his journey, he must pass through <strong>30 checkpoints</strong>.</p><p>At every checkpoint, Birbal must pay a toll of <strong>1 fruit for each sack</strong> he is carrying (empty sacks are discarded, and fruits may be redistributed among sacks between checkpoints as long as no sack exceeds 30 fruits).</p><p>What is the <strong>maximum</strong> number of fruits Birbal can have left after passing all 30 checkpoints?</p>",
+    "mockReady": true,
+    "summary": "Birbal starts with 3 sacks containing 30 fruits each (capacity 30 per sack) and must cross 30 checkpoints, paying 1 fruit per sack carried at each stop. What is the maximum number of fruits he can keep at the end?",
+    "hints": [
+      "Every sack you carry costs 1 fruit at every checkpoint, so minimize the number of sacks as early as possible.",
+      "When total fruit drops to 60, you no longer need 3 sacks; when it drops to 30, you only need 1 sack.",
+      "Break the journey into three phases corresponding to carrying 3, 2, and 1 sacks."
+    ],
+    "keyInsight": "Consolidate fruit into fewer sacks the exact moment total stock reaches a multiple of 30 (60 and 30), reducing the per-checkpoint toll rate from 3 fruits down to 2, then 1.",
+    "steps": [
+      "Start with $3 \\times 30 = 90$ fruits across 3 sacks, paying 3 fruits per checkpoint.",
+      "Cross $m$ checkpoints until total fruit drops to 60 so 1 sack can be emptied into the other two: $90 - 3m = 60 \\implies m = 10$ checkpoints.",
+      "Discard the empty sack and continue with 2 full sacks (60 fruits total), now paying 2 fruits per checkpoint.",
+      "Cross $k$ more checkpoints until total fruit drops to 30 so the second sack can be emptied into the first: $60 - 2k = 30 \\implies k = 15$ checkpoints.",
+      "With $10 + 15 = 25$ checkpoints cleared and 30 fruits in 1 sack, pass the final $30 - 25 = 5$ checkpoints at 1 fruit each, leaving $30 - 5 = 25$ fruits."
+    ],
+    "answer": "Birbal can retain at most <b>25 fruits</b> after passing all 30 checkpoints.",
+    "followUps": [
+      "What if Birbal starts with 4 sacks of 30 fruits each across 30 checkpoints?",
+      "If each sack could hold 40 fruits instead of 30 (starting with 90 fruits total), how much more could he save?"
+    ],
+    "interviewTip": "Frame this as minimizing a piecewise-linear toll rate: since the cost per step is $\\lceil \\text{fruit} / 30 \\rceil$, repacking at multiples of capacity is provably optimal."
+  },
+  {
+    "id": "birthday-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>On New Year's Day (January 1), two old friends, A and B, meet at a party. B asks A to guess his birthday and gives a single clue:</p><p>\"The day before yesterday I was 25, and next year I will be 28.\"</p><p>Given that this statement can only be true for one birthday in the year, when is B's birthday?</p>",
+    "mockReady": true,
+    "summary": "Meeting an old friend on New Year's Day (January 1), a person remarks that the day before yesterday they were 25, yet next year they will turn 28. Identify the unique birthday that makes this statement true.",
+    "hints": [
+      "Pay attention to the calendar date when the conversation happens: January 1.",
+      "If the conversation is on January 1 of year $Y$, what exact date was 'the day before yesterday'?",
+      "Count how many birthdays must occur between December 30 of year $Y - 1$ and the end of year $Y + 1$."
+    ],
+    "keyInsight": "Crossing New Year's Eve puts 'the day before yesterday' in the previous calendar year, allowing a December 31 birthday to turn 26 yesterday, 27 later this year, and 28 next year.",
+    "steps": [
+      "Fix today's date as January 1 of year $Y$, making yesterday December 31 of year $Y - 1$ and the day before yesterday December 30 of year $Y - 1$.",
+      "For the speaker to be 25 on December 30 of year $Y - 1$ and reach 28 during year $Y + 1$, three birthdays must occur across years $Y - 1$, $Y$, and $Y + 1$.",
+      "The only date left in year $Y - 1$ after December 30 is December 31, forcing the speaker's birthday to be December 31.",
+      "Verify the timeline: 25 on Dec 30 ($Y - 1$), turns 26 on Dec 31 ($Y - 1$), still 26 on Jan 1 ($Y$), turns 27 on Dec 31 ($Y$), and turns 28 on Dec 31 ($Y + 1$)."
+    ],
+    "answer": "The friend's birthday is <b>December 31</b> (with the riddle spoken on January 1).",
+    "followUps": [
+      "What if the riddle were changed to 'yesterday I was 25, and next year I will be 28'—is there any valid date for that?",
+      "If someone says on March 1 of a non-leap year, 'the day before yesterday was February 28,' why doesn't a similar age jump work?"
+    ],
+    "interviewTip": "Anchor relative time words ('yesterday', 'this year', 'next year') to concrete calendar years right away so year-boundary crossings become obvious."
+  },
+  {
+    "id": "black-white-balls",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>A bag contains <strong>20 white balls</strong> and <strong>13 black balls</strong>. You repeatedly draw 2 balls from the bag:</p><ul><li>If both balls are the <strong>same color</strong>, you discard both and put <strong>1 white ball</strong> back into the bag.</li><li>If the two balls are <strong>different colors</strong>, you discard both and put <strong>1 black ball</strong> back into the bag.</li></ul><p>You continue until only a single ball remains in the bag. What color will that last ball be?</p>",
+    "mockReady": true,
+    "summary": "A bag holds 20 white and 13 black balls. On each turn, you remove two balls: return a white ball if both share a color, or return a black ball if they differ. Determine the color of the single ball remaining at the end.",
+    "hints": [
+      "Track how the total number of balls changes after each draw—the process is guaranteed to stop at one ball.",
+      "Ignore the white ball count for a moment and examine how each of the three possible pairs affects the number of black balls.",
+      "Check the parity (even or odd) of the black ball count before and after every possible draw."
+    ],
+    "keyInsight": "Every move changes the black ball count by either 0 or -2, so its parity never changes; starting with an odd count of 13 black balls guarantees that 1 black ball must remain when only one ball is left.",
+    "steps": [
+      "Note that each draw removes two balls and inserts one, reducing the total count from 33 by 1 per turn until exactly 1 ball remains.",
+      "Examine all three outcomes for a pair of drawn balls:<br>• <b>Two white balls</b>: replaced by one white ball, changing black balls by <code>0</code>.<br>• <b>Two black balls</b>: replaced by one white ball, changing black balls by <code>-2</code>.<br>• <b>One white, one black</b>: replaced by one black ball, changing black balls by <code>0</code>.",
+      "Observe that the parity of the black ball count (<code>black % 2</code>) is an invariant across every possible move.",
+      "Because the bag begins with 13 black balls (an odd integer), the black ball count stays odd after every turn.",
+      "When only 1 ball remains, the count must be <code>(0 white, 1 black)</code> since <code>1</code> is the only odd non-negative integer at most 1."
+    ],
+    "answer": "The final remaining ball must be black.",
+    "followUps": [
+      "What happens if the bag starts with 20 white and 12 black balls instead?",
+      "Does the order in which you pick pairs affect the final ball's color?",
+      "Can you model the replacement rule as a bitwise XOR operation where white is 0 and black is 1?"
+    ],
+    "interviewTip": "Whenever a process shrinks a collection step by step toward a single element, test modular invariants—especially parity or XOR—before simulating paths."
+  }
+]

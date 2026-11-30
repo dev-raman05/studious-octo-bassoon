@@ -1,0 +1,471 @@
+[
+  {
+    "id": "the-burning-candles",
+    "difficulty": "medium",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given two candles that can each be lit from either end. Every candle takes exactly <b>1 hour</b> to burn completely when lit from a single end, even though each burns unevenly along its length.</p><p>Using only these two candles and a box of matches, how can you measure both <b>45 minutes</b> and <b>15 minutes</b>?</p>",
+    "mockReady": true,
+    "summary": "You have matches and two non-uniform candles, each taking 60 minutes to burn completely from one end. Determine how to measure both 45-minute and 15-minute durations accurately despite their uneven burn rates.",
+    "hints": [
+      "You cannot rely on cutting a candle in half by length because its burn speed varies along its body.",
+      "Think about what happens to the remaining burn time if a candle is lit at both tips simultaneously.",
+      "Lighting one candle at both ends marks 30 minutes; start the second candle from a single end at the exact same moment.",
+      "Once the first candle finishes at 30 minutes, ignite the opposite end of the second candle to halve its remaining 30-minute lifespan."
+    ],
+    "keyInsight": "Although burn rate varies spatially, total remaining burn time is additive, so igniting both ends always consumes the leftover burn duration at double speed—making 30 minutes finish in 15.",
+    "steps": [
+      "At <b>t = 0</b>, ignite Candle A at both ends and Candle B at one end simultaneously.",
+      "Because Candle A burns inward from both tips, its 60-minute fuel supply is exhausted in exactly <b>30 minutes</b>, regardless of uneven thickness.",
+      "At the instant Candle A goes out (<b>t = 30</b>), Candle B has 30 minutes of single-ended burn time left; immediately light Candle B's unlit end.",
+      "Burning from both ends doubles Candle B's consumption rate, so its remaining 30 minutes of fuel burns out in <b>15 minutes</b>.",
+      "The interval between Candle A extinguishing and Candle B extinguishing measures <b>15 minutes</b>, while the elapsed time from start to Candle B finishing measures <b>45 minutes</b>."
+    ],
+    "answer": "Light Candle A at both ends and Candle B at one end at t = 0. When Candle A burns out at 30 minutes, light the other end of Candle B. Candle B finishes 15 minutes later—giving you a 15-minute interval (between burnouts) and 45 minutes total.",
+    "followUps": [
+      "Can you measure 15 minutes with only a single 60-minute non-uniform candle, or are at least two candles strictly required?",
+      "Can you measure 15 minutes with just two candles without waiting 30 minutes first, or is 45 minutes the earliest possible mark for both?",
+      "What durations can be measured using three 60-minute candles?"
+    ],
+    "interviewTip": "Explicitly justify why uneven burn speed does not break the method: lighting both ends halves the remaining time, not the remaining physical length."
+  },
+  {
+    "id": "find-the-fastest-3-horses",
+    "difficulty": "medium",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>There are <b>25 horses</b>, and you need to identify the <b>3 fastest horses</b> among them.</p><p>You can race at most <b>5 horses</b> at a time to observe their relative finishing order, but you have no stopwatch and can never measure a horse's actual speed or time. What is the minimum number of races required to guarantee finding the top 3 horses?</p>",
+    "mockReady": true,
+    "summary": "With 25 horses and a 5-lane track that reveals only relative finishing order (no clock times), find the minimum number of races needed to guarantee identifying the 1st, 2nd, and 3rd fastest horses.",
+    "hints": [
+      "Start by racing every horse at least once—how many initial heats does that take?",
+      "After racing all five groups, compare the five group champions against each other to establish a partial ordering across groups.",
+      "Once the overall fastest horse is known, use transitivity to prune any horse that already has at least three faster horses ahead of it.",
+      "Count how many contenders remain for 2nd and 3rd place after pruning—they fit neatly into a single final heat."
+    ],
+    "keyInsight": "Racing the five heat winners establishes a cross-group ranking that eliminates 19 horses by transitivity, leaving the overall #1 plus exactly five contenders for the #2 and #3 spots.",
+    "steps": [
+      "Partition the 25 horses into 5 heats of 5 (groups A through E) and run <b>5 races</b>, labeling each horse by group and finish rank (e.g., <code>A1</code> fastest to <code>A5</code> slowest).",
+      "Run <b>Race 6</b> among the five heat winners (<code>A1, B1, C1, D1, E1</code>); without loss of generality, suppose they finish <code>A1 &gt; B1 &gt; C1 &gt; D1 &gt; E1</code>.",
+      "Because <code>A1</code> beat every other heat winner and each winner beat their own group, <code>A1</code> is guaranteed to be the <b>overall fastest</b> horse.",
+      "Eliminate all horses guaranteed to have at least 3 horses faster than them: all of groups D and E (behind <code>A1, B1, C1</code>), <code>C2–C5</code> (behind <code>A1, B1, C1</code>), <code>B3–B5</code> (behind <code>A1, B1, B2</code>), and <code>A4–A5</code> (behind <code>A1, A2, A3</code>).",
+      "Exactly 5 candidates remain for 2nd and 3rd place overall: <code>A2, A3, B1, B2, C1</code>.",
+      "Run <b>Race 7</b> with those 5 contenders; the 1st and 2nd place finishers in this race are the <b>2nd and 3rd fastest</b> horses overall."
+    ],
+    "answer": "7 races.",
+    "followUps": [
+      "Can you prove why 6 races cannot be enough?",
+      "How many races are needed to find the top 3 out of 25 horses if the track only has 4 lanes, or to find the top 4 out of 25 on a 5-lane track?",
+      "What changes if you need the top 3 horses from N horses on a k-lane track in general?"
+    ],
+    "interviewTip": "Draw the 5×5 matrix ordered by Race 6 results and cross out eliminated cells row by row—interviewers love seeing the exact transitivity argument visually."
+  },
+  {
+    "id": "torch-and-bridge",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Four people (<code>A</code>, <code>B</code>, <code>C</code>, and <code>D</code>) need to cross a bridge at night. They take <b>1, 2, 5, and 8 minutes</b>, respectively, to cross individually.</p><ul><li>They have only one torch, and no one can cross without it.</li><li>At most two people can be on the bridge at any time.</li><li>When two people cross together, they must move at the slower person's pace.</li></ul><p>Can all four cross the bridge in <b>15 minutes</b>? If so, how?</p>",
+    "mockReady": true,
+    "summary": "Four travelers with crossing times of 1, 2, 5, and 8 minutes must cross a dark bridge at most two at a time, sharing one torch and moving at the slower partner's pace. Determine whether they can all reach the far side within 15 minutes.",
+    "hints": [
+      "A naive strategy sends the 1-minute runner back as a shuttle every time, which totals 17 minutes—two minutes too slow.",
+      "Notice that the 5-minute and 8-minute walkers create huge delays if they cross separately.",
+      "Can the two slowest people cross together so the 5-minute crossing is absorbed into the 8-minute crossing?",
+      "To avoid forcing a slow walker to carry the torch back, stage both fast walkers appropriately before sending the slow pair across."
+    ],
+    "keyInsight": "Pairing the two slowest travelers (5 and 8) absorbs the 5-minute cost into the 8-minute crossing, while the two fastest travelers (1 and 2) handle all return trips.",
+    "steps": [
+      "<b>Trip 1 (2 min):</b> The 1-min and 2-min walkers cross together to the far side (elapsed: 2 min).",
+      "<b>Return 1 (1 min):</b> The 1-min walker brings the torch back to the start (elapsed: 3 min).",
+      "<b>Trip 2 (8 min):</b> The 5-min and 8-min walkers cross together at the 8-min pace, leaving both slowest travelers on the far side (elapsed: 11 min).",
+      "<b>Return 2 (2 min):</b> The 2-min walker, already waiting on the far side, carries the torch back (elapsed: 13 min).",
+      "<b>Trip 3 (2 min):</b> The 1-min and 2-min walkers cross together one last time, finishing in <b>15 minutes</b>."
+    ],
+    "answer": "Yes—in exactly 15 minutes: (1 & 2) cross [2], (1) returns [1], (5 & 8) cross [8], (2) returns [2], and (1 & 2) cross [2].",
+    "followUps": [
+      "What is the second symmetric 15-minute schedule? (Having 2 return first, then 1 return second.)",
+      "When does the 'always escort with the fastest person' strategy beat the 'pair the two slowest' strategy for general times a ≤ b ≤ c ≤ d?",
+      "How would you solve this problem for N people using dynamic programming or greedy choice?"
+    ],
+    "interviewTip": "First mention why the intuitive 17-minute shuttle fails, then derive the lower-bound bottleneck—this shows structured optimization rather than trial-and-error guessing."
+  },
+  {
+    "id": "poison-and-rat",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-encoding",
+      "bit-manipulation"
+    ],
+    "cleanProblem": "<p>You have <b>1,000 wine bottles</b>, and exactly one of them is poisoned. Any rat that drinks from the poisoned bottle will die within <b>1 hour</b>.</p><p>Assuming each rat can sip tiny samples from any number of bottles once at the start, what is the minimum number of rats needed to identify the exact poisoned bottle in 1 hour?</p>",
+    "mockReady": true,
+    "summary": "Among 1,000 bottles of wine, exactly one is lethal and kills any rat that drinks from it within one hour. Find the minimum number of rats needed to pinpoint the poisoned bottle after a single one-hour wait.",
+    "hints": [
+      "Each rat only yields one binary outcome after an hour: alive or dead.",
+      "With k rats, how many distinct alive/dead outcome patterns can you observe?",
+      "Represent every bottle index in base-2 and let each rat monitor a single bit position."
+    ],
+    "keyInsight": "Each rat acts as a 1-bit sensor after one hour, so k rats can distinguish up to 2<sup>k</sup> bottles via binary encoding; since 2<sup>9</sup> = 512 < 1000 ≤ 1024 = 2<sup>10</sup>, 10 rats suffice.",
+    "steps": [
+      "Label the bottles with integers from <code>0</code> to <code>999</code> and write each label as a 10-bit binary number (bits <code>0</code> through <code>9</code>).",
+      "Assign Rat <code>i</code> (for <code>i = 0..9</code>) to bit position <code>i</code>, and feed Rat <code>i</code> a drop from every bottle whose binary ID has bit <code>i</code> equal to <code>1</code>.",
+      "Wait one hour and record a 10-bit result string where bit <code>i</code> is <code>1</code> if Rat <code>i</code> died and <code>0</code> if Rat <code>i</code> survived.",
+      "Interpret the resulting 10-bit pattern in decimal (for example, if only Rats <code>1, 3, 5</code> die, binary <code>0000101010</code> identifies bottle <code>42</code>)."
+    ],
+    "answer": "10 rats (since 2<sup>10</sup> = 1,024 ≥ 1,000).",
+    "followUps": [
+      "What if you have 2 hours and poison still takes 1 hour to act (allowing two testing rounds)?",
+      "How many rats are required if you are allowed at most 1 rat to die (or you have a fixed rat survival budget)?",
+      "Could 9 rats identify 1,000 bottles if one bottle is guaranteed safe or if you check 512 at a time?"
+    ],
+    "interviewTip": "Ground your answer in information theory first (each rat gives 1 bit, needing ⌈log<sub>2</sub> 1000⌉ = 10 bits) before explaining the concrete bitmask tasting table."
+  },
+  {
+    "id": "2-eggs-and-100-floors",
+    "difficulty": "hard",
+    "techniques": [
+      "case-analysis",
+      "induction"
+    ],
+    "cleanProblem": "<p>You are given a <b>100-floor building</b> and <b>2 identical eggs</b>. There is an unknown critical floor such that an egg dropped from this floor or below survives, while an egg dropped from any floor above it breaks.</p><ul><li>A broken egg cannot be reused; an unbroken egg can be dropped again.</li><li>All eggs behave identically: if an egg breaks from a floor, it breaks from all higher floors; if it survives, it survives all lower floors.</li></ul><p>What is the minimum number of drops required in the worst case to guarantee finding the highest safe floor?</p>",
+    "mockReady": true,
+    "summary": "Given two identical eggs and a 100-story building, determine a dropping strategy that finds the highest safe floor while minimizing the worst-case number of drops.",
+    "hints": [
+      "Binary search fails: if the first egg breaks on floor 50, you must test floors 1 through 49 sequentially with your lone remaining egg (50 drops).",
+      "Fixed-step intervals (like every 10 floors) improve this, but late breaks still cost more total drops than early breaks.",
+      "To equalize the worst-case total across every possible critical floor, shrink each jump of the first egg by 1 floor every time it survives."
+    ],
+    "keyInsight": "Decreasing the first egg's step size by 1 after every survival keeps the sum (drops already used + remaining linear checks) constant at x, requiring x(x + 1)/2 ≥ 100, which gives x = 14.",
+    "steps": [
+      "Let <code>x</code> be the worst-case drop budget. Drop Egg 1 from floor <code>x</code>: if it breaks, Egg 2 checks floors <code>1</code> to <code>x - 1</code> linearly, taking at most <code>1 + (x - 1) = x</code> drops.",
+      "If Egg 1 survives, jump up by <code>x - 1</code> floors to floor <code>x + (x - 1)</code>; a break there requires <code>x - 2</code> linear checks with Egg 2, keeping the worst-case total at <code>2 + (x - 2) = x</code>.",
+      "Continuing to reduce the step by 1 on each survival covers up to <code>x + (x - 1) + ... + 1 = x(x + 1)/2</code> floors within <code>x</code> total drops.",
+      "Solve <code>x(x + 1)/2 ≥ 100</code>, i.e., <code>x(x + 1) ≥ 200</code>: <code>13 × 14 = 182</code> is insufficient, while <code>14 × 15 = 210</code> covers all 100 floors, so <code>x = 14</code>.",
+      "Drop Egg 1 along the sequence <b>14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100</b>; upon the first break, test upward one floor at a time from just above the last safe floor using Egg 2."
+    ],
+    "answer": "14 drops in the worst case (dropping the first egg at floors 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100).",
+    "followUps": [
+      "How does the optimal worst-case drop count change with 3 eggs and 100 floors, or k eggs and n floors?",
+      "Notice that the 14-step sequence covers up to 105 floors—does that give you flexibility on which floors you choose first?",
+      "How would you formulate the general k-egg, n-floor problem as a dynamic programming recurrence?"
+    ],
+    "interviewTip": "Walk through why both binary search (50 drops) and fixed steps of 10 (19 drops) are suboptimal before introducing the balanced triangular-sum equation."
+  },
+  {
+    "id": "water-jug-problem",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "state-search"
+    ],
+    "cleanProblem": "<p>You have an unlimited water supply and two unmarked jugs with capacities of <b>4 gallons</b> and <b>9 gallons</b>. You may fill either jug completely, empty a jug, or pour water from one jug into the other until either the source jug is empty or the destination jug is full.</p><p>Can you measure every integer amount from <b>1 gallon up to 9 gallons</b> using these two jugs? If so, explain how.</p>",
+    "mockReady": true,
+    "summary": "Using an unlimited water supply and two unmarked jugs of capacities 4 gallons and 9 gallons, determine whether you can measure every integer volume from 1 to 9 gallons.",
+    "hints": [
+      "Look at the greatest common divisor of 4 and 9—what integer combinations 4a + 9b can you form?",
+      "Repeatedly filling one jug and pouring into the other shifts the volume modulo the second jug's capacity.",
+      "Once you isolate 1G, 2G, or 3G in a jug, adding a full 4G jug or subtracting from 9G produces the remaining targets."
+    ],
+    "keyInsight": "Because gcd(4, 9) = 1, repeated fill-and-pour transfers step through all remainders modulo 9 (or 4), guaranteeing every integer quantity from 1G to 9G can be constructed.",
+    "steps": [
+      "<b>4G & 9G:</b> Directly fill the 4G jug or the 9G jug.",
+      "<b>5G & 1G:</b> Fill 9G and pour into empty 4G to leave <b>5G</b> in 9G; empty 4G and pour from 9G into 4G again to leave <b>1G</b> in 9G.",
+      "<b>8G & 3G:</b> Pour two full 4G jugs into 9G to hold <b>8G</b>; fill 4G a third time and top off 9G (using 1G), leaving <b>3G</b> in 4G.",
+      "<b>7G:</b> Empty 9G, pour the 3G from 4G into 9G, then fill 4G—totaling <b>7G</b> across the two jugs (or pour that 4G into 9G to hold 7G in one jug).",
+      "<b>2G & 6G:</b> With 7G in 9G, fill 4G and top off 9G (using 2G) to leave <b>2G</b> in 4G; empty 9G, transfer 2G into 9G, and fill 4G to obtain <b>6G</b> total."
+    ],
+    "answer": "Yes—all quantities from 1G to 9G can be measured because gcd(4, 9) = 1.",
+    "followUps": [
+      "Which volumes are impossible if the jug capacities were 4G and 6G instead of 4G and 9G?",
+      "What is the shortest sequence of operations to measure exactly 6 gallons in the 9G jug?",
+      "How would you algorithmically find the minimum-step transfer sequence for arbitrary jug sizes A, B, and target T?"
+    ],
+    "interviewTip": "Lead with Bézout's identity (gcd(4, 9) = 1 proves solvability immediately) before demonstrating the explicit pour sequences."
+  },
+  {
+    "id": "number-of-legs-in-palace",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>Imagine you are standing inside a grand palace where <b>5 guards</b> are on duty. Each guard is responsible for watching <b>5 large rooms</b>. In every one of those rooms, there are <b>5 adult tigers</b>, and each adult tiger has <b>5 cubs</b>.</p><p>How many legs are inside the palace in total?</p>",
+    "mockReady": true,
+    "summary": "Inside a palace where you are standing, 5 guards each monitor 5 rooms containing 5 adult tigers apiece, and each adult tiger has 5 cubs. Calculate the total number of legs inside the palace.",
+    "hints": [
+      "Multiply step by step: guards → rooms → adult tigers → cubs.",
+      "Remember that cubs and adult tigers are separate animals, both having 4 legs.",
+      "Re-read the opening scenario carefully—who else besides the guards and tigers is physically inside the palace?"
+    ],
+    "keyInsight": "Beyond carefully multiplying the nested hierarchy of rooms, tigers, and cubs, the subtle catch is counting your own two legs since you are standing inside the palace.",
+    "steps": [
+      "Compute total rooms: 5 guards × 5 rooms per guard = <b>25 rooms</b>.",
+      "Compute adult tigers: 25 rooms × 5 adults per room = <b>125 adult tigers</b>.",
+      "Compute cubs: 125 adult tigers × 5 cubs each = <b>625 tiger cubs</b>, making 125 + 625 = <b>750 tigers</b> in total.",
+      "Compute animal legs: 750 tigers × 4 legs = <b>3,000 tiger legs</b>.",
+      "Compute human legs: 5 guards × 2 legs = 10 guard legs, plus your own 2 legs inside the palace = <b>12 human legs</b>.",
+      "Sum all legs: 3,000 + 12 = <b>3,012 total legs</b>."
+    ],
+    "answer": "3,012 legs (3,000 tiger legs + 10 guard legs + your 2 legs).",
+    "followUps": [
+      "What assumptions did you make about whether the guards' sets of 5 rooms overlap?",
+      "How does the answer change if 'each tiger has 5 cubs' meant the 5 cubs are shared between pairs of tigers, or if guards are stationed outside the palace?"
+    ],
+    "interviewTip": "State your assumptions out loud (disjoint rooms per guard, narrator present inside, standard 2- and 4-legged anatomy) so the interviewer sees deliberate precision."
+  },
+  {
+    "id": "six-houses-p-q-r-s-t-and-u",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Six houses labeled <code>P</code>, <code>Q</code>, <code>R</code>, <code>S</code>, <code>T</code>, and <code>U</code> stand along a road, with three houses on each side facing the other three. They have six distinct colors (Red, Blue, Green, Orange, Yellow, and White) and six distinct heights:</p><ul><li><code>T</code>, the tallest house, is directly opposite the Red house.</li><li>The shortest house is directly opposite the Green house.</li><li><code>U</code>, the Orange house, is located between <code>P</code> and <code>S</code>.</li><li><code>R</code>, the Yellow house, is directly opposite <code>P</code>.</li><li><code>Q</code>, the Green house, is directly opposite <code>U</code>.</li><li><code>P</code>, the White house, is taller than <code>R</code> but shorter than both <code>S</code> and <code>Q</code>.</li></ul><p>What is the color of the tallest house, and how many houses are taller than <code>R</code>?</p>",
+    "mockReady": true,
+    "summary": "Six uniquely colored and sized houses (P, Q, R, S, T, U) face each other three per side across a street. Using clues about opposite pairs, adjacency, colors, and relative heights, determine the tallest house's color and how many houses are taller than R.",
+    "hints": [
+      "Use the adjacency clue ('U is between P and S') to split the six houses into the two opposite sides of the street.",
+      "Pair up the three opposite couples and match the 'shortest is opposite Green' clue with the house across from Q.",
+      "Once the opposites of T and Q are fixed, deduce all six colors by elimination before ordering heights."
+    ],
+    "keyInsight": "Separating the street into {P, U, S} facing {R, Q, T} locks every opposite pair and color, immediately identifying U as shortest and leaving only Q and S swappable in height.",
+    "steps": [
+      "Since <code>U</code> (Orange) sits between <code>P</code> and <code>S</code>, one side holds <code>{P, U, S}</code> (in order <code>P-U-S</code> or <code>S-U-P</code>), placing <code>{R, Q, T}</code> on the opposite side.",
+      "Match opposite pairs from the clues: <code>P</code> (White) faces <code>R</code> (Yellow), and <code>U</code> (Orange) faces <code>Q</code> (Green), forcing the remaining pair <code>S</code> to face <code>T</code>.",
+      "Because <code>T</code> (tallest) faces the Red house, <code>S</code> must be <b>Red</b>; by elimination across {Red, Blue, Green, Orange, Yellow, White}, <code>T</code> must be <b>Blue</b>.",
+      "Because the shortest house faces Green (<code>Q</code>), house <code>U</code> is the <b>shortest</b>.",
+      "Combine height constraints: <code>T</code> is tallest, <code>U</code> is shortest, and <code>P</code> sits above <code>R</code> but below both <code>S</code> and <code>Q</code>, giving <b>T &gt; {Q, S} &gt; P &gt; R &gt; U</b>.",
+      "Read off both answers: <code>T</code> is <b>Blue</b>, and the <b>4</b> houses taller than <code>R</code> are <code>T, Q, S, P</code>."
+    ],
+    "answer": "The tallest house (T) is Blue, and 4 houses (T, Q, S, and P) are taller than R.",
+    "followUps": [
+      "Is there enough information to uniquely determine which of Q or S is the 2nd tallest?",
+      "Could we determine the exact left-to-right street layout without knowing which end P sits on?"
+    ],
+    "interviewTip": "Build a clean 2×3 street table and separate 'opposite-pair/color' deduction from 'height-ordering' deduction so you do not lose track of constraints."
+  },
+  {
+    "id": "balls-problem",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>You are given <b>8 visually identical balls</b> and a two-pan balance scale. Seven of the balls weigh the exact same, while one defective ball weighs slightly less.</p><p>How can you identify the defective ball in exactly <b>two weighings</b>?</p>",
+    "mockReady": true,
+    "summary": "Out of 8 visually identical balls, 7 share the exact same weight and 1 is slightly lighter. Identify the lighter defective ball using a balance scale in just two weighings.",
+    "hints": [
+      "Splitting 4 vs 4 on the first weighing leaves 4 suspects, which cannot always be resolved in one remaining weighing.",
+      "Remember a balance scale has three possible outcomes: left lighter, right lighter, or balanced.",
+      "Use the third 'balanced' outcome as a free bucket by leaving some balls off the scale in round one."
+    ],
+    "keyInsight": "A balance scale provides ternary (3-way) information per weighing, so partitioning into 3, 3, and 2 isolates at most 3 candidates after one weighing—which one more weighing always resolves.",
+    "steps": [
+      "Divide the 8 balls into three groups: Group A (3 balls), Group B (3 balls), and Group C (2 balls).",
+      "<b>Weighing 1:</b> Place Group A against Group B on the balance scale, keeping Group C aside.",
+      "If <b>A = B</b>, the light ball is in Group C; use <b>Weighing 2</b> to compare the 2 balls in Group C against each other—the lighter side is defective.",
+      "If <b>A ≠ B</b>, take the lighter group of 3 and use <b>Weighing 2</b> to weigh any 2 of its balls against each other: if they balance, the unweighed third ball is defective; otherwise, the lighter pan holds the defective ball."
+    ],
+    "answer": "Split into groups of 3, 3, and 2: weigh 3 vs 3 first, then weigh 1 vs 1 from the lighter trio (or from the remaining pair if balanced).",
+    "followUps": [
+      "What is the maximum number of balls among which one lighter ball can be found in 2 weighings, or in k weighings? (3<sup>k</sup>.)",
+      "How does the problem change if you do not know whether the defective ball is heavier or lighter than the rest (e.g., 12 balls in 3 weighings)?"
+    ],
+    "interviewTip": "Mention the 3<sup>k</sup> information-theoretic bound (3<sup>2</sup> = 9 ≥ 8) right away to explain why a 3-way split beats binary halving."
+  },
+  {
+    "id": "100-prisoners-with-redblack-hats",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "binary-encoding"
+    ],
+    "cleanProblem": "<p>One hundred prisoners stand in a single-file line, all facing forward. Each wears either a <b>red</b> or a <b>black</b> hat. Every prisoner can see the hats of everyone standing in front of them, but not their own hat or any hats behind them.</p><ul><li>Questioning starts from the back of the line (the 100th prisoner, who sees all 99 ahead) and moves forward one by one.</li><li>Each prisoner must state only <code>\"red\"</code> or <code>\"black\"</code> as the color of their own hat; guessing correctly saves them, while guessing wrong results in execution.</li><li>Before lining up, the prisoners may agree on a strategy, but once questioning begins, no other communication is allowed.</li></ul><p>What strategy maximizes the number of survivors, and how many prisoners are guaranteed to survive?</p>",
+    "mockReady": true,
+    "summary": "A line of 100 prisoners wearing red or black hats must each guess their own hat color aloud from back to front, seeing only those ahead of them. Design a pre-agreed strategy that maximizes the guaranteed number of survivors.",
+    "hints": [
+      "Each prisoner can say only 'red' or 'black', transmitting exactly 1 bit of information to everyone ahead.",
+      "The rearmost prisoner (100th) sees 99 hats—can they sacrifice their own certainty to encode a global property of those 99 hats?",
+      "If the 100th prisoner announces whether the number of red hats ahead is even or odd, how can the 99th prisoner deduce their own hat?",
+      "Every subsequent prisoner updates that running parity using both the hats visible in front and the confirmed guesses already spoken behind them."
+    ],
+    "keyInsight": "Using the 100th prisoner's single-bit guess to announce the parity of red hats in front lets every prisoner from 99 down to 1 deduce their exact color by tracking how observed plus previously declared red hats affect that parity.",
+    "steps": [
+      "Agree beforehand that the 100th (rearmost) prisoner calls <b>'Red'</b> if the count of red hats among prisoners 1–99 is <b>even</b>, and <b>'Black'</b> if it is <b>odd</b> (giving prisoner 100 a 50% survival chance).",
+      "Prisoner 99 sees hats 1–98 and hears prisoner 100's parity signal: if the parity of visible red hats (1–98) matches the announced parity, prisoner 99's hat must be <b>Black</b>; if it differs, it must be <b>Red</b>.",
+      "Prisoner <code>k</code> (for <code>k = 98</code> down to <code>1</code>) knows the initial parity from prisoner 100, the exact hats of prisoners <code>99</code> down to <code>k + 1</code> (since each of them deduced and spoke their true color), and sees prisoners <code>1</code> to <code>k - 1</code>.",
+      "Prisoner <code>k</code> counts red hats visible ahead plus confirmed red hats among prisoners <code>k + 1..99</code> (excluding prisoner 100's parity signal); if that sum's parity matches the initial signal, prisoner <code>k</code> calls <b>'Black'</b>, otherwise <b>'Red'</b>.",
+      "By induction from back to front, all <b>99 prisoners</b> from 99 to 1 always answer accurately."
+    ],
+    "answer": "99 prisoners are guaranteed to survive (with the 100th prisoner surviving 50% of the time), using a red-hat parity-encoding protocol.",
+    "followUps": [
+      "How does the strategy generalize when there are C possible hat colors instead of 2? (Use modular arithmetic modulo C, still saving 99.)",
+      "What changes if the prisoners are countably infinite and can hear/remember all answers or simultaneously guess?",
+      "Why does prisoner <code>k</code> exclude prisoner 100's spoken word from the confirmed red-hat count?"
+    ],
+    "interviewTip": "Carefully distinguish between prisoner 100's call (a pure parity signal, not their own hat) and prisoners 99..1 (true deductions)—mixing those up is the most common mistake under pressure."
+  },
+  {
+    "id": "brain-teaser-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Imagine the sky is divided into three parts. The first part contains <code>x</code> birds, the second part has <b>1.5 times</b> as many birds as the first part, and the third part has <b>double</b> the number of birds in the second part.</p><p>If adding <b>1 more bird</b> brings the total count to <b>100</b>, how many birds are in each part?</p>",
+    "mockReady": true,
+    "summary": "A flock of birds is divided across three regions of the sky: the first holds x birds, the second holds 1.5 times as many, and the third holds twice the second's count. Adding one lone bird brings the total to 100—find how many birds are in each region.",
+    "hints": [
+      "Express the counts in all three regions solely in terms of x.",
+      "The third region has double the second region's 1.5x birds, which simplifies neatly to 3x.",
+      "Set up a linear equation summing all three flocks plus the extra single bird to 100, and check that x yields whole numbers for every group."
+    ],
+    "keyInsight": "Writing all three regions as multiples of x turns the word problem into 5.5x + 1 = 100, where x must be an even integer so that 1.5x is also a whole bird count.",
+    "steps": [
+      "Let the first region contain <code>x</code> birds; then the second contains <code>1.5x</code> birds and the third contains <code>2 × 1.5x = 3x</code> birds.",
+      "Include the 1 additional bird to form the total equation: <code>x + 1.5x + 3x + 1 = 100</code>.",
+      "Combine like terms to get <code>5.5x + 1 = 100</code>, so <code>5.5x = 99</code>.",
+      "Solve for <code>x</code>: <code>x = 99 / 5.5 = 18</code> (an even integer, ensuring <code>1.5x</code> is whole).",
+      "Compute each region's count: <code>18</code> in the first, <code>1.5 × 18 = 27</code> in the second, and <code>2 × 27 = 54</code> in the third (<code>18 + 27 + 54 + 1 = 100</code>)."
+    ],
+    "answer": "18 birds in the first part, 27 birds in the second part, and 54 birds in the third part.",
+    "followUps": [
+      "For which target totals N (instead of 100) does the same ratio x : 1.5x : 3x plus 1 yield an integer number of birds in every group? (Whenever N − 1 is a multiple of 11.)",
+      "Why is 18 × 1.5 guaranteed to be an integer here without rounding?"
+    ],
+    "interviewTip": "Always sanity-check integer constraints in word problems—even before solving, noting that 1.5x requires x to be even confirms 18 is valid."
+  },
+  {
+    "id": "balls-in-5-lines",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "combinatorics",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>You are given <b>10 balls</b>. Arrange all 10 balls into <b>5 straight lines</b> such that each line contains exactly <b>4 balls</b>.</p>",
+    "mockReady": true,
+    "summary": "Position 10 spheres so they form 5 distinct straight rows, with 4 spheres lying on every single row.",
+    "hints": [
+      "Without sharing, 5 rows of 4 would demand 20 spheres, yet you only have 10.",
+      "Because 20 / 10 = 2, every sphere must belong to two different rows at once—meaning every sphere sits at a line intersection.",
+      "How many pairwise crossings do 5 straight lines produce if no two are parallel and no three meet at one spot?",
+      "Picture a symmetric five-pointed star where each straight edge crosses two outer tips and two inner corners."
+    ],
+    "keyInsight": "Any 5 lines in general position generate C(5, 2) = 10 intersection points, and each line gets crossed by the other 4 lines—placing a sphere at every crossing satisfies all 5 rows of 4 simultaneously.",
+    "steps": [
+      "Compare supply and demand: 5 lines × 4 spheres each equals 20 incidences, while only 10 spheres exist, so each sphere must lie on at least two lines.",
+      "Check the intersection count of 5 straight lines with no parallel pairs and no triple crossings: 5 × 4 / 2 = 10 unique crossing points.",
+      "Note that on any single line, the remaining 4 lines create 4 distinct intersection points along it.",
+      "Realize this symmetrically as a five-pointed star (pentagram): extend the sides of a regular pentagon until they meet at 5 outer vertices.",
+      "Place 5 spheres on the inner pentagon corners and 5 spheres on the outer star tips—every one of the 5 star segments now passes through 4 spheres."
+    ],
+    "answer": "Arrange the 5 lines as a five-pointed star (pentagram) and place the 10 spheres at all 10 intersection points: the 5 inner pentagon vertices and the 5 outer star points.",
+    "followUps": [
+      "Can you solve the same problem using a non-star arrangement of lines?",
+      "What is the maximum number of lines of 3 spheres you can form with 9 spheres (the Orchard-planting problem)?",
+      "What happens if you have 6 lines and 15 spheres?"
+    ],
+    "interviewTip": "Start with the counting argument (20 incidences ÷ 10 balls = 2 lines per ball, and C(5, 2) = 10 crossings) before drawing the pentagram; it proves you understand why the solution works for any 5 lines in general position."
+  },
+  {
+    "id": "10-coins-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>You are blindfolded with <b>10 coins</b> lying on a table in front of you. You can touch, move, and flip the coins as many times as you like, but you cannot feel whether a coin is heads or tails.</p><p>You are told that exactly <b>5 coins are heads up</b> and <b>5 coins are tails up</b>. How can you divide the coins into two groups that are guaranteed to contain the same number of heads?</p>",
+    "mockReady": true,
+    "summary": "While blindfolded, split 10 coins (5 heads, 5 tails) into two subsets that contain identical head counts, given permission to flip coins arbitrarily.",
+    "hints": [
+      "You cannot sort heads from tails by touch, so any partition must work regardless of which coins end up in each pile.",
+      "If you split the coins into two equal piles of 5, how do the head counts in the two piles relate to each other?",
+      "If the first pile has h heads, how many tails are in that same pile, and how many heads are in the second pile?",
+      "What happens to the head count of the first pile when you invert every single coin in it?"
+    ],
+    "keyInsight": "In a 5-and-5 split, the number of tails in one pile always equals the number of heads in the other pile, so flipping all coins in one pile makes both head counts match.",
+    "steps": [
+      "Divide the 10 coins blindly into two equal piles, Pile A and Pile B, of 5 coins each.",
+      "Suppose Pile A happens to contain <code>h</code> heads (where <code>0 ≤ h ≤ 5</code>); then Pile A also contains <code>5 - h</code> tails.",
+      "Because there are 5 heads across the entire table, Pile B must hold the remaining <code>5 - h</code> heads.",
+      "Flip all 5 coins in Pile A once so its heads and tails swap.",
+      "After flipping, Pile A's <code>5 - h</code> tails become <code>5 - h</code> heads, matching the <code>5 - h</code> heads in Pile B."
+    ],
+    "answer": "Split the 10 coins into two piles of 5, then flip every coin in one of the piles.",
+    "followUps": [
+      "How does the strategy change if there are 100 coins total with 10 heads up?",
+      "Can you achieve the same goal if you are only allowed to flip at most 5 coins?",
+      "What if the total number of heads is unknown—is a deterministic solution still possible?"
+    ],
+    "interviewTip": "Introduce a variable <code>h</code> for the unknown head count in your chosen pile—writing down the algebra immediately makes the proof airtight without relying on examples."
+  },
+  {
+    "id": "stack-of-10-coins",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given <b>10 stacks of 10 coins</b> each. Nine stacks contain genuine coins weighing <b>10 grams</b> each, while one stack contains only counterfeit coins weighing <b>11 grams</b> each.</p><p>Using a digital scale that reports an exact weight reading, what is the minimum number of weighings needed to identify the counterfeit stack? What if there are <b>11 stacks</b> of 10 coins instead?</p>",
+    "mockReady": true,
+    "summary": "Among 10 stacks of 10 coins, one stack contains only 11 g counterfeits while all others hold 10 g genuine coins; find the minimum weighings on a digital gram scale to pinpoint it, plus the 11-stack case.",
+    "hints": [
+      "A digital scale outputs an exact numeric weight rather than just a heavier/lighter comparison, giving you far more than 1 bit of information per weighing.",
+      "If you take a different number of coins from each stack in a single weighing, the extra grams above the all-genuine baseline uniquely encode the stack.",
+      "Count how many total coins you weigh if you pick 1 from stack 1, 2 from stack 2, and so on up to 10 from stack 10.",
+      "For 11 stacks, remember you are allowed to leave one stack completely off the scale."
+    ],
+    "keyInsight": "Because a digital scale reports exact mass, taking <code>i</code> coins from stack <code>i</code> turns the total excess weight directly into the counterfeit stack's index in a single weighing.",
+    "steps": [
+      "Label the 10 stacks <code>1</code> through <code>10</code> and take <code>i</code> coins from stack <code>i</code>, yielding <code>1 + 2 + ... + 10 = 55</code> coins in total.",
+      "Compute the baseline weight if every coin were genuine: <code>55 × 10 = 550</code> grams.",
+      "Weigh all 55 coins together once and record the reading <code>W</code>.",
+      "If stack <code>k</code> is counterfeit, each of its <code>k</code> sampled coins adds <code>1</code> extra gram, so <code>W = 550 + k</code>, giving <code>k = W - 550</code>.",
+      "For 11 stacks, label them <code>0</code> through <code>10</code> and take <code>0</code> coins from stack <code>0</code> plus <code>1..10</code> from the rest; an excess of <code>0</code> grams (<code>W = 550</code>) identifies stack <code>0</code>."
+    ],
+    "answer": "<b>1 weighing</b> suffices for both 10 stacks and 11 stacks: take 1 to 10 coins from 10 of the stacks (and 0 from the 11th stack if present); the excess weight above 550 g equals the fake stack's number.",
+    "followUps": [
+      "What if more than one stack can be counterfeit—how many coins would you take from each stack?",
+      "What if you have 12 stacks of 10 coins each—can you still solve it in 1 weighing?",
+      "How many weighings are needed if you only have a two-pan balance scale instead of a digital scale?"
+    ],
+    "interviewTip": "Explicitly contrast a digital scale (multi-valued output, 1 weighing) with a balance scale (ternary output, 3 weighings for up to 27 stacks), and verify you have enough coins in each stack for the counts you take."
+  },
+  {
+    "id": "hundred-coin-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>There are <b>100 coins</b> lying flat on a table—<b>10 are heads up</b> and <b>90 are tails up</b>—and you cannot see which is which.</p><p>How can you split the coins into two piles so that both piles have an equal number of heads, if you are allowed to flip all the coins in one pile once?</p>",
+    "mockReady": true,
+    "summary": "Without seeing the faces of 100 coins (10 heads, 90 tails), partition them into two groups with equal numbers of heads by flipping all coins in one group once.",
+    "hints": [
+      "Splitting 50-50 fails here because the total head count (10) does not match the group size (50).",
+      "Choose the size of your first group to match the total number of heads on the table.",
+      "If a group of 10 coins contains <code>h</code> heads, how many heads are in the remaining 90 coins, and how many tails are in the group of 10?"
+    ],
+    "keyInsight": "Forming a pile of size 10 guarantees that the number of tails inside that pile equals the number of heads outside it, so flipping the 10-coin pile equalizes the heads.",
+    "steps": [
+      "Separate any 10 coins into Pile A and leave the remaining 90 coins in Pile B.",
+      "Let <code>h</code> be the unknown number of heads in Pile A (<code>0 ≤ h ≤ 10</code>).",
+      "Since Pile A has 10 coins total, it contains <code>10 - h</code> tails; meanwhile, Pile B must hold the remaining <code>10 - h</code> heads.",
+      "Flip all 10 coins in Pile A once so its heads and tails swap.",
+      "Pile A now has <code>10 - h</code> heads, which exactly matches the <code>10 - h</code> heads in Pile B."
+    ],
+    "answer": "Separate any 10 coins into one pile and leave 90 in the other, then flip every coin in the 10-coin pile.",
+    "followUps": [
+      "How do you generalize this to <code>N</code> coins with <code>K</code> heads?",
+      "Could you instead flip the 90-coin pile—why or why not?",
+      "What if you are allowed to flip coins individually only if you remove them from a pile?"
+    ],
+    "interviewTip": "Immediately generalize your answer to <code>N</code> total coins and <code>K</code> heads: pick any <code>K</code> coins and flip them—it shows you grasped the underlying invariant rather than memorizing 10 and 90."
+  }
+]

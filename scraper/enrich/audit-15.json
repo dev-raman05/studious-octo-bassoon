@@ -1,0 +1,463 @@
+[
+  {
+    "id": "puzzles-age-time-distance-guess-word-mystery",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Solve the following four short puzzles:</p><ol><li><b>Age:</b> A grandfather, a father, and a grandson have ages that sum to <b>140 years</b>. The grandson's age in months equals the grandfather's age in years, and the grandson's age in days equals the father's age in weeks. Find the ages (in years) of all three.</li><li><b>Time and Distance:</b> Two workers, one older and one younger, live together and commute to the same office. The older worker takes <b>30 minutes</b> to reach the office, whereas the younger worker takes <b>20 minutes</b>. If the older worker leaves at <b>10:00 AM</b> and the younger worker leaves at <b>10:05 AM</b>, at what time will the younger worker catch up with the older worker?</li><li><b>Guess the Word:</b> Let <code>X</code> be a 5-letter word. Letters 2, 3, 4, and 5 form the name of a country, and letters 3, 4, and 5 form the opposite of <code>X</code> in meaning. Find <code>X</code>.</li><li><b>Mystery:</b> A wealthy man who is partially disabled lives alone in a small cottage and has everything delivered. On Thursday, the mailman arrives to deliver a letter, notices the front door ajar, and sees the man's body lying in a pool of dried blood. When a police officer surveys the porch, he finds two bottles of warm milk, Monday's newspaper, a catalog, flyers, and unopened mail. Suspecting foul play, whom does the officer suspect, and why?</li></ol>",
+    "mockReady": true,
+    "summary": "A quartet of quick interview puzzles covering an age-unit conversion system, two commuters meeting on the same route, a nested five-letter word riddle, and a crime-scene deduction.",
+    "hints": [
+      "<b>Age:</b> Express the grandfather's and father's ages as multiples of the grandson's age using 12 months/year and 7 days/week.",
+      "<b>Time & Distance:</b> Represent speeds as fractions of the total route <code>d</code> (<code>d/30</code> and <code>d/20</code> per minute) and equate distances at catch-up.",
+      "<b>Word & Mystery:</b> For the word, list 4-letter countries ending in a 3-letter word; for the crime scene on Thursday, check which daily delivery stopped after Monday."
+    ],
+    "keyInsight": "Each mini-puzzle hinges on spotting one hidden invariant: matching time-unit ratios in the age puzzle, equal distances at catch-up, nested suffixes (<code>OMAN</code>/<code>MAN</code>) in the word riddle, and missing Tuesday/Wednesday newspapers at the porch.",
+    "steps": [
+      "<b>Puzzle 1 (Age):</b> Let grandson's, father's, and grandfather's ages in years be <code>g, F, G</code>. From <code>12g = G</code> (months vs. years) and <code>365g = 365F/7</code> so <code>F = 7g</code> (days vs. weeks), solve <code>12g + 7g + g = 20g = 140</code> to get <code>g = 7</code>, <code>F = 49</code>, <code>G = 84</code>.",
+      "<b>Puzzle 2 (Time & Distance):</b> An older worker walks the route in 30 min (speed <code>d/30</code>) leaving at 10:00 AM; a younger worker takes 20 min (speed <code>d/20</code>) leaving at 10:05 AM. Equating distances <code>t</code> minutes after 10:05 AM gives <code>(t + 5)/30 = t/20</code>, so <code>2t + 10 = 3t</code>, yielding <code>t = 10</code> minutes (<b>10:15 AM</b>).",
+      "<b>Puzzle 3 (Guess the Word):</b> A 5-letter word whose letters 2–5 name a country and letters 3–5 form its antonym fits <code>OMAN</code> (country) and <code>MAN</code> (antonym), giving <b>WOMAN</b>.",
+      "<b>Puzzle 4 (Mystery):</b> A housebound man is found dead on Thursday with warm milk, flyers, mail, and Monday's paper on the porch; the absence of Tuesday's and Wednesday's papers implicates the <b>newspaper delivery person</b>, who stopped delivering because they already knew he was dead."
+    ],
+    "answer": "1) Ages: <b>7, 49, and 84</b>; 2) Catch-up time: <b>10:15 AM</b>; 3) Word: <b>WOMAN</b>; 4) Suspect: <b>The newspaper carrier</b>.",
+    "followUps": [
+      "In Puzzle 2, how far along the route (as a fraction of total distance) are they when they meet?",
+      "In Puzzle 1, does the answer change in a leap year?",
+      "In Puzzle 4, what if milk was delivered daily too—why did the warm milk still sit there?"
+    ],
+    "interviewTip": "In multi-part rapid-fire rounds, keep variables symbolic (like normalizing route length to <code>1</code>) and state each assumption aloud so you don't lose track across sub-puzzles."
+  },
+  {
+    "id": "puzzles-cryptanalysis-bottles-problem-dinner-time-mystery",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>Solve the following four short puzzles:</p><ol><li><b>Cryptanalysis:</b> A detective who was days away from cracking an international oil-smuggling ring suddenly goes missing. While inspecting his last-known location, officers find a note reading: <code>710 57735 34 5508 51 7718</code>. There are three suspects: <b>Bill</b>, <b>John</b>, and <b>Todd</b>. Break the detective's code and identify the criminal.</li><li><b>Bottles Problem:</b> A shopkeeper gives <b>1 full bottle</b> of soft drink in return for <b>5 empty bottles</b>. If a person has <b>77 empty bottles</b>, how many full bottles of soft drink can they collect in total?</li><li><b>Dinner Time:</b> Two women eat dinner together and both order iced tea. One drinks very fast and finishes five glasses in the time it takes the other to finish just one. All of the drinks were poisoned, yet the woman who drank one died while the one who drank five survived. How did she survive?</li><li><b>Mystery:</b> A man is found dead with a cassette recorder in one hand and a gun in the other. When police press play on the cassette, they hear him say, \"I have nothing else to live for. I can't go on,\" followed by the sound of a gunshot. After listening to the tape, the police immediately know it was a homicide rather than a suicide. How did they know?</li></ol>",
+    "mockReady": true,
+    "summary": "Four classic lateral-thinking and arithmetic brainteasers: decoding a numeric clue left near suspects Bill, John, and Todd; maximizing free drinks from 77 empty bottles; an iced-tea poisoning puzzle; and a suspicious cassette-recorder death.",
+    "hints": [
+      "<b>Cryptanalysis:</b> View the sequence <code>710 57735 34 5508 51 7718</code> on an old seven-segment calculator turned 180 degrees upside down.",
+      "<b>Bottles:</b> Repeatedly trade groups of 5 empties for 1 full bottle, remembering to add the newly emptied bottles back into your pool.",
+      "<b>Dinner & Mystery:</b> Ask where poison can hide without dissolving instantly in tea, and notice what state a cassette tape must be in right after recording a suicide."
+    ],
+    "keyInsight": "Look beyond literal text or one-shot arithmetic: calculator digits flip into words, bottle exchanges recycle empty containers until fewer than 5 remain, ice cubes release poison slowly as they melt, and a tape cannot rewind itself.",
+    "steps": [
+      "<b>Puzzle 1 (Cryptanalysis):</b> Rotate <code>710 57735 34 5508 51 7718</code> upside down like a calculator display to read <code>BILL IS BOSS HE SELLS OIL</code>, identifying <b>Bill</b> as the culprit.",
+      "<b>Puzzle 2 (Bottles Problem):</b> Trading 5 empties for 1 full drink starting with 77 empties yields: 75 → 15 full (leaving 2 + 15 = 17 empties); 15 → 3 full (leaving 2 + 3 = 5 empties); 5 → 1 full. Total full drinks = <code>15 + 3 + 1 = 19</code>.",
+      "<b>Puzzle 3 (Dinner Time):</b> Both friends drank poisoned iced tea, yet the one who gulped 5 glasses lived while the one who sipped 1 died because <b>the poison was frozen inside the ice cubes</b>, which melted only in the slower drinker's glass.",
+      "<b>Puzzle 4 (Mystery):</b> Police hit play on a recorder held by a dead man and immediately hear a suicide note followed by a gunshot from the start of the tape—proving murder because <b>someone else had to rewind the tape</b>."
+    ],
+    "answer": "1) Suspect: <b>Bill</b>; 2) Total full bottles: <b>19</b>; 3) Mechanism: <b>Poison was in the ice</b>; 4) Clue: <b>The tape had been rewound</b>.",
+    "followUps": [
+      "If you start with <code>N</code> empty bottles and trade <code>k</code> empties per full bottle, what is the closed-form formula (and what changes if you can borrow 1 empty bottle)?",
+      "Could a digital voice recorder still leave a physical clue in Puzzle 4, or does the puzzle rely strictly on magnetic tape mechanics?",
+      "What other 7-segment calculator-word encodings can you construct?"
+    ],
+    "interviewTip": "For the bottle exchange puzzle, mention the neat invariant shortcut: each exchange costs a net 4 empties while keeping at least 1 bottle in hand, giving <code>floor((77 - 1) / (5 - 1)) = 19</code> instantly."
+  },
+  {
+    "id": "puzzles-river-crossing-starting-money-earrings-matching-pair",
+    "difficulty": "medium",
+    "techniques": [
+      "work-backwards",
+      "pigeonhole",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Solve the following four short puzzles:</p><ol><li><b>River Crossing:</b> Seven men and two boys need to cross a river. Their only canoe is tiny and can carry either <b>one man</b> or <b>two boys</b> at a time. How many one-way crossings must the boat make for everyone to reach the other side?</li><li><b>Starting Money:</b> In a game called \"Flip It or Dip It\", three players play three rounds; in each round, the odd person out (the single loser) must double the amount of money each of the other two players currently has. After three rounds—in which each player has lost once—every player has <b>36 pounds</b>. How much money did each player start with?</li><li><b>Earrings:</b> Five hundred women live in a remote village. <b>6%</b> of them wear one earring; of the remaining <b>94%</b>, half wear two earrings and half wear none. How many earrings are there in total?</li><li><b>Matching Pair:</b> It is midnight during a power failure, and you have <b>22 green socks</b> and <b>35 purple socks</b> in your dresser drawer. How many socks must you take out in the dark to be sure of having a matching pair?</li></ol>",
+    "mockReady": true,
+    "summary": "Four bundled puzzles: ferrying 7 men and 2 boys across a river in a tiny canoe; reconstructing starting bankrolls after 3 rounds of doubling opponents' money; counting earrings in a 500-woman village; and drawing matching socks in total darkness.",
+    "hints": [
+      "<b>River Crossing:</b> Figure out the shortest repeatable cycle that moves one man across and resets both boys on the starting shore.",
+      "<b>Starting Money:</b> Work backwards from the final <code>(36, 36, 36)</code> state by halving the two winners and giving the sum back to that round's loser.",
+      "<b>Earrings & Socks:</b> For the earrings, average the 2-earring and 0-earring halves; for the socks, apply the Pigeonhole Principle to 2 colors."
+    ],
+    "keyInsight": "A 4-trip shuttle cycle moves each man across, working backwards reverses non-linear doubling rounds cleanly, symmetric 0/2-earring splits average to 1 earring per person, and 2 sock colors guarantee a pair by the third draw.",
+    "steps": [
+      "<b>Puzzle 1 (River Crossing):</b> With a canoe holding 1 man or 2 boys, moving 1 man safely takes 4 crossings (2 boys cross → 1 boy returns → 1 man crosses → 2nd boy returns). Repeating for 7 men takes <code>7 × 4 = 28</code> crossings, plus 1 final crossing for both boys = <b>29 crossings</b>.",
+      "<b>Puzzle 2 (Starting Money):</b> Three players play 3 rounds where each round's single loser doubles the other two players' money, ending at <code>(36, 36, 36)</code> after each player has lost once.",
+      "Reversing Round 3 (Player 3 lost): halve P1 and P2 and add to P3 → <code>(18, 18, 72)</code>; reversing Round 2 (P2 lost): halve P1 and P3 → <code>(9, 63, 36)</code>; reversing Round 1 (P1 lost): halve P2 and P3 → <b>58.50, 31.50, and 18.00 pounds</b>.",
+      "<b>Puzzle 3 (Earrings):</b> Out of 500 women, 6% (30) wear 1 earring, while the remaining 94% (470) split evenly between 2 earrings and 0 earrings, averaging 1 earring per woman across the entire village: <code>30×1 + 235×2 + 235×0 = 500</code> earrings.",
+      "<b>Puzzle 4 (Matching Pair):</b> With only 2 colors in the drawer (22 green, 35 purple), drawing <b>3 socks</b> guarantees at least two share a color by the Pigeonhole Principle."
+    ],
+    "answer": "1) <b>29 crossings</b>; 2) Starting amounts: <b>58.50, 31.50, and 18.00 pounds</b>; 3) <b>500 earrings</b>; 4) <b>3 socks</b>.",
+    "followUps": [
+      "In Puzzle 1, how many crossings are needed for <code>m</code> men and 2 boys?",
+      "In Puzzle 2, verify the forward simulation from <code>(58.50, 31.50, 18.00)</code> and check why total money stays invariant at 108 pounds.",
+      "In Puzzle 4, how many socks must you draw to guarantee a <i>green</i> pair rather than just any matching pair?"
+    ],
+    "interviewTip": "In the starting-money problem, always verify total-sum conservation (108 pounds across every round) as a quick sanity check when reversing each step."
+  },
+  {
+    "id": "rat-and-poisonous-milk-bottles",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given <b>4 bottles of milk</b>: exactly <b>1 bottle is poisonous</b>, and the other 3 bottles are safe. You also have <b>1 rat</b> and a clock that measures time only in whole hours. The rat dies <b>exactly 10 hours</b> after drinking from the poisonous bottle.</p><p>Suggest an optimal strategy to identify the poisoned bottle within <b>24 hours</b>.</p>",
+    "mockReady": true,
+    "summary": "You have 4 milk bottles—exactly 1 of which is laced with a poison that kills a rat precisely 10 hours after ingestion—along with 1 rat and a clock accurate to whole hours. Find a testing schedule that pinpoints the toxic bottle within 24 hours.",
+    "hints": [
+      "If the rat drinks from multiple bottles at once, death only tells you the poison was in that group, not which bottle.",
+      "With only 10 hours needed per test and a 24-hour window, you do not have to wait for one result before administering the next dose.",
+      "Stagger the tastings by 1 hour each so the exact hour of death maps uniquely to a single bottle."
+    ],
+    "keyInsight": "Because the lethal delay is deterministic and exact, time offsets turn a single binary indicator (alive or dead) into a multi-valued timestamp that distinguishes between bottles.",
+    "steps": [
+      "Give the rat a sip from <b>Bottle 1</b> at <b>t = 0</b> hours.",
+      "Give the rat a sip from <b>Bottle 2</b> at <b>t = 1</b> hour, and from <b>Bottle 3</b> at <b>t = 2</b> hours; leave <b>Bottle 4</b> untested.",
+      "Monitor the rat around the 10–12 hour mark: if it dies at <b>t = 10</b>, Bottle 1 is poisoned; if at <b>t = 11</b>, Bottle 2; if at <b>t = 12</b>, Bottle 3.",
+      "If the rat is still alive after <b>t = 12</b> hours (say at t = 13), then none of the first three bottles was toxic, so <b>Bottle 4</b> must be the poisoned one.",
+      "Total elapsed time is at most <b>13 hours</b> (well inside the 24-hour deadline)."
+    ],
+    "answer": "Feed the rat Bottle 1 at hour 0, Bottle 2 at hour 1, and Bottle 3 at hour 2. Death at hour 10, 11, or 12 identifies Bottle 1, 2, or 3 respectively; survival past hour 12 identifies Bottle 4.",
+    "followUps": [
+      "What is the maximum number of bottles you can test within 24 hours using a single rat and this 10-hour poison?",
+      "How would your strategy change if the poison killed anywhere between 9 and 10 hours rather than at an exact time?"
+    ],
+    "interviewTip": "Immediately point out that the solution relies on the 10-hour delay being exact, and mention that the same staggered-schedule trick scales up to 16 bottles in a 24-hour window."
+  },
+  {
+    "id": "ratio-of-area-of-one-circle-to-the-equilateral-triangle-when-three-equal-circles-are-placed-inside-an-equilateral-triangle",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Three equal circles are placed inside an equilateral triangle such that each circle is tangent to two sides of the equilateral triangle and to both of the other circles.</p><p>Find the ratio of the area of <b>one circle</b> to the area of the <b>equilateral triangle</b>.</p>",
+    "mockReady": true,
+    "summary": "Three congruent circles are packed inside an equilateral triangle so that every circle touches two sides of the triangle and both of the other circles. Compute the ratio of one circle's area to the triangle's total area.",
+    "hints": [
+      "Express the triangle's side length in terms of the common circle radius <code>r</code>.",
+      "Use symmetry: the three circle centers form a smaller equilateral triangle of side <code>2r</code> whose sides run parallel to the outer triangle.",
+      "At any corner of the outer triangle, the angle bisector (30 degrees) forms a 30-60-90 right triangle with the radius drawn to a side tangency point.",
+      "Combine the two corner segments and the middle segment along one side of the triangle to get the full side length."
+    ],
+    "keyInsight": "By symmetry, each side of the outer triangle splits cleanly into a central segment of length <code>2r</code> between two circle centers and two congruent corner segments of length <code>r * sqrt(3)</code>.",
+    "steps": [
+      "Let each circle have radius <code>r</code>, so each circle has area <code>pi * r^2</code>.",
+      "Pick one vertex <code>B</code> of the equilateral triangle (interior angle <code>60 degrees</code>) and the center <code>P</code> of the circle nestled in that corner.",
+      "Drop a perpendicular from <code>P</code> to side <code>BC</code> at tangency point <code>Q</code> (length <code>PQ = r</code>); since <code>BP</code> bisects angle <code>B</code>, triangle <code>PQB</code> is a 30-60-90 right triangle with angle <code>PBQ = 30 degrees</code>.",
+      "Therefore <code>BQ = r / tan(30 deg) = r * sqrt(3)</code>, and by symmetry the distance from the other vertex <code>C</code> to its nearest circle's tangency point <code>R</code> on <code>BC</code> is also <code>r * sqrt(3)</code>.",
+      "Because the two circles along side <code>BC</code> are tangent to each other with radii perpendicular to <code>BC</code>, the gap <code>QR</code> equals the distance between their centers, <code>2r</code>, giving total side length <code>s = 2r * (sqrt(3) + 1)</code>.",
+      "Compute the triangle's area <code>(sqrt(3) / 4) * s^2 = sqrt(3) * (sqrt(3) + 1)^2 * r^2</code>, then divide <code>pi * r^2</code> by it to get the ratio <code>pi / (sqrt(3) * (sqrt(3) + 1)^2)</code> (equivalently <code>pi / (6 + 4 * sqrt(3))</code>)."
+    ],
+    "answer": "<code>pi / (sqrt(3) * (sqrt(3) + 1)^2)</code>, which simplifies to <code>pi / (6 + 4*sqrt(3))</code> (approximately <code>0.243</code>).",
+    "followUps": [
+      "What fraction of the equilateral triangle's area is covered by all three circles combined?",
+      "How does the ratio generalize if <code>n(n + 1) / 2</code> congruent circles are packed in <code>n</code> rows inside the triangle?"
+    ],
+    "interviewTip": "Draw the 30-60-90 corner right triangle cleanly and verify scale invariance by checking that the radius <code>r</code> cancels out of the final ratio."
+  },
+  {
+    "id": "rectangular-cardboard",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>You are given a rectangular sheet of cardboard from which a smaller rectangular piece (of any size, position, and orientation) has been removed.</p><p>How can you cut the remaining cardboard into <b>two equal-area parts</b> using a <b>single straight-line cut</b>?</p>",
+    "mockReady": true,
+    "summary": "A rectangular cutout of arbitrary size, position, and rotation has been removed from a larger rectangular sheet of cardboard. Describe how to split the remaining cardboard into two equal-area halves using a single straight cut.",
+    "hints": [
+      "Think about which straight lines divide a single intact rectangle into two equal areas.",
+      "Every straight line passing through a rectangle's center of symmetry splits it into two congruent halves.",
+      "Can you choose one straight line that simultaneously satisfies that property for both the outer rectangle and the removed rectangle?"
+    ],
+    "keyInsight": "Any straight line through the center of a rectangle bisects its area regardless of angle, so the line connecting the centers of the outer rectangle and the cutout bisects both shapes at once.",
+    "steps": [
+      "Locate the geometric center <code>O1</code> of the original outer rectangle (where its two diagonals intersect).",
+      "Locate the geometric center <code>O2</code> of the removed rectangular hole (where its two diagonals intersect).",
+      "Draw and cut along the straight line passing through both <code>O1</code> and <code>O2</code> (if <code>O1</code> and <code>O2</code> coincide, any straight line through that shared center works).",
+      "Because the cut bisects the outer rectangle (area <code>A_outer / 2</code> on each side) and also bisects the hole (area <code>A_hole / 2</code> on each side), both resulting pieces have equal remaining area <code>(A_outer - A_hole) / 2</code>."
+    ],
+    "answer": "Cut along the straight line passing through the center of the outer rectangle and the center of the removed rectangular piece (or any line through their shared center if they coincide).",
+    "followUps": [
+      "Does this method still work if the removed shape is a circle, ellipse, or regular 2n-gon instead of a rectangle?",
+      "Can you always divide the cardboard into two congruent (not just equal-area) pieces with a single straight cut?"
+    ],
+    "interviewTip": "State the underlying principle—point symmetry about the center—first, because that immediately explains why orientation and position do not matter."
+  },
+  {
+    "id": "red-hat-vs-blue-hat",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "symmetry",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A team of three players decides on a strategy before each player is taken to a separate room. On the way in, a fair coin is tossed for each player to determine her hat color, either <b>red</b> or <b>blue</b>. Each player can see the hat colors of the other two players, but cannot see her own.</p><p>After inspecting the other players' hats, each player simultaneously records one of three responses: <b>\"I have a red hat\"</b>, <b>\"I have a blue hat\"</b>, or <b>\"I pass\"</b>. The responses are not shared until everyone has answered. The team wins if:</p><ul><li>At least one player responds with a color, and</li><li>Every color response given matches the hat color of the player making it.</li></ul><p>For instance, having one designated player always guess \"I have a red hat\" while the others pass gives a <b>50%</b> chance of winning. What strategy maximizes the team's probability of winning?</p>",
+    "mockReady": true,
+    "summary": "Three players are independently assigned red or blue hats via fair coin flips, and each can see only the other two hats. Simultaneously, everyone chooses to guess a color or pass; the team wins if at least one guesses and no guess is wrong. Design a strategy maximizing the win probability.",
+    "hints": [
+      "A single player guessing blindly wins only 50% of the time, because their own hat is independent of what they see.",
+      "Look at all 8 equally likely hat combinations: how many have all three hats matching versus two of one color and one of the other?",
+      "In any mixed outcome, two players see mismatched hats while one player sees two matching hats.",
+      "Have players guess only when they see two identical hats—and concentrate all errors into the monochromatic cases."
+    ],
+    "keyInsight": "Each individual guess is still a 50/50 coin flip, so you boost the team's win rate by packing all three wrong guesses into the same two losing outcomes while spending only one correct guess per winning outcome.",
+    "steps": [
+      "List the <code>2^3 = 8</code> equally likely hat assignments: <b>2 monochromatic</b> cases (RRR, BBB) and <b>6 mixed</b> cases (2 hats of one color, 1 of the other).",
+      "Adopt this rule for every player: if the other two hats differ in color, <b>pass</b>; if the other two hats share the same color, guess the <b>opposite</b> color.",
+      "In any of the <b>6 mixed outcomes</b>, the two majority-color players see one red and one blue hat and pass, while the lone minority-color player sees two matching opposite-colored hats and guesses correctly—winning the game.",
+      "In the <b>2 monochromatic outcomes</b> (RRR or BBB), all three players see two matching hats and simultaneously guess the wrong color—losing the game.",
+      "Count the winning outcomes: <b>6 out of 8</b>, yielding a <b>75%</b> probability of winning (up from the naive 50%)."
+    ],
+    "answer": "If you see two different-colored hats, pass; if you see two identical hats, guess the opposite color. This wins in 6 of the 8 cases for a <b>75%</b> win probability.",
+    "followUps": [
+      "Can you prove that 75% is the mathematical upper bound for 3 players?",
+      "How does this strategy generalize to 7 players (achieving a 7/8 win rate) or 2^k - 1 players using Hamming codes?",
+      "What changes if players answer sequentially and hear each other's responses?"
+    ],
+    "interviewTip": "Explain why 75% is strictly optimal: every player's guess is right on 50% of the worlds where they speak, so total wrong guesses equal total right guesses; packing 3 wrong guesses into each loss lets you earn 3 single-guess wins per loss."
+  },
+  {
+    "id": "true-or-false",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A town has two kinds of residents: <b>Poor</b>, who always tell the truth, and <b>Rich</b>, who always lie. You encounter two residents, <code>A</code> and <code>B</code>.</p><ul><li><code>A</code> says: \"<code>B</code> is a Poor.\"</li><li><code>B</code> says: \"The two of us are opposite types.\"</li></ul><p>What are <code>A</code> and <code>B</code>?</p>",
+    "mockReady": true,
+    "summary": "On an island where Poor residents always tell the truth and Rich residents always lie, you meet two people, A and B. A claims \"B is Poor,\" and B claims \"The two of us are of opposite types.\" Determine each person's type.",
+    "hints": [
+      "Assume A tells the truth (A is Poor) and trace what that forces about B.",
+      "If A is Poor and truthful, then B must also be Poor—does B's statement hold in that world?",
+      "Once that assumption leads to a contradiction, test the remaining case where A is Rich (a liar)."
+    ],
+    "keyInsight": "Assuming A is a truth-teller immediately forces both people to be Poor, which directly contradicts B's claim that they are opposite types.",
+    "steps": [
+      "First, test the hypothesis that <b>A is Poor</b> (always truthful).",
+      "Under this hypothesis, A's claim that \"B is Poor\" must be true, meaning <b>B is also Poor</b> and therefore truthful.",
+      "However, if both A and B are Poor, they are the same type—making B's claim that they are opposite types false, which contradicts B being truthful.",
+      "Reject that hypothesis: <b>A must be Rich</b> (always lies), so A's claim \"B is Poor\" is false, meaning <b>B is also Rich</b>; this makes B's claim that they are opposite types false too, which is fully consistent."
+    ],
+    "answer": "Both <b>A</b> and <b>B</b> are <b>Rich</b>.",
+    "followUps": [
+      "What would A and B be if A instead claimed \"At least one of us is Rich\" and B said nothing?",
+      "If you meet a single resident and can ask only one yes/no question, how can you learn whether a path leads to town?"
+    ],
+    "interviewTip": "Walk through the contradiction cleanly using assume-and-check rather than building a full 4-row truth table unless asked to verify uniqueness."
+  },
+  {
+    "id": "river-crossing",
+    "difficulty": "hard",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Eight people need to cross a river: <b>1 policeman</b>, <b>1 robber</b>, a <b>blonde-haired woman</b> with her <b>2 children</b>, and a <b>red-haired woman</b> with her <b>2 children</b>. They have one boat with a maximum capacity of <b>2 people</b>, and only adults—not the children—can operate the boat.</p><p>The following safety constraints must hold at all times:</p><ul><li>If the policeman is absent, the robber will kill everyone else present with him.</li><li>If the blonde-haired woman is absent, the red-haired woman will beat the blonde-haired woman's children.</li><li>If the red-haired woman is absent, the blonde-haired woman will beat the red-haired woman's children.</li></ul><p>How can all eight people cross the river safely?</p>",
+    "mockReady": true,
+    "summary": "Eight people—a policeman, a thief, two mothers (blonde and red-haired), and each mother's two children—must cross a river in a 2-seat boat that only adults can pilot. The thief harms anyone left with him without the policeman, and neither mother can be left with the other's children unless that mother is also present.",
+    "hints": [
+      "Only the policeman can safely transport or guard the thief, so every move involving the thief on a populated bank needs the policeman nearby.",
+      "Start by ferrying the thief over first so he can wait alone on the far bank while the policeman helps move the first child.",
+      "You cannot leave the two mothers on opposite banks while their children are mixed, so the two mothers must cross together before swapping places.",
+      "Once one family and both mothers are settled safely on the destination bank, bring the policeman and thief back together to finish the remaining children."
+    ],
+    "keyInsight": "Because the thief is harmless when completely alone and the two mothers protect their children when together, you shuttle the thief to isolation early and move the two mothers in tandem to transfer the families one by one.",
+    "steps": [
+      "<b>Trips 1–2:</b> Policeman takes Thief to Bank B and returns alone, leaving Thief isolated on Bank B.",
+      "<b>Trips 3–4:</b> Policeman takes Blonde Child 1 (B1) to Bank B, then Policeman brings Thief back to Bank A (leaving B1 alone on Bank B).",
+      "<b>Trips 5–6:</b> Blonde Woman (BW) takes B2 to Bank B and returns alone (now both blonde children are safely on Bank B).",
+      "<b>Trips 7–8:</b> BW and Red-Haired Woman (RW) cross to Bank B together; RW returns alone to Bank A to guard her own children.",
+      "<b>Trips 9–10:</b> Policeman and Thief cross to Bank B (safe with BW since Policeman is present); BW returns alone to Bank A to join RW.",
+      "<b>Trips 11–12:</b> BW and RW cross together to Bank B; RW returns alone to Bank A (BW stays safely with her kids and the guarded thief).",
+      "<b>Trips 13–14:</b> RW takes Red Child 1 (R1) to Bank B and stays; Policeman and Thief return together to Bank A.",
+      "<b>Trips 15–17:</b> Policeman takes R2 to Bank B (leaving Thief alone on Bank A), Policeman returns alone for Thief, and Policeman and Thief make the final crossing to Bank B."
+    ],
+    "answer": "All eight people cross safely in <b>17 one-way boat trips</b> by isolating the thief when unattended, pairing the two mothers when transitioning between banks, and using the policeman to ferry the final child and thief.",
+    "followUps": [
+      "Can this crossing be completed in fewer than 17 trips under the exact same rules?",
+      "How would you model this puzzle as a graph and find the shortest valid sequence using Breadth-First Search (BFS)?"
+    ],
+    "interviewTip": "In an interview, group the 17 trips into phases (isolate thief -> clear first kids -> swap mothers -> clear second kids -> bring thief) and state the bank invariants after each phase so the interviewer never loses track."
+  },
+  {
+    "id": "rope-escape",
+    "difficulty": "medium",
+    "techniques": [
+      "work-backwards",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Raghav is trapped on the roof of a <b>200-meter</b> building and wants to reach the ground safely. He has a <b>150-meter rope</b> and a sharp knife. On the side of the building, there are two hooks: one at the top (<b>200 meters</b> above the ground) and another halfway down (<b>100 meters</b> above the ground).</p><p>Devise a plan for Raghav to reach the ground safely using the 150-meter rope, the knife, and the two hooks.</p>",
+    "mockReady": true,
+    "summary": "Stranded atop a 200-meter building with a 150-meter rope and a knife, you must climb safely to the ground. There is one anchor hook at the roof (200 m) and a second hook on a ledge halfway down (100 m).",
+    "hints": [
+      "Work backwards from the halfway ledge: to descend the final 100 meters, how much rope do you need to bring with you to the ledge?",
+      "If you save a 100-meter section for the bottom half, only 50 meters of rope remain for the top 100-meter drop.",
+      "Think about how mountaineers rappel and retrieve their rope from below using a loop.",
+      "Tie the 50-meter rope to the top hook with a loop at its bottom, then double the 100-meter rope through that loop to reach the halfway ledge."
+    ],
+    "keyInsight": "Passing a 100-meter rope doubled through a loop at the end of a fixed 50-meter rope lets you descend 100 meters (50 m + 50 m) and still pull the entire 100-meter rope down with you for the second half.",
+    "steps": [
+      "Working backwards from the 100-meter halfway ledge to the ground, recognize that you must arrive at the ledge with a full <b>100 meters</b> of rope.",
+      "Cut the 150-meter rope into a <b>50-meter</b> segment and a <b>100-meter</b> segment using the knife.",
+      "Tie one end of the <b>50-meter</b> rope securely to the roof hook and tie a small loop at its free end (hanging 50 meters down, at height 150 m).",
+      "Thread the <b>100-meter</b> rope halfway through that loop so two 50-meter strands hang down together to reach the ledge at height 100 m; climb down both strands (or temporarily secure them) to reach the ledge.",
+      "Standing on the ledge, pull one end of the 100-meter rope until it slides completely free from the loop above, then tie it to the ledge hook and climb down the final 100 meters to the ground."
+    ],
+    "answer": "Cut the rope into 50 m and 100 m pieces. Tie the 50 m piece to the roof hook with a loop at the end, double the 100 m piece through the loop to descend to the 100 m ledge, pull the 100 m rope free, and tie it to the ledge hook to reach the ground.",
+    "followUps": [
+      "In real life, tying knots consumes rope length—how would you adjust the cut if knots take 1–2 meters and you can safely drop the last few meters?",
+      "Could you escape if there were no halfway hook at all, only the roof hook?"
+    ],
+    "interviewTip": "Start from the end goal ('I need 100 m of rope on the ledge')—working backwards immediately reveals both the 50/100 split and the need for a retrievable loop."
+  },
+  {
+    "id": "round-table-coin-game",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "game-theory"
+    ],
+    "cleanProblem": "<p>Two players, <code>A</code> and <code>B</code>, each have an infinite supply of identical circular coins and are playing a game around a perfectly round table (at least as wide as a coin):</p><ul><li><b>Player A</b> always makes the first move, and players alternate turns.</li><li>On each turn, a player places one coin completely on the table without overlapping any coin already placed.</li><li>The player who places the last valid coin wins the game.</li></ul><p>Suggest a strategy that guarantees <b>Player A</b> wins regardless of how Player B plays.</p>",
+    "mockReady": true,
+    "summary": "Two players take turns placing identical circular coins completely onto a perfectly round table without overlapping existing coins; whoever places the last coin wins. Devise a guaranteed winning strategy for the first player.",
+    "hints": [
+      "The table is radially symmetric about its center, and turns alternate in pairs after the first move.",
+      "If the first player can ensure every future move by the second player has a guaranteed mirror reply, the first player will always make the final move.",
+      "To stop the second player from stealing the unique point that has no distinct mirror image, claim the exact center on move 1."
+    ],
+    "keyInsight": "Placing the first coin at the exact center of the circle establishes central symmetry, allowing the first player to mirror every subsequent move across the center until the finite table fills up.",
+    "steps": [
+      "Assuming the table is at least as wide as one coin, Player A places the first coin centered on the <b>exact center</b> of the circular table.",
+      "On every subsequent turn, whenever Player B places a valid coin centered at some position <code>p</code>, Player A places a coin at the <b>diametrically opposite</b> position <code>-p</code> (the same distance from the center on the opposite side).",
+      "Because all previously placed coins (apart from the center coin) come in symmetric pairs <code>(q, -q)</code> and the table is circular, if <code>p</code> fits completely inside the table without overlapping earlier coins, then <code>-p</code> does too.",
+      "Moreover, B's coin at <code>p</code> cannot overlap A's mirrored coin at <code>-p</code>: since <code>p</code> does not overlap the center coin of radius <code>r</code>, its center is at distance at least <code>2r</code> from the origin, so <code>p</code> and <code>-p</code> are at least <code>4r</code> apart.",
+      "Since the table has finite area, the game must end; because A always has a valid response to B's move, B must eventually run out of space and A wins."
+    ],
+    "answer": "Player A places the first coin at the exact center of the round table, then mirrors every coin Player B places by putting a coin at the diametrically opposite spot across the center.",
+    "followUps": [
+      "Why is it essential to prove that Player B's coin cannot overlap Player A's mirrored response across the center?",
+      "Does this center-and-mirror strategy still guarantee a win on a square, rectangular, or elliptical table?"
+    ],
+    "interviewTip": "Explicitly prove the two conditions interviewers check on mirror strategies: the mirrored spot stays on the board and never overlaps the move it is mirroring."
+  },
+  {
+    "id": "secret-mail-problem",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Person <code>A</code> wants to send a secret message to friend <code>B</code> by mail, but an untrusted intermediary <code>C</code> has access to all mail passing between them and will read any unlocked message.</p><p><code>A</code> puts the message inside a lockable box and secures it with a padlock, but <code>A</code> is not allowed to send the key through the mail (and <code>B</code> does not have a copy of <code>A</code>'s key). How can <code>A</code> send the message to <code>B</code> securely?</p>",
+    "mockReady": true,
+    "summary": "A wants to mail a confidential message inside a lockable box to B through an untrusted intermediary C who inspects any unlocked parcel. Neither A nor B has a copy of the other's padlock key—how can A deliver the message securely?",
+    "hints": [
+      "The box cannot travel unlocked at any point, and keys cannot be mailed safely either.",
+      "Nothing stops a single box from carrying two padlocks at the same time.",
+      "Send the box back and forth so B can apply their own padlock before A removes theirs."
+    ],
+    "keyInsight": "Locking and unlocking commute like layers: if B adds their own padlock before A removes theirs, the box stays locked throughout transit while transferring ownership of the lock.",
+    "steps": [
+      "<code>A</code> places the secret message in the box, secures it with <b>A's padlock</b>, and mails it to <code>B</code>.",
+      "<code>B</code> receives the box (unable to open it), attaches <b>B's own padlock</b> alongside A's, and mails the doubly locked box back to <code>A</code>.",
+      "<code>A</code> unlocks and removes <b>A's padlock</b>—leaving the box still secured by B's padlock—and mails it back to <code>B</code>.",
+      "<code>B</code> unlocks and removes <b>B's padlock</b>, opens the box, and reads the message safely."
+    ],
+    "answer": "<code>A</code> locks the box with A's padlock and sends it to <code>B</code>; <code>B</code> adds B's padlock and sends it back; <code>A</code> removes A's padlock and sends it to <code>B</code>; <code>B</code> unlocks B's padlock to read the message.",
+    "followUps": [
+      "How does this three-trip protocol correspond to Shamir's three-pass protocol in cryptography?",
+      "What happens if the untrusted intermediary C can intercept and replace B's padlock with their own (a man-in-the-middle attack)?"
+    ],
+    "interviewTip": "Mention the real-world security caveat—this three-pass protocol protects against a passive eavesdropper, not an active attacker who swaps padlocks mid-transit."
+  },
+  {
+    "id": "secret-word",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "state-search"
+    ],
+    "cleanProblem": "<p>A teacher writes six words on a board: <code>cat</code>, <code>dog</code>, <code>has</code>, <code>max</code>, <code>dim</code>, <code>tag</code>. She chooses one of these words and gives three students—<b>Albert</b>, <b>Bernard</b>, and <b>Cheryl</b>—each a piece of paper containing one distinct letter from that word.</p><p>She then asks them in turn:</p><ul><li>\"Albert, do you know the word?\" Albert immediately replies, <b>\"Yes.\"</b></li><li>\"Bernard, do you know the word?\" Bernard thinks for a moment and replies, <b>\"Yes.\"</b></li><li>\"Cheryl, do you know the word?\" Cheryl thinks and replies, <b>\"Yes.\"</b></li></ul><p>What is the secret word?</p>",
+    "mockReady": true,
+    "summary": "Six three-letter words—<code>cat</code>, <code>dog</code>, <code>has</code>, <code>max</code>, <code>dim</code>, <code>tag</code>—are on a board, and one secret word is chosen with its three distinct letters handed privately to Albert, Bernard, and Cheryl. Asked in sequence if they know the word, Albert immediately says yes, Bernard pauses and says yes, and Cheryl pauses and says yes; deduce the word.",
+    "hints": [
+      "Albert knows on turn 1 only if his letter appears in just a single word out of all six.",
+      "Which word has zero unique letters, and must therefore be eliminated as soon as Albert says yes?",
+      "Remember that each student holds one of the three distinct letters of the chosen word: after removing Albert's unique letter from a candidate word, can Bernard identify the word from either remaining letter?",
+      "Check which remaining word leaves a unique letter for Bernard AND then a unique letter for Cheryl once Bernard's candidates are pruned."
+    ],
+    "keyInsight": "Each player's \"yes\" eliminates every word that lacks a uniquely identifying letter for that player among the still-possible words and remaining unused letters of each word.",
+    "steps": [
+      "Count letter appearances across <code>{cat, dog, has, max, dim, tag}</code>: the unique letters appearing in only one word are <code>c</code> (cat), <code>o</code> (dog), <code>h, s</code> (has), <code>x</code> (max), and <code>i</code> (dim).",
+      "<b>Albert says yes:</b> Albert must hold one of those unique letters; since <code>tag</code> contains only repeated letters (<code>t, a, g</code> each appear twice or more), <b><code>tag</code> is eliminated</b>, leaving <code>{cat, dog, has, max, dim}</code>.",
+      "<b>Bernard thinks and says yes:</b> Because Bernard holds one of the remaining two letters of the chosen word, check each survivor after removing Albert's unique letter: in <code>max</code> (without <code>x</code>), <code>m</code> and <code>a</code> still appear in other surviving words; in <code>dim</code> (without <code>i</code>), <code>d</code> and <code>m</code> still appear in <code>dog</code> and <code>max</code>.",
+      "By contrast, in <code>{cat, dog, has}</code>, the letters <code>t</code> (cat), <code>g</code> (dog), and <code>h/s</code> (has) uniquely identify their word once <code>tag</code> is gone—so <b><code>max</code> and <code>dim</code> are eliminated</b>, leaving <code>{cat, dog, has}</code>.",
+      "<b>Cheryl thinks and says yes:</b> For <code>cat</code> (with Albert=<code>c</code>, Bernard=<code>t</code>), Cheryl would hold <code>a</code>, which appears in both <code>cat</code> and <code>has</code>; similarly for <code>has</code> (with Albert and Bernard holding <code>h</code> and <code>s</code>), Cheryl would also hold <code>a</code> and remain uncertain.",
+      "Only <b><code>dog</code></b> works for all three: Albert holds <code>o</code>, Bernard holds <code>g</code> (uniquely identifying <code>dog</code> once <code>tag</code> is gone), and Cheryl holds <code>d</code> (uniquely identifying <code>dog</code> once <code>dim</code> is eliminated)."
+    ],
+    "answer": "The secret word is <b><code>dog</code></b> (Albert has <code>o</code>, Bernard has <code>g</code>, and Cheryl has <code>d</code>).",
+    "followUps": [
+      "Would the answer still be unique if two students were allowed to receive the same letter from the secret word?",
+      "Why did Bernard and Cheryl need to pause before answering, whereas Albert knew immediately?"
+    ],
+    "interviewTip": "Explicitly note why <code>max</code> and <code>dim</code> fail for Bernard: once Albert claims the lone unique letter in those words, neither remaining letter distinguishes them among the surviving candidates."
+  },
+  {
+    "id": "selling-chocolates",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>Ram and Shyam each start with the same number of chocolates. Ram sells his chocolates at a rate of <b>2 pieces per rupee</b>, and Shyam sells his at a rate of <b>3 pieces per rupee</b>.</p><p>They decide to mix their chocolates and sell them together at a rate of <b>5 pieces for 2 rupees</b>. After selling all the chocolates, they find that their total earnings are <b>7 rupees less</b> than what they would have earned by selling them separately.</p><p>How many chocolates did each of them have initially?</p>",
+    "mockReady": true,
+    "summary": "Ram and Shyam start with an equal number of chocolates; Ram's rate is 2 for ₹1 and Shyam's is 3 for ₹1. When they pool all their chocolates and sell them together at 5 for ₹2, their total revenue drops by ₹7—find how many chocolates each started with.",
+    "hints": [
+      "Let <code>x</code> be the initial number of chocolates each person owns, so they sell <code>2x</code> chocolates in total when combined.",
+      "Write the separate earnings as <code>x / 2 + x / 3</code> and the combined earnings as <code>2x * (2 / 5)</code>.",
+      "Set the difference between separate and combined earnings equal to 7 and clear denominators using the LCM of 2, 3, and 5."
+    ],
+    "keyInsight": "Mixing prices at 5 for ₹2 applies the harmonic average rate (equal money per rate) rather than the arithmetic average per chocolate (<code>(1/2 + 1/3)/2 = 5/12</code> instead of <code>2/5</code>), losing ₹<code>1/30</code> per pair of chocolates.",
+    "steps": [
+      "Let <code>x</code> be the number of chocolates Ram and Shyam each start with, giving <code>2x</code> chocolates in total.",
+      "Calculate separate revenue: Ram earns <code>x / 2</code> rupees and Shyam earns <code>x / 3</code> rupees, totaling <code>5x / 6</code> rupees.",
+      "Calculate combined revenue: selling <code>2x</code> chocolates at 5 for ₹2 (<code>2/5</code> rupees per piece) yields <code>2x * (2/5) = 4x / 5</code> rupees.",
+      "Set up the shortfall equation: <code>5x / 6 - 4x / 5 = 7</code>, which simplifies over the common denominator 30 to <code>(25x - 24x) / 30 = 7</code>.",
+      "Solve to get <code>x / 30 = 7</code>, so <b><code>x = 210</code></b> chocolates each (verify: separate ₹105 + ₹70 = ₹175 vs. combined 420 * 2/5 = ₹168, a ₹7 difference)."
+    ],
+    "answer": "Each of them initially had <b>210</b> chocolates.",
+    "followUps": [
+      "Intuitively, why isn't \"5 chocolates for ₹2\" the fair combined rate when Ram sells 2 for ₹1 and Shyam sells 3 for ₹1?",
+      "If the problem required no leftover partial bundles at any rate, what is the smallest positive initial count <code>x</code> they could have?"
+    ],
+    "interviewTip": "Call out the harmonic-vs-arithmetic mean trap immediately: adding counts per rupee assumes equal rupees spent on each rate rather than equal quantities sold."
+  },
+  {
+    "id": "similarities",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>For each of the following ten groups of words, which item is least like the others?</p><ol><li>Pen — Ink — Pencil — Paintbrush — Ballpoint</li><li>Cauliflower — Courgette — Carrot — Fennel — Potato</li><li>Knee — Arm — Hair — Head — Foot</li><li>Ship — Plane — Helicopter — Hang-glider — Balloon</li><li>Eagle — Falcon — Vulture — Hawk — Cormorant</li><li>Bricks — Roof — Window — Chimney — Wall</li><li>Carbon — Nitrogen — Oxygen — Sulphur — Tin</li><li>Knife — Fork — Spoon — Spatula — Saucepan</li><li>Whale — Dolphin — Seal — Shark — Porpoise</li><li>Mushroom — Chicken — Carrot — Potato</li></ol>",
+    "mockReady": false,
+    "summary": "Identify the odd one out in each of ten word groups spanning tools, foods, body parts, vehicles, birds, building elements, chemical elements, kitchenware, aquatic animals, and ingredients.",
+    "hints": [
+      "For each group, look for a clear functional, biological, or physical property shared by all items except one.",
+      "Distinguish raw materials or consumables from tools/structures (e.g., Ink vs. writing tools, Bricks vs. house parts, Tin vs. nonmetals).",
+      "Check biological classifications carefully rather than relying on folk myths—for instance, compare fish vs. marine mammals in the aquatic group."
+    ],
+    "keyInsight": "Every group hinges on separating one category boundary—material vs. tool, living vs. non-living, metal vs. nonmetal, or biological class—rather than surface associations.",
+    "steps": [
+      "<b>Tools, materials &amp; house parts:</b> <b>Ink</b> (consumable liquid vs. writing/painting instruments), <b>Bricks</b> (raw material vs. architectural house components), and <b>Saucepan</b> (cooking vessel/container vs. handheld utensils).",
+      "<b>Biology &amp; anatomy:</b> <b>Hair</b> (dead keratin growth vs. living structural body parts) and <b>Mushroom</b> (a fungus, whereas Chicken, Carrot, and Potato are animal or plant foods).",
+      "<b>Produce &amp; chemistry:</b> <b>Fennel</b> (aromatic herb whose seeds are widely used as a spice/flavoring, unlike the other four plain vegetables) and <b>Tin</b> (the only metal among nonmetals Carbon, Nitrogen, Oxygen, and Sulphur).",
+      "<b>Transport &amp; birds:</b> <b>Ship</b> (travels on water while Plane, Helicopter, Hang-glider, and Balloon travel in air); for birds, <b>Cormorant</b> is the only non-raptor waterbird (while <b>Vulture</b> is singled out if contrasting obligate carrion scavengers against active hunters).",
+      "<b>Aquatic animals:</b> <b>Shark</b> is the odd one out because it is a cartilaginous fish breathing through gills, whereas Whale, Dolphin, Seal, and Porpoise are all air-breathing marine mammals."
+    ],
+    "answer": "<b>1.</b> Ink &nbsp;|&nbsp; <b>2.</b> Fennel &nbsp;|&nbsp; <b>3.</b> Hair &nbsp;|&nbsp; <b>4.</b> Ship &nbsp;|&nbsp; <b>5.</b> Cormorant (non-raptor waterbird; or Vulture as obligate carrion eater) &nbsp;|&nbsp; <b>6.</b> Bricks &nbsp;|&nbsp; <b>7.</b> Tin &nbsp;|&nbsp; <b>8.</b> Saucepan &nbsp;|&nbsp; <b>9.</b> Shark (only fish; the rest are mammals) &nbsp;|&nbsp; <b>10.</b> Mushroom.",
+    "followUps": [
+      "In the aquatic group, why is \"the others have blowholes\" biologically inaccurate even though Shark is still the odd one out?",
+      "How do you defend an odd-one-out choice when multiple valid groupings exist, such as Cormorant vs. Vulture?"
+    ],
+    "interviewTip": "Always state the exact unifying property of the remaining items before naming the outlier—and double-check biological facts (like seals having nostrils, not blowholes) instead of repeating common trivia errors."
+  }
+]

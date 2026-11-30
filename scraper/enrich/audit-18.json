@@ -1,0 +1,461 @@
+[
+  {
+    "id": "the-flower-garden",
+    "difficulty": "easy",
+    "techniques": [
+      "pigeonhole",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>In a certain flower garden, every flower is either red, yellow, or blue, and all three colors are represented. A first statistician visits the garden and observes that whatever three flowers you pick, at least one of them is bound to be red. A second statistician visits and observes that whatever three flowers you pick, at least one of them is bound to be yellow.</p><p>Two logic students hear about these observations and argue. The first student says: &ldquo;It therefore follows that whatever three flowers you pick, at least one is bound to be blue, doesn&rsquo;t it?&rdquo; The second student replies: &ldquo;Of course not!&rdquo;</p><p>Which student is right, and why?</p>",
+    "mockReady": true,
+    "summary": "A garden contains red, yellow, and blue flowers, with every color present at least once. Given that any selection of three flowers includes at least one red and at least one yellow, decide whether any three picked must also include a blue flower.",
+    "hints": [
+      "What is the maximum possible number of non-red flowers if you can never pick three flowers without getting a red one?",
+      "Apply the exact same upper bound to non-yellow flowers, then combine it with the guarantee that all three colors exist."
+    ],
+    "keyInsight": "Guaranteeing a red flower in every trio caps non-red flowers at 2, which forces exactly 1 yellow and 1 blue; repeating for yellow forces exactly 1 red.",
+    "steps": [
+      "Let <code>R, Y, B &ge; 1</code> be the counts of red, yellow, and blue flowers in the garden.",
+      "Because every subset of 3 flowers must contain a red flower, there cannot be 3 or more non-red flowers—otherwise we could pick 3 non-red flowers. Thus <code>Y + B &le; 2</code>.",
+      "Since <code>Y &ge; 1</code> and <code>B &ge; 1</code>, the inequality <code>Y + B &le; 2</code> forces <code>Y = 1</code> and <code>B = 1</code>.",
+      "By the same reasoning on the second observation, at most 2 non-yellow flowers can exist, so <code>R + B &le; 2</code>, which forces <code>R = 1</code>.",
+      "Hence the entire garden holds only <code>3</code> flowers (one red, one yellow, one blue), so any pick of 3 flowers is the whole garden and must include the blue flower."
+    ],
+    "answer": "<b>Yes</b>, the first student is correct—the garden has only 3 flowers total (one of each color), so any three picked include a blue one.",
+    "followUps": [
+      "What changes if the problem does NOT guarantee that at least one blue flower exists in the garden?",
+      "Generalize: with k colors all present, if every pick of m flowers contains at least one of each of k - 1 colors, what is the maximum garden size?"
+    ],
+    "interviewTip": "Translating 'every subset of size 3 hits set A' into 'the complement of A has size at most 2' turns wordy logic statements into effortless algebra."
+  },
+  {
+    "id": "the-four-friends",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Four friends—Alice, Bob, Cindy, and Dave—participated in a puzzle-solving competition. Using the clues below, determine as much as possible about their finishing order, favorite colors, and solving times:</p><ul><li>The person who finished first took the least amount of time to solve the puzzle.</li><li>Bob took longer to solve the puzzle than both Alice and Cindy.</li><li>Dave&rsquo;s favorite color is blue, and he finished before the person whose favorite color is green.</li><li>The person who finished second took twice as long as the person who finished third.</li><li>The person who finished last had yellow as their favorite color.</li></ul>",
+    "mockReady": true,
+    "summary": "Four competitors—Alice, Bob, Cindy, and Dave—are ranked with clues about finish order, favorite colors, and solving times. Note that the scraped problem contains a contradiction in solving times and leaves several attributes underdetermined; determine everything that can be rigorously deduced.",
+    "hints": [
+      "Ignore the contradictory time ratio first and focus strictly on ordering clues: who must Bob finish behind?",
+      "If Bob cannot be 1st or 2nd, test whether Bob could possibly finish 3rd without forcing Dave into 4th.",
+      "Check whether the clues ever distinguish Alice from Cindy, or Dave (1st vs. 2nd), and notice that 2nd place taking twice as long as 3rd violates standard finishing order."
+    ],
+    "keyInsight": "Since Bob trails both Alice and Cindy, placing Bob 3rd would trap Dave in 4th place and violate Dave finishing ahead of Green—forcing Bob into 4th (yellow), while the remaining clues leave exact times and the top-3 order incomplete.",
+    "steps": [
+      "<b>Flag the inconsistent/missing constraints:</b> Under standard race rules (earlier finish = shorter time, per Clue 1), Clue 4 ('2nd took twice as long as 3rd') contradicts itself unless participants had staggered start times or the clue meant '3rd took twice as long as 2nd'. Also, no numerical time values are given.",
+      "<b>Bound Bob's rank:</b> Clue 2 states Bob took longer than both Alice and Cindy, putting Bob behind both of them—so Bob can only finish <b>3rd or 4th</b>.",
+      "<b>Eliminate Bob = 3rd:</b> If Bob were 3rd, Alice and Cindy would occupy 1st and 2nd, forcing Dave into 4th. Yet Clue 3 requires Dave (blue) to finish ahead of someone who likes green—impossible if Dave is last.",
+      "<b>Deduce Bob = 4th (Yellow):</b> Therefore Bob must finish <b>4th</b>, and by Clue 5, Bob's favorite color is <b>yellow</b>.",
+      "<b>Bound the top three:</b> Dave (blue) cannot be 4th and must precede Green (who must be in {2nd, 3rd}), so Dave finishes <b>1st or 2nd</b>, while Alice and Cindy fill the remaining two spots in {1st, 2nd, 3rd}, with one of them liking green after Dave.",
+      "<b>Remaining ambiguity:</b> Without extra clues, we cannot uniquely order {Alice, Cindy, Dave}, determine whether Alice or Cindy likes green, identify the fourth person's color, or compute numerical solving times."
+    ],
+    "answer": "<b>Bob finished 4th (favorite color: yellow)</b>, <b>Dave (blue) finished 1st or 2nd</b> ahead of whichever of <b>Alice or Cindy likes green</b>. The exact top-3 permutation, the remaining color, and numerical solving times are underdetermined, and Clue 4 ('2nd took twice as long as 3rd') is contradictory without staggered starts.",
+    "followUps": [
+      "If Clue 4 was meant to say '3rd took twice as long as 2nd' and the fastest solver took 10 minutes, what minimal extra clue would make the solution unique?",
+      "How would staggered start times reconcile Clue 4 with the given finishing order?"
+    ],
+    "interviewTip": "If an interview puzzle has contradictory or missing constraints, prove exactly what is forced and calmly pinpoint the ambiguity rather than inventing assumptions to force a unique answer."
+  },
+  {
+    "id": "the-fox-the-duck-and-a-circular-pond",
+    "difficulty": "hard",
+    "techniques": [
+      "geometry",
+      "rate-time-work",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A duck being chased by a fox takes refuge at the center of a circular pond of radius <code>r</code>. The duck can only take flight from dry land (not from the water), while the fox cannot swim. The fox runs along the shore at four times the duck&rsquo;s swimming speed.</p><p>Assuming both the duck and the fox act optimally, can the duck ever reach the edge of the pond and fly away safely?</p>",
+    "mockReady": true,
+    "summary": "A duck begins at the center of a circular pond of radius <code>r</code>, while a fox patrols the shoreline at four times the duck's swimming speed. Can the duck reach the shore without being intercepted so it can fly away?",
+    "hints": [
+      "Swimming straight from the center fails because the fox covers half the circumference (<code>&pi;r</code>) faster than the duck covers <code>r</code> at one-fourth the speed.",
+      "Notice that near the center, a tiny circle has a much smaller circumference, giving the duck a higher angular speed than the fox.",
+      "Find the range of orbit radii <code>&rho;</code> that both out-turns the fox (<code>&rho; &lt; r/4</code>) and leaves a short enough final radial sprint once the fox is <code>180&deg;</code> opposite."
+    ],
+    "keyInsight": "Orbiting at a radius strictly inside <code>r / 4</code> lets the duck lap the fox angularly until they are diametrically opposite, leaving a radial dash shorter than the fox's half-circle run if the orbit radius exceeds <code>(1 - &pi;/4)r</code>.",
+    "steps": [
+      "Let the duck's swim speed be <code>v</code>, so the fox runs along the perimeter at <code>4v</code>.",
+      "<b>Why a direct dash fails:</b> Swimming straight to the edge takes time <code>r / v</code>, while the fox reaches that point via a semicircle in <code>&pi;r / (4v) &approx; 0.785r / v &lt; r / v</code>.",
+      "<b>Out-turning the fox:</b> If the duck swims along a concentric circle of radius <code>&rho;</code>, its angular speed is <code>v / &rho;</code> while the fox's maximum angular speed is <code>4v / r</code>. Note that at exact radius <code>r / 4</code> their angular speeds tie, so the fox could mirror the duck indefinitely; the duck must choose <code>&rho; &lt; r / 4</code> so <code>v / &rho; &gt; 4v / r</code>.",
+      "With strictly greater angular speed, the duck steadily opens the angular gap until the fox is directly opposite across the center (<code>&pi;</code> radians away).",
+      "<b>Final radial sprint:</b> From that opposite position, the duck swims straight outward distance <code>r - &rho;</code> in time <code>(r - &rho;) / v</code>, while the fox must run <code>&pi;r</code> in time <code>&pi;r / (4v)</code>.",
+      "For the duck to win, we need <code>r - &rho; &lt; &pi;r / 4</code>, i.e., <code>&rho; &gt; (1 - &pi;/4)r &approx; 0.2146r</code>. Choosing any radius in the open interval <code>((1 - &pi;/4)r, r / 4)</code> guarantees escape."
+    ],
+    "answer": "<b>Yes</b>—orbit in a concentric circle of radius <code>&rho;</code> strictly between <code>(1 - &pi;/4)r</code> and <code>r / 4</code> until the fox is <code>180&deg;</code> opposite, then sprint radially to the shore.",
+    "followUps": [
+      "What is the maximum fox-to-duck speed ratio for which this two-phase orbit-then-sprint strategy still works? (Answer: pi + 1 &approx; 4.1416.)",
+      "Can the duck still escape if the fox runs even faster (say 4.5x) by curving its escape path instead of dashing radially?"
+    ],
+    "interviewTip": "Check boundary equality carefully: at exact radius r/4 the angular speeds are equal, so specify an open interval strictly below r/4 and strictly above (1 - pi/4)r."
+  },
+  {
+    "id": "the-hands-of-a-clock-first-overlap",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "geometry"
+    ],
+    "cleanProblem": "<p>On a standard analog clock, the hour hand and minute hand are exactly aligned at 12:00 midnight. When will they next precisely overlap, and how many times do they cross paths in a full 24-hour day?</p>",
+    "mockReady": true,
+    "summary": "On a standard analog clock whose hour and minute hands align at 12:00 midnight, find the exact time of their next overlap and the total number of overlaps in a 24-hour day.",
+    "hints": [
+      "Compute the angular speed of each hand in degrees per minute, then subtract to get their relative speed.",
+      "The minute hand must gain a full 360 degrees on the hour hand before they align again.",
+      "For the 24-hour count, subtract total revolutions of the hour hand from total revolutions of the minute hand."
+    ],
+    "keyInsight": "The minute hand laps the hour hand at a constant relative speed of <code>5.5&deg;/min</code>, completing <code>24 - 2 = 22</code> relative laps every 24 hours.",
+    "steps": [
+      "Find each hand's angular rate: the minute hand sweeps <code>360&deg; / 60 = 6&deg;/min</code>, while the hour hand sweeps <code>360&deg; / 720 = 0.5&deg;/min</code>.",
+      "Their relative angular speed is <code>6&deg; - 0.5&deg; = 5.5&deg;/min</code> (or <code>11/2&deg;/min</code>).",
+      "Starting aligned at 12:00 AM, the next overlap occurs when the minute hand gains <code>360&deg;</code>: <code>360 / 5.5 = 720 / 11 = 65 + 5/11</code> minutes.",
+      "Converting <code>65 + 5/11</code> minutes past midnight yields <code>1 hour, 5 minutes, and 300/11 &approx; 27.27 seconds</code>—i.e., approximately <b>1:05:27 AM</b>.",
+      "Over 24 hours, the minute hand completes <code>24</code> full rotations and the hour hand completes <code>2</code> rotations, so the minute hand overtakes the hour hand <code>24 - 2 = 22</code> times."
+    ],
+    "answer": "Next overlap occurs at <b><code>1:05:27 AM</code></b> (exact: <code>65 5/11</code> minutes after midnight), and the hands overlap <b>22 times</b> in a 24-hour day.",
+    "followUps": [
+      "How many times per 24-hour day do the hour and minute hands form a 90-degree angle?",
+      "At what times between 3:00 and 4:00 are the hands pointing in exact opposite directions (180 degrees apart)?"
+    ],
+    "interviewTip": "Using relative revolutions (24 - 2 = 22) avoids the off-by-one trap around the 11-to-12-to-1 window."
+  },
+  {
+    "id": "the-lion-and-the-unicorn",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "state-search"
+    ],
+    "cleanProblem": "<p>While walking through a mysterious forest, Alice meets a Lion and a Unicorn. Each creature follows a fixed weekly schedule of lying and telling the truth:</p><ul><li><b>Lion:</b> Lies on Monday, Tuesday, and Wednesday; tells the truth on Thursday, Friday, Saturday, and Sunday.</li><li><b>Unicorn:</b> Lies on Thursday, Friday, and Saturday; tells the truth on Sunday, Monday, Tuesday, and Wednesday.</li></ul><p>Both creatures make the same statement to Alice:</p><ul><li><b>Lion:</b> &ldquo;Yesterday I was lying.&rdquo;</li><li><b>Unicorn:</b> &ldquo;Yesterday I was lying.&rdquo;</li></ul><p>On which day of the week did Alice meet them?</p>",
+    "mockReady": true,
+    "summary": "Alice meets a Lion (who lies Mon–Wed and speaks truth Thu–Sun) and a Unicorn (who lies Thu–Sat and speaks truth Sun–Wed). Both claim they were lying yesterday; determine what day of the week it is.",
+    "hints": [
+      "Test what happens when a creature speaks the truth today AND also spoke the truth yesterday—could it say 'Yesterday I was lying'?",
+      "The same check applies when a creature lies two days in a row, leaving only days where a creature's truth-telling status switches.",
+      "Find each creature's transition days and take their intersection."
+    ],
+    "keyInsight": "A creature can state 'Yesterday I was lying' only on a day when its honesty flips relative to the previous day.",
+    "steps": [
+      "Analyze when any speaker can say <i>'Yesterday I was lying'</i>: if speaking truth today, yesterday must have been a lie; if lying today, yesterday must have been truth. Thus the statement is possible <b>only on transition days</b>.",
+      "<b>Lion's transitions</b> (lies Mon–Wed, truth Thu–Sun): switches truth&rarr;lie on <b>Monday</b>, and lie&rarr;truth on <b>Thursday</b>.",
+      "<b>Unicorn's transitions</b> (lies Thu–Sat, truth Sun–Wed): switches truth&rarr;lie on <b>Thursday</b>, and lie&rarr;truth on <b>Sunday</b>.",
+      "Intersecting both sets of valid days—<code>{Monday, Thursday} &cap; {Thursday, Sunday}</code>—leaves <b>Thursday</b> as the unique answer.",
+      "Sanity check for Thursday: the Lion tells the truth today and lied Wednesday (consistent), while the Unicorn lies today and told the truth Wednesday (consistent)."
+    ],
+    "answer": "<b>Thursday</b>.",
+    "followUps": [
+      "Which days would be possible if the Lion instead said 'Tomorrow I will be lying'?",
+      "Suppose only the Lion spoke and said 'Yesterday I was lying, and tomorrow I will tell the truth'—could you still identify a unique day?"
+    ],
+    "interviewTip": "Reframing 'Yesterday I was lying' as a state-transition detector lets you solve Knights-and-Knaves schedule puzzles at a glance without checking all 7 days twice."
+  },
+  {
+    "id": "the-lost-bus-number",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Jay arrived late to visit his friend Rakesh after accidentally leaving his luggage under his bus seat and filing a report at the police station. When Rakesh asked if he knew the bus number, Jay couldn&rsquo;t recall the exact digits, but he remembered one peculiarity: the bus number was a perfect square, and when viewed upside down, it was also a perfect square.</p><p>Rakesh called the bus company and learned that they operate exactly 500 buses, numbered <code>1</code> through <code>500</code>. With that fact, Rakesh deduced the bus number within a minute. What was the bus number?</p>",
+    "mockReady": true,
+    "summary": "A traveler forgets luggage on a bus numbered between 1 and 500, recalling only that the bus number is a perfect square and remains a perfect square when viewed upside down (rotated 180 degrees). Determine the bus number.",
+    "hints": [
+      "First filter the digits 0 through 9 to keep only those that still form a valid digit after a 180-degree rotation.",
+      "Under 180-degree rotation, 0, 1, and 8 map to themselves, while 6 and 9 swap roles; all other digits become unreadable.",
+      "List all perfect squares between 1 and 500 built exclusively from the digits {0, 1, 6, 8, 9} and test their upside-down reversals."
+    ],
+    "keyInsight": "Restricting to rotatable digits {0, 1, 6, 8, 9} narrows the 22 squares up to 500 down to just a handful of candidates, leaving 196 as the unique multi-digit square whose 180-degree flip (961) is also a square.",
+    "steps": [
+      "Identify which standard digits stay valid when rotated 180 degrees: <code>0 → 0</code>, <code>1 → 1</code>, <code>8 → 8</code>, <code>6 → 9</code>, and <code>9 → 6</code>.",
+      "List the perfect squares from <code>1</code> to <code>500</code> (<code>1²</code> through <code>22² = 484</code>) that use only digits from <code>{0, 1, 6, 8, 9}</code>: <code>1, 9, 16, 81, 100, 169, 196</code>.",
+      "Rotate each candidate 180 degrees (reversing digit order and swapping <code>6 ↔ 9</code>): <code>9 → 6</code>, <code>16 → 91</code>, <code>81 → 18</code>, <code>169 → 691</code>, and <code>196 → 961</code>.",
+      "Exclude single-digit <code>1</code> (trivially unchanged) and <code>100</code> (rotates to <code>001</code> with invalid leading zeros); among the remaining candidates, only <code>961 = 31²</code> is a perfect square.",
+      "Verify: <code>196 = 14² ≤ 500</code>, and rotating it 180 degrees produces <code>961 = 31²</code>."
+    ],
+    "answer": "196 (14²), which turns upside down to become 961 (31²).",
+    "followUps": [
+      "Why are 1 and 100 normally ruled out, and what if seven-segment display reflections (2 and 5) were also allowed?",
+      "What is the smallest 4-digit square whose 180-degree rotation is a different perfect square?"
+    ],
+    "interviewTip": "Explicitly state your digit-rotation convention (including why leading zeros like 001 from 100 are disallowed) before enumerating the small candidate set."
+  },
+  {
+    "id": "the-neighbour",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Find all positive integers <code>n</code> for which an <code>n &times; n</code> grid can be filled with <code>+</code> and <code>&minus;</code> signs (one per cell) such that every cell has <b>exactly one</b> orthogonally adjacent neighbor (immediately next to it horizontally in the same row or vertically in the same column) with the opposite sign.</p>",
+    "mockReady": true,
+    "summary": "Find every grid size n for which an n × n board can be filled with + and − symbols so that each cell shares an edge with exactly one orthogonally adjacent neighbor holding the opposite symbol.",
+    "hints": [
+      "Think of each opposite-sign boundary between adjacent cells as an edge pairing those two cells together.",
+      "If every cell must have degree 1 in these opposite-sign pairings, what does that imply about the total cell count n²?",
+      "When n is even, try filling entire rows (or columns) with identical signs in a pattern of single outer rows and doubled inner bands: +, −, −, +, +, ... ",
+      "To show no other configurations exist for even n, fix the top-left corner and trace how adjacent cells are forced across rows 1, 2, and 3."
+    ],
+    "keyInsight": "Opposite-sign adjacencies must form a perfect matching of all n² cells—immediately ruling out odd n—and forcing from a corner shows that even n admits only four alternating stripe patterns.",
+    "steps": [
+      "Model opposite-sign orthogonal adjacencies as edges of a subgraph on the <code>n × n</code> grid; because every cell has exactly one opposite-sign neighbor, every cell has degree 1 in this subgraph.",
+      "By the handshaking lemma (or pairing), a graph where every vertex has degree 1 requires an even number of vertices, so <code>n²</code> must be even—making all <b>odd n</b> impossible.",
+      "For any <b>even n ≥ 2</b>, construct a valid grid by filling row 1 with <code>+</code>, rows 2–3 with <code>−</code>, rows 4–5 with <code>+</code>, and repeating pairs of identical rows until the final row <code>n</code> has a single <code>+</code> (or <code>−</code>) band.",
+      "Check any cell in this construction: same-row neighbors share its sign, while along its column it sees one opposite-sign neighbor (above or below) and, if interior, one same-sign neighbor.",
+      "To prove uniqueness up to sign inversion and 90-degree rotation, assume the top-left corner is <code>+</code>; by symmetry set its right neighbor to <code>+</code> and bottom neighbor <code>(2,1)</code> to <code>−</code>.",
+      "Because <code>(2,1)</code> now has its one opposite neighbor above it, <code>(2,2)</code> must be <code>−</code>, which satisfies <code>(1,2)</code>'s quota and forces <code>(1,3)</code> to be <code>+</code>; induction across the width forces all of row 1 to be <code>+</code> and all of row 2 to be <code>−</code>.",
+      "Row 2 cells already have their opposite neighbor in row 1, so row 3 must be all <code>−</code>; row 3 cannot end the grid (its cells would have zero opposite neighbors), forcing row 4 to be all <code>+</code>, which can either end an even-sized grid or continue inductively."
+    ],
+    "answer": "All even positive integers n (n = 2, 4, 6, ...), and no odd values of n.",
+    "followUps": [
+      "What happens if the board is rectangular (m × n) instead of square—for which (m, n) does a filling exist?",
+      "How does the answer change if each cell must have exactly k opposite-sign neighbors for k = 2 or k = 3?"
+    ],
+    "interviewTip": "Lead with the fast parity/matching proof to eliminate odd n in seconds, then construct the even-n stripe pattern before giving the corner-forcing uniqueness proof."
+  },
+  {
+    "id": "the-number-game",
+    "difficulty": "hard",
+    "techniques": [
+      "binary-search",
+      "case-analysis",
+      "induction"
+    ],
+    "cleanProblem": "<p>Ankur chooses a secret integer <code>X</code> in the range <code>[1, 10000]</code>, and Vijay must guess it in as few guesses as possible. After each guess, Ankur tells Vijay whether the guess is smaller than, larger than, or equal to <code>X</code>. However, Vijay immediately loses if his guess is strictly larger than <code>X</code> two or more times.</p><ol><li>How should Vijay make his guesses, and how many guesses are required in the worst case?</li><li>What strategy should Vijay use if Ankur is allowed to pick an arbitrarily large positive integer <code>X</code> with no upper limit?</li></ol>",
+    "mockReady": true,
+    "summary": "A player must identify a secret positive integer X using comparison feedback ('smaller', 'larger', or 'equal'), losing immediately on the second guess strictly greater than X. Find the optimal worst-case guess count for X in [1, 10000] and an efficient strategy when X has no upper bound.",
+    "hints": [
+      "You are allowed at most one overshoot—once a guess exceeds X, your remaining search must step upward one by one from the last safe lower bound.",
+      "For [1, 10000], fixed step sizes of 100 give 199 guesses, but you can shrink each jump by 1 so every branch finishes within the same worst-case budget (just like the two-egg puzzle).",
+      "For an unbounded X, standard binary search fails because you have no upper limit and would overshoot multiple times; doubling (1, 2, 4, 8, ...) overshoots only once, but how big is its linear fallback?",
+      "Instead of powers of 2, grow your jump sizes linearly (triangular numbers 1, 3, 6, 10, ...) to balance jump guesses against the linear scan after one overshoot."
+    ],
+    "keyInsight": "With only one allowed overshoot, the search reduces to balancing jump count against fallback linear scan: decreasing jumps (k, k−1, ..., 1) achieve 141 guesses on [1, 10000], while increasing triangular jumps m(m+1)/2 achieve O(√X) guesses when X is unbounded.",
+    "steps": [
+      "<b>Part 1 — Bounded [1, 10000]:</b> Notice that after the single allowed overshoot at <code>g &gt; X</code>, you must check candidates sequentially upward from the previous lower bound <code>L</code>, costing <code>g − L − 1</code> more guesses.",
+      "To equalize worst-case depth across all blocks for a budget of <code>k</code> guesses, make the first guess <code>k</code>, then step by <code>k − 1</code>, <code>k − 2</code>, ..., <code>1</code>; a budget of <code>k</code> covers up to <code>k(k + 1) / 2</code> integers.",
+      "Solve <code>k(k + 1) / 2 ≥ 10000</code>: <code>140 × 141 / 2 = 9870 &lt; 10000</code>, while <code>141 × 142 / 2 = 10011 ≥ 10000</code>, giving a minimum worst-case of <b>141 guesses</b> (starting at 141, then 281, 420, ...).",
+      "<b>Part 2 — Unbounded positive X:</b> Plain binary search is invalid (no upper bound and O(log X) overshoots), and exponential doubling (<code>1, 2, 4, ..., 2ᵐ</code>) overshoots once but leaves a gap of size <code>2ᵐ⁻¹ ≈ X / 2</code>, causing <b>O(X)</b> linear fallback.",
+      "Instead, probe at <b>triangular numbers</b> <code>T(m) = m(m + 1) / 2</code> (<code>1, 3, 6, 10, 15, ...</code>); each step increases the interval width by only 1.",
+      "When the <code>m</code>-th probe <code>T(m)</code> first exceeds <code>X</code>, you have used <code>m</code> guesses and narrowed <code>X</code> to the <code>m − 1</code> values between <code>T(m − 1)</code> and <code>T(m)</code>, requiring at most <code>m − 1</code> linear probes.",
+      "Since <code>T(m) ≈ X</code> implies <code>m ≈ √(2X)</code>, total guesses are at most <code>2m − 1 ≈ 2√(2X)</code>, achieving optimal <b>O(√X)</b> query complexity."
+    ],
+    "answer": "For [1, 10000], 141 guesses in the worst case using decreasing jumps (141, 281, 420, ...). For unbounded X, probe triangular numbers 1, 3, 6, 10, ... until the first overshoot and then scan linearly, taking O(√X) guesses.",
+    "followUps": [
+      "How does the optimal bounded strategy change if you are allowed k overshoots instead of 1?",
+      "Can you prove that no deterministic algorithm for unbounded X with 1 allowed overshoot can achieve o(√X) guesses in the worst case?"
+    ],
+    "interviewTip": "Explicitly connect the bounded case to the 2-egg drop recurrence, and explain why doubling fails to beat O(X) in the unbounded case before deriving the O(√X) triangular-jump strategy."
+  },
+  {
+    "id": "pizza-trouble",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Ross and Rachel are about to eat pizza together. Ross brings <code>5</code> pizzas and Rachel brings <code>3</code> pizzas, with each identical pizza cut into <code>6</code> slices (<code>48</code> slices in total). Just before they begin eating, Joey arrives and offers to pay for his share.</p><p>The three friends divide all <code>8</code> pizzas equally and eat them. Joey has <code>$8</code> in cash and decides to pay Ross and Rachel <code>$4</code> each, but Ross objects. How should the <code>$8</code> be divided fairly between Ross and Rachel?</p>",
+    "mockReady": true,
+    "summary": "Two friends bring 5 pizzas and 3 pizzas (each cut into 6 slices), and a third friend joins, splits the food equally among all three, and pays $8 for his share. Divide the $8 fairly between the two hosts.",
+    "hints": [
+      "Do not split the money by the 5:3 ratio of pizzas brought—remember that the two hosts also ate part of their own pizzas.",
+      "Compute how many slices each of the three people actually consumed out of the 48 total slices.",
+      "Subtract each host's personal consumption from what they brought to find how many slices each gave to the third friend."
+    ],
+    "keyInsight": "The payment compensates only the net surplus each host transferred to the newcomer after subtracting their own 16-slice share, turning a 5:3 supply ratio into a 7:1 net contribution.",
+    "steps": [
+      "Compute the total supply and equal share: 8 pizzas × 6 slices = <b>48 slices</b>, so each of the three people eats <code>48 / 3 = 16 slices</code> (<code>8/3</code> pizzas).",
+      "Price each slice from the newcomer's payment: he pays <b>$8</b> for <b>16 slices</b>, making each slice worth <b>$0.50</b> (or <b>$3</b> per full pizza).",
+      "Find the first host's net contribution: brought <code>5 × 6 = 30 slices</code> and ate <code>16</code>, leaving <code>30 − 16 = 14 slices</code> given to the newcomer.",
+      "Find the second host's net contribution: brought <code>3 × 6 = 18 slices</code> and ate <code>16</code>, leaving <code>18 − 16 = 2 slices</code> given to the newcomer.",
+      "Multiply each net surplus by <code>$0.50</code>/slice (a <code>14 : 2 = 7 : 1</code> ratio): the first host receives <b>$7</b> and the second receives <b>$1</b>."
+    ],
+    "answer": "Give $7 to the host who brought 5 pizzas (Ross) and $1 to the host who brought 3 pizzas (Rachel).",
+    "followUps": [
+      "What happens if the second host had brought only 2 pizzas instead of 3?",
+      "If the newcomer paid $12 instead of $8, how would the split change?"
+    ],
+    "interviewTip": "State the unit price per pizza ($3) or per slice ($0.50) right away—it makes why the 3-pizza host only nets $1 immediately obvious."
+  },
+  {
+    "id": "pot-beans",
+    "difficulty": "easy",
+    "techniques": [
+      "parity-invariant",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A pot contains <code>75</code> white beans and <code>150</code> black beans, and next to the pot is a large reserve pile of black beans. A cook repeatedly removes beans from the pot using the following procedure:</p><ul><li>Draw two beans from the pot at random.</li><li>If at least one of the two beans is black, place one black bean onto the reserve pile and drop the other bean (regardless of color) back into the pot.</li><li>If both drawn beans are white, discard both of them and take one black bean from the reserve pile and drop it into the pot.</li></ul><p>Each turn reduces the total number of beans in the pot by <code>1</code>, so eventually only a single bean remains. What color is that last bean?</p>",
+    "mockReady": true,
+    "summary": "A pot starts with 75 white beans and 150 black beans alongside an unlimited reserve of black beans. Each turn two beans are drawn: if either is black, one black bean is discarded and the other bean is returned; if both are white, both are discarded and one reserve black bean is added. Predict the color of the last bean left.",
+    "hints": [
+      "Track how the counts of white and black beans change across all three possible draw outcomes: (B, B), (B, W), and (W, W).",
+      "Notice that the total number of beans drops by exactly 1 every turn, guaranteeing the process ends with 1 bean.",
+      "Look at the number of white beans modulo 2 after each possible transition."
+    ],
+    "keyInsight": "Every move changes the number of white beans by either 0 or −2, preserving the parity of the white-bean count so that an odd starting count (75) can never reach zero.",
+    "steps": [
+      "Let <code>W</code> and <code>B</code> denote the counts of white and black beans in the pot, starting at <code>(W, B) = (75, 150)</code>.",
+      "Analyze all three possible two-bean draws: drawing <code>(B, B)</code> discards one black and returns one black, moving to <code>(W, B − 1)</code>.",
+      "Drawing <code>(B, W)</code> discards the black bean and returns the white one, also moving to <code>(W, B − 1)</code>.",
+      "Drawing <code>(W, W)</code> discards both white beans and inserts one black bean from the reserve, moving to <code>(W − 2, B + 1)</code>.",
+      "In every transition, <code>W + B</code> decreases by 1 and <code>W</code> changes by <code>0</code> or <code>−2</code>, so <code>W mod 2</code> is invariant; since <code>75</code> is odd, when <code>W + B = 1</code>, we must have <code>W = 1</code> and <code>B = 0</code>."
+    ],
+    "answer": "White.",
+    "followUps": [
+      "How does the final bean's color depend on general starting counts W₀ and B₀?",
+      "What if drawing two black beans also swapped them for a white bean from a reserve?"
+    ],
+    "interviewTip": "Whenever a process shrinks a state by 1 step at a time with replacement rules, immediately write out Δ(variable) mod 2 for every case to spot the invariant."
+  },
+  {
+    "id": "the-rabbit-population",
+    "difficulty": "easy",
+    "techniques": [
+      "induction",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>You start with one pair of newborn baby rabbits (one male and one female). Rabbits mature after one month, meaning a female can give birth to a new pair at the end of her second month.</p><p>Assuming rabbits never die and each female produces one new male-female pair every month starting from the end of her second month onward, how many pairs of rabbits will you have after one full year (<code>12</code> months)?</p>",
+    "mockReady": true,
+    "summary": "Beginning at month 0 with one newborn male-female pair of immortal rabbits, each pair matures after one month and produces one new pair at the end of its second month and every month thereafter. Calculate the total number of rabbit pairs after 12 full months.",
+    "hints": [
+      "Distinguish carefully between month 0 (start with 1 newborn pair) and the end of each completed month from 1 through 12.",
+      "At the end of month m, every pair that existed at month m − 2 is mature enough to produce a new pair, while pairs from month m − 1 survive.",
+      "Compute the recurrence P(m) = P(m − 1) + P(m − 2) starting from P(0) = 1 and P(1) = 1 all the way to P(12)."
+    ],
+    "keyInsight": "Because mature pairs survive and every pair aged two months or more spawns one new pair each month, the population satisfies the Fibonacci recurrence P(m) = P(m − 1) + P(m − 2) with P(0) = P(1) = 1, reaching P(12) = 233 after one full year.",
+    "steps": [
+      "Define <code>P(m)</code> as the number of pairs at the end of month <code>m</code>: initially <code>P(0) = 1</code> (newborn pair), and at the end of month 1 they have just matured without giving birth yet, so <code>P(1) = 1</code>.",
+      "At the end of month <code>m ≥ 2</code>, all <code>P(m − 1)</code> existing pairs remain alive, and every pair already alive at month <code>m − 2</code> is at least two months old and births 1 new pair, yielding <code>P(m) = P(m − 1) + P(m − 2)</code>.",
+      "Evaluate the first half-year: <code>P(2) = 2</code>, <code>P(3) = 3</code>, <code>P(4) = 5</code>, <code>P(5) = 8</code>, <code>P(6) = 13</code>.",
+      "Continue through the full 12-month year: <code>P(7) = 21</code>, <code>P(8) = 34</code>, <code>P(9) = 55</code>, <code>P(10) = 89</code>, <code>P(11) = 144</code>, and <code>P(12) = 89 + 144 = 233</code>."
+    ],
+    "answer": "233 pairs of rabbits (466 rabbits total) after 12 full months.",
+    "followUps": [
+      "Why do some sources mistakenly report 144? (Check whether Month 1 means t = 0 or t = 1.)",
+      "What would the population be after 12 months if rabbits stopped breeding or died after 3 months?"
+    ],
+    "interviewTip": "Explicitly anchor t = 0 vs. 'end of Month 1' on a timeline—off-by-one indexing errors (144 vs. 233 vs. 377) are the most common mistake in Fibonacci rabbit problems."
+  },
+  {
+    "id": "the-remaining-numbers",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>The first <code>50</code> natural numbers (<code>1, 2, &hellip;, 49, 50</code>) are written on a board. In a single operation, you pick any two numbers <code>a</code> and <code>b</code> currently on the board, erase both, and write their absolute difference <code>|a &minus; b|</code> on the board.</p><p>If you repeat this operation <code>49</code> times until only one number remains, what are all the possible values of that final remaining number?</p>",
+    "mockReady": true,
+    "summary": "The integers 1 through 50 are written on a whiteboard. In each of 49 moves, two numbers a and b are erased and replaced by their absolute difference |a − b|. Determine every possible value for the single integer left at the end.",
+    "hints": [
+      "Track the sum of all numbers currently on the board before and after replacing a and b with |a − b|.",
+      "Assume a ≤ b: how much does the total sum change when you remove a + b and add b − a?",
+      "Since the initial sum 1 + 2 + ... + 50 = 1275 is odd, only odd values in [0, 50] can survive—now construct an explicit move sequence to reach any odd target k in [1, 49]."
+    ],
+    "keyInsight": "Replacing a ≤ b and b with b − a decreases the board's sum by 2a, preserving the parity of the sum (initially odd, 1275); combined with a simple pairing construction, every odd integer from 1 to 49 is reachable.",
+    "steps": [
+      "Compute the initial sum: <code>S₀ = 1 + 2 + ... + 50 = 50 × 51 / 2 = 1275</code>, which is <b>odd</b>.",
+      "For any move picking <code>a ≤ b</code>, the new sum is <code>S_new = S_old − a − b + (b − a) = S_old − 2a</code>; because <code>2a</code> is even, the parity of the sum never changes.",
+      "Every number produced stays a non-negative integer bounded by <code>max(a, b) ≤ 50</code>, so after 49 moves the single surviving number must be an <b>odd integer in {1, 3, 5, ..., 49}</b>.",
+      "Prove every odd <code>k</code> with <code>1 ≤ k ≤ 49</code> is achievable: first pair <code>1</code> with the even number <code>k + 1</code> to write <code>|(k + 1) − 1| = k</code> (1 move).",
+      "Pair the remaining 48 integers into 24 consecutive pairs—<code>(3, 4), ..., (49, 50)</code> when <code>k = 1</code>, or <code>(2, 3), ..., (k &minus; 1, k)</code> and <code>(k + 2, k + 3), ..., (49, 50)</code> for odd <code>k &ge; 3</code>—replacing all 24 pairs with <code>1</code> (24 moves).",
+      "Pair the 24 ones into 12 zeros (12 moves), reduce the 12 zeros to a single <code>0</code> (11 moves), and finally combine <code>k</code> with <code>0</code> to obtain <code>|k − 0| = k</code> (total: <code>1 + 24 + 12 + 11 + 1 = 49</code> moves)."
+    ],
+    "answer": "Any odd integer from 1 to 49 inclusive (1, 3, 5, ..., 49 — 25 possible values).",
+    "followUps": [
+      "For general N starting with 1, 2, ..., N, for which N can 0 remain at the end?",
+      "What if the operation replaces a and b with |a − b| + 1 instead of |a − b|?"
+    ],
+    "interviewTip": "Always prove both directions for 'find all possible values' puzzles: an invariant to rule out impossible values, and an explicit construction to prove every remaining candidate is actually reachable."
+  },
+  {
+    "id": "the-staircase-race",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Shown below is a rough sketch of the finish of a staircase race between three men. Ackworth, in the lead, climbed <code>3</code> steps at a time; Barnden, in second place, climbed <code>4</code> steps at a time; and Croft, in last place, climbed <code>5</code> steps at a time. Ackworth is <code>1</code> step short of reaching the top landing.</p><p>Only the top of the staircase is shown (there may be dozens or hundreds of steps below), and the top landing counts as a step. Using the finish positions shown in the diagram, what is the fewest possible number of steps in the entire staircase?</p>",
+    "mockReady": false,
+    "summary": "Three racers climb a staircase (counting the top landing as a step) at 3, 4, and 5 steps per stride respectively. Given from the finish-line evidence that they have 1, 3, and 4 steps left at the end of their final full strides, find the fewest total steps the staircase can have.",
+    "hints": [
+      "Translate each racer's leftover steps into a modular congruence for the total step count N.",
+      "The constraints are N ≡ 1 (mod 3), N ≡ 3 (mod 4), and N ≡ 4 (mod 5).",
+      "Notice that the mod-4 and mod-5 congruences both mean N is 1 less than a multiple of 4 and a multiple of 5."
+    ],
+    "keyInsight": "Being 3 short of a 4-step stride and 4 short of a 5-step stride both mean N ≡ −1 modulo 4 and modulo 5, immediately forcing N ≡ 19 (mod 20), whose smallest positive member satisfies N ≡ 1 (mod 3).",
+    "steps": [
+      "Express the finish-line constraints (from the text and original finish diagram) as congruences for total steps <code>N</code>: <code>N ≡ 1 (mod 3)</code>, <code>N ≡ 3 (mod 4)</code>, and <code>N ≡ 4 (mod 5)</code>.",
+      "Rewrite the last two congruences as <code>N ≡ −1 (mod 4)</code> and <code>N ≡ −1 (mod 5)</code>.",
+      "Since <code>lcm(4, 5) = 20</code>, combine them into <code>N ≡ −1 ≡ 19 (mod 20)</code>, giving positive candidates <code>19, 39, 59, 79, ...</code>.",
+      "Test the smallest candidate against the first constraint: <code>19 = 6 × 3 + 1</code>, so <code>19 ≡ 1 (mod 3)</code> already holds (all solutions are <code>19 + 60k</code>)."
+    ],
+    "answer": "19 steps.",
+    "followUps": [
+      "What are the next two smallest valid staircase heights?",
+      "How would you solve this systematically with the Chinese Remainder Theorem if the remainders were arbitrary instead of sharing −1?"
+    ],
+    "interviewTip": "Spot shared negative remainders (3 mod 4 and 4 mod 5 both equal −1) to solve Chinese Remainder Theorem puzzles mentally without heavy algebra."
+  },
+  {
+    "id": "the-stolen-necklace",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A priceless necklace has been stolen from a mansion, and the police have narrowed the suspects down to three people: Alice, Bob, and Carol. During interrogation, they make the following statements:</p><ul><li><b>Alice:</b> &ldquo;I didn&rsquo;t do it! Bob is lying.&rdquo;</li><li><b>Bob:</b> &ldquo;I didn&rsquo;t do it! Carol is lying.&rdquo;</li><li><b>Carol:</b> &ldquo;I didn&rsquo;t do it! Bob and Alice are both lying.&rdquo;</li></ul><p>The detective knows that <b>exactly one</b> of the three suspects is the thief and that the <b>other two are telling the truth</b>. Using logic, determine who stole the necklace.</p>",
+    "mockReady": true,
+    "summary": "Exactly one of three suspects (Alice, Bob, Carol) stole a necklace, and the other two are telling the truth. Given that Alice claims Bob is lying, Bob claims Carol is lying, and Carol claims both Alice and Bob are lying, determine who the thief is.",
+    "hints": [
+      "Test each of the three suspects as the thief one by one, forcing the other two suspects' full statements to be true.",
+      "Remember that if an innocent suspect tells the truth, every clause in their statement—including who is lying—must hold.",
+      "Check carefully whether Alice telling the truth is compatible with Bob telling the truth when Carol is assumed to be the thief."
+    ],
+    "keyInsight": "The accusations form a cycle where Alice accuses Bob, Bob accuses Carol, and Carol accuses both—making it logically impossible for any two suspects to tell the truth simultaneously, so the problem as stated has no valid solution.",
+    "steps": [
+      "Let <code>A, B, C</code> denote whether Alice, Bob, and Carol tell the truth. Their claims imply: <code>A → ¬B</code>, <code>B → ¬C</code>, and <code>C → (¬A ∧ ¬B)</code>.",
+      "<b>Case 1 (Alice is the thief):</b> Then Bob and Carol are innocent and must both tell the truth; however, Bob says Carol is lying (<code>B → ¬C</code>), a contradiction.",
+      "<b>Case 2 (Bob is the thief):</b> Then Alice and Carol must both tell the truth; however, Carol says Alice is lying (<code>C → ¬A</code>), a contradiction.",
+      "<b>Case 3 (Carol is the thief):</b> Then Alice and Bob must both tell the truth; however, Alice says Bob is lying (<code>A → ¬B</code>), which again contradicts Bob telling the truth.",
+      "Conclude that at most one of the three suspects can tell the truth under these statements, so the premise that two suspects tell the truth is overconstrained and unsolvable as written."
+    ],
+    "answer": "No valid solution exists under the stated rules: the suspects' claims allow at most one truth-teller, contradicting the requirement that the two innocent suspects both tell the truth.",
+    "followUps": [
+      "If instead only one suspect told the truth and two lied, could you uniquely identify the thief?",
+      "How could one word in Alice's, Bob's, or Carol's statement be changed to make Carol uniquely the thief?"
+    ],
+    "interviewTip": "Never force a suspect's answer past a contradiction just to pick a name; politely verify every case out loud and ask the interviewer whether a constraint or quote had a typo."
+  },
+  {
+    "id": "the-symbols",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "number-theory",
+      "induction"
+    ],
+    "cleanProblem": "<p>Two gates stand before Sahil—one leading to heaven and the other to hell. To open the gate to heaven, he must solve the gatekeeper&rsquo;s challenge: given the <code>n</code> consecutive integers <code>1, 2, &hellip;, n</code> written in a row, place a <code>+</code> or <code>&minus;</code> sign in front of each integer so that the resulting expression evaluates to <code>0</code>, or report that no solution exists.</p><p>The gatekeeper expects an efficient method rather than testing all possible sign combinations. For which values of <code>n</code> does a solution exist, and how can you construct one quickly?</p>",
+    "mockReady": true,
+    "summary": "Determine for which positive integers n you can place + and − signs in front of the integers 1, 2, ..., n so their total equals 0, and give a fast constructive method when a solution exists.",
+    "hints": [
+      "Separating the + terms and − terms partitions {1, 2, ..., n} into two disjoint subsets with equal sums.",
+      "If both subsets sum to the same integer, what must be true about the parity of the full sum S = n(n + 1) / 2?",
+      "Look at groups of four consecutive integers: how can you assign signs to k, k + 1, k + 2, k + 3 so they cancel to 0?"
+    ],
+    "keyInsight": "Splitting 1..n into equal positive and negative sums requires the total sum n(n + 1)/2 to be even—happening if and only if n ≡ 0 or 3 (mod 4)—and any valid n can be constructed in O(n) time using zero-sum blocks of four.",
+    "steps": [
+      "Partition <code>{1, ..., n}</code> into the positive-sign set (sum <code>P</code>) and negative-sign set (sum <code>M</code>); reaching <code>P − M = 0</code> requires <code>P = M = S / 2</code>, where <code>S = n(n + 1) / 2</code>.",
+      "For <code>S / 2</code> to be an integer, <code>S</code> must be even, which means <code>4</code> must divide <code>n(n + 1)</code>.",
+      "Because <code>n</code> and <code>n + 1</code> are consecutive (coprime), one is odd and the other is even, so <code>4 | n(n + 1)</code> holds if and only if <code>n ≡ 0 (mod 4)</code> or <code>n ≡ 3 (mod 4)</code>; otherwise no solution exists.",
+      "When <code>n ≡ 0 (mod 4)</code>, group consecutive quadruples using the identity <code>k − (k + 1) − (k + 2) + (k + 3) = 0</code>: <code>(1 − 2 − 3 + 4) + (5 − 6 − 7 + 8) + ... = 0</code>.",
+      "When <code>n ≡ 3 (mod 4)</code>, cancel the first three terms via <code>1 + 2 − 3 = 0</code>, then group the remaining <code>n − 3</code> (a multiple of 4) numbers into zero-sum quadruples: <code>(4 − 5 − 6 + 7) + ... = 0</code>."
+    ],
+    "answer": "A solution exists if and only if n ≡ 0 (mod 4) or n ≡ 3 (mod 4). Use (k − (k+1) − (k+2) + (k+3)) blocks of 4 for n ≡ 0 (mod 4), and prepend (1 + 2 − 3) before blocks of 4 for n ≡ 3 (mod 4); otherwise, no solution exists.",
+    "followUps": [
+      "What if you must reach a target sum T instead of 0—when does a sign assignment exist?",
+      "How many distinct sign assignments sum to 0 for n = 7?"
+    ],
+    "interviewTip": "Check the necessary divisibility condition first in O(1) time before designing the block-of-four construction; interviewers appreciate separating impossibility proofs from constructive algorithms."
+  }
+]

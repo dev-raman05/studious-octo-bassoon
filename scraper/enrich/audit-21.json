@@ -1,0 +1,300 @@
+[
+  {
+    "id": "where-she-lives",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>I met Stephanie at a cocktail party in New York. We exchanged phone numbers and decided to meet up soon. When she called to invite me to her house, she gave her house number as a riddle:</p><p>\"I live on a long street where the houses on my side are numbered consecutively 1, 2, 3, and so on. All the house numbers before mine add up to the same sum as all the house numbers after mine. I know there are more than 50 houses on my side of the street, but fewer than 500.\"</p><p>What is Stephanie's house number?</p>",
+    "mockReady": true,
+    "summary": "Find Stephanie's house number <code>m</code> on a street numbered consecutively from <code>1</code> to <code>n</code> (with <code>50 &lt; n &lt; 500</code>) if the sum of house numbers below <code>m</code> equals the sum of house numbers above <code>m</code>.",
+    "hints": [
+      "Express both the sum from <code>1</code> to <code>m - 1</code> and the sum from <code>m + 1</code> to <code>n</code> using the triangular number formula.",
+      "Adding <code>m</code> to the left sum and rearranging the equation simplifies remarkably cleanly to <code>2m<sup>2</sup> = n(n + 1)</code>.",
+      "Test small square-triangular pairs or check which pair puts <code>n</code> strictly between <code>50</code> and <code>500</code>."
+    ],
+    "keyInsight": "Equating the two partial sums cancels the linear <code>m</code> terms and reduces the puzzle to finding integer solutions of <code>2m<sup>2</sup> = n(n + 1)</code> with <code>50 &lt; n &lt; 500</code>.",
+    "steps": [
+      "Write the balance condition: <code>1 + 2 + ... + (m - 1) = (m + 1) + ... + n</code>.",
+      "Rewrite using triangular sums: <code>m(m - 1)/2 = n(n + 1)/2 - m(m + 1)/2</code>.",
+      "Multiply by <code>2</code> and simplify: <code>m<sup>2</sup> - m + m<sup>2</sup> + m = n(n + 1)</code>, which gives <code>2m<sup>2</sup> = n(n + 1)</code>, so <code>m = &radic;(n(n + 1)/2)</code>.",
+      "Because <code>gcd(n, n + 1) = 1</code>, one of <code>n</code> or <code>n + 1</code> is a perfect square and the other is twice a square; generating solutions yields <code>(n, m) = (1, 1), (8, 6), (49, 35), (288, 204), (1681, 1189)</code>.",
+      "Apply the constraint <code>50 &lt; n &lt; 500</code>: only <code>n = 288</code> fits, giving <code>m = 204</code> (check: <code>1..203</code> sums to <code>20,706</code> and <code>205..288</code> also sums to <code>20,706</code>)."
+    ],
+    "answer": "Stephanie's house number is <b>204</b> (on a street with 288 houses).",
+    "followUps": [
+      "How can you generate all valid <code>(n, m)</code> pairs systematically using Pell's equation or continued fractions?",
+      "Why must one of <code>n</code> and <code>n + 1</code> be a square and the other twice a square in <code>2m<sup>2</sup> = n(n + 1)</code>?",
+      "What is the next valid house number after <code>204</code>?"
+    ],
+    "interviewTip": "Use the coprimality of <code>n</code> and <code>n + 1</code> to avoid brute-forcing all 450 values of <code>n</code>—checking only <code>n</code> or <code>n + 1</code> that are squares in <code>(50, 500)</code> (namely <code>64, 81, 100, ..., 484</code> and checking <code>n(n+1)/2</code>) finds <code>288 = 2 &times; 12<sup>2</sup></code> and <code>289 = 17<sup>2</sup></code> in seconds."
+  },
+  {
+    "id": "which-door-to-select",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>You are standing in front of two doors. One leads to a room with a pot of gold, and the other leads to a room with a hungry lion that has not eaten in days.</p><p>Two men stand beside the doors: one always tells the truth, and the other always lies, though you do not know which is which. You may ask only <b>one question</b> to <b>one of the men</b> to determine which door leads to the pot of gold.</p><p>What question should you ask?</p>",
+    "mockReady": true,
+    "summary": "Two guards stand by two doors—one hiding gold and one a hungry lion; one guard always tells the truth and the other always lies, and you may ask one question to one guard to choose the safe door.",
+    "hints": [
+      "A direct question about the doors gives opposite answers depending on which guard you picked.",
+      "How can you force both guards to pass the question through one truth-teller and one liar?",
+      "Ask either guard what the <i>other</i> guard would point to."
+    ],
+    "keyInsight": "Nesting one guard's hypothetical answer inside the other guard's reply guarantees exactly one lie in the chain, so both guards point to the lion's door.",
+    "steps": [
+      "Walk up to either guard and ask: <i>\"If I asked the other guard which door leads to the gold, which door would he point to?\"</i>",
+      "<b>Case 1 (you asked the truth-teller):</b> He knows the liar would lie and point to the lion door, so he truthfully points to the lion door.",
+      "<b>Case 2 (you asked the liar):</b> He knows the truth-teller would point to the gold door, so he lies and points to the lion door.",
+      "In both cases the indicated door leads to the lion, so select the <b>opposite</b> door."
+    ],
+    "answer": "Ask either guard which door the <i>other</i> guard would say leads to the gold, then pick the <b>opposite</b> door.",
+    "followUps": [
+      "Can you also solve this by asking a single guard a self-nested question (\"If I asked you...?\") without referencing the other guard?",
+      "What if there are three guards: a truth-teller, a liar, and one who answers randomly?",
+      "How would you modify the question if there are three doors instead of two?"
+    ],
+    "interviewTip": "Draw a quick 2-row truth table for both cases (asking the truth-teller vs. asking the liar) to verify aloud that both paths collapse to the exact same output."
+  },
+  {
+    "id": "who-killed-him",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A rich man was murdered on Friday afternoon. The police identified five suspects who were in the house at the time of the murder, and each gave an alibi for what they were doing:</p><ul><li><b>Butler:</b> \"I was setting the table.\"</li><li><b>Cook:</b> \"I was cooking breakfast.\"</li><li><b>Maid:</b> \"I was washing the dishes.\"</li><li><b>Gardener:</b> \"I was planting flowers.\"</li><li><b>Wife:</b> \"I was watching TV.\"</li></ul><p>Without wasting any time, the police immediately arrested the killer. Who was the killer?</p>",
+    "mockReady": true,
+    "summary": "A wealthy homeowner is murdered on a Friday afternoon; examine the alibis of the five people inside the house—butler, cook, maid, gardener, and wife—to spot the killer.",
+    "hints": [
+      "Compare each person's claimed activity against the exact time the crime happened.",
+      "Look closely at the statements: setting the table, making breakfast, washing dishes, planting flowers, and watching TV.",
+      "Which of those activities makes no sense on a Friday <i>afternoon</i>?"
+    ],
+    "keyInsight": "One suspect's alibi is tied to the wrong time of day, immediately exposing the story as fabricated.",
+    "steps": [
+      "Note the established time of the murder: <b>Friday afternoon</b>.",
+      "Review all five alibis: the butler was setting the table, the maid was washing dishes, the gardener was planting flowers, the wife was watching TV, and the cook claimed to be cooking breakfast.",
+      "Check each claim for temporal consistency—every activity except one can plausibly happen in the afternoon.",
+      "Eliminate the cook's alibi because breakfast is a morning meal, not cooked in the afternoon."
+    ],
+    "answer": "The <b>cook</b> is the killer, because claiming to cook breakfast contradicts the afternoon time of the murder.",
+    "followUps": [
+      "What if the cook worked in a household that served breakfast-for-dinner—what makes this a classic lateral-thinking riddle rather than forensic proof?",
+      "How do you systematically spot contradictions in multi-suspect alibi puzzles?"
+    ],
+    "interviewTip": "In verbal alibi riddles, list the fixed facts first (day, time, weather, physical constraints) and test every suspect's statement directly against that checklist."
+  },
+  {
+    "id": "killed-rohan",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Rohan bought a brand-new house where everything was state of the art: stainless-steel appliances, electric ovens, and windows built to open <b>only from the inside</b>.</p><p>One evening, Rohan hosted a small get-together for his friends John, Mike, and Marry. After a while, Mike got tipsy and rude. When John politely asked him to settle down, Mike became furious and started a fight. After the brawl, Rohan called a taxi for Mike and everyone left.</p><p>Later that same day at 8:00 PM, police received a call that Rohan had been murdered. Arriving at the house, they found Mike and Marry and questioned them separately:</p><ul><li><b>Mike:</b> \"I called Marry and said I should go apologize to Rohan, and she offered to come along in case things got heated again. I arrived about ten minutes after Marry and found the front door locked. I looked through a window and saw Marry, soaked in blood, tossing a knife into the sink. I quickly opened the window, crawled inside, and called the police. Marry killed Rohan.\"</li><li><b>Marry:</b> \"Mike called and asked me to meet him at Rohan's house so he could apologize. I got there about ten minutes before Mike and waited in my car. Eventually I got bored and went to warn Rohan. I found the front door wide open, which seemed strange since Rohan is very cautious, so I rang the doorbell, walked inside, and locked the door behind me. I found Rohan lying dead on the floor. Before I could call the police, I saw Mike in the other room accusing me of killing Rohan and saying he had already called the police.\"</li></ul><p>After inspecting the crime scene, the officer immediately knew who the murderer was. Who killed Rohan?</p>",
+    "mockReady": true,
+    "summary": "After a heated gathering at Rohan's brand-new house—where windows open only from the inside—Rohan is murdered later that evening, and friends Mike and Marry give conflicting accounts of finding the body.",
+    "hints": [
+      "Pay close attention to the architectural details mentioned in the opening setup of the story.",
+      "Compare how Mike and Marry claim they entered the house.",
+      "Mike says he looked through a window, opened it, and crawled inside—is that physically possible given the house's design?"
+    ],
+    "keyInsight": "The seemingly minor detail that the windows open exclusively from the inside directly refutes Mike's claim of opening a window from outside to climb in.",
+    "steps": [
+      "Extract the physical constraint from the scene description: Rohan's state-of-the-art windows are built to open <b>only from the inside</b>.",
+      "Read Marry's statement: she claims the front door was already wide open, so she walked in, locked it, found Rohan dead, and saw Mike inside.",
+      "Read Mike's statement: he claims the front door was locked, so he peered through a window, saw Marry with a knife, opened the window from outside, and crawled through.",
+      "Spot the contradiction: Mike could not have opened an unbroken window from the outside, proving he was already inside and fabricated his alibi to frame Marry."
+    ],
+    "answer": "<b>Mike</b> is the murderer, because the windows open only from the inside, making his claim of opening one from outside to crawl in impossible.",
+    "followUps": [
+      "Could Marry's statement still have any suspicious detail (like locking the door after finding it open) if the window constraint weren't there?",
+      "Why do detective riddles often front-load a seemingly decorative setting detail in the very first paragraph?"
+    ],
+    "interviewTip": "Whenever a word problem includes oddly specific background facts (like window mechanisms or appliances), treat every detail as a deliberate constraint rather than flavor text."
+  },
+  {
+    "id": "killed-man-bird-train-move-arrows",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>This puzzle set contains three brainteasers:</p><ol><li><b>Who killed the man?</b> Rohan was found dead at his company, and police narrowed the suspects down to four people: <b>James</b>, <b>Diya</b>, <b>Alice</b>, and <b>Lopa</b>. Before dying, Rohan wrote the letters <code>kbnft</code> on the ground in his own blood. How did the police crack the code and identify the murderer?</li><li><b>Bird and the Train:</b> The distance between Station Atena and Station Barcena is 84 miles. A train leaves Atena toward Barcena at 60 mph. At the exact same time, a bird starts at Barcena and flies straight toward the moving train at 80 mph. Upon reaching the train, it instantaneously turns around and flies back to Barcena, repeating these back-and-forth trips continuously until the train arrives at Barcena, where the bird finally rests. What total distance in miles does the bird fly?</li><li><b>Move the arrows:</b> You are allowed to move only 3 arrows to convert the given arrow figure into the target shape. (Note: the original diagram images are missing from the source.)</li></ol>",
+    "mockReady": false,
+    "summary": "A three-part brainteaser set combining a cipher murder clue (<code>kbnft</code>), a classic train-and-bird relative-motion distance puzzle (84 miles at 60 mph vs. 80 mph), and an image-based 3-move arrow rearrangement puzzle.",
+    "hints": [
+      "For Part 1, compare the length and letter shifts of <code>kbnft</code> against the four suspect names (James, Diya, Alice, Lopa).",
+      "For Part 2, avoid summing infinite back-and-forth trips—calculate how long the bird spends flying in total.",
+      "For Part 3, note that the original source relies on external PNG diagrams that are not captured in the scraped text."
+    ],
+    "keyInsight": "Part 1 is a -1 Caesar shift, while Part 2 bypasses an infinite geometric series completely by multiplying the bird's constant speed by the train's total travel time.",
+    "steps": [
+      "<b>Part 1 (Who killed the man?):</b> Shift each letter of <code>kbnft</code> one step backward in the alphabet (<code>k&rarr;J, b&rarr;A, n&rarr;M, f&rarr;E, t&rarr;S</code>) to spell <b>JAMES</b>.",
+      "<b>Part 2 (Bird and the Train):</b> Find the train's travel time between Atena and Barcena: <code>84 miles / 60 mph = 1.4 hours</code> (84 minutes).",
+      "Since the bird flies continuously at <code>80 mph</code> during that entire window, multiply speed by time: <code>80 &times; 1.4 = 112 miles</code>.",
+      "<b>Part 3 (Move the arrows):</b> The third sub-puzzle is a visual spatial-rearrangement challenge asking to convert an arrow pattern in 3 moves, whose diagram images are stored externally and missing from the text."
+    ],
+    "answer": "Part 1: <b>James</b> (shift <code>kbnft</code> back by 1). Part 2: <b>112 miles</b>. Part 3: Visual 3-move arrow puzzle (original diagrams are image-only on the source page).",
+    "followUps": [
+      "Can you verify the 112-mile answer in Part 2 by summing the infinite geometric series of the bird's individual round trips?",
+      "What if the train and a second train approached each other from both ends while the bird flew between them?"
+    ],
+    "interviewTip": "In the bird-and-train puzzle, always compute total elapsed time first—mentioning that you avoided an unnecessary infinite series shows strong problem-simplification instinct."
+  },
+  {
+    "id": "who-was-the-murderer",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>On the first day of school, a teacher found a student dead in the classroom. Police identified three suspects: <b>Oliver</b>, <b>Jason</b>, and <b>Emma</b>. All three denied committing the crime, though Jason seemed especially nervous during interrogation.</p><p>Before dying, the victim managed to write the numbers <code>1, 4, 9, 10, 11</code> on a classroom calendar in blood. What was the victim trying to convey through these numbers, and who was the killer?</p>",
+    "mockReady": true,
+    "summary": "A student is found dead in a classroom on the first day of school after scribbling the numbers <code>1, 4, 9, 10, 11</code> on a calendar; decode the sequence to identify the killer among suspects Oliver, Jason, and Emma.",
+    "hints": [
+      "Why would the victim write the numbers specifically on a <i>calendar</i>?",
+      "Each number lies between <code>1</code> and <code>12</code>—what do numbers 1 through 12 represent on a calendar?",
+      "Take the first letter of the corresponding month for each number."
+    ],
+    "keyInsight": "Interpreting the numbers <code>1, 4, 9, 10, 11</code> as calendar months and taking their initial letters spells out the murderer's name.",
+    "steps": [
+      "Notice the surface medium used for the clue: a <b>calendar</b>, and notice all five numbers fall in the range <code>1..12</code>.",
+      "Map each number to its corresponding month of the year: <code>1 &rarr; January</code>, <code>4 &rarr; April</code>, <code>9 &rarr; September</code>, <code>10 &rarr; October</code>, <code>11 &rarr; November</code>.",
+      "Extract the initial letter of each month in order: <b>J - A - S - O - N</b>.",
+      "Match the decoded name against the suspects to identify <b>Jason</b>."
+    ],
+    "answer": "<b>Jason</b> is the murderer (<code>1, 4, 9, 10, 11</code> map to the initials of January, April, September, October, November).",
+    "followUps": [
+      "Does the clue still uniquely identify Jason if you use <code>6</code> instead of <code>1</code> (June vs. January)?",
+      "Why wouldn't standard A1Z26 letter indexing (<code>1=A, 4=D, 9=I, 10=J, 11=K</code>) produce a valid name?"
+    ],
+    "interviewTip": "When numbers are constrained to a specific domain—like 1–12 on a calendar or 1–26 in text—check domain-specific mappings before trying arithmetic patterns."
+  },
+  {
+    "id": "who-wins-the-race-on-a-square-field-abcd-of-40-acres",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "rate-time-work"
+    ],
+    "cleanProblem": "<p><code>ABCD</code> is a square field with an area of 40 acres. Point <code>E</code> lies on side <code>AD</code> at a distance of 110 yards from <code>D</code>, and <code>BE</code> is a straight path.</p><p>In a race, Adam runs directly along side <code>AD</code> from <code>A</code> to <code>D</code>, while Brown starts at <code>B</code>, runs straight to <code>E</code>, and then continues to <code>D</code>. Both runners maintain uniform speeds throughout. When Brown reaches <code>E</code>, Adam is 30 yards ahead of him (30 yards past <code>E</code> toward <code>D</code>).</p><p>Who wins the race, and by how many yards?</p>",
+    "mockReady": true,
+    "summary": "On a 40-acre square field <code>ABCD</code>, point <code>E</code> sits on side <code>AD</code> 110 yards from <code>D</code>; Adam runs straight along <code>A &rarr; D</code> while Brown runs <code>B &rarr; E &rarr; D</code>, and when Brown reaches <code>E</code>, Adam is 30 yards past <code>E</code>—find the winner and winning margin.",
+    "hints": [
+      "Convert <code>40 acres</code> to square yards (<code>1 acre = 4,840 yd<sup>2</sup></code>) to determine the side length of square <code>ABCD</code>.",
+      "Use the Pythagorean theorem on right triangle <code>BAE</code> to find the length of <code>BE</code>.",
+      "Compare the distances both runners have covered at the exact instant Brown reaches <code>E</code> to establish their constant speed ratio."
+    ],
+    "keyInsight": "Right triangle <code>BAE</code> is a scaled <code>3-4-5</code> triangle giving <code>BE = 550 yd</code>, so Brown finishes the remaining <code>110 yd</code> in <code>1/5</code> of the time already elapsed—while Adam covers only <code>1/5 &times; 360 = 72 yd</code> of his remaining <code>80 yd</code>.",
+    "steps": [
+      "Convert area to square yards: <code>40 &times; 4,840 = 193,600 yd<sup>2</sup></code>, so the square's side length is <code>&radic;193,600 = 440 yd</code>.",
+      "Compute segments on side <code>AD</code>: since <code>ED = 110 yd</code>, we have <code>AE = 440 - 110 = 330 yd</code>.",
+      "Apply the Pythagorean theorem to right triangle <code>BAE</code> (<code>AB = 440</code>, <code>AE = 330</code>, a <code>3:4:5</code> triangle scaled by <code>110</code>): <code>BE = &radic;(330<sup>2</sup> + 440<sup>2</sup>) = 550 yd</code>.",
+      "At the moment Brown reaches <code>E</code> (having run <code>550 yd</code>), Adam is <code>30 yd</code> ahead of <code>E</code> toward <code>D</code>, so Adam has run <code>330 + 30 = 360 yd</code>.",
+      "Their constant speed ratio is <code>v<sub>Brown</sub> : v<sub>Adam</sub> = 550 : 360 = 55 : 36</code>.",
+      "Brown's full course is <code>550 + 110 = 660 yd</code>, which takes <code>660 / 550 = 1.2</code> times the time he took to reach <code>E</code>.",
+      "In <code>1.2</code> times that duration, Adam runs <code>1.2 &times; 360 = 432 yd</code> out of <code>440 yd</code>, finishing <code>440 - 432 = 8 yd</code> behind."
+    ],
+    "answer": "<b>Brown wins the race by 8 yards.</b>",
+    "followUps": [
+      "What constant speed ratio would make the race end in an exact tie?",
+      "Where should point <code>E</code> be placed along <code>AD</code> if Brown runs at <code>55:36</code> speed and you want a dead heat?"
+    ],
+    "interviewTip": "Notice the <code>330-440-550</code> scaled <code>3-4-5</code> Pythagorean triple early—it avoids squaring large 3-digit numbers under interview time pressure and prevents arithmetic slips."
+  },
+  {
+    "id": "wise-men",
+    "difficulty": "hard",
+    "techniques": [
+      "symmetry",
+      "binary-encoding"
+    ],
+    "cleanProblem": "<p>A sultan has captured 50 wise men. He places a glass upright (bottom down) in a room. Every minute, he randomly calls one of the wise men into the room, who may either turn the glass over (from bottom down to bottom up, or vice versa) or leave it as is. Wise men may be called repeatedly, potentially infinitely many times.</p><p>If a wise man called by the sultan correctly declares that all 50 wise men have visited the room at least once, everyone goes free; if his declaration is wrong, the sultan executes them all. The wise men may confer once before being imprisoned in separate, isolated rooms.</p><p>Design a strategy that guarantees the wise men go free.</p>",
+    "mockReady": true,
+    "summary": "Fifty prisoners can confer once before being isolated and called individually in a random order into a room holding a glass initially upright. Devise a protocol allowing one prisoner to safely announce when all 50 have visited the room at least once.",
+    "hints": [
+      "With identical roles for all 50 prisoners, no one can track global progress; start by breaking symmetry.",
+      "Designate a single counter while treating the glass orientation as a one-bit signal controlled by strict rules.",
+      "Restrict each non-counter to flipping the glass from upright to upside-down at most once across all their visits.",
+      "Have the counter reset any upside-down glass back to upright and tally how many resets occur."
+    ],
+    "keyInsight": "By electing one dedicated counter and limiting every other wise man to flipping an upright glass upside-down at most once, each reset performed by the counter corresponds to a unique colleague's first visit.",
+    "steps": [
+      "During the initial meeting, break symmetry by choosing <b>one wise man as the Counter</b> and the remaining <b>49 as Signalers</b>. Agree that only the Counter will ever make the declaration; everyone else stays silent.",
+      "Establish the rule for each <b>Signaler</b>: on any visit, if the glass is <b>bottom down</b> and this Signaler has never flipped it before, they turn it <b>bottom up</b> and mentally mark themselves as done.",
+      "If a Signaler sees the glass already bottom up, or has already performed their one-time flip on an earlier visit, they leave the glass untouched.",
+      "Establish the rule for the <b>Counter</b>: whenever they enter and see the glass <b>bottom up</b>, they turn it back <b>bottom down</b> and increment a private tally by 1; if it is already bottom down, they do nothing.",
+      "Because the glass started bottom down, it can only become bottom up through a first-time flip by a distinct Signaler. Once the Counter's tally reaches <b>49</b>, every Signaler has visited at least once and the Counter is currently present, so the Counter declares that all 50 have been called."
+    ],
+    "answer": "Elect 1 Counter and 49 Signalers. Each Signaler flips the glass from bottom down to bottom up at most once (on their first visit seeing it bottom down). The Counter flips any bottom-up glass back to bottom down and increments a tally; upon reaching 49 resets, the Counter safely announces that all 50 wise men have visited.",
+    "followUps": [
+      "How must the protocol change if the initial orientation of the glass is unknown beforehand?",
+      "What happens if the sultan calls wise men with a bias, or stops calling one wise man forever?",
+      "Can the expected number of turns to finish be reduced if the prisoners use a multi-stage or timed counting protocol?"
+    ],
+    "interviewTip": "Explicitly verify the base case (initial glass state) and state why each flip represents a distinct person—if the initial state were unknown, waiting for 49 resets would no longer be safe without having Signalers flip twice."
+  },
+  {
+    "id": "women-murder",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A woman was murdered while going to withdraw money from a bank. The five suspects are <b>Honey</b>, <b>Maicle</b>, <b>Jason</b>, <b>Janos</b>, and <b>Sofia</b>. A nearby calendar has the numbers <code>6, 4, 9, 10, 11</code> written on it in blood.</p><p>Who is the killer?</p>",
+    "mockReady": true,
+    "summary": "A woman fatally attacked near a bank leaves five suspects (Honey, Maicle, Jason, Janos, and Sofia) and scribbles the numbers 6, 4, 9, 10, 11 onto a nearby calendar. Decode the numeric sequence to identify the killer.",
+    "hints": [
+      "Notice that the clue was written specifically on a calendar rather than on a blank sheet of paper.",
+      "Translate each number into the corresponding month of the year.",
+      "Look at the initial letters of those five months in the exact sequence written."
+    ],
+    "keyInsight": "Because the clue appears on a calendar, each number represents a calendar month whose starting letters spell out the murderer's name in sequence.",
+    "steps": [
+      "Recognize that the medium matters: writing <code>6, 4, 9, 10, 11</code> on a <b>calendar</b> points directly to months of the year.",
+      "Convert each number to its English month name in order: <code>6</code> → <b>June</b>, <code>4</code> → <b>April</b>, <code>9</code> → <b>September</b>, <code>10</code> → <b>October</b>, and <code>11</code> → <b>November</b>.",
+      "Extract the first letter of each month: <b>J</b>, <b>A</b>, <b>S</b>, <b>O</b>, <b>N</b>.",
+      "Read the letters together to form <b>JASON</b>, matching one of the five suspects."
+    ],
+    "answer": "Jason is the killer. Mapping the calendar numbers 6, 4, 9, 10, 11 to June, April, September, October, and November gives the initials J-A-S-O-N.",
+    "followUps": [
+      "Which other suspect names could be encoded using month numbers (for example, can Janos be spelled the same way)?",
+      "How might a similar riddle encode a suspect's name using days of the week or keyboard layouts?"
+    ],
+    "interviewTip": "When solving word or cipher riddles in an interview, call out environmental details in the prompt—here, the calendar immediately narrows the decoding domain to months or dates."
+  },
+  {
+    "id": "yesterday-tomorrow",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Your friend says, \"If yesterday was tomorrow, today would be Friday.\"</p><p>On which day of the week did your friend make this statement?</p>",
+    "mockReady": true,
+    "summary": "A friend remarks, \"If yesterday had been tomorrow, today would be Friday.\" Determine which day of the week the friend actually made this statement.",
+    "hints": [
+      "Let T represent the true day today, so true yesterday is T - 1 and true tomorrow is T + 1.",
+      "Test what 'today' would be if the day that is actually yesterday (T - 1) took the role of tomorrow.",
+      "Also check whether the phrasing can be read the other way around—treating actual tomorrow (T + 1) as yesterday."
+    ],
+    "keyInsight": "Swapping the roles of yesterday and tomorrow shifts the timeline by two days; anchoring the hypothetical 'today' to Friday lets you step two days forward (or backward depending on grammar) to recover the true day.",
+    "steps": [
+      "Let <b>T</b> be the actual day today. Then actual yesterday is <b>T - 1</b> and actual tomorrow is <b>T + 1</b>.",
+      "<b>Primary reading</b> (\"If actual yesterday [T - 1] were tomorrow\"): if <code>T - 1</code> is tomorrow, then hypothetical today is one day earlier, i.e., <code>(T - 1) - 1 = T - 2</code>.",
+      "Set <code>T - 2 = Friday</code> and step forward two days: <code>T = Sunday</code>. Verify: on Sunday, yesterday was Saturday; if Saturday were tomorrow, today would indeed be Friday.",
+      "<b>Alternative reading</b> (\"If yesterday had been what actual tomorrow [T + 1] is\"): if <code>T + 1</code> is yesterday, then hypothetical today is <code>(T + 1) + 1 = T + 2</code>.",
+      "Set <code>T + 2 = Friday</code> and step backward two days: <code>T = Wednesday</code>. Verify: on Wednesday, tomorrow is Thursday; if yesterday had been Thursday, today would be Friday."
+    ],
+    "answer": "Sunday (standard answer; under the reverse grammatical interpretation of the phrasing, Wednesday also satisfies the statement).",
+    "followUps": [
+      "Why do two different days (Sunday and Wednesday) satisfy different readings of the English sentence, and how would you reword the puzzle to make the answer unique?",
+      "If the riddle said \"If the day before yesterday had been tomorrow, today would be Monday,\" what day would it be?"
+    ],
+    "interviewTip": "State <b>Sunday</b> as your primary answer and verify it aloud by plugging it back into the sentence, then briefly mention <b>Wednesday</b> as the symmetric grammatical reading—showing precision with ambiguous wording."
+  }
+]

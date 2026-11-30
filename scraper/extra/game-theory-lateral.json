@@ -37,7 +37,8 @@
       "What changes if the player who takes the last matchstick wins instead of loses (normal-play Nim)?",
       "Generalize the winning condition for N matchsticks and a maximum pickup of M per turn."
     ],
-    "interviewTip": "State clearly whether the game is misère play (last stick loses) before analyzing—interviews often test if you confirm the terminal condition first, then work backwards by modulo (M + 1)."
+    "interviewTip": "State clearly whether the game is misère play (last stick loses) before analyzing—interviews often test if you confirm the terminal condition first, then work backwards by modulo (M + 1).",
+    "mockReady": true
   },
   {
     "id": "classic-why-manhole-covers-are-round",
@@ -74,7 +75,8 @@
       "Are circles the only shapes of constant width that cannot fall through their own holes? (Hint: Reuleaux triangles.)",
       "Why do utilities still sometimes use rectangular covers for shallow cable vaults?"
     ],
-    "interviewTip": "Lead with the constant-width geometric safety invariant—that is the crisp mathematical point interviewers want—then concisely add practical ergonomics (rolling, orientation-free seating, uniform stress)."
+    "interviewTip": "Lead with the constant-width geometric safety invariant—that is the crisp mathematical point interviewers want—then concisely add practical ergonomics (rolling, orientation-free seating, uniform stress).",
+    "mockReady": true
   },
   {
     "id": "classic-man-in-the-elevator",
@@ -112,7 +114,8 @@
       "If the elevator panel arranges floor buttons in two columns instead of one, how would the puzzle constraints change?",
       "What other real-world design flaws does this riddle highlight about physical accessibility?"
     ],
-    "interviewTip": "In lateral-thinking riddles, compare the exact conditions where behavior changes ('rainy days' + 'another person')—finding the shared mechanism between seemingly unrelated clues cracks the puzzle immediately."
+    "interviewTip": "In lateral-thinking riddles, compare the exact conditions where behavior changes ('rainy days' + 'another person')—finding the shared mechanism between seemingly unrelated clues cracks the puzzle immediately.",
+    "mockReady": true
   },
   {
     "id": "classic-seven-bridges-of-konigsberg",
@@ -122,7 +125,7 @@
       "Analytical / Mathematical"
     ],
     "companies": [],
-    "problem": "<p>The historic city of Königsberg is divided by the Pregel River into <b>four landmasses</b>: the North Bank, the South Bank, Island A (Kneiphof), and Island B. Seven bridges connect them as follows:</p><ul><li><b>Island A</b> has 2 bridges to the North Bank, 2 bridges to the South Bank, and 1 bridge to Island B.</li><li><b>Island B</b> has 1 bridge to the North Bank, 1 bridge to the South Bank, and the 1 bridge to Island A.</li></ul><p>Is it possible to plan a walk through the city that crosses <b>every one of the seven bridges exactly once</b>?</p>",
+    "problem": "<p>The historic city of Königsberg is divided by the Pregel River into <b>four landmasses</b>: the North Bank, the South Bank, Island A (Kneiphof), and Island B. Seven bridges connect them as follows:</p><ul><li><b>Island A</b> has 2 bridges to the North Bank, 2 bridges to the South Bank, and 1 bridge to Island B.</li><li><b>Island B</b> has 1 bridge to the North Bank, 1 bridge to the South Bank, and the 1 bridge to Island A.</li></ul><p>Is it possible to plan a continuous walk through the city (starting on any landmass and ending on any landmass, not necessarily the same) that crosses <b>every one of the seven bridges exactly once</b>?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -148,7 +151,8 @@
       "What is the minimum number of bridges you must add (and between which landmasses) to allow a walk that starts and ends at the same spot?",
       "What if you only need to start and end at two different landmasses—how many new bridges are needed?"
     ],
-    "interviewTip": "Explicitly reduce the physical map to a graph of degrees first. Showing how Euler's parity invariant rules out all walks in two lines is far more convincing than trying routes by trial and error."
+    "interviewTip": "Explicitly reduce the physical map to a graph of degrees first. Showing how Euler's parity invariant rules out all walks in two lines is far more convincing than trying routes by trial and error.",
+    "mockReady": true
   },
   {
     "id": "classic-three-way-duel-truel",
@@ -162,7 +166,7 @@
       "Citadel",
       "Susquehanna"
     ],
-    "problem": "<p>Alice, Bob, and Charlie fight a three-way duel in repeating cyclic order: <b>Alice → Bob → Charlie → Alice → ...</b> until only one survivor remains.</p><ul><li><b>Alice</b> hits her target with probability <code>1/3</code>.</li><li><b>Bob</b> hits his target with probability <code>2/3</code>.</li><li><b>Charlie</b> hits his target with probability <code>1</code> (never misses).</li></ul><p>All three players are strictly rational and act to maximize their own survival probability, and a player is allowed to fire into the air (intentionally miss). What should Alice do on her very first turn, and what is her resulting probability of survival?</p>",
+    "problem": "<p>Alice, Bob, and Charlie fight a three-way duel in repeating cyclic order: <b>Alice → Bob → Charlie → Alice → ...</b> (skipping any eliminated player) until only one survivor remains.</p><ul><li><b>Alice</b> hits her target with probability <code>1/3</code>.</li><li><b>Bob</b> hits his target with probability <code>2/3</code>.</li><li><b>Charlie</b> hits his target with probability <code>1</code> (never misses).</li></ul><p>All three players are strictly rational and act to maximize their own survival probability. On their turn, a player chooses one remaining opponent to shoot at or may fire into the air (intentionally miss). What should Alice do on her very first turn, and what is her resulting probability of survival?</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -190,7 +194,8 @@
       "What are Bob's and Charlie's survival probabilities under this optimal play?",
       "If intentionally missing were forbidden by the rules, where should Alice aim on Turn 1?"
     ],
-    "interviewTip": "Always solve the two-player subgames first via backward induction; once you know p_AB = 1/7 and p'_AB = 3/7, comparing Alice's three Turn-1 actions reduces to clean arithmetic."
+    "interviewTip": "Always solve the two-player subgames first via backward induction; once you know p_AB = 1/7 and p'_AB = 3/7, comparing Alice's three Turn-1 actions reduces to clean arithmetic.",
+    "mockReady": true
   },
   {
     "id": "classic-chomp-poisoned-chocolate",
@@ -203,7 +208,7 @@
       "Jane Street",
       "Google"
     ],
-    "problem": "<p>Two players play a game on an <code>m × n</code> rectangular chocolate bar divided into unit squares (where <code>m, n ≥ 1</code> and the bar is larger than <code>1 × 1</code>). The top-left square <code>(1, 1)</code> is <b>poisoned</b>.</p><p>On each turn, a player selects any remaining square <code>(r, c)</code> and eats it along with every remaining square below and to its right (all <code>(r', c')</code> with <code>r' ≥ r</code> and <code>c' ≥ c</code>). Whoever is forced to eat the poisoned square <code>(1, 1)</code> loses. Prove which player has a guaranteed winning strategy.</p>",
+    "problem": "<p>Two players play a game on an <code>m × n</code> rectangular chocolate bar divided into unit squares (with rows <code>1</code> to <code>m</code> from top to bottom, columns <code>1</code> to <code>n</code> from left to right, where <code>m, n ≥ 1</code> and the bar is larger than <code>1 × 1</code>). The top-left square <code>(1, 1)</code> is <b>poisoned</b>.</p><p>On each turn, a player selects any remaining square <code>(r, c)</code> and eats it along with every remaining square below and to its right (all <code>(r', c')</code> with <code>r' ≥ r</code> and <code>c' ≥ c</code>). Whoever is forced to eat the poisoned square <code>(1, 1)</code> loses. Prove which player has a guaranteed winning strategy.</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -218,7 +223,7 @@
     ],
     "keyInsight": "If Player 2 had a winning response after Player 1 takes only the bottom-right corner (m, n), Player 1 could have played that exact response directly on Move 1—a contradiction known as strategy stealing.",
     "steps": [
-      "Observe that Chomp is a finite two-player impartial-like game with no ties (every move strictly shrinks the bar), so by Zermelo's theorem either Player 1 or Player 2 has a forced win.",
+      "Observe that Chomp is a finite two-player impartial game with no ties (every move strictly shrinks the bar), so by Zermelo's theorem either Player 1 or Player 2 has a forced win.",
       "Suppose for contradiction that <b>Player 2</b> has a guaranteed winning strategy from the full <code>m × n</code> bar.",
       "Consider what happens if Player 1 opens by eating only the bottom-right corner <code>(m, n)</code> (legal because the bar is larger than <code>1 × 1</code>, so <code>(m, n) ≠ (1, 1)</code>).",
       "Under our assumption, Player 2 must have a winning response eating some square <code>(r, c)</code> (and everything below and right of it), leaving a board state <code>B</code> that is a losing position for the next player.",
@@ -230,7 +235,8 @@
       "Does this proof tell you what Player 1's actual winning first move is for an arbitrary m × n bar?",
       "What are the explicit winning moves for special shapes like an n × n square or a 2 × n bar?"
     ],
-    "interviewTip": "Explicitly state that strategy stealing is a non-constructive existence proof, and if the interviewer asks for a concrete board like n × n (eat (2, 2) to leave an L-shape and mirror!) or 2 × n (eat (2, n)), you can immediately connect theory to practice."
+    "interviewTip": "Explicitly state that strategy stealing is a non-constructive existence proof, and if the interviewer asks for a concrete board like n × n (eat (2, 2) to leave an L-shape and mirror!) or 2 × n (eat (2, n)), you can immediately connect theory to practice.",
+    "mockReady": true
   },
   {
     "id": "classic-guess-two-thirds-average",
@@ -243,7 +249,7 @@
       "Jane Street",
       "Goldman Sachs"
     ],
-    "problem": "<p>Suppose 100 perfectly rational people simultaneously and secretly write down a number between <b>0 and 100</b> (inclusive). Once all numbers are revealed, the person whose number is closest to <b>two-thirds (2/3) of the average</b> of all chosen numbers wins a cash prize.</p><p>Assuming common knowledge of rationality—everyone is rational, knows everyone else is rational, and so on—what number should you choose?</p>",
+    "problem": "<p>Suppose 100 perfectly rational people simultaneously and secretly write down any real number between <b>0 and 100</b> (inclusive). Once all numbers are revealed, the person whose number is closest to <b>two-thirds (2/3) of the average</b> of all chosen numbers wins a cash prize (ties split the prize equally).</p><p>Assuming common knowledge of rationality—everyone is rational, knows everyone else is rational, and so on—what number should you choose?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -258,7 +264,7 @@
     ],
     "keyInsight": "Iterated elimination of weakly dominated strategies collapses the feasible ceiling by a factor of 2/3 at every round of reasoning, driving the unique Nash equilibrium all the way down to 0.",
     "steps": [
-      "<b>Round 1:</b> Because every guess lies in <code>[0, 100]</code>, the group average cannot exceed 100, so <code>(2/3) × average ≤ 66.67</code>. Any guess above <code>66.67</code> is strictly dominated by <code>66.67</code> and will never be chosen by a rational player.",
+      "<b>Round 1:</b> Because every guess lies in <code>[0, 100]</code>, the group average cannot exceed 100, so <code>(2/3) × average ≤ 66.67</code>. Any guess above <code>66.67</code> is weakly dominated by <code>66.67</code> and will never be chosen by a rational player.",
       "<b>Round 2:</b> Knowing everyone eliminates guesses above <code>66.67</code>, the average can be at most <code>66.67</code>, so <code>(2/3) × average ≤ (2/3)² × 100 ≈ 44.44</code>. Guesses above <code>44.44</code> are now eliminated.",
       "<b>Induction:</b> After <code>k</code> steps of common-knowledge rationality, every surviving guess satisfies <code>x ≤ 100 × (2/3)^k</code>.",
       "As <code>k → ∞</code>, <code>100 × (2/3)^k → 0</code>, leaving <b>0</b> as the unique strategy surviving iterated elimination (and the unique Nash equilibrium: if everyone guesses 0, two-thirds of the average is 0)."
@@ -268,7 +274,8 @@
       "If you actually play this game against real university students or interview candidates (not infinitely rational robots), should you still pick 0?",
       "What happens if the target is 4/3 of the average instead of 2/3?"
     ],
-    "interviewTip": "Give the exact game-theoretic answer (0 via iterated dominance), then proactively add the behavioral finance caveat: in real-world rooms, people stop after 1–3 steps of reasoning (level-k thinking), so empirical winners often land around 15–25."
+    "interviewTip": "Give the exact game-theoretic answer (0 via iterated dominance), then proactively add the behavioral finance caveat: in real-world rooms, people stop after 1–3 steps of reasoning (level-k thinking), so empirical winners often land around 15–25.",
+    "mockReady": true
   },
   {
     "id": "classic-100-prisoners-light-bulb",
@@ -281,7 +288,7 @@
       "Google",
       "Microsoft"
     ],
-    "problem": "<p>A warden locks <b>100 prisoners</b> in separate solitary cells. Every day, the warden picks one prisoner at random (or in an adversarial order, guaranteed to pick every prisoner arbitrarily many times) and brings them into an empty room containing a single <b>light bulb</b> controlled by a switch, initially <b>OFF</b>.</p><p>While inside, the prisoner may toggle the switch or leave it unchanged. At any time, any prisoner may declare: <i>\"All 100 prisoners have visited this room at least once.\"</i> If true, all 100 go free; if false, all 100 are executed. Before confinement begins, the prisoners may meet once to agree on a protocol, after which no communication is allowed. Devise a strategy that guarantees 100% survival.</p>",
+    "problem": "<p>A warden locks <b>100 prisoners</b> in separate solitary cells. Every day, the warden picks one prisoner (in an arbitrary or even adversarial order, guaranteed to choose every prisoner arbitrarily many times) and brings them into an empty room containing a single <b>light bulb</b> controlled by a switch, initially <b>OFF</b>.</p><p>While inside the room, the prisoner may toggle the switch or leave it unchanged, and may declare: <i>\"All 100 prisoners have visited this room at least once.\"</i> If true, all 100 go free; if false, all 100 are executed. Before confinement begins, the prisoners may meet once to agree on a protocol, after which no communication is allowed. Devise a strategy that guarantees 100% survival.</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -308,7 +315,8 @@
       "How does the protocol change if the initial state of the light bulb (ON or OFF) is unknown?",
       "Can you speed up the expected number of days (which is ~10,000+ days for one Counter) by using dynamic counters or two-phase protocols?"
     ],
-    "interviewTip": "Think of the light bulb as a 1-bit shared register in a distributed system: single-consumer (Counter) + at-most-once producers (Signallers) guarantees zero lost updates."
+    "interviewTip": "Think of the light bulb as a 1-bit shared register in a distributed system: single-consumer (Counter) + at-most-once producers (Signallers) guarantees zero lost updates.",
+    "mockReady": true
   },
   {
     "id": "classic-100-prisoners-boxes",
@@ -322,7 +330,7 @@
       "Two Sigma",
       "Google"
     ],
-    "problem": "<p>The numbers <b>1 to 100</b> are written on slips of paper and placed randomly inside <b>100 closed boxes</b> (one per box, forming a uniform random permutation) inside a room. One by one, 100 prisoners numbered 1 to 100 enter the room.</p><p>Each prisoner may open at most <b>50 boxes</b> to find their own number, then must close every box and leave the room exactly as they found it without communicating with anyone afterward. If <b>all 100 prisoners</b> find their own number, all are freed; if even one fails, all are executed. Random box-picking succeeds with probability <code>(1/2)^100 ≈ 8 × 10^-31</code>. Devise a strategy that achieves over <b>30% survival probability</b>.</p>",
+    "problem": "<p>The numbers <b>1 to 100</b> are written on slips of paper and placed randomly inside <b>100 closed boxes numbered 1 to 100 on the outside</b> (one slip per box, forming a uniform random permutation) inside a room. One by one, 100 prisoners numbered 1 to 100 enter the room.</p><p>Each prisoner may open at most <b>50 boxes</b> to find their own number, then must close every box and leave the room exactly as they found it without communicating with anyone afterward. If <b>all 100 prisoners</b> find their own number, all are freed; if even one fails, all are executed. Random box-picking succeeds with probability <code>(1/2)^100 ≈ 8 × 10^-31</code>. Devise a strategy that achieves over <b>30% survival probability</b>.</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -342,7 +350,7 @@
       "Because boxes are a bijection from <code>{1..100}</code> to <code>{1..100}</code>, the layout partitions into disjoint directed cycles; starting at box <code>i</code> guarantees walking the cycle containing <code>i</code>, ending at <code>i</code> in <code>L</code> steps where <code>L</code> is that cycle's length.",
       "Therefore, <b>every single prisoner succeeds</b> if and only if the permutation has <b>no cycle of length strictly greater than 50</b>.",
       "Count the probability that a uniform random permutation of <code>n = 100</code> elements has a cycle of length <code>L &gt; 50</code>: there are <code>C(100, L)</code> ways to pick the elements, <code>(L - 1)!</code> cyclic orders for them, and <code>(100 - L)!</code> ways to permute the rest, giving <code>[C(100, L) (L-1)! (100-L)!] / 100! = 1 / L</code>.",
-      "Since two cycles of length <code>&gt; 50</code> cannot coexist in 100 elements, these failure events are mutually exclusive, so failure probability is <code>∑_{L=51}^{100} 1/L = H_100 - H_50 ≈ ln(2) ≈ 0.6882</code>.",
+      "Since two cycles of length <code>&gt; 50</code> cannot coexist in 100 elements, these failure events are mutually exclusive, so failure probability is <code>∑_{L=51}^{100} 1/L = H_100 - H_50 ≈ 0.6882</code> (close to <code>ln(2) ≈ 0.6931</code>).",
       "Survival probability is <code>1 - 0.6882 ≈ 0.3118</code>, or about <b>31.18%</b>."
     ],
     "answer": "Each prisoner i starts with box i and repeatedly opens the box matching the slip just seen. All 100 survive whenever there is no permutation cycle of length > 50, yielding survival probability 1 - (1/51 + 1/52 + ... + 1/100) ≈ 31.18%.",
@@ -350,7 +358,8 @@
       "What happens to the survival probability as the number of prisoners 2N grows toward infinity?",
       "If the warden gets one chance to swap two slips before the prisoners enter, can the prisoners randomize box labels beforehand to defeat an adversarial warden?"
     ],
-    "interviewTip": "Always explain why the events become correlated rather than independent—and note why cycles > 50 are mutually exclusive (at most one can exist in 100 boxes), which makes the union probability an exact sum."
+    "interviewTip": "Always explain why the events become correlated rather than independent—and note why cycles > 50 are mutually exclusive (at most one can exist in 100 boxes), which makes the union probability an exact sum.",
+    "mockReady": true
   },
   {
     "id": "classic-chocolate-bar-breaks",
@@ -363,7 +372,7 @@
       "Google",
       "Microsoft"
     ],
-    "problem": "<p>You have a rectangular chocolate bar of size <code>m × n</code> scored into <code>mn</code> unit squares (<code>1 × 1</code>). On each move, you pick <b>one</b> existing piece and break it cleanly along a single straight grid line into two smaller pieces.</p><p>You are <b>not</b> allowed to stack multiple pieces on top of each other to break several at once. What is the minimum number of breaks required to separate the entire bar into <code>mn</code> individual <code>1 × 1</code> squares?</p>",
+    "problem": "<p>You have a rectangular chocolate bar of size <code>m × n</code> (where <code>m, n ≥ 1</code> are positive integers) scored into <code>mn</code> unit squares (<code>1 × 1</code>). On each move, you pick <b>one</b> existing piece and break it cleanly along a single straight grid line into two smaller pieces.</p><p>You are <b>not</b> allowed to stack multiple pieces on top of each other to break several at once. What is the minimum number of breaks required to separate the entire bar into <code>mn</code> individual <code>1 × 1</code> squares?</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -388,6 +397,7 @@
       "What is the minimum number of breaks if stacking pieces on top of each other IS allowed?",
       "If each break costs time proportional to the length of the cut, does break order now matter?"
     ],
-    "interviewTip": "Whenever a puzzle asks for the 'minimum' number of steps across arbitrary choices, check whether an invariant makes every valid path take the exact same count—here, piece count +1 per break kills the optimization problem in seconds."
+    "interviewTip": "Whenever a puzzle asks for the 'minimum' number of steps across arbitrary choices, check whether an invariant makes every valid path take the exact same count—here, piece count +1 per break kills the optimization problem in seconds.",
+    "mockReady": true
   }
 ]

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "cows-and-milk",
+    "difficulty": "easy",
+    "techniques": [
+      "symmetry",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>A milkman has 100 cows numbered 1 through 100, where the <code>i</code>-th cow produces <code>i</code> liters of milk each day. He wants to distribute all 100 cows among his 10 sons so that every son receives the exact same total amount of milk.</p><p>How should he divide the cows among his 10 sons?</p>",
+    "mockReady": true,
+    "summary": "Distribute 100 cows numbered 1 to 100 (where cow i yields i liters) among 10 sons so every son receives an identical total volume of milk.",
+    "hints": [
+      "First calculate the total liters produced by all 100 cows and divide by 10 to find each son's target.",
+      "Notice how Gauss paired numbers from opposite ends of 1..100 so every pair shares the same sum.",
+      "How many pairs summing to 101 can you form, and how many such pairs should each son receive?"
+    ],
+    "keyInsight": "Pairing opposite ends (1+100, 2+99, ..., 50+51) creates 50 equal-sum pairs of 101 liters, so giving 5 pairs (10 cows) to each of the 10 sons guarantees 505 liters apiece.",
+    "steps": [
+      "Sum the arithmetic series from 1 to 100: <code>100 × 101 / 2 = 5050</code> total liters.",
+      "Divide by 10 sons to find each son's exact share: <code>5050 / 10 = 505</code> liters.",
+      "Pair cow <code>i</code> with cow <code>101 - i</code> for <code>i = 1..50</code>; every pair yields <code>101</code> liters.",
+      "Assign 5 distinct pairs (10 cows) to each son so every son gets <code>5 × 101 = 505</code> liters.",
+      "For instance, give son <code>k</code> (<code>1 ≤ k ≤ 10</code>) cows <code>5(k-1)+1 .. 5k</code> together with their complements <code>101-5k .. 101-5(k-1)-1</code>."
+    ],
+    "answer": "Pair cows from opposite ends (1 with 100, 2 with 99, ..., 50 with 51) into 50 pairs of 101 liters each, and give any 5 pairs (10 cows) to each son for 505 liters apiece.",
+    "followUps": [
+      "What if there were 9 sons instead of 10—could you still divide 100 cows equally by milk volume?",
+      "If each son must receive the exact same number of cows AND equal milk, what condition must hold between the cow count and son count?",
+      "Can you construct a partition where every son gets a different number of cows but still 505 liters?"
+    ],
+    "interviewTip": "Point out that the pairing construction automatically gives every son the same number of cows (10) in addition to equal milk (505 L)—and note that if <code>5050</code> weren't divisible by the number of sons, no integer partition would exist."
+  },
+  {
+    "id": "100-doors",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>There are 100 doors in a row, all initially closed. A person walks past the doors 100 times, toggling doors (opening a closed door, or closing an open one) as follows:</p><ul><li>On the <b>1st walk</b>, they toggle every door (1, 2, 3, ..., 100).</li><li>On the <b>2nd walk</b>, they toggle every 2nd door (2, 4, 6, ..., 100).</li><li>On the <b>3rd walk</b>, they toggle every 3rd door (3, 6, 9, ..., 99).</li><li>This pattern continues through the <b>100th walk</b>, where they toggle only the 100th door.</li></ul><p>Which doors remain open after all 100 walks are complete?</p>",
+    "mockReady": true,
+    "summary": "Starting with 100 closed doors, a walker makes 100 passes toggling every k-th door on pass k; determine which doors finish open.",
+    "hints": [
+      "Pick a few small door numbers like 6, 9, and 12 and trace which passes touch them.",
+      "Door <code>n</code> is toggled on pass <code>k</code> if and only if <code>k</code> divides <code>n</code> cleanly.",
+      "Starting closed, a door ends open only when toggled an odd number of times—so which integers have an odd count of positive divisors?"
+    ],
+    "keyInsight": "Divisors of <code>n</code> naturally pair up as <code>(d, n/d)</code>, giving an even toggle count unless <code>d = n/d</code>—which happens exclusively when <code>n</code> is a perfect square.",
+    "steps": [
+      "Observe that pass <code>k</code> toggles door <code>n</code> if and only if <code>k</code> is a divisor of <code>n</code>.",
+      "Since all doors start closed, door <code>n</code> finishes open if and only if its total number of positive divisors is odd.",
+      "Group the divisors of <code>n</code> into pairs <code>(d, n/d)</code>; every pair toggles the door twice and leaves its state unchanged.",
+      "A divisor stands unpaired only when <code>d = n/d</code>, meaning <code>n = d²</code> is a perfect square.",
+      "List all perfect squares up to 100: <code>1, 4, 9, 16, 25, 36, 49, 64, 81, 100</code> (10 open doors)."
+    ],
+    "answer": "Only the <b>10 perfect-square doors</b> remain open: <code>1, 4, 9, 16, 25, 36, 49, 64, 81, 100</code>.",
+    "followUps": [
+      "Which door gets toggled the most times among doors 1 to 100?",
+      "How many doors remain open if there are <code>N</code> doors and <code>N</code> passes?",
+      "What if the walker only performs passes for prime numbers?"
+    ],
+    "interviewTip": "Clearly state the divisor-pairing argument rather than just reciting 'perfect squares'; interviewers want to hear why non-squares always have an even number of factors."
+  },
+  {
+    "id": "wrong-statements",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "case-analysis",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>One hundred villagers gather and make statements one by one, numbered 1 through 100:</p><ul><li>The <b>1st person</b> says: \"At least 1 of these 100 statements is false.\"</li><li>The <b>2nd person</b> says: \"At least 2 of these 100 statements are false.\"</li><li>The <b>3rd person</b> says: \"At least 3 of these 100 statements are false.\"</li><li>...</li><li>The <b>100th person</b> says: \"At least 100 of these 100 statements are false.\"</li></ul><p>How many of these statements are true, and how many are false?</p>",
+    "mockReady": true,
+    "summary": "One hundred people numbered 1 to 100 each claim 'At least k statements are false' (for person k); determine which statements are true and which are false.",
+    "hints": [
+      "Let <code>F</code> denote the true total count of false statements—notice that every person's claim is simply testing whether <code>F ≥ k</code>.",
+      "Evaluate person 100's claim first: can 'at least 100 statements are false' ever be true?",
+      "Once you resolve #100 as false, what does that immediately imply about #1's claim, and how does that propagate inward?"
+    ],
+    "keyInsight": "If <code>F</code> statements are false overall, then the <code>F</code> people with <code>k ≤ F</code> tell the truth and the remaining <code>100 - F</code> people lie—forcing <code>100 - F = F</code>, so <code>F = 50</code>.",
+    "steps": [
+      "Assume <code>F</code> of the 100 statements are false; then person <code>k</code> is truthful iff <code>k ≤ F</code> and false iff <code>k &gt; F</code>.",
+      "Equivalently, test the extremes: #100 cannot be true (that would require all 100 statements, including #100 itself, to be false), so #100 is false and #1 ('at least 1 false') must be true.",
+      "Because #1 is true, at most 99 statements can be false, making #99 false (otherwise at least 2 would be true, leaving at most 98 false); hence #2 is true.",
+      "Repeating this inward pairing eliminates #100 down to #51 as false while confirming #1 up to #50 as true.",
+      "Verify consistency at the boundary: #50 claims at least 50 are false (true, since #51..#100 are false), and #51 claims at least 51 are false (false, since only 50 are false)."
+    ],
+    "answer": "The <b>first 50 statements (1 through 50) are true</b>, and the <b>last 50 statements (51 through 100) are false</b>.",
+    "followUps": [
+      "What happens if there are 99 people instead of 100?",
+      "What if every person instead said 'Exactly k statements are false'?",
+      "What if every person said 'At most k statements are false'?"
+    ],
+    "interviewTip": "Notice the follow-up trap with an odd number like 99 people: <code>99 - F = F</code> has no integer solution, meaning the setup becomes a paradox unless statements say 'strictly more than' or allow a different twist."
+  },
+  {
+    "id": "1000-coins-and-10-bags",
+    "difficulty": "easy",
+    "techniques": [
+      "binary-encoding",
+      "greedy"
+    ],
+    "cleanProblem": "<p>A dealer has 1,000 coins and 10 bags. He needs to distribute all 1,000 coins into the 10 bags so that, without ever opening any bag, he can hand over any exact integer number of coins from 1 to 1,000 simply by giving some subset of the bags.</p><p>How many coins should he put in each of the 10 bags?</p>",
+    "mockReady": true,
+    "summary": "Pack 1,000 coins into 10 sealed bags so any integer amount from 1 to 1,000 can be paid solely by handing over a subset of whole bags.",
+    "hints": [
+      "Each bag is either included or excluded—two states, just like a binary bit.",
+      "Powers of 2 (1, 2, 4, ...) let you build every integer up to <code>2^k - 1</code>, but 10 powers of 2 sum to 1,023, which exceeds 1,000.",
+      "Use the first 9 powers of 2 (summing to 511) and put all leftover coins in the 10th bag; check whether any gap exists between 511 and 1,000."
+    ],
+    "keyInsight": "Filling 9 bags with <code>1, 2, 4, ..., 256</code> covers 1 through 511 in binary, and putting the remaining <code>489</code> coins in bag 10 shifts that range up to <code>489..1000</code>, overlapping cleanly with no gaps.",
+    "steps": [
+      "Recognize that choosing whole bags mirrors binary representation, where bag <code>i</code> represents a bit of weight <code>2^(i-1)</code>.",
+      "Place <code>2^0, 2^1, ..., 2^8</code> coins (<code>1, 2, 4, 8, 16, 32, 64, 128, 256</code>) into the first 9 bags, totaling <code>511</code> coins.",
+      "Place the remaining <code>1000 - 511 = 489</code> coins into the 10th bag.",
+      "Verify coverage for <code>1..511</code>: use the standard binary expansion of the target amount on the first 9 bags.",
+      "Verify coverage for <code>512..1000</code>: hand over bag 10 (489) plus the binary subset of bags 1–9 equal to <code>target - 489</code> (which always lies in <code>[23, 511]</code>)."
+    ],
+    "answer": "Fill the 10 bags with <b>1, 2, 4, 8, 16, 32, 64, 128, 256, and 489</b> coins.",
+    "followUps": [
+      "Is this distribution unique, or can other 10-bag splits also represent every sum from 1 to 1,000?",
+      "What is the minimum number of bags needed to represent any sum from 1 to <code>N</code>?",
+      "How does the problem change if you can both give bags AND receive bags back as change (ternary weights)?"
+    ],
+    "interviewTip": "Explicitly verify there is no unreachable gap around 512 (since <code>489 ≤ 511 + 1</code>), and mention that the powers-of-2 + remainder split isn't unique—for example, replacing 256 and 489 with 245 and 500 also works."
+  },
+  {
+    "id": "light-bulbs-switched-on-off-by-1000-persons-passing-by",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>There are 1,000 light bulbs numbered 1 to 1,000, all initially turned off, and 1,000 people numbered 1 to 1,000. Each person walks past the bulbs in order:</p><ul><li>Person 1 flips every bulb (1, 2, 3, 4, ...).</li><li>Person 2 flips every 2nd bulb (2, 4, 6, 8, ...).</li><li>Person 3 flips every 3rd bulb (3, 6, 9, ...), and so on, up to Person 1,000, who flips only bulb 1,000.</li></ul><p>After all 1,000 people have passed:</p><ol><li>What is the state (on or off) of bulbs <b>25, 93, 576, 132, 605, 26, 45, 37, and 36</b>?</li><li>What is the general rule for the final state of any bulb <code>n</code>?</li><li>How many light bulbs are on in total?</li></ol>",
+    "mockReady": true,
+    "summary": "With 1,000 initially off bulbs, person k toggles every k-th bulb for k = 1..1,000; determine the final state of nine given bulbs, the general rule, and how many bulbs stay on.",
+    "hints": [
+      "Bulb <code>n</code> is flipped by person <code>k</code> precisely when <code>k</code> is a positive divisor of <code>n</code>.",
+      "Starting OFF, a bulb finishes ON only if it is flipped an odd number of times.",
+      "Factor divisors into pairs <code>(d, n/d)</code>—when does a number end up with an unpaired divisor?",
+      "Count how many perfect squares lie between 1 and 1,000."
+    ],
+    "keyInsight": "A bulb ends ON if and only if its index has an odd number of divisors—which holds exclusively for perfect squares—so exactly <code>⌊√1000⌋ = 31</code> bulbs remain lit.",
+    "steps": [
+      "Model the flips: bulb <code>n</code> is toggled once per positive divisor of <code>n</code>, so starting OFF it finishes ON iff its divisor count is odd.",
+      "Pair every divisor <code>d</code> with <code>n/d</code>; pairs cancel out unless <code>d = n/d</code>, which happens only when <code>n</code> is a perfect square.",
+      "General rule: bulb <code>n</code> is <b>ON</b> iff <code>n</code> is a perfect square, otherwise <b>OFF</b>.",
+      "Evaluate the queried bulbs: <code>25 = 5²</code>, <code>576 = 24²</code>, and <code>36 = 6²</code> are <b>ON</b>; <code>93, 132, 605, 26, 45, 37</code> are non-squares and therefore <b>OFF</b>.",
+      "Count all ON bulbs up to 1,000: since <code>31² = 961 ≤ 1000 &lt; 1024 = 32²</code>, exactly <b>31</b> bulbs remain ON."
+    ],
+    "answer": "<b>General rule:</b> Bulb <code>n</code> is ON iff <code>n</code> is a perfect square.<br><b>Queried bulbs:</b> <code>25, 576, 36</code> are ON; <code>93, 132, 605, 26, 45, 37</code> are OFF.<br><b>Total ON:</b> <b>31</b> bulbs.",
+    "followUps": [
+      "What if only the first 500 people walk past the 1,000 bulbs?",
+      "Which bulb between 1 and 1,000 experiences the greatest number of toggles?",
+      "How fast can an algorithm compute the final state of a single bulb <code>n</code>?"
+    ],
+    "interviewTip": "Double-check tricky near-squares or products like <code>605 = 5 × 11²</code> and <code>576 = 24²</code> carefully out loud before committing to ON vs. OFF."
+  },
+  {
+    "id": "3-ants-and-triangle",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>Three ants are sitting at the three vertices of a triangle. Simultaneously, each ant randomly and independently chooses one of the two edges meeting at its corner and begins walking along it at the same constant speed.</p><p>What is the probability that at least two ants collide?</p>",
+    "mockReady": true,
+    "summary": "Three ants start at the corners of a triangle and each randomly walks along one of its two adjacent edges at equal speed; find the probability that at least two collide.",
+    "hints": [
+      "Each ant chooses independently between two directions (clockwise or counterclockwise), so count the total number of equally likely combinations.",
+      "Instead of counting all collision cases directly, ask when NO collision happens.",
+      "Which directional combinations let every ant keep walking indefinitely without meeting another?"
+    ],
+    "keyInsight": "Assuming equal speeds, the only collision-free outcomes among the <code>2³ = 8</code> direction choices are all 3 ants moving clockwise or all 3 moving counterclockwise, leaving <code>6/8 = 3/4</code> that collide.",
+    "steps": [
+      "Assume equal walking speeds (standard for this puzzle); each of the 3 ants independently picks clockwise or counterclockwise with probability <code>1/2</code>.",
+      "Count the total sample space: <code>2 × 2 × 2 = 8</code> equally likely outcomes.",
+      "Identify collision-free outcomes: if all 3 ants go clockwise (1 case) or all 3 go counterclockwise (1 case), their separations never shrink.",
+      "Verify every other outcome: if 2 ants go one way and 1 goes the opposite way, two ants head toward each other along a shared edge and collide.",
+      "Subtract from 1: <code>P(collision) = 1 - 2/8 = 6/8 = 3/4</code> (75%)."
+    ],
+    "answer": "<b>3/4</b> (or <b>75%</b>).",
+    "followUps": [
+      "What is the collision probability for <code>n</code> ants on the vertices of an <code>n</code>-sided regular polygon?",
+      "What if the ants can move at different random speeds?",
+      "What if there are 4 ants at the vertices of a tetrahedron (3 edges per vertex)?"
+    ],
+    "interviewTip": "State the equal-speed assumption explicitly and generalize immediately to an <code>n</code>-gon (<code>1 - 2 / 2ⁿ = 1 - 1 / 2^(n-1)</code>)—and be ready for the 3D tetrahedron twist where not all cycle-free orientations have to be single cycles."
+  },
+  {
+    "id": "3-bulbs-and-3-switches",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are standing outside a closed room that contains three light bulbs. Outside the room are three switches, each wired to exactly one bulb, though you do not know which switch controls which bulb.</p><p>You may flip the switches on or off in any way you like before entering, but you may enter the room only once, and once inside you cannot touch the switches again. How can you determine with certainty which switch controls which bulb?</p>",
+    "mockReady": true,
+    "summary": "Three switches outside a closed room independently control three bulbs inside; determine the exact mapping while entering the room only once.",
+    "hints": [
+      "Looking only at whether a bulb is lit or unlit gives 2 states, which cannot distinguish 3 switches.",
+      "Think about another physical property of an incandescent bulb besides visible light.",
+      "Can you use time before entering to encode a third state—'off, yet recently powered'?"
+    ],
+    "keyInsight": "Turning a switch on briefly and then off leaves its bulb dark yet warm, expanding the observable states from 2 (light/dark) to 3 (lit, dark-warm, dark-cold) in one visit.",
+    "steps": [
+      "Turn Switch 1 ON and wait several minutes so its bulb heats up, then turn Switch 1 OFF.",
+      "Turn Switch 2 ON and leave Switch 3 OFF the entire time.",
+      "Open the door and enter the room once.",
+      "Inspect the bulbs by sight and touch: the <b>lit</b> bulb belongs to Switch 2, the <b>unlit but warm</b> bulb belongs to Switch 1, and the <b>unlit and cold</b> bulb belongs to Switch 3."
+    ],
+    "answer": "Turn Switch 1 on for several minutes then off, turn Switch 2 on, leave Switch 3 off, and enter once: the lit bulb is Switch 2, the dark-but-warm bulb is Switch 1, and the dark-and-cold bulb is Switch 3.",
+    "followUps": [
+      "How could you handle 4 switches and 4 bulbs in a single entry?",
+      "What if the bulbs are cool-running LEDs that emit negligible heat—is a single-visit solution still possible?",
+      "How many visits are needed if no side-channel (like heat) exists?"
+    ],
+    "interviewTip": "Frame the solution in terms of information theory: visible light alone provides 1 bit (2 states) for 3 possibilities, so you must exploit a second physical channel (thermal energy) to distinguish all 3."
+  },
+  {
+    "id": "cuts-cut-round-cake-8-equal-pieces",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A round birthday cake arrives at a party with eight guests, and there is only time for three straight cuts with a knife. How can you divide the cake into eight equal pieces using just three straight cuts?</p>",
+    "mockReady": true,
+    "summary": "Slice a round cylindrical cake into 8 equal portions using only 3 straight cuts.",
+    "hints": [
+      "Three straight cuts in a single 2D plane can produce at most 7 regions (<code>1 + 1 + 2 + 3 = 7</code>), and only 6 if they all meet at the center.",
+      "Remember that a real cake has thickness—it is a 3D cylinder, not a flat circle.",
+      "Use two cuts to quarter the top circle, and use the third cut along the vertical axis (height)."
+    ],
+    "keyInsight": "Because a 2D disk can only be cut into at most 7 pieces with 3 lines, you must use the cake's third dimension: two perpendicular vertical cuts give 4 quarters, and one horizontal mid-height cut doubles them to 8.",
+    "steps": [
+      "Make the first vertical cut straight through the center diameter, splitting the cake into 2 equal semicylinders.",
+      "Make the second vertical cut through the center perpendicular to the first, creating 4 equal quarter wedges.",
+      "Make the third cut horizontally through the midpoint of the cake's height, slicing every quarter into an upper and lower half.",
+      "Collect <code>4 × 2 = 8</code> equal-volume pieces without rearranging anything between cuts."
+    ],
+    "answer": "Make two perpendicular vertical cuts through the center (producing 4 quarters), then one horizontal cut across the middle of the cake's height to split them into 8 equal pieces.",
+    "followUps": [
+      "What is the maximum number of pieces (possibly unequal) you can obtain from 3 straight cuts of a 3D cake (Cake Number)?",
+      "What if the cake is frosted on the top and sides, and every guest must get equal frosting too?",
+      "How many cuts are needed to divide a cake into 8 equal pieces if horizontal cuts are forbidden, assuming stacking is allowed?"
+    ],
+    "interviewTip": "Mention the 2D limit (3 lines give at most 7 pieces, and equal pieces through the center give at most 6) to show why thinking in 3D is mathematically forced, and note the stacking alternative if horizontal slicing isn't desired."
+  },
+  {
+    "id": "glass-10-coins",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>You are given 3 glasses and 10 coins. How can you place all 10 coins into the glasses so that every glass contains an odd number of coins (with no glass left empty)?</p>",
+    "mockReady": true,
+    "summary": "Distribute 10 identical coins across 3 glasses so that every glass contains an odd number of coins.",
+    "hints": [
+      "Add up three odd numbers—can their sum ever equal an even number like 10?",
+      "If disjoint glasses cannot solve the parity mismatch, rethink whether the containers must stay separate.",
+      "Nothing stops you from placing one glass inside another so that certain coins are counted in two glasses at once."
+    ],
+    "keyInsight": "Three disjoint odd counts must sum to an odd total, never 10; nesting one glass inside another lets the inner coins count toward both glasses, shifting the effective sum by an odd amount.",
+    "steps": [
+      "Observe that with separate containers, three odd integers always sum to an odd integer, whereas 10 is even.",
+      "To break the disjoint-sum constraint, nest one glass (say Glass B) inside another glass (Glass C) so coins in B also lie inside C.",
+      "Choose an odd count for Glass B (e.g., 1 coin) and an odd count for Glass A (e.g., 1 coin), then put the remaining 8 coins loosely inside Glass C around Glass B.",
+      "Verify the counts: Glass A holds 1 coin (odd), Glass B holds 1 coin (odd), and Glass C holds 1 + 8 = 9 coins (odd), using 1 + 1 + 8 = 10 coins total."
+    ],
+    "answer": "Place 1 coin in the first glass, 1 coin in the second glass, and put the second glass inside the third glass along with the remaining 8 coins (giving counts of 1, 1, and 9).",
+    "followUps": [
+      "How many distinct valid coin-count triples exist if nesting one cup inside another is allowed?",
+      "Can you solve it if every glass must contain a strictly different odd number of coins (e.g., 1, 3, and 9 or 3, 5, and 5)?",
+      "What if you had 4 glasses and 11 coins?"
+    ],
+    "interviewTip": "State the parity impossibility up front—it shows the interviewer you spotted the mathematical invariant before looking for the lateral-thinking twist."
+  },
+  {
+    "id": "priests-3-devils-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Six individuals—3 Priests and 3 Devils—need to cross a river using a single boat that holds at most two people at a time. The crossing must obey these rules:</p><ul><li>The boat requires at least one passenger to move (it cannot cross empty).</li><li>At any moment—on either riverbank or while the boat is docked—if the number of Devils outnumbers the number of Priests on a bank (when at least one Priest is present), the Devils will eat the Priests.</li></ul><p>How can all 6 cross safely to the other side?</p>",
+    "mockReady": true,
+    "summary": "Transport 3 priests and 3 devils across a river in a 2-person boat without ever leaving devils outnumbering priests on either bank.",
+    "hints": [
+      "Think of each valid river state as <code>(P_left, D_left, boat_side)</code> and avoid transitions that leave <code>P &gt; 0</code> and <code>D &gt; P</code> on either shore.",
+      "Notice that a bank with 0 priests is always safe regardless of how many devils are on it.",
+      "Early moves should build a safe buffer of devils on the far shore before ferrying pairs of priests across, and the crucial midpoint step requires bringing one priest and one devil back together."
+    ],
+    "keyInsight": "Treating the banks as a small state graph reveals a bottleneck where 2 priests cross together and a mixed pair (1 priest, 1 devil) must return so neither shore ever violates the <code>D &lt;= P</code> invariant.",
+    "steps": [
+      "Start at <code>(3P, 3D)</code> on the left bank. Send <code>1P + 1D</code> across and return <code>1P</code>, leaving <code>(3P, 2D)</code> on the left and <code>(0P, 1D)</code> on the right.",
+      "Send <code>2D</code> across and return <code>1D</code>, leaving <code>(3P, 1D)</code> on the left and <code>(0P, 2D)</code> on the right.",
+      "Send <code>2P</code> across so both shores hold <code>(1P, 1D)</code> and <code>(2P, 2D)</code>, then bring <code>1P + 1D</code> back, leaving <code>(2P, 2D)</code> on the left and <code>(1P, 1D)</code> on the right.",
+      "Send the remaining <code>2P</code> across to reach <code>(0P, 2D)</code> on the left and <code>(3P, 1D)</code> on the right, then bring <code>1D</code> back to leave <code>(0P, 3D)</code> on the left and <code>(3P, 0D)</code> on the right.",
+      "Make two final devil shuttle trips: send <code>2D</code> across, return <code>1D</code>, and finally send the last <code>2D</code> across so all <code>(3P, 3D)</code> stand safely on the far bank."
+    ],
+    "answer": "It takes 11 one-way boat crossings (5 round trips plus 1 final crossing) by isolating devils on an empty bank first and using a mixed 1-priest, 1-devil return trip in the middle.",
+    "followUps": [
+      "Can 4 priests and 4 devils cross with a 2-person boat? (No—for 4 or more pairs, a boat of capacity 3 is required.)",
+      "What is the minimum number of one-way crossings needed for 3 priests and 3 devils?",
+      "How would you model this puzzle programmatically as a shortest-path BFS?"
+    ],
+    "interviewTip": "Track the population tuple <code>(P, D)</code> on both banks after every single one-way crossing rather than jumping in round trips—this prevents overlooking transient violations when the boat lands."
+  },
+  {
+    "id": "matchstick-problem",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "cleanProblem": "<p>Four identical matchsticks are arranged in the form of a plus sign (<code>+</code>), with their inner ends meeting at the center. Move <b>exactly one</b> matchstick—without bending or breaking any matchstick—to form a square.</p>",
+    "mockReady": true,
+    "summary": "Given four matchsticks arranged in a plus sign, move exactly one matchstick without bending or breaking any to form a square.",
+    "hints": [
+      "One matchstick cannot form a square on its own if it has to supply a full side—look at the inner ends meeting at the center instead.",
+      "What happens if you slide just one of the four matchsticks slightly outward along its own line?",
+      "Alternatively, could 'a square' mean a mathematical square number rather than a geometric shape?"
+    ],
+    "keyInsight": "The puzzle works either geometrically—sliding one stick back exposes a tiny 1-stick-width square gap in the middle—or numerically, by rearranging one stick to spell the digit 4 (which is 2 squared).",
+    "steps": [
+      "Examine the plus sign: four matchsticks meet tip-to-tip around the central intersection, nearly enclosing a tiny square void.",
+      "<b>Geometric solution:</b> Slide any single matchstick (e.g., the left or top stick) outward slightly along its axis; the four flat inner tips now enclose a small square hole in the center.",
+      "<b>Numerical solution:</b> Take one horizontal stick (e.g., the right stick) and place it diagonally from the top tip to the left tip, transforming the figure into the numeral <code>4</code>, which is a perfect square (<code>2^2</code>)."
+    ],
+    "answer": "Either slide one matchstick slightly outward along its axis to reveal a tiny square gap at the center, or move one stick diagonally to form the numeral 4 (2 squared).",
+    "followUps": [
+      "Which of the two interpretations (tiny central square vs. numeral 4) holds if the matchsticks are idealized zero-thickness line segments?",
+      "Can you make two squares from the plus sign if you are allowed to move two matchsticks?"
+    ],
+    "interviewTip": "Offering both the geometric solution (for physical matchsticks with thickness) and the numerical pun (the digit 4) shows sharp lateral thinking while anticipating edge-case objections."
+  },
+  {
+    "id": "5-pirates-and-100-gold-coins",
+    "difficulty": "medium",
+    "techniques": [
+      "game-theory",
+      "work-backwards",
+      "induction"
+    ],
+    "cleanProblem": "<p>Five rational pirates—<code>A, B, C, D, E</code>, ordered from most senior (<code>A</code>) to most junior (<code>E</code>)—must split 100 gold coins according to these rules:</p><ul><li>The most senior surviving pirate proposes a distribution of all 100 coins.</li><li>All surviving pirates (including the proposer) vote on the proposal. It passes if at least half vote in favor; ties are decided in favor of the proposer.</li><li>If the proposal is rejected, the proposer is eliminated and the next most senior pirate makes a new proposal.</li></ul><p>All pirates prioritize: (1) survival, (2) maximizing their own coins, and (3) seeing fewer pirates alive if coin payouts are tied. What is the maximum number of gold coins Pirate <code>A</code> can keep while ensuring his proposal passes?</p>",
+    "mockReady": true,
+    "summary": "Five rational, seniority-ranked pirates must split 100 gold coins by sequential majority-vote proposals where a rejected proposer is eliminated. How many coins can the most senior pirate keep?",
+    "hints": [
+      "Do not start from Pirate A—analyze what happens if only the last one or two pirates remain.",
+      "Work backwards one pirate at a time: remember that a tied vote passes, and pirates prefer eliminating a proposer if their coin payoff is tied.",
+      "At each step, only buy the cheapest votes—specifically the pirates who would receive 0 coins in the next subgame."
+    ],
+    "keyInsight": "Backward induction turns a 5-way negotiation into a deterministic chain: each proposer only needs to offer 1 coin to each pirate who would get 0 coins if the proposal failed.",
+    "steps": [
+      "<b>2 pirates (D, E):</b> D needs 1 vote (50%) and has the tie-breaker, so D keeps all coins: <code>(D: 100, E: 0)</code>.",
+      "<b>3 pirates (C, D, E):</b> C needs 2 votes. E would get 0 if C is eliminated and wants fewer pirates on a tie, so C bribes E with 1 coin: <code>(C: 99, D: 0, E: 1)</code>.",
+      "<b>4 pirates (B, C, D, E):</b> B needs 2 votes. Since D gets 0 under C's plan, B wins D's vote with just 1 coin: <code>(B: 99, C: 0, D: 1, E: 0)</code>.",
+      "<b>5 pirates (A, B, C, D, E):</b> A needs 3 votes (his own plus 2 others). Under B's plan, both C and E get 0, so A offers 1 coin each to C and E: <code>(A: 98, B: 0, C: 1, D: 0, E: 1)</code>."
+    ],
+    "answer": "Pirate A can safely keep <b>98</b> gold coins by giving 1 coin each to Pirates C and E (and 0 to B and D).",
+    "followUps": [
+      "What changes if the pirates are not bloodthirsty (i.e., on a payoff tie they vote YES to spare a crewmate)?",
+      "How does the optimal split generalize to <code>N</code> pirates and 100 coins—and what happens when <code>N</code> exceeds 200?",
+      "What if strictly more than 50% of votes (no proposer tie-break) were required?"
+    ],
+    "interviewTip": "Draw a small table mapping each surviving subset from <code>{E}</code> up to <code>{A,B,C,D,E}</code>—making the backward induction visual makes the proof effortless for the interviewer to follow."
+  },
+  {
+    "id": "red-marbles-and-50-blue-marbles",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "greedy"
+    ],
+    "cleanProblem": "<p>You have two boxes, <code>B1</code> and <code>B2</code>, along with 50 red marbles and 50 blue marbles. You may redistribute all 100 marbles between the two boxes however you like, as long as each box contains at least one marble.</p><p>Afterward, one of the two boxes is chosen uniformly at random (50% chance each), and a single marble is drawn uniformly at random from that box. How should you distribute the marbles to maximize the probability of drawing a red marble, and what is that maximum probability?</p>",
+    "mockReady": true,
+    "summary": "Distribute 50 red and 50 blue marbles between two boxes (neither empty) to maximize the chance of drawing a red marble when picking a box at random and then a marble from it.",
+    "hints": [
+      "Write the success probability as <code>0.5 * P(Red | Box 1) + 0.5 * P(Red | Box 2)</code>.",
+      "Can you make one of the two boxes guarantee a red marble with probability 1?",
+      "Once one box has probability 1, maximize the red-to-total ratio in the other box by leaving as few red marbles in the guaranteed box as possible."
+    ],
+    "keyInsight": "Isolating a single red marble in one box locks in a 100% win rate whenever that box is picked, while keeping 49 red marbles in the second box preserves nearly a 50% win rate there.",
+    "steps": [
+      "Express the total probability as <code>P(Red) = 0.5 * (r1 / n1) + 0.5 * ((50 - r1) / (100 - n1))</code>, where Box 1 has <code>r1</code> red and <code>n1</code> total marbles.",
+      "Without loss of generality, let Box 1 be the box with the higher proportion of red marbles (so <code>n1 &lt;= 50</code> can hold all-red or mostly-red). Removing any blue marbles from Box 1 to Box 2 improves the overall average.",
+      "With only red marbles in Box 1 (<code>r1 = n1</code>), the formula simplifies to <code>0.5 * 1 + 0.5 * ((50 - r1) / (100 - r1))</code>.",
+      "Because <code>(50 - r1) / (100 - r1)</code> decreases as <code>r1</code> grows, pick the smallest valid <code>r1 = 1</code>.",
+      "Compute the maximum probability: <code>0.5 * (1/1) + 0.5 * (49/99) = 74/99 ≈ 0.7475</code> (about 74.75%)."
+    ],
+    "answer": "Put <b>1 red marble</b> in one box and all remaining <b>49 red and 50 blue marbles</b> in the other box, achieving a maximum probability of <code>74/99</code> (≈ 74.75%).",
+    "followUps": [
+      "What is the maximum probability if there are <code>N</code> red and <code>N</code> blue marbles?",
+      "How does the optimal arrangement change if you have 3 boxes instead of 2?",
+      "What if one box is allowed to be empty and counts as a failed draw (probability 0)?"
+    ],
+    "interviewTip": "Check boundary cases carefully—explain why putting 0 marbles in a box is disallowed (or unhelpful if treated as 0 probability), and prove why <code>r1 = 1</code> beats every other split rather than just comparing against the 50/50 baseline."
+  },
+  {
+    "id": "bricks-of-size-1x1x4-in-6x6x6-sized-cube",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "pigeonhole",
+      "geometry"
+    ],
+    "cleanProblem": "<p>Is it possible to fit 53 rectangular bricks of size <code>1 × 1 × 4</code> completely inside a <code>6 × 6 × 6</code> cubic box? Explain why or why not.</p>",
+    "mockReady": true,
+    "summary": "Determine whether 53 rectangular bricks of size 1×1×4 can fit inside a 6×6×6 cube (volume 212 vs. 216).",
+    "hints": [
+      "Total volume checks out (53 × 4 = 212 &lt; 216), so a simple volume argument won't work—look for a coloring invariant like the mutilated chessboard puzzle.",
+      "Try partitioning the 6×6×6 cube into a 3×3×3 grid of 2×2×2 subcubes and alternating their colors (black and white).",
+      "Check how many black vs. white unit cells ANY axis-aligned 1×1×4 brick must cover, even if it spans across subcube boundaries."
+    ],
+    "keyInsight": "Coloring the 6×6×6 cube as an alternating 3×3×3 checkerboard of 2×2×2 subcubes forces every 1×1×4 brick to cover 2 black and 2 white cells, whereas the two colors differ by an entire 2×2×2 block (112 vs. 104 cells).",
+    "steps": [
+      "Subdivide the 6×6×6 cube into 27 subcubes of size 2×2×2 (a 3×3×3 grid) and color them alternately Black and White like a 3D chessboard.",
+      "Count the subcubes: 14 are Black (14 × 8 = <b>112 Black unit cells</b>) and 13 are White (13 × 8 = <b>104 White unit cells</b>).",
+      "Analyze any axis-aligned 1×1×4 brick placed anywhere in the grid: whether its 4 cells start at an even or odd coordinate, two consecutive pairs fall into adjacent 2×2×2 blocks (or 1 + 2 + 1 across three blocks), so every brick covers <b>exactly 2 Black and 2 White unit cells</b>.",
+      "Observe that 53 bricks would require <code>53 * 2 = 106</code> White unit cells, which exceeds the 104 White unit cells available in the cube (by pigeonhole, at most <code>104 / 2 = 52</code> bricks can fit)."
+    ],
+    "answer": "<b>No</b>, it is impossible. A 3D checkerboard coloring of 2×2×2 blocks proves that at most 52 bricks can fit because there are only 104 unit cells of the minority color, while 53 bricks require 106.",
+    "followUps": [
+      "Why is merely packing 2×2×2 blocks in pairs (filling 26 blocks with 52 bricks) NOT a valid proof of impossibility?",
+      "How many 1×1×4 bricks can fit inside a 6×6×6 cube if we also know 52 is achievable?",
+      "Could 53 bricks fit if rotated at arbitrary non-axis-aligned angles?"
+    ],
+    "interviewTip": "Don't stop after showing one greedy packing fits 52 bricks—interviewers want the invariant coloring proof that rules out staggered placements across block boundaries."
+  },
+  {
+    "id": "priests-temple",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>There are 20 priests in a temple. One day, Lord Shiva announces to all of them that at least one priest has sinned, and places a black spot on the forehead of every sinner.</p><p>The priests cannot use mirrors or communicate with one another, though every priest can see the foreheads of all the other 19 priests. Each priest must leave the temple on the exact day he deduces that there is a spot on his own forehead. Assuming perfect logic, how can a priest determine whether he has a spot, and on which day(s) will the marked priests leave?</p>",
+    "mockReady": true,
+    "summary": "Twenty priests are told at least one has sinned and bears a forehead spot; with no mirrors or communication, each leaves the day he deduces his own status. Describe how they deduce it and when they leave.",
+    "hints": [
+      "Start with the base case: suppose only 1 priest has a spot. What does he see, and what happens on Day 1?",
+      "Now suppose 2 priests have spots. Each sees 1 spotted forehead—what can they conclude when nobody leaves on Day 1?",
+      "Extend the reasoning by induction to any number <code>k</code> of spotted priests."
+    ],
+    "keyInsight": "Shiva's public announcement creates common knowledge that <code>k &gt;= 1</code>; each passing day without a departure acts as a shared clock eliminating one more possible value of <code>k</code> until day <code>k</code>, when all <code>k</code> spotted priests leave together.",
+    "steps": [
+      "Assume a synchronized daily observation/departure cycle where every priest sees the other 19 foreheads each day.",
+      "<b>Base case (k = 1):</b> The lone spotted priest sees 19 clean foreheads. Since at least 1 sinner exists, he knows he is marked and leaves on <b>Day 1</b>.",
+      "<b>k = 2:</b> Each spotted priest sees 1 spot and expects that priest to leave on Day 1 if only 1 sinner exists. When Day 1 ends with no departures, both spotted priests realize there must be 2 spots and leave together on <b>Day 2</b>.",
+      "<b>Inductive step (general k):</b> Each of the <code>k</code> spotted priests sees <code>k - 1</code> spots (while clean priests see <code>k</code> spots). By induction, if there were only <code>k - 1</code> spots, all of them would depart on Day <code>k - 1</code>.",
+      "When Day <code>k - 1</code> passes without anyone leaving, every priest seeing <code>k - 1</code> spots deduces he also has one, so all <b>k spotted priests leave simultaneously on Day k</b> (and the <code>20 - k</code> clean priests remain)."
+    ],
+    "answer": "If <code>k</code> priests have spots (<code>1 &lt;= k &lt;= 20</code>), nobody leaves for the first <code>k - 1</code> days, and all <b>k marked priests leave together on Day k</b>; the remaining <code>20 - k</code> clean priests stay.",
+    "followUps": [
+      "Why was Shiva's announcement ('at least one has sinned') necessary even when <code>k = 5</code> and every priest already sees at least 4 spots?",
+      "What happens if one priest is blind and cannot see the others' foreheads?",
+      "How does the puzzle change if departing priests only vanish at midnight rather than during a visible daytime roll call?"
+    ],
+    "interviewTip": "Explicitly highlight why the public announcement matters—it establishes common knowledge for the <code>k = 1</code> base case that powers the entire inductive chain."
+  }
+]

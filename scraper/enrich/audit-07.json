@@ -1,0 +1,466 @@
+[
+  {
+    "id": "divide-crescent-moon-6-parts-just-two-straight-lines",
+    "difficulty": "hard",
+    "techniques": [
+      "geometry",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>You have a crescent moon shape. How can you divide it into <b>6 separate parts</b> using only <b>two straight-line cuts</b>? The parts do not need to be of equal size.</p>",
+    "mockReady": true,
+    "summary": "Cut a crescent moon shape into 6 separate pieces using only two straight-line cuts.",
+    "hints": [
+      "Unlike a convex disk (which two lines can split into at most 4 parts), a crescent bends inward, letting a single straight line slice across both horns and produce 3 pieces.",
+      "Wait: if both lines cross inside the empty concave hollow between the horns, they only yield 5 pieces—check where the intersection point must lie instead.",
+      "Force the two lines to cross <b>inside one arm</b> of the crescent while still passing through the hollow to cut the opposite arm."
+    ],
+    "keyInsight": "Because a crescent is non-convex, a single line cutting both horns makes 3 pieces; placing the intersection of two such lines <b>inside one arm</b> of the crescent (rather than in the open hollow) splits that arm into 4 sectors while dividing the far arm into 2 more distinct pieces, giving 6 parts total.",
+    "steps": [
+      "Notice that a straight line passing from one horn across the concave hollow to the other horn enters and exits the crescent twice, cutting it into <b>3 pieces</b> (the thick back plus 2 horn tips).",
+      "Draw two straight lines that each slice through both horns, angled so their intersection forms an <b>X</b> strictly <b>inside the upper arm</b> of the crescent (not in the empty hollow).",
+      "Count the regions around the upper-arm intersection: the crossing creates <b>4 local sectors</b>—one connected around the thick back, one outer-arc wedge, one inner-arc wedge, and the upper horn tip.",
+      "Follow both lines downward across the open hollow into the lower arm, where they no longer intersect; their two parallel-ish cuts slice off a middle strip and the lower horn tip (since the inner side merges with the thick back).",
+      "Summing all disjoint pieces yields <code>4 + 2 = 6</code> separate parts from just 2 straight lines."
+    ],
+    "answer": "Draw two straight lines that each slice across both horns of the crescent and <b>intersect inside one of its two arms</b> (not in the hollow opening), yielding <b>6 pieces</b>.",
+    "followUps": [
+      "Why do two lines crossing inside the concave hollow between the horns produce only 5 parts instead of 6?",
+      "What is the maximum number of pieces you can get from a crescent moon using 3 straight lines?"
+    ],
+    "interviewTip": "Trace connected components explicitly when counting regions—many candidates mistakenly place the X in the hollow and miscount the connected back region as two separate pieces."
+  },
+  {
+    "id": "divide-square-land-among-4-sons",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>An old man wants to divide his square plot of land (shown in the diagram below, containing 4 trees and a well) equally among his four sons according to the following rules:</p><ul><li>Each son must receive exactly one tree.</li><li>Each son must have direct access to the well.</li><li>The land cannot be divided using diagonal cuts.</li><li>Each son must receive a separate, self-contained plot that does not cross or overlap with any other son's land.</li></ul><p>How can he divide the land among his four sons?</p>",
+    "mockReady": false,
+    "summary": "Partition a square plot containing 4 trees and a shared well into 4 equal-area, non-overlapping parcels using no diagonal cuts, such that each son gets one tree and direct access to the well.",
+    "hints": [
+      "Without diagonal cuts, every boundary segment must run horizontally or vertically (orthogonal L-shaped or stepped corridors).",
+      "First isolate the 4 trees with orthogonal cuts, then route the boundaries right up to the well so the well's perimeter is split into 4 segments.",
+      "Mirror or repeat the corridor layout symmetrically across the square so all 4 parcels have identical area and never cross each other."
+    ],
+    "keyInsight": "Replacing single straight cross-cuts with stepped orthogonal corridors lets you partition the well into 4 directly accessible quarters while routing each boundary around one tree and preserving equal area by symmetry.",
+    "steps": [
+      "Enforce the no-diagonal constraint by using exclusively horizontal and vertical boundary segments.",
+      "Draw orthogonal dividers to separate the 4 trees into four distinct sub-regions so no parcel contains more than one tree.",
+      "Split the well itself into 4 quadrants (or four perimeter faces) and extend orthogonal corridors connecting each tree's region directly to its assigned quarter of the well.",
+      "Adjust and mirror the stepped orthogonal boundaries across the symmetric halves of the square so all 4 non-interacting plots cover exactly one-quarter of the total area."
+    ],
+    "answer": "Use <b>orthogonal (horizontal and vertical) stepped boundaries</b> to isolate one tree per region, quarter the well so every plot directly borders it, and mirror the pattern symmetrically across the square for 4 equal-area, non-overlapping plots.",
+    "followUps": [
+      "If the well sits at a corner or off-center rather than the exact center, can 4 congruent (identical shape and area) orthogonal plots always reach it?",
+      "How would the partition simplify if diagonal straight cuts were permitted?"
+    ],
+    "interviewTip": "When a geometry puzzle comes with a visual constraint like 'no diagonals,' break the requirements into topological connectivity (each tree connected to one well quarter without crossings) first, then balance the areas using symmetry."
+  },
+  {
+    "id": "dividing-a-square-into-n-smaller-squares",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Find all integers <code>N &gt; 1</code> for which a square can be dissected into <code>N</code> smaller, non-overlapping squares (not necessarily of equal size), and outline an algorithm to construct such a dissection.</p>",
+    "mockReady": true,
+    "summary": "Determine every integer <code>N &gt; 1</code> for which a square can be partitioned into <code>N</code> smaller, non-overlapping squares (not necessarily equal in size), and give a constructive algorithm for each valid <code>N</code>.",
+    "hints": [
+      "Think about the four corners of the original square: can two corners share the same smaller square without covering the entire shape?",
+      "If <code>N = 5</code>, four sub-squares must occupy the four corners; check whether a single fifth square can patch every remaining gap.",
+      "Once you have a valid partition of size <code>M</code>, subdividing any single square into a <code>2×2</code> grid yields <code>M + 3</code> squares."
+    ],
+    "keyInsight": "Any valid dissection into <code>M</code> squares can be extended to <code>M + 3</code> squares by quartering one sub-square, so building base dissections for <code>N = 4, 6, 8</code> generates every integer <code>N ≥ 6</code> (alongside <code>N = 4</code>), while corner-coverage constraints rule out <code>2, 3, 5</code>.",
+    "steps": [
+      "Exclude <code>N = 2</code> and <code>N = 3</code>: each of the outer square's four right-angled corners must belong to a distinct smaller square (a single sub-square touching two corners would span the whole original square), so any strict partition needs at least 4 squares.",
+      "Rule out <code>N = 5</code>: let the four corner squares have side lengths <code>a, b, c, d</code> in cyclic order. To avoid diagonal overlap, <code>a + c ≤ 1</code> and <code>b + d ≤ 1</code>. A single fifth square cannot cover gaps on two distinct outer edges (any square touching two adjacent edges is a corner square, and touching opposite edges forces side length 1), so at least three of <code>a+b, b+c, c+d, d+a</code> must equal 1, forcing the fourth to equal 1 as well and leaving <code>a = b = c = d = 1/2</code> (already 4 squares with zero area left).",
+      "Construct <code>N = 4</code> via a standard <code>2×2</code> split through the center.",
+      "Construct any even <code>N = 2k</code> (for <code>k ≥ 2</code>) by placing an L-shaped border of <code>2k - 1</code> congruent squares of side <code>1/k</code> along two adjacent sides (e.g., <code>k</code> across the top and <code>k - 1</code> down the right), leaving one large square of side <code>(k - 1)/k</code>.",
+      "Note the universal <code>+3</code> inductive step: replacing any existing sub-square with a <code>2×2</code> grid removes 1 square and adds 4, increasing the total count by 3.",
+      "Construct any odd <code>N ≥ 7</code> by first creating the even partition for <code>N - 3</code> (which is at least 4) and quartering one of its squares; equivalently, base cases <code>4</code>, <code>6</code>, and <code>8</code> cover all residue classes modulo 3 via repeated <code>+3</code> splits."
+    ],
+    "answer": "All integers <code>N ≥ 6</code> plus <code>N = 4</code> (and <code>N = 1</code> if the undivided square counts). Only <code>N = 2, 3, 5</code> are impossible.",
+    "followUps": [
+      "What changes if every smaller square must have a <i>distinct</i> side length (a \"perfect squared square\")?",
+      "What is the smallest possible side length ratio between the largest and smallest sub-squares for a given <code>N</code>?",
+      "Can the analogous problem be solved for an equilateral triangle divided into <code>N</code> smaller equilateral triangles?"
+    ],
+    "interviewTip": "Instead of trying to memorize a special diagram for every <code>N</code>, lead with the <code>+3</code> quartering invariant—showing you only need base cases for <code>0, 1, 2 (mod 3)</code> immediately makes the construction rigorous and memorable."
+  },
+  {
+    "id": "dividing-the-rectangle-into-n-right-angled-triangles",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Find all integers <code>n &gt; 1</code> for which a rectangle can be divided into <code>n</code> non-overlapping right-angled triangles, and describe how to construct the division.</p>",
+    "mockReady": true,
+    "summary": "Determine all integers <code>n &gt; 1</code> for which a rectangle can be dissected into <code>n</code> right-angled triangles, and describe a general construction.",
+    "hints": [
+      "Can a single right-angled triangle ever equal a rectangle? Start from <code>n = 2</code> instead.",
+      "Notice what happens when you drop the altitude from the right-angle vertex of a right triangle onto its hypotenuse.",
+      "Alternatively, think about slicing the rectangle into parallel strips when <code>n</code> is even."
+    ],
+    "keyInsight": "Dropping the altitude to the hypotenuse splits any right-angled triangle into two smaller right-angled triangles, giving a <code>+1</code> inductive step from the <code>n = 2</code> diagonal split.",
+    "steps": [
+      "Check <code>n = 1</code>: a rectangle has four vertices and four right angles, so it cannot be partitioned into a single triangle.",
+      "Solve <code>n = 2</code> by cutting along one diagonal of the rectangle, producing two congruent right-angled triangles.",
+      "For any <code>n &gt; 2</code> via iterative refinement, pick any current right-angled triangle and draw the perpendicular from its <code>90°</code> vertex to its hypotenuse; this divides it into two right-angled triangles, raising the total count by 1.",
+      "Repeat this altitude cut <code>n - 2</code> times to reach exactly <code>n</code> right-angled triangles for every integer <code>n ≥ 2</code>.",
+      "Alternative strip construction: for even <code>n = 2k</code>, slice the rectangle into <code>k</code> smaller rectangles and bisect each along a diagonal; for odd <code>n = 2k + 1 ≥ 3</code>, build <code>n - 1</code> triangles this way and split one triangle along its hypotenuse altitude."
+    ],
+    "answer": "Possible for every integer <code>n ≥ 2</code> (impossible only for <code>n = 1</code>).",
+    "followUps": [
+      "What if all <code>n</code> right-angled triangles are required to be congruent?",
+      "Can you partition a rectangle into <code>n</code> <i>acute</i> triangles for any <code>n</code>?"
+    ],
+    "interviewTip": "State the local splitting invariant (<code>1 right triangle → 2 right triangles</code>) first—it converts an open-ended geometry puzzle into a two-line induction proof."
+  },
+  {
+    "id": "draw-4-straight-line-33-matrix-9-dots",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "cleanProblem": "<p>You are given 9 dots arranged in a <code>3 × 3</code> grid. How can you connect all 9 dots using <b>4 continuous straight line segments</b> without lifting your pen from the paper?</p>",
+    "mockReady": true,
+    "summary": "Connect all 9 dots arranged in a <code>3×3</code> square grid using only 4 straight, connected line segments without lifting your pen.",
+    "hints": [
+      "Count how many dots a single straight line can touch inside a <code>3×3</code> grid—and notice what happens if every corner turn stays on a dot.",
+      "No rule restricts your pen to the interior bounding box of the <code>3×3</code> grid.",
+      "Try extending a vertical or horizontal line one unit past the grid so a diagonal return can sweep two untouched dots at once."
+    ],
+    "keyInsight": "Extending segments outside the <code>3×3</code> grid lets consecutive segments meet at exterior vertices, avoiding the dot-sharing penalty that traps 3-line or inside-the-box attempts.",
+    "steps": [
+      "Place the grid dots at integer coordinates <code>(x, y)</code> with <code>x, y ∈ {0, 1, 2}</code>.",
+      "Observe why 3 connected lines cannot work: any straight line hits at most 3 grid dots, and any two non-parallel 3-dot lines (rows, columns, or main diagonals) intersect <i>on</i> a grid dot, so 3 connected lines cover at most <code>3 + 2 + 2 = 7</code> distinct dots.",
+      "Segment 1: Start at bottom-left <code>(0, 0)</code>, draw straight up through <code>(0, 1)</code> and <code>(0, 2)</code>, and overshoot one unit to <code>(0, 3)</code>.",
+      "Segment 2: From <code>(0, 3)</code>, draw diagonally down-right through <code>(1, 2)</code> and <code>(2, 1)</code>, overshooting to <code>(3, 0)</code>.",
+      "Segment 3: From <code>(3, 0)</code>, draw horizontally left through <code>(2, 0)</code> and <code>(1, 0)</code> back to <code>(0, 0)</code>.",
+      "Segment 4: From <code>(0, 0)</code>, finish diagonally up-right through <code>(1, 1)</code> to <code>(2, 2)</code>, covering all 9 dots in one continuous 4-segment path."
+    ],
+    "answer": "Extend lines beyond the grid boundary: <code>(0,0) → (0,3) → (3,0) → (0,0) → (2,2)</code>.",
+    "followUps": [
+      "Can you connect a <code>4×4</code> grid of 16 dots with 6 straight connected lines?",
+      "If dots have nonzero physical radius or if the sheet can be folded, can it be done in fewer than 4 lines?"
+    ],
+    "interviewTip": "Explicitly prove why 3 connected lines fail before drawing the 4-line coordinate path—interviewers love seeing both the lower bound and the creative constraint relaxation."
+  },
+  {
+    "id": "egg-dropping-puzzle-dp-11",
+    "difficulty": "hard",
+    "techniques": [
+      "case-analysis",
+      "induction",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>You are given <code>n</code> identical eggs and access to a <code>k</code>-floor building (floors numbered <code>1</code> to <code>k</code>). There exists a threshold floor <code>f</code> (<code>0 ≤ f ≤ k</code>) such that any egg dropped from a floor higher than <code>f</code> will break, and any egg dropped from floor <code>f</code> or below will not break.</p><p>The following rules apply:</p><ul><li>An egg that survives a fall can be reused without losing strength.</li><li>A broken egg must be discarded.</li><li>If an egg does not break from a given floor, it will not break from any lower floor.</li><li>If an egg breaks from a given floor, it will break from any higher floor.</li></ul><p>Find the minimum number of drops required in the worst case to determine the value of <code>f</code> with certainty.</p>",
+    "mockReady": true,
+    "summary": "Given <code>n</code> identical eggs and a building of <code>k</code> floors, determine the minimum number of drops needed in the worst case to pinpoint the highest safe floor <code>f</code> (<code>0 ≤ f ≤ k</code>).",
+    "hints": [
+      "For <code>n = 2</code> and <code>k = 36</code>, equal-sized intervals waste drops at the top because you only need a linear scan of size <code>x - 1</code> if the first egg breaks.",
+      "Flip the perspective: instead of asking for minimum moves for <code>k</code> floors, ask how many floors <code>F(m, n)</code> can be resolved with at most <code>m</code> moves and <code>n</code> eggs.",
+      "After dropping from the optimal first floor, one egg breaks (leaving <code>m - 1</code> moves and <code>n - 1</code> eggs below) or survives (leaving <code>m - 1</code> moves and <code>n</code> eggs above)."
+    ],
+    "keyInsight": "Reframing the state as <code>dp[m][e]</code> = maximum floors verifiable with <code>m</code> drops and <code>e</code> eggs turns the quadratic recurrence into <code>dp[m][e] = 1 + dp[m-1][e-1] + dp[m-1][e]</code>, avoiding any inner loop over floors.",
+    "steps": [
+      "Handle base cases: with <code>1</code> egg you must test linearly from floor 1 upward (<code>k</code> drops); with <code>0</code> or <code>1</code> floor you need <code>k</code> drops.",
+      "Build intuition on <code>n = 2</code>: if your budget is <code>m</code> drops, drop the first egg at floor <code>m</code> (so if it breaks, <code>m - 1</code> drops check floors <code>1..m-1</code>), then step up by <code>m - 1</code>, <code>m - 2</code>, etc., covering <code>m(m + 1)/2</code> floors (for <code>k = 36</code>, <code>8×9/2 = 36 → m = 8</code>; for <code>k = 10</code>, <code>4×5/2 = 10 → m = 4</code>).",
+      "Generalize by flipping the objective: define <code>dp[m][e]</code> as the maximum number of consecutive floors solvable using at most <code>m</code> drops and <code>e</code> eggs.",
+      "Derive the transition: if you make 1 drop and test floor <code>dp[m-1][e-1] + 1</code>, breaking leaves <code>dp[m-1][e-1]</code> floors below (solvable in <code>m-1</code> moves with <code>e-1</code> eggs) and surviving lets you handle <code>dp[m-1][e]</code> floors above, giving <code>dp[m][e] = 1 + dp[m-1][e-1] + dp[m-1][e]</code>.",
+      "Iterate <code>m = 1, 2, ...</code> updating a 1D array <code>dp[e]</code> in reverse (<code>e = n</code> down to <code>1</code>) via <code>dp[e] += 1 + dp[e-1]</code> until <code>dp[n] ≥ k</code>, then return <code>m</code>."
+    ],
+    "answer": "Find the smallest <code>m</code> such that <code>dp[m][n] ≥ k</code> under <code>dp[m][e] = 1 + dp[m-1][e-1] + dp[m-1][e]</code> (e.g., <code>8</code> for <code>n=2, k=36</code>; <code>4</code> for <code>n=2, k=10</code>; <code>36</code> for <code>n=1, k=36</code>).",
+    "followUps": [
+      "What is the closed-form relationship between <code>dp[m][n]</code> and binomial coefficients?",
+      "How does the time complexity improve if <code>n ≥ ⌈log2(k + 1)⌉</code>?",
+      "How do you reconstruct the exact first floor to drop from for any <code>(n, k)</code>?"
+    ],
+    "interviewTip": "Walk through the 2-egg diminishing-step argument on <code>k = 10</code> or <code>k = 36</code> first, then present the flipped <code>(moves, eggs) → max floors</code> DP—it shows both puzzle intuition and optimal <code>O(n · m)</code> engineering."
+  },
+  {
+    "id": "eggs-dropping-puzzle-set-2",
+    "difficulty": "hard",
+    "techniques": [
+      "combinatorics",
+      "induction",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Given <code>N</code> identical eggs and a building with <code>K</code> floors, find the minimum number of trials required in the worst case to determine the highest safe floor (at or below which an egg dropped does not break). An unbroken egg can be reused, while a broken egg must be discarded.</p><p>Design an efficient solution for general <code>N</code> and <code>K</code> (for example, <code>N = 2, K = 10</code> or <code>N = 2, K = 100</code>).</p>",
+    "mockReady": true,
+    "summary": "Optimize the classic <code>N</code>-egg, <code>K</code>-floor minimum worst-case trials problem by inverting the DP state and compressing memory to <code>O(N)</code>.",
+    "hints": [
+      "A standard floor-based DP searches over every floor <code>1..K</code> per state, costing <code>O(N · K²)</code>; how can you eliminate the inner search?",
+      "Ask the dual question: what is the maximum building height testable with <code>x</code> trials and <code>n</code> eggs?",
+      "Since each row <code>x</code> only reads row <code>x - 1</code> at indices <code>i - 1</code> and <code>i</code>, updating <code>i</code> from <code>N</code> down to <code>1</code> eliminates the 2D table."
+    ],
+    "keyInsight": "The maximum number of floors checkable with <code>x</code> trials and <code>n</code> eggs equals <code>∑<sub>i=1..n</sub> C(x, i)</code> via Pascal-like recurrence <code>dp[x][i] = 1 + dp[x-1][i-1] + dp[x-1][i]</code>, allowing a single 1D array updated right-to-left.",
+    "steps": [
+      "Define <code>dp[x][i]</code> as the largest number of floors resolvable in at most <code>x</code> trials using <code>i</code> eggs, initialized to <code>0</code> when <code>x = 0</code> or <code>i = 0</code>.",
+      "Relate consecutive trial counts: after one drop, breaking lets you test <code>dp[x-1][i-1]</code> floors below and surviving lets you test <code>dp[x-1][i]</code> floors above, plus the tested floor itself: <code>dp[x][i] = 1 + dp[x-1][i-1] + dp[x-1][i]</code>.",
+      "Notice each trial outcome sequence maps to at most <code>n</code> breaks out of <code>x</code> drops (excluding the all-survive baseline), so <code>dp[x][n] = ∑<sub>j=1..min(x,n)</sub> C(x, j)</code>.",
+      "Compress space to <code>O(N)</code> with a 1D array <code>dp[0..N]</code> initialized to <code>0</code>: increment trial count <code>x</code> while <code>dp[N] &lt; K</code>, and update <code>for i = N down to 1: dp[i] += 1 + dp[i-1]</code>.",
+      "Verify on examples: for <code>N = 2, K = 10</code>, <code>dp[2]</code> evolves as <code>1 → 3 → 6 → 10</code>, stopping at <code>x = 4</code>; for <code>N = 2, K = 100</code>, <code>14 + C(14,2) = 105 ≥ 100</code> while <code>x = 13</code> gives <code>91</code>, yielding <code>x = 14</code>."
+    ],
+    "answer": "Minimum trials is the smallest <code>x</code> with <code>dp[N] ≥ K</code> under <code>dp[i] ← dp[i] + dp[i-1] + 1</code> (e.g., <code>4</code> for <code>N=2, K=10</code> and <code>14</code> for <code>N=2, K=100</code>), computed in <code>O(N · x)</code> time and <code>O(N)</code> space.",
+    "followUps": [
+      "Can you binary search on <code>x</code> using the binomial sum <code>∑ C(x, i) ≥ K</code> to achieve <code>O(N log K)</code> time?",
+      "Why must the inner loop over eggs run from <code>N</code> down to <code>1</code> instead of <code>1</code> up to <code>N</code> in the 1D optimization?"
+    ],
+    "interviewTip": "Explicitly explain why the 1D inner loop iterates backward (so <code>dp[i-1]</code> still holds row <code>x-1</code> rather than the newly overwritten row <code>x</code>)—this is a classic DP follow-up check."
+  },
+  {
+    "id": "evil-wizard",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "induction",
+      "probability"
+    ],
+    "cleanProblem": "<p>An evil wizard captures 100 dwarfs and lines them up in single file from tallest (at the back) to shortest (at the front). He places either a black hat or a white hat on each dwarf's head. Each dwarf can see the hats of everyone standing in front of them, but cannot see their own hat or any hat behind them.</p><p>Starting from the tallest dwarf at the back and moving forward to the shortest, the wizard asks each dwarf to guess the color of their own hat. Anyone who guesses correctly goes free; anyone who guesses incorrectly is executed. Before the hats are placed, the dwarfs may agree on a strategy.</p><p>Devise a strategy that maximizes the guaranteed number of survivors.</p>",
+    "mockReady": true,
+    "summary": "A wizard lines up 100 dwarfs from tallest (back) to shortest (front), places a black or white hat on each, and asks them in back-to-front order to guess their own color. Devise a strategy that maximizes the guaranteed number of survivors.",
+    "hints": [
+      "The tallest dwarf in the back sees 99 hats and cannot get any hint from behind—so his guess is the only opportunity to broadcast information.",
+      "A single binary choice (\"Black\" or \"White\") can encode 1 bit of global information about all 99 hats ahead.",
+      "If the first speaker announces the parity (even/odd count) of black hats in front of him, how can the second dwarf deduce his own hat?"
+    ],
+    "keyInsight": "The tallest dwarf sacrifices his own certainty to announce the parity (even or odd count) of black hats ahead; every subsequent dwarf compares that initial parity against the hats seen ahead and guesses already heard behind to deduce their own hat with 100% accuracy.",
+    "steps": [
+      "Agree beforehand on a parity convention: the tallest dwarf (position 100, at the back) counts black hats among positions 1..99 and says <b>Black</b> if that count is even, or <b>White</b> if it is odd.",
+      "Note the outcome for the tallest dwarf: his guess matches his own hat with 50% probability, so he may or may not survive, but he transmits 1 exact parity bit to all 99 dwarfs ahead.",
+      "Examine position 99 (the second dwarf): he knows the true parity of black hats in positions 1..99 from the first announcement, and he can see positions 1..98.",
+      "If the parity of black hats he sees in 1..98 differs from the announced parity for 1..99, his own hat must be Black; if the parities match, his hat must be White.",
+      "Induct to any later dwarf <code>i</code>: he tracks the parity of black hats among positions <code>i+1..99</code> (everyone between the tallest dwarf and himself, all of whose guesses were 100% accurate and heard aloud) plus the black hats he sees in <code>1..i-1</code>, and picks the color needed to match the tallest dwarf's original parity."
+    ],
+    "answer": "Guarantees at least <b>99 out of 100</b> survivors (and all 100 survive with 50% probability).",
+    "followUps": [
+      "How does the strategy generalize if hats come in <code>K</code> different colors instead of 2?",
+      "What happens if the dwarfs do not have to guess in back-to-front order, or if the wizard hears their strategy beforehand?"
+    ],
+    "interviewTip": "Don't stop at explaining the second dwarf—explicitly explain how the <code>k</code>-th dwarf tracks the running XOR/parity of all intermediate guesses (excluding the first speaker), because interviewers frequently probe that exact step."
+  },
+  {
+    "id": "farmer-crossing-river",
+    "difficulty": "easy",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A farmer needs to cross a river with a fox, a chicken, and a bag of grain. His boat can carry only himself and at most one item at a time.</p><p>If left unattended together on either bank, the fox will eat the chicken, and the chicken will eat the grain. How can the farmer get all three safely across the river?</p>",
+    "mockReady": true,
+    "summary": "A farmer must ferry a fox, a chicken, and a bag of grain across a river in a boat that holds only himself plus one item, without ever leaving the fox alone with the chicken or the chicken alone with the grain.",
+    "hints": [
+      "Look at the conflict graph: which single item conflicts with both of the other two?",
+      "On the very first trip, only one choice leaves a harmless pair behind.",
+      "After bringing a second item across, you don't have to leave the first item behind—you can bring an item back."
+    ],
+    "keyInsight": "The chicken is the central conflict item (predator to grain, prey to fox), so it must cross first and be ferried back on the middle trip so the fox and grain never share an unattended bank with it.",
+    "steps": [
+      "Identify safe states: the fox and grain do not harm each other, whereas the chicken cannot stay unattended with either of them.",
+      "Trip 1 (→): Take the <b>chicken</b> across; fox and grain remain safely together.",
+      "Trip 2 (←): Return alone.",
+      "Trip 3 (→): Take the <b>fox</b> (or grain) across.",
+      "Trip 4 (←): Bring the <b>chicken</b> back so the fox and chicken are not left alone together.",
+      "Trip 5 (→): Leave the chicken on the starting bank and carry the <b>grain</b> (or fox) across to join the fox.",
+      "Trip 6 (←): Return alone, leaving fox and grain safely together on the far bank.",
+      "Trip 7 (→): Carry the <b>chicken</b> across one final time. All three items are across in 7 crossings."
+    ],
+    "answer": "<b>7 crossings</b>: carry chicken over, return alone, carry fox over, bring chicken back, carry grain over, return alone, carry chicken over (fox and grain may swap roles).",
+    "followUps": [
+      "How many distinct minimal 7-crossing solutions exist?",
+      "What if the boat can carry the farmer plus <i>two</i> items?"
+    ],
+    "interviewTip": "Frame the puzzle as a tiny state-graph search and mention the symmetry between fox and grain—it demonstrates structured problem solving even on a classic riddle."
+  },
+  {
+    "id": "farmer-goat-wolf-cabbage",
+    "difficulty": "easy",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A man has bought a wolf, a goat, and a cabbage, and must cross a river using a small boat that can carry only himself and one item at a time.</p><p>If left unattended together, the wolf will eat the goat, and the goat will eat the cabbage. How can he transport all three safely across the river?</p>",
+    "mockReady": true,
+    "summary": "A farmer needs to transport a wolf, a goat, and a cabbage across a river using a boat that fits only himself and one passenger, without leaving the wolf alone with the goat or the goat alone with the cabbage.",
+    "hints": [
+      "Which passenger cannot be left unattended with either of the other two?",
+      "You are allowed to bring a passenger back on a return trip rather than returning empty-handed.",
+      "Once the wolf and cabbage are together on the far shore, they can safely stay alone while you fetch the last item."
+    ],
+    "keyInsight": "Because the goat is involved in both forbidden pairs while the wolf and cabbage coexist peacefully, taking the goat first and swapping it back when ferrying the second item resolves every conflict in 7 crossings.",
+    "steps": [
+      "Spot the bottleneck: the goat is the only item incompatible with both other items; wolf + cabbage is safe.",
+      "Crossing 1 (→): Ferry the <b>goat</b> across, leaving wolf and cabbage behind.",
+      "Crossing 2 (←): Row back empty.",
+      "Crossing 3 (→): Ferry the <b>wolf</b> (or cabbage) across.",
+      "Crossing 4 (←): Row back with the <b>goat</b> so it isn't left alone with the wolf.",
+      "Crossing 5 (→): Leave the goat at the start and ferry the <b>cabbage</b> (or wolf) across.",
+      "Crossing 6 (←): Row back empty while wolf and cabbage stay together safely.",
+      "Crossing 7 (→): Ferry the <b>goat</b> across to complete the transfer in 7 crossings."
+    ],
+    "answer": "<b>7 crossings</b>: goat over, return alone, wolf over, goat back, cabbage over, return alone, goat over (wolf and cabbage are interchangeable).",
+    "followUps": [
+      "What is the minimum number of crossings if you have <i>two</i> goats, one wolf, and one cabbage, and the boat still holds only the farmer plus one?",
+      "How would you model and solve arbitrary river-crossing constraints programmatically?"
+    ],
+    "interviewTip": "State clearly that you are modeling valid bank subsets as graph nodes and finding the shortest path—that bridges a familiar brainteaser into BFS/state-space modeling."
+  },
+  {
+    "id": "fill-brackets-30",
+    "difficulty": "easy",
+    "techniques": [
+      "parity-invariant",
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>Fill in the five brackets in the equation below using the numbers <code>1, 3, 5, 7, 9, 11, 13, 15</code> (repeats allowed) so that the equation is true:</p><p><code>( ) + ( ) + ( ) + ( ) + ( ) = 30</code></p>",
+    "mockReady": true,
+    "summary": "Fill the five bracket slots in <code>( ) + ( ) + ( ) + ( ) + ( ) = 30</code> using only the odd numbers <code>{1, 3, 5, 7, 9, 11, 13, 15}</code> (repeats allowed).",
+    "hints": [
+      "Check the parity of adding five odd integers together—can five odd integers ever sum to 30?",
+      "If placing a single odd number in each bracket is mathematically impossible, what else can go inside a pair of parentheses?",
+      "Try forming an even value inside one or more brackets using subtraction or factorials of the given odd numbers."
+    ],
+    "keyInsight": "The sum of five odd integers is always odd and can never equal 30, so you must exploit valid arithmetic notation inside the brackets—such as subtraction (<code>odd - odd = even</code>) or factorial (<code>3! = 6</code>)—to produce even terms.",
+    "steps": [
+      "Prove single-number impossibility via parity: each given number is <code>2k + 1</code>, so summing 5 of them yields <code>2(∑k<sub>i</sub> + 2) + 1</code>, which is strictly odd and cannot equal 30.",
+      "Look at what the notation allows: each <code>( )</code> is a parenthesized expression, not just a single digit slot.",
+      "Method 1 (Subtraction inside brackets): Subtracting two odd numbers gives an even number, e.g., <code>(15 - 9) + (13 - 7) + (7 - 1) + (9 - 1) + (13 - 9) = 6 + 6 + 6 + 8 + 4 = 30</code> (or <code>(7 - 1) + (9 - 3) + (11 - 5) + (13 - 7) + (15 - 9) = 30</code>).",
+      "Method 2 (Factorial): Since <code>3! = 6</code> is even, set all five brackets to <code>3!</code>: <code>(3!) + (3!) + (3!) + (3!) + (3!) = 30</code>, or use just one factorial with distinct odd numbers: <code>(3!) + (3) + (5) + (7) + (9) = 6 + 24 = 30</code>."
+    ],
+    "answer": "Impossible with single odd numbers alone by parity; valid solutions use operations inside the brackets, e.g. <code>(3!) + (3!) + (3!) + (3!) + (3!) = 30</code>, <code>(3!) + (3) + (5) + (7) + (9) = 30</code>, or <code>(7 - 1) + (9 - 3) + (11 - 5) + (13 - 7) + (15 - 9) = 30</code>.",
+    "followUps": [
+      "Which target totals can be formed if you have <code>k</code> brackets and can only place one odd number per bracket?",
+      "What about the 3-box version <code>( ) + ( ) + ( ) = 30</code> with the same odd numbers?"
+    ],
+    "interviewTip": "Lead immediately with the parity proof before proposing any trick—showing you spotted the impossibility first proves you are thinking mathematically rather than guessing randomly."
+  },
+  {
+    "id": "fill-the-jug",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "work-backwards",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>You are given two unmarked jugs with capacities of <b>4 liters</b> and <b>3 liters</b>, along with an unlimited supply of water. In each step, you may completely fill a jug, completely empty a jug, or pour water from one jug into the other until the source is empty or the destination is full.</p><p>What is the minimum number of steps required to leave <b>exactly 2 liters of water in the 4-liter jug</b>?</p>",
+    "mockReady": true,
+    "summary": "Using an unmarked 4-liter jug and an unmarked 3-liter jug with an unlimited water supply, find the minimum number of operations (fill, empty, or pour) needed to leave exactly 2 liters in the 4-liter jug.",
+    "hints": [
+      "Work backwards from the target state <code>(2, _)</code>: what single pour creates <code>2</code> liters in the 4-liter jug?",
+      "Either you pour <code>4</code> liters into a 3-liter jug that already holds <code>1</code> liter, or you pour <code>2</code> liters from the 3-liter jug into an empty 4-liter jug.",
+      "Compare the two greedy cycles (always filling the 4L jug vs. always filling the 3L jug) and count every fill, dump, and pour."
+    ],
+    "keyInsight": "Because <code>gcd(4, 3) = 1</code>, repeated pour-and-reset cycles visit every liter residue modulo 3 or 4, and both canonical paths (starting by filling 4L or starting by filling 3L) reach <code>2L</code> in the 4-liter jug in exactly 6 steps.",
+    "steps": [
+      "Represent the state as <code>(a, b)</code> where <code>a ∈ [0,4]</code> is liters in the 4L jug and <code>b ∈ [0,3]</code> in the 3L jug, starting at <code>(0, 0)</code>.",
+      "Work backwards: getting <code>a = 2</code> in the final step requires either pouring 2L out of <code>(4, 1)</code> to reach <code>(2, 3)</code>, or pouring <code>(0, 2)</code> into <code>(2, 0)</code>.",
+      "Route A (fill 4L first): (1) Fill 4L → <code>(4, 0)</code>; (2) Pour 4L→3L → <code>(1, 3)</code>; (3) Empty 3L → <code>(1, 0)</code>; (4) Pour 4L→3L → <code>(0, 1)</code>; (5) Fill 4L → <code>(4, 1)</code>; (6) Pour 4L→3L until full → <code>(2, 3)</code>.",
+      "Route B (fill 3L first): (1) Fill 3L → <code>(0, 3)</code>; (2) Pour 3L→4L → <code>(3, 0)</code>; (3) Fill 3L → <code>(3, 3)</code>; (4) Pour 3L→4L until full → <code>(4, 2)</code>; (5) Empty 4L → <code>(0, 2)</code>; (6) Pour 3L→4L → <code>(2, 0)</code>.",
+      "Verify minimality: Route B reaches 2L in the 3L jug at step 4, so moving it into the 4L jug strictly needs 2 more steps (empty 4L, then pour), proving 6 steps is optimal."
+    ],
+    "answer": "<b>6 steps</b> (either via <code>(4,0)→(1,3)→(1,0)→(0,1)→(4,1)→(2,3)</code> or <code>(0,3)→(3,0)→(3,3)→(4,2)→(0,2)→(2,0)</code>).",
+    "followUps": [
+      "What is the minimum number of steps if having 2 liters in <i>either</i> jug is acceptable?",
+      "For general jug capacities <code>A</code> and <code>B</code>, which target volumes <code>C</code> are reachable and why?"
+    ],
+    "interviewTip": "Explicitly note the difference between \"2L in either jug\" (4 steps via Route B) and \"2L specifically in the 4L jug\" (6 steps)—it prevents an easy off-by-two error."
+  },
+  {
+    "id": "find-missing-row-in-excel",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "bit-manipulation"
+    ],
+    "cleanProblem": "<p>An Excel spreadsheet column contains the integers from <code>1</code> to <code>50</code> (inclusive) in jumbled order, except that one integer is missing. Explain the logic to identify the missing integer efficiently.</p>",
+    "mockReady": true,
+    "summary": "A spreadsheet column holds 49 distinct integers drawn from 1 through 50 in arbitrary order. Devise a clean method to pinpoint the single omitted integer.",
+    "hints": [
+      "Sorting works, but you can avoid altering the order or allocating extra lookup space.",
+      "Think about an aggregate property of the complete sequence 1..50 that is invariant to shuffling.",
+      "Compare the theoretical total of all 50 integers against the actual total of the 49 entries present."
+    ],
+    "keyInsight": "Because addition is commutative, the difference between the closed-form sum of 1..n and the observed sum of the remaining entries immediately isolates the absent value in O(n) time and O(1) space.",
+    "steps": [
+      "Compute the expected total for an intact list from 1 to 50 using Gauss's formula: <code>50 * (50 + 1) / 2 = 1275</code>.",
+      "Scan the spreadsheet column once and accumulate the sum of all 49 recorded numbers.",
+      "Subtract the accumulated sum from 1275; the remainder is the missing integer.",
+      "Alternatively, XOR every integer from 1 to 50 together with every entry in the sheet—matching pairs cancel out, leaving only the missing value without any risk of integer overflow."
+    ],
+    "answer": "Compute <code>1275 - sum(present_values)</code> (or XOR all integers 1..50 with all present entries) to obtain the missing integer in one linear pass.",
+    "followUps": [
+      "How would you adapt your solution if two integers from 1..n were missing instead of one?",
+      "Why might bitwise XOR be safer than summation when n is very large (for example, 10^9)?"
+    ],
+    "interviewTip": "Present the arithmetic sum approach first for clarity, then proactively mention XOR to show awareness of integer overflow and follow-up generalizations."
+  },
+  {
+    "id": "find-number-matches",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>A knockout cricket tournament is played with <b>100 teams</b>. In each match, the losing team is eliminated and the winning team advances to play against another winning team (with a bye granted whenever an odd number of teams remain in a round). How many matches must be played in total to determine a single champion?</p>",
+    "mockReady": true,
+    "summary": "In a single-elimination knockout tournament with 100 teams (with byes whenever an odd number of teams remain), determine the total number of matches played to crown one champion.",
+    "hints": [
+      "You can trace each round directly, accounting for byes when a round has an odd count of players.",
+      "Before summing round by round, ask what every single match accomplishes regardless of the bracket.",
+      "Each match removes exactly one contender from contention—how many contenders must be removed?"
+    ],
+    "keyInsight": "Instead of simulating rounds and byes, focus on eliminations: every match knocks out one player, so crowning a single winner out of <code>N</code> participants always takes <code>N - 1</code> matches.",
+    "steps": [
+      "Trace the 100-player bracket round by round as a sanity check: Round 1 pairs 100 players into 50 matches (50 advance).",
+      "Round 2 plays 25 matches (25 advance); Round 3 plays 12 matches with 1 bye (13 advance); Round 4 plays 6 matches with 1 bye (7 advance).",
+      "Round 5 plays 3 matches with 1 bye (4 advance); Round 6 plays 2 matches (2 advance); Round 7 plays the final 1 match.",
+      "Summing all rounds gives <code>50 + 25 + 12 + 6 + 3 + 2 + 1 = 99</code> matches.",
+      "Confirm with the invariant: starting with 100 players and ending with 1 champion requires exactly <code>100 - 1 = 99</code> eliminations, one per match."
+    ],
+    "answer": "<b>99 matches</b> (or in general, <code>N - 1</code> matches for any single-elimination tournament with <code>N</code> entrants).",
+    "followUps": [
+      "How many matches are needed in a double-elimination tournament where the champion may also lose once?",
+      "If each match requires a best-of-3 series, what are the minimum and maximum total games played?"
+    ],
+    "interviewTip": "Give the crisp <code>N - 1</code> elimination argument right away, then verify one concrete case round-by-round to show both intuition and rigor."
+  },
+  {
+    "id": "find-odd-stone",
+    "difficulty": "medium",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>You are given a two-pan balance scale and <b>12 identical-looking stones</b>. Eleven stones have the same weight, while one stone is heavier than the rest. You are allowed to use the scale at most <b>three times</b> to identify the heavier stone. How can you find it?</p>",
+    "mockReady": true,
+    "summary": "Out of 12 visually identical stones, 11 share the same weight and 1 is heavier. Using a two-pan balance scale at most three times, identify the heavier stone.",
+    "hints": [
+      "A two-pan balance has three outcomes per use: left heavier, right heavier, or equal.",
+      "Three ternary outcomes yield <code>3^3 = 27</code> distinguishable states—try splitting the stones into three equal piles.",
+      "Once a group of 4 is isolated, halve it on the second weighing and test the surviving pair on the third."
+    ],
+    "keyInsight": "Partitioning suspects into three equal groups on a two-pan balance eliminates two-thirds of the candidates on every weighing, shrinking 12 -> 4 -> 2 -> 1 in three steps.",
+    "steps": [
+      "Split the 12 stones into three groups of 4: <b>A</b>, <b>B</b>, and <b>C</b>.",
+      "<b>Weighing 1:</b> Place group <b>A</b> against group <b>B</b>. If they balance, the heavy stone lies in <b>C</b>; otherwise, it lies on whichever pan sinks lower.",
+      "Take the 4 suspect stones and split them into two pairs of 2.",
+      "<b>Weighing 2:</b> Weigh one pair against the other; the heavier pan identifies the pair containing the odd stone.",
+      "<b>Weighing 3:</b> Weigh the 2 remaining stones 1 against 1; the stone on the heavier pan is the odd heavy stone."
+    ],
+    "answer": "Divide into three groups of 4, weigh two groups to isolate 4 suspects, split 2 vs. 2 to isolate 2 suspects, and weigh 1 vs. 1 to pinpoint the heavier stone in 3 balance weighings.",
+    "followUps": [
+      "What if you were not told whether the odd stone is heavier or lighter—can 12 stones still be solved in 3 weighings?",
+      "How does the maximum number of solvable stones scale with <code>k</code> weighings when the odd stone is known to be heavier?"
+    ],
+    "interviewTip": "Clarify scale assumptions early—pointing out why 3 binary measurements cap at 8 stones while a 3-state balance handles up to 27 demonstrates information-theoretic precision."
+  }
+]

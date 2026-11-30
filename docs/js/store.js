@@ -35,23 +35,38 @@
     };
   }
 
+  var _cache = null;
+
   function load() {
+    if (_cache) return _cache;
     try {
       var raw = localStorage.getItem(KEY);
-      if (!raw) return defaultData();
+      if (!raw) {
+        _cache = defaultData();
+        return _cache;
+      }
       var parsed = JSON.parse(raw);
-      return Object.assign(defaultData(), parsed || {});
+      _cache = Object.assign(defaultData(), parsed || {});
+      return _cache;
     } catch {
-      return defaultData();
+      _cache = defaultData();
+      return _cache;
     }
   }
 
   function save(data) {
+    _cache = data;
     try {
       localStorage.setItem(KEY, JSON.stringify(data));
     } catch (e) {
       console.warn('Could not save progress:', e);
     }
+  }
+
+  if (typeof global.addEventListener === 'function') {
+    global.addEventListener('storage', function (e) {
+      if (e.key === KEY) _cache = null;
+    });
   }
 
   function bumpStreak(data) {
@@ -136,6 +151,7 @@
       try { return localStorage.getItem(LAST_KEY) || null; } catch { return null; }
     },
     reset: function () {
+      _cache = null;
       try {
         localStorage.removeItem(KEY);
         localStorage.removeItem(LAST_KEY);

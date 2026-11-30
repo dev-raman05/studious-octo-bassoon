@@ -16,12 +16,21 @@
       if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
     }
 
+    function getPool(diff, cat, includeAll) {
+      return list.filter(function (p) {
+        if (!includeAll && p.mockReady === false) return false;
+        if (diff && p.difficulty !== diff) return false;
+        if (cat && (p.categories || []).indexOf(cat) === -1) return false;
+        return true;
+      });
+    }
+
     function renderSetup() {
       stopTimer();
       main.innerHTML =
         '<h1 class="grad-title">Mock Interview Mode</h1>' +
-        '<p class="muted" style="margin-top:0">Simulate a timed interview round. Think out loud, use progressive hints only if stuck, then self-grade your confidence.</p>' +
-        '<div class="card reveal" style="max-width:620px">' +
+        '<p class="muted" style="margin-top:0">Simulate a timed interview round with self-contained, vetted interview puzzles. Think out loud, use progressive hints only if stuck, then self-grade your confidence.</p>' +
+        '<div class="card reveal" style="max-width:700px">' +
           '<div class="grid grid-2">' +
             '<label><div><strong>Number of Puzzles</strong></div>' +
               '<select id="m-count" class="select" style="margin-top:6px"><option value="3" selected>3 Puzzles</option><option value="5">5 Puzzles</option><option value="8">8 Puzzles</option></select>' +
@@ -38,19 +47,35 @@
               '</select>' +
             '</label>' +
           '</div>' +
-          '<div style="margin-top:16px"><button type="button" id="m-start" class="btn btn-primary">Start Mock Interview →</button></div>' +
+          '<label style="display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer;font-size:0.95rem">' +
+            '<input type="checkbox" id="m-include-all" style="width:18px;height:18px">' +
+            '<span>Include visual / niche puzzles (uncheck for pure interview-ready questions)</span>' +
+          '</label>' +
+          '<div style="margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+            '<button type="button" id="m-start" class="btn btn-primary">Start Mock Interview →</button>' +
+            '<span id="m-pool-info" class="muted" style="font-size:0.9rem"></span>' +
+          '</div>' +
         '</div>';
+
+      function refreshPoolInfo() {
+        var diff = document.getElementById('m-diff').value;
+        var cat = document.getElementById('m-cat').value;
+        var inc = document.getElementById('m-include-all').checked;
+        var pool = getPool(diff, cat, inc);
+        document.getElementById('m-pool-info').textContent = pool.length + ' vetted puzzles available in this pool';
+      }
+      ['m-diff', 'm-cat', 'm-include-all'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', refreshPoolInfo);
+      });
+      refreshPoolInfo();
 
       document.getElementById('m-start').addEventListener('click', function () {
         var count = Number(document.getElementById('m-count').value) || 3;
         var mins = Number(document.getElementById('m-mins').value) || 10;
         var diff = document.getElementById('m-diff').value;
         var cat = document.getElementById('m-cat').value;
-        var pool = list.filter(function (p) {
-          if (diff && p.difficulty !== diff) return false;
-          if (cat && (p.categories || []).indexOf(cat) === -1) return false;
-          return true;
-        });
+        var inc = document.getElementById('m-include-all').checked;
+        var pool = getPool(diff, cat, inc);
         if (!pool.length) { alert('No puzzles match those filters.'); return; }
         // Fisher-Yates shuffle copy
         pool = pool.slice();

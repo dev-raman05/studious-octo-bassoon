@@ -122,6 +122,38 @@ async function runPool(items, concurrency, fn) {
   return results;
 }
 
+const EXCLUDED_SECTIONS = new Set([
+  'tag', 'category', 'companies', 'user', 'courses', 'practice', 'jobs', 'quiz',
+  'c', 'cpp', 'javascript', 'projects', 'python', 'java',
+]);
+
+const EXCLUDED_IDS = new Set([
+  '35-mathematical-riddles-with-answers',
+  'fun-facts-about-mathematical-paradoxes',
+  'mathematical-puzzles',
+  'analytical-reasoning-non-verbal-reasoning',
+  'what-are-mathematical-puzzles-and-how-to-solve-them',
+  'designing-algorithm-to-solve-ball-sort-puzzle',
+  'check-if-a-number-can-be-represented-as-the-sum-of-numbers-with-at-least-one-digit-equal-to-k',
+  'count-of-1s-after-flipping-the-bits-at-multiples-from-1-to-n',
+  'count-of-smaller-rectangles-that-can-be-placed-inside-a-bigger-rectangle',
+  'count-ways-to-reach-the-nth-stair-set-2',
+  'find-index-after-traversing-a-permutation-array-of-1-to-n-by-k-steps',
+  'mean-of-fourth-powers-of-first-n-natural-numbers',
+  'minimize-operations-to-make-both-arrays-equal-by-decrementing-a-value-from-either-or-both',
+  'minimize-swaps-to-rearrange-array-such-that-remainder-of-any-element-and-its-index-with-3-are-same',
+  'find-minimum-elements-considering-possible-transformations',
+  'minimum-cost-to-make-every-kth-element-in-array-equal',
+  'minimum-removal-of-k-equal-elements-required-to-empty-an-array',
+  'number-of-containers-that-can-be-filled-in-the-given-time',
+  'number-of-subarrays-with-at-least-k-size-and-elements-not-greater-than-m',
+  'swapping-four-variables-without-temporary-variable',
+  'check-whether-jigsaw-puzzle-solveable-or-not',
+  'king-octopus-and-servants',
+  'friends-ages',
+  'guess-the-victim',
+]);
+
 function normalizeUrl(raw) {
   if (!raw) return null;
   try {
@@ -136,7 +168,7 @@ function normalizeUrl(raw) {
     u.pathname = p;
     const parts = p.split('/').filter(Boolean);
     if (parts.length !== 2) return null;
-    if (['tag', 'category', 'companies', 'user', 'courses', 'practice', 'jobs', 'quiz'].includes(parts[0])) {
+    if (EXCLUDED_SECTIONS.has(parts[0])) {
       return null;
     }
     return u.toString();
@@ -454,25 +486,108 @@ function cleanNode($, node) {
   }
 }
 
+const INLINE_TAGS = new Set(['strong', 'b', 'i', 'em', 'u', 'span', 'a', 'code', 'sup', 'sub', 'br', 'img']);
+const BOUNDARY_MARKER_RE = /^\s*(solution|answer|explanation|approach)\s*[:\-–—.]?\s*$/i;
+const BOILERPLATE_RE = /we strongly recommend you to minimize your browser|please write comments if you find anything incorrect|article tags|improve article|like article|save article/i;
+
+function isBoilerplateNode($, node) {
+  const txt = $(node).text().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!txt) return false;
+  if (BOILERPLATE_RE.test(txt) && txt.length < 350) return true;
+  if (/^\s*(asked in|references)\s*:/i.test(txt) && txt.length < 300) return true;
+  return false;
+}
+
+function splitEmbeddedSolutionNode($, node) {
+  const tag = node.type === 'tag' ? node.name.toLowerCase() : '';
+  if (tag !== 'p' && tag !== 'div') return [node];
+  const html = $(node).html() || '';
+  const m = html.match(/(<(?:strong|b)(?:\s[^>]*)?>\s*(?:Solution|Answer|Explanation|Approach)\s*[:\-–—.]?\s*<\/(?:strong|b)>)/i);
+  if (!m || m.index == null) return [node];
+  const beforeHtml = html.slice(0, m.index).trim();
+  const afterHtml = html.slice(m.index).trim();
+  const beforeText = cheerio.load(beforeHtml).text().replace(/\u00a0/g, ' ').trim();
+  if (beforeText.length < 25) return [node];
+  const w1 = cheerio.load(`<p>${beforeHtml}</p>`)('p')[0];
+  const w2 = cheerio.load(`<p>${afterHtml}</p>`)('p')[0];
+  return [w1, w2];
+}
+
 function flattenChunks($, rootEl) {
   const out = [];
-  function walk(el) {
-    const children = $(el).children().toArray();
-    for (const ch of children) {
-      const $ch = $(ch);
-      const tag = ch.type === 'tag' ? ch.name.toLowerCase() : '';
-      const cls = $ch.attr('class') || '';
-      if (tag === 'div' && !/code-block|code_editor|highlight/i.test(cls)) {
-        const sub = $ch.children().toArray();
-        if (sub.length > 0) {
-          walk(ch);
-          continue;
-        }
+  let inlineHtml = '';
+
+  function flushInline() {
+    const trimmed = inlineHtml.replace(/^(?:\s|<br\s*\/?>|\u00a0)+|(?:\s|<br\s*\/?>|\u00a0)+$/gi, '').trim();
+    inlineHtml = '';
+    if (!trimmed) return;
+    const parts = trimmed.split(/(?:<br\s*\/?>\s*){2,}/i);
+    for (const part of parts) {
+      const pClean = part.trim();
+      if (!pClean) continue;
+      const $wrap = cheerio.load(`<p>${pClean}</p>`);
+      const pNode = $wrap('p')[0];
+      const text = $wrap('p').text().replace(/\u00a0/g, ' ').trim();
+      const hasMedia = $wrap('p').find('img, table, pre').length > 0;
+      if (text || hasMedia) {
+        out.push(...splitEmbeddedSolutionNode($, pNode));
       }
-      out.push(ch);
     }
   }
+
+  function walk(el) {
+    const contents = $(el).contents().toArray();
+    for (const ch of contents) {
+      if (ch.type === 'comment') continue;
+      if (ch.type === 'text') {
+        const raw = ch.data || '';
+        if (!raw.replace(/\u00a0/g, ' ').trim()) {
+          if (/\n\s*\n/.test(raw) && inlineHtml.trim()) flushInline();
+          else if (inlineHtml && !/\s$/.test(inlineHtml)) inlineHtml += ' ';
+          continue;
+        }
+        const chunks = raw.split(/\r?\n\s*\r?\n/);
+        for (let i = 0; i < chunks.length; i++) {
+          const piece = chunks[i];
+          if (piece.trim()) inlineHtml += piece.replace(/\r?\n/g, ' ');
+          if (i < chunks.length - 1) flushInline();
+        }
+        continue;
+      }
+      if (ch.type !== 'tag') continue;
+      const tag = ch.name.toLowerCase();
+      const cls = $(ch).attr('class') || '';
+
+      if (tag === 'div' && !/code-block|code_editor|highlight/i.test(cls)) {
+        flushInline();
+        walk(ch);
+        flushInline();
+        continue;
+      }
+
+      if (INLINE_TAGS.has(tag)) {
+        if (tag === 'strong' || tag === 'b') {
+          const txt = $(ch).text().replace(/\u00a0/g, ' ').trim();
+          if (BOUNDARY_MARKER_RE.test(txt) && inlineHtml.trim()) {
+            flushInline();
+          }
+        }
+        if (tag === 'img' && inlineHtml.trim()) {
+          flushInline();
+          out.push(ch);
+          continue;
+        }
+        inlineHtml += $.html(ch);
+        continue;
+      }
+
+      flushInline();
+      out.push(...splitEmbeddedSolutionNode($, ch));
+    }
+  }
+
   walk(rootEl);
+  flushInline();
   return out;
 }
 
@@ -546,15 +661,19 @@ function parseArticle(entry, html) {
   const nodes = flattenChunks($, root[0]);
   const cleanedNodes = [];
   for (const node of nodes) {
-    // Preserve check-if-you-were-right marker before cleanNode strips it
     const txt = $(node).text().replace(/\s+/g, ' ').trim();
     if (/check if you were right/i.test(txt)) {
       cleanedNodes.push(node);
       continue;
     }
+    if (isBoilerplateNode($, node)) continue;
     cleanNode($, node);
-    if (node.parent) {
-      cleanedNodes.push(node);
+    if (node.type === 'tag') {
+      const postTxt = $(node).text().replace(/\u00a0/g, ' ').trim();
+      const hasMedia = $(node).find('img, br, table, pre, ul, ol').length > 0 || node.name.toLowerCase() === 'img';
+      if ((postTxt || hasMedia) && !isBoilerplateNode($, node)) {
+        cleanedNodes.push(node);
+      }
     }
   }
 
@@ -588,7 +707,7 @@ function parseArticle(entry, html) {
 
   const probNodes = splitIdx === -1 ? cleanedNodes : cleanedNodes.slice(0, splitIdx);
   let solNodes = splitIdx === -1 ? [] : cleanedNodes.slice(skipBoundary ? splitIdx + 1 : splitIdx);
-  solNodes = solNodes.filter((n) => !/check if you were right/i.test($(n).text()));
+  solNodes = solNodes.filter((n) => !/check if you were right/i.test($(n).text()) && !isBoilerplateNode($, n));
 
   const renderNodes = (arr) => arr.map((n) => $.html(n)).join('\n').trim();
   const textNodes = (arr) => arr.map((n) => $(n).text()).join(' ').replace(/\s+/g, ' ').trim();
@@ -610,6 +729,18 @@ function parseArticle(entry, html) {
     });
   }
 
+  const problemImages = [];
+  const seenProbImg = new Set();
+  for (const n of probNodes) {
+    $(n).find('img').addBack('img').each((_, img) => {
+      const src = $(img).attr('src');
+      if (src && !seenProbImg.has(src)) {
+        seenProbImg.add(src);
+        problemImages.push(src);
+      }
+    });
+  }
+
   return {
     missingRoot: false,
     title: rawTitle,
@@ -620,6 +751,7 @@ function parseArticle(entry, html) {
     problemText,
     solutionText,
     images,
+    problemImages,
     splitConfident,
   };
 }
@@ -650,6 +782,10 @@ async function main() {
       if (/crossword/i.test(art.title) || /crossword/i.test(art.displayTitle)) {
         return null;
       }
+      const baseId = slugToId(entry.url);
+      if (EXCLUDED_IDS.has(baseId)) {
+        return null;
+      }
       if (art.missingRoot) missingRootCount++;
       if (!art.splitConfident) nonConfidentCount++;
 
@@ -657,7 +793,7 @@ async function main() {
       if (cats.length === 0) cats.push('General');
 
       return {
-        baseId: slugToId(entry.url),
+        baseId,
         title: art.title,
         displayTitle: art.displayTitle,
         url: entry.url,
@@ -670,6 +806,7 @@ async function main() {
         problemText: art.problemText,
         solutionText: art.solutionText,
         images: art.images,
+        problemImages: art.problemImages,
         dateModified: art.dateModified,
         splitConfident: art.splitConfident,
       };
@@ -681,9 +818,31 @@ async function main() {
     }
   });
 
-  const clean = [];
+  // Dedupe exact duplicate slugs/titles across URL sections (preferring /aptitude/ or mostAsked)
+  const dedupedByBaseId = new Map();
   for (const item of parsed) {
     if (!item) continue;
+    const prev = dedupedByBaseId.get(item.baseId);
+    if (!prev) {
+      dedupedByBaseId.set(item.baseId, item);
+      continue;
+    }
+    const itemIsApt = item.url.includes('/aptitude/');
+    const prevIsApt = prev.url.includes('/aptitude/');
+    const keepNew = (item.mostAsked != null && prev.mostAsked == null) || (itemIsApt && !prevIsApt);
+    const winner = keepNew ? item : prev;
+    const loser = keepNew ? prev : item;
+    winner.categories = Array.from(new Set([...winner.categories, ...loser.categories]));
+    winner.tags = Array.from(new Set([...winner.tags, ...loser.tags]));
+    winner.companies = Array.from(new Set([...winner.companies, ...loser.companies]));
+    if (loser.mostAsked != null && (winner.mostAsked == null || loser.mostAsked < winner.mostAsked)) {
+      winner.mostAsked = loser.mostAsked;
+    }
+    dedupedByBaseId.set(item.baseId, winner);
+  }
+
+  const clean = [];
+  for (const item of dedupedByBaseId.values()) {
     let id = item.baseId;
     const count = (usedIds.get(id) || 0) + 1;
     usedIds.set(id, count);

@@ -43,7 +43,8 @@
       "If you are given one extra known genuine reference coin up front, what is the maximum number of coins solvable in 3 weighings when you must also report heavy vs. light?",
       "Can you design a non-adaptive (predetermined) schedule of 3 weighings for 12 coins where the weighings don't depend on earlier outcomes?"
     ],
-    "interviewTip": "Always start by counting states (24) vs. scale capacity (3^3 = 27). Explaining why 6 vs 6 fails immediately shows the interviewer you understand information-theoretic pruning before even constructing the tree."
+    "interviewTip": "Always start by counting states (24) vs. scale capacity (3^3 = 27). Explaining why 6 vs 6 fails immediately shows the interviewer you understand information-theoretic pruning before even constructing the tree.",
+    "mockReady": true
   },
   {
     "id": "classic-bachet-weights-1-to-40",
@@ -85,7 +86,8 @@
       "If a 40 kg stone breaks into 4 integer pieces that can measure 1..40 kg on a two-pan scale, are {1, 3, 9, 27} the unique solution?",
       "How do you algorithmically convert any integer N in 1..40 into its balanced ternary pan placement?"
     ],
-    "interviewTip": "Contrast powers of 2 (two states per weight: on or off) with powers of 3 (three states per weight: left, right, or off). Mentioning balanced ternary immediately connects the puzzle to computer arithmetic."
+    "interviewTip": "Contrast powers of 2 (two states per weight: on or off) with powers of 3 (three states per weight: left, right, or off). Mentioning balanced ternary immediately connects the puzzle to computer arithmetic.",
+    "mockReady": true
   },
   {
     "id": "classic-find-two-missing-numbers",
@@ -99,7 +101,7 @@
       "Microsoft",
       "Amazon"
     ],
-    "problem": "<p>You are given an unsorted stream of <code>n - 2</code> distinct integers chosen from <code>{1, 2, ..., n}</code>, meaning exactly <b>two numbers</b> from <code>1..n</code> are missing.</p><p>Using only <b>O(1) extra memory</b> and without modifying or sorting the input, how can you find both missing numbers in linear time—even when <code>n</code> is large enough that <code>n^3</code> would overflow 64-bit integers?</p>",
+    "problem": "<p>You are given an unsorted, read-only array of <code>n - 2</code> distinct integers chosen from <code>{1, 2, ..., n}</code>, meaning exactly <b>two numbers</b> from <code>1..n</code> are missing.</p><p>Using only <b>O(1) extra memory</b> and without modifying or sorting the input, how can you find both missing numbers in linear time—without risking 64-bit integer overflow even for large <code>n</code> (such as <code>n = 10^7</code>)?</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": [
@@ -115,20 +117,21 @@
     ],
     "keyInsight": "Because the two missing numbers a and b are distinct, their XOR (a XOR b) is nonzero; any set bit in (a XOR b) partitions {1..n} into two buckets where a and b land in different buckets, reducing the problem to two independent single-missing-number XOR scans.",
     "steps": [
-      "Method 1 (Algebraic warm-up): Sum the stream to get a + b = n(n+1)/2 - sum(stream), and sum squares to get a^2 + b^2 = n(n+1)(2n+1)/6 - sum(x^2). Then (a - b)^2 = 2(a^2 + b^2) - (a + b)^2 lets you solve for a and b—but squaring risks overflow.",
-      "Method 2 (Overflow-safe XOR): Initialize xorAll = 0. XOR every integer from 1 to n into xorAll, and also XOR every element from the input stream into xorAll.",
+      "Method 1 (Algebraic warm-up): Sum the array to get a + b = n(n+1)/2 - sum(array), and sum squares to get a^2 + b^2 = n(n+1)(2n+1)/6 - sum(x^2). Then (a - b)^2 = 2(a^2 + b^2) - (a + b)^2 lets you solve for a and b—but squaring risks overflow.",
+      "Method 2 (Overflow-safe XOR): Initialize xorAll = 0. XOR every integer from 1 to n into xorAll, and also XOR every element from the input array into xorAll.",
       "Every present number cancels itself out (x XOR x = 0), leaving xorAll = a XOR b.",
       "Since a != b, xorAll != 0. Isolate any set bit of xorAll, such as its lowest set bit: mask = xorAll & -xorAll.",
-      "Make a second linear pass over {1..n} and the input stream, maintaining two accumulators: xorZero (for numbers with (x & mask) == 0) and xorOne (for numbers with (x & mask) != 0).",
+      "Make a second linear pass over {1..n} and the input array, maintaining two accumulators: xorZero (for numbers with (x & mask) == 0) and xorOne (for numbers with (x & mask) != 0).",
       "Because a and b differ at the bit position in mask, one falls into xorZero and the other into xorOne, while every present number cancels itself inside its bucket. At the end, xorZero and xorOne are the two missing numbers."
     ],
-    "answer": "XOR the stream and {1..n} to obtain X = a XOR b, pick a set bit mask = X & -X where a and b differ, then partition {1..n} and the stream by that bit and XOR each partition separately to recover a and b in O(n) time and O(1) space with no overflow.",
+    "answer": "XOR the array and {1..n} to obtain X = a XOR b, pick a set bit mask = X & -X where a and b differ, then partition {1..n} and the array by that bit and XOR each partition separately to recover a and b in O(n) time and O(1) space with no overflow.",
     "followUps": [
       "If the problem strictly allows only ONE streaming pass (no second pass over the array), how would you solve it—and what is the bit-width needed?",
-      "How does the single-pass average-pivot trick work: find pivot = floor((a + b) / 2), then sum elements <= pivot?",
+      "How does the two-pass average-pivot trick work: find pivot = floor((a + b) / 2) in pass 1, then sum elements <= pivot in pass 2?",
       "What if the two missing numbers could be duplicates or up to 3 numbers are missing?"
     ],
-    "interviewTip": "Give the sum + sum-of-squares idea briefly to show math fluency, then immediately pivot to the XOR bit-partition solution to demonstrate production engineering awareness around integer overflow."
+    "interviewTip": "Give the sum + sum-of-squares idea briefly to show math fluency, then immediately pivot to the XOR bit-partition solution to demonstrate production engineering awareness around integer overflow.",
+    "mockReady": true
   },
   {
     "id": "classic-find-duplicate-read-only",
@@ -161,7 +164,7 @@
       "While lo < hi, compute mid = floor((lo + hi) / 2).",
       "Scan the entire array once (in O(n) time, O(1) space) and count c = number of elements x in A with x <= mid.",
       "If c > mid, there are strictly more than mid elements squeezed into the mid values {1, ..., mid}; by the pigeonhole principle, at least one duplicate lies in [lo, mid], so set hi = mid.",
-      "Otherwise (c <= mid), at least (n + 1) - mid > n - mid elements lie in {mid + 1, ..., n}, so by the pigeonhole principle a duplicate must exist in [mid + 1, n]; set lo = mid + 1.",
+      "Otherwise (c <= mid), because our invariant guarantees strictly more than hi elements are <= hi (initially n + 1 > n), strictly more than hi - mid elements lie in {mid + 1, ..., hi}, so by the pigeonhole principle a duplicate must exist in [mid + 1, hi]; set lo = mid + 1.",
       "After O(log n) iterations, lo == hi and equals a duplicate number. Total runtime is O(n log n) with O(1) extra space and zero array mutations."
     ],
     "answer": "Binary search over the value range [1, n]: in each step, count elements <= mid in O(n) time; if count > mid, narrow to [lo, mid], else narrow to [mid + 1, n]. This takes O(n log n) time and O(1) space. (For O(n) time, treat A[i] as a linked-list next pointer from index 0 and run Floyd's Tortoise and Hare cycle detection.)",
@@ -170,7 +173,8 @@
       "Why is index 0 guaranteed not to be part of the cycle when all array values are in 1..n?",
       "What changes if values are in 0..n - 1 instead of 1..n?"
     ],
-    "interviewTip": "Clearly state why sum/XOR fails when multiple copies or missing values are allowed. Presenting the pigeonhole binary search first and then upgrading to Floyd's cycle detection is a textbook strong interview answer."
+    "interviewTip": "Clearly state why sum/XOR fails when multiple copies or missing values are allowed. Presenting the pigeonhole binary search first and then upgrading to Floyd's cycle detection is a textbook strong interview answer.",
+    "mockReady": true
   },
   {
     "id": "classic-unknown-subset-counterfeit-bags",
@@ -210,7 +214,8 @@
       "What if each bag could have THREE types of coins: light (9 g), genuine (10 g), or heavy (11 g)—what sample counts let you decode every bag in one weighing?",
       "What if each bag only contains 100 coins instead of 1,000, so taking 512 coins from bag 9 is impossible—how many weighings do you need then?"
     ],
-    "interviewTip": "Explicitly point out why the classic 1, 2, 3, ..., 10 trick breaks as soon as more than one bag can be counterfeit, and mention the connection to binary bitmasks (and powers of 3 if weights can be 9g, 10g, or 11g)."
+    "interviewTip": "Explicitly point out why the classic 1, 2, 3, ..., 10 trick breaks as soon as more than one bag can be counterfeit, and mention the connection to binary bitmasks (and powers of 3 if weights can be 9g, 10g, or 11g).",
+    "mockReady": true
   },
   {
     "id": "classic-find-heavy-and-light-min-max",
@@ -251,7 +256,8 @@
       "How do you handle an odd number of coins n (say n = 101) to achieve ceil(3n/2) - 2 = 150 weighings?",
       "Prove via an adversary argument that ceil(3n/2) - 2 comparisons is strictly optimal (no algorithm can beat it)."
     ],
-    "interviewTip": "Walk through the adversary lower bound if asked why 148 is optimal: every coin except the final max must lose at least once, and every coin except the final min must win at least once, requiring 2n - 2 win/loss marks—and only a fresh pair gives 2 marks in 1 weighing."
+    "interviewTip": "Walk through the adversary lower bound if asked why 148 is optimal: every coin except the final max must lose at least once, and every coin except the final min must win at least once, requiring 2n - 2 win/loss marks—and only a fresh pair gives 2 marks in 1 weighing.",
+    "mockReady": true
   },
   {
     "id": "classic-median-of-5-in-6-weighings",
@@ -293,7 +299,8 @@
       "How many weighings does it take to sort all 5 balls in the worst case? (Hint: 5! = 120 <= 2^7 = 128.)",
       "Why does this 6-comparison median-of-5 primitive matter in the classic linear-time O(n) Median-of-Medians selection algorithm?"
     ],
-    "interviewTip": "Draw the partial order DAG (arrows pointing from heavier to lighter) as you talk through weighings 3 and 4—interviewers love seeing why B vs E creates clean symmetry whereas C vs E fails."
+    "interviewTip": "Draw the partial order DAG (arrows pointing from heavier to lighter) as you talk through weighings 3 and 4—interviewers love seeing why B vs E creates clean symmetry whereas C vs E fails.",
+    "mockReady": true
   },
   {
     "id": "classic-search-sorted-2d-matrix",
@@ -335,7 +342,8 @@
       "Can you beat O(n) worst-case comparisons on an n x n sorted grid using divide-and-conquer? (Check whether T(n) = 3T(n/2) + O(log n) helps or hurts!)",
       "What if the grid is rectangular m x n with m << n—when is binary searching each of the m rows in O(m log n) faster than O(m + n)?"
     ],
-    "interviewTip": "Explicitly explain why top-left and center fail (ambiguous 3-quadrant recursion) while top-right/bottom-left act as a true binary decision point."
+    "interviewTip": "Explicitly explain why top-left and center fail (ambiguous 3-quadrant recursion) while top-right/bottom-left act as a true binary decision point.",
+    "mockReady": true
   },
   {
     "id": "classic-ulam-liar-search-1-to-16",
@@ -374,9 +382,10 @@
     "answer": "7 questions (achieved tightly via the (7, 4) Hamming error-correcting code, matching 16 x (7 + 1) = 128 = 2^7).",
     "followUps": [
       "If you use adaptive questions instead of predetermined ones, what is the maximum range 1..N solvable in 7 questions with 1 lie? (Surprisingly, 16 is still tight for q = 7!)",
-      "What if the friend can ONLY ask comparison questions ('Is x <= k?') instead of arbitrary subsets?"
+      "What if you can ONLY ask comparison questions ('Is x <= k?') instead of arbitrary subsets?"
     ],
-    "interviewTip": "Quant interviewers love the Hamming bound + error-correcting code connection. State the volume bound 16(q + 1) <= 2^q clearly before constructing the (7, 4) Hamming code."
+    "interviewTip": "Quant interviewers love the Hamming bound + error-correcting code connection. State the volume bound 16(q + 1) <= 2^q clearly before constructing the (7, 4) Hamming code.",
+    "mockReady": true
   },
   {
     "id": "classic-asymmetric-cost-binary-search",
@@ -410,13 +419,14 @@
       "Base case b = 1: you cannot afford a 'too high' ($2) mistake, so your first guess must be the smallest element, 1. If the secret is larger, you pay $1 and have $0 left, solving M(0) = 1 more element. Thus M(1) = 1 + M(0) = 2.",
       "General recurrence (b >= 2): if you probe g, 'too high' leaves {1..g-1} with budget b - 2 (at most M(b - 2) elements), and 'too low' leaves {g+1..n} with budget b - 1 (at most M(b - 1) elements). Maximizing gives M(b) = 1 + M(b - 2) + M(b - 1).",
       "Compute sequentially: M(2) = 1 + 1 + 2 = 4; M(3) = 1 + 2 + 4 = 7; M(4) = 1 + 4 + 7 = 12; M(5) = 1 + 7 + 12 = 20; M(6) = 1 + 12 + 20 = 33.",
-      "Notice M(b) = F_{b+3} - 1 (shifted Fibonacci numbers minus 1). For budget $6 on {1..33}, your optimal first guess is g = 1 + M(4) = 13."
+      "Notice M(b) = F_{b+3} - 1 (shifted Fibonacci numbers minus 1, with F_1 = 1, F_2 = 1, F_3 = 2, ...). For budget $6 on {1..33}, your optimal first guess is g = 1 + M(4) = 13."
     ],
     "answer": "n = 33 (with optimal first guess 13). In general, budget $b solves up to M(b) = F_{b+3} - 1 numbers.",
     "followUps": [
       "How does this recurrence differ from the classic Two-Eggs-and-100-Floors puzzle, where you have a total cap of 2 'too high' breaks rather than a combined additive dollar budget?",
       "If 'too high' costs $3 and 'too low' costs $1, what recurrence replaces Fibonacci numbers?"
     ],
-    "interviewTip": "Work backwards from small budgets ($0, $1, $2) instead of trying to optimize ratios via calculus—the exact discrete recurrence immediately reveals the shifted Fibonacci sequence and gives the exact optimal first probe."
+    "interviewTip": "Work backwards from small budgets ($0, $1, $2) instead of trying to optimize ratios via calculus—the exact discrete recurrence immediately reveals the shifted Fibonacci sequence and gives the exact optimal first probe.",
+    "mockReady": true
   }
 ]

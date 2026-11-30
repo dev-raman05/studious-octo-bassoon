@@ -1,8 +1,10 @@
-/* Puzzle Dojo — Browse & Filter View */
+/* Puzzle Dojo — Browse & Filter View (Debounced + Paginated for Zero Lag) */
 (function (global) {
   'use strict';
   var PD = global.PD;
   PD.views = PD.views || {};
+
+  var PAGE_SIZE = 36;
 
   PD.views.browse = function (main, params) {
     var list = global.PD_INDEX || [];
@@ -15,7 +17,10 @@
       status: params.status || '',
       sort: params.sort || 'mostAsked',
       simOnly: params.sim === '1',
+      limit: PAGE_SIZE,
     };
+
+    var searchTimer = null;
 
     var cats = Array.from(new Set(list.flatMap(function (p) { return p.categories || []; }))).sort();
     var techs = Array.from(new Set(list.flatMap(function (p) { return p.techniques || []; }))).sort();
@@ -60,20 +65,66 @@
       '<button type="button" class="chip' + (state.status === 'bookmarked' ? ' active' : '') + '" data-qstatus="bookmarked">Bookmarked</button>' +
       '<button type="button" class="chip' + (state.simOnly ? ' active' : '') + '" data-qsim="1">⚡ Has Simulator</button>' +
       (state.company ? '<span class="chip active">Company: ' + PD.esc(state.company) + ' <button type="button" id="clr-comp" style="background:none;border:none;cursor:pointer;padding:0 0 0 4px">✕</button></span>' : '') +
-      '<select id="f-company" class="select" style="width:auto;padding:4px 10px;font-size:0.8rem"><option value="">Filter by Company...</option>' +
+      '<select id="f-company" class="select" style="width:auto;padding:5px 12px;font-size:0.86rem"><option value="">Filter by Company...</option>' +
         companies.map(function (c) { return '<option value="' + PD.esc(c) + '"' + (state.company === c ? ' selected' : '') + '>' + PD.esc(c) + '</option>'; }).join('') +
       '</select>';
     main.appendChild(quickChips);
 
-    var countLine = PD.el('div', { className: 'muted', style: 'margin-bottom:12px;font-size:0.9rem' });
+    var countLine = PD.el('div', { className: 'muted', style: 'margin-bottom:14px;font-size:0.95rem' });
     main.appendChild(countLine);
 
     var grid = PD.el('div', { className: 'grid grid-3' });
     main.appendChild(grid);
 
-    var diffRank = { easy: 1, medium: 2, hard: 3 };
+    var pager = PD.el('div', { className: 'pager-bar' });
+    main.appendChild(pager);
 
-    function renderGrid() {
+    var diffRank = { easy: 1, medium: 2, hard: 3 };
+    var currentFiltered = [];
+
+    function appendCards(startIdx, endIdx) {
+      var frag = document.createDocumentFragment();
+      for (var i = startIdx; i < endIdx; i++) {
+        frag.appendChild(PD.views.puzzleCard(currentFiltered[i]));
+      }
+      grid.appendChild(frag);
+    }
+
+    function renderPager(renderedCount, totalCount) {
+      pager.innerHTML = '';
+      if (renderedCount >= totalCount) return;
+      var remaining = totalCount - renderedCount;
+      var nextBatch = Math.min(PAGE_SIZE, remaining);
+      var btnMore = PD.el('button', {
+        type: 'button',
+        className: 'btn btn-primary',
+        text: 'Load ' + nextBatch + ' More (' + renderedCount + ' / ' + totalCount + ' shown)'
+      });
+      btnMore.addEventListener('click', function () {
+        var prev = state.limit;
+        state.limit = Math.min(totalCount, prev + PAGE_SIZE);
+        appendCards(prev, state.limit);
+        countLine.textContent = 'Showing ' + state.limit + ' of ' + totalCount + ' matching puzzles (' + list.length + ' total)';
+        renderPager(state.limit, totalCount);
+      });
+      var btnAll = PD.el('button', {
+        type: 'button',
+        className: 'btn btn-ghost',
+        text: 'Show All (' + totalCount + ')'
+      });
+      btnAll.addEventListener('click', function () {
+        var prev = state.limit;
+        state.limit = totalCount;
+        appendCards(prev, totalCount);
+        countLine.textContent = 'Showing ' + totalCount + ' of ' + list.length + ' puzzles';
+        renderPager(totalCount, totalCount);
+      });
+      pager.appendChild(btnMore);
+      pager.appendChild(btnAll);
+    }
+
+    function renderGrid(resetLimit) {
+      if (resetLimit !== false) state.limit = PAGE_SIZE;
       var q = state.q.trim().toLowerCase();
       var filtered = list.filter(function (p) {
         if (q && (p.searchText || p.title.toLowerCase()).indexOf(q) === -1) return false;
@@ -92,24 +143,29 @@
         if (state.sort === 'alpha') return a.title.localeCompare(b.title);
         if (state.sort === 'diff') return (diffRank[a.difficulty] || 2) - (diffRank[b.difficulty] || 2) || a.title.localeCompare(b.title);
         if (state.sort === 'sim') return (b.sim ? 1 : 0) - (a.sim ? 1 : 0) || a.title.localeCompare(b.title);
-        // mostAsked default
         if (a.mostAsked != null && b.mostAsked != null) return a.mostAsked - b.mostAsked;
         if (a.mostAsked != null) return -1;
         if (b.mostAsked != null) return 1;
         return (b.sim ? 1 : 0) - (a.sim ? 1 : 0) || a.title.localeCompare(b.title);
       });
 
-      countLine.textContent = 'Showing ' + filtered.length + ' of ' + list.length + ' puzzles';
+      currentFiltered = filtered;
       grid.innerHTML = '';
       if (!filtered.length) {
+        countLine.textContent = 'Showing 0 of ' + list.length + ' puzzles';
+        pager.innerHTML = '';
         grid.innerHTML = '<div class="card" style="grid-column:1/-1"><strong>No puzzles match those filters.</strong> <button type="button" class="btn btn-sm" id="empty-reset">Reset Filters</button></div>';
         var er = document.getElementById('empty-reset');
         if (er) er.addEventListener('click', resetAll);
         return;
       }
-      var frag = document.createDocumentFragment();
-      filtered.forEach(function (p) { frag.appendChild(PD.views.puzzleCard(p)); });
-      grid.appendChild(frag);
+
+      var showCount = Math.min(state.limit, filtered.length);
+      countLine.textContent = showCount < filtered.length
+        ? 'Showing ' + showCount + ' of ' + filtered.length + ' matching puzzles (' + list.length + ' total)'
+        : 'Showing ' + filtered.length + ' of ' + list.length + ' puzzles';
+      appendCards(0, showCount);
+      renderPager(showCount, filtered.length);
     }
 
     function syncUrl() {
@@ -126,24 +182,29 @@
     }
 
     function resetAll() {
-      state = { q: '', cat: '', diff: '', tech: '', company: '', status: '', sort: 'mostAsked', simOnly: false };
+      state = { q: '', cat: '', diff: '', tech: '', company: '', status: '', sort: 'mostAsked', simOnly: false, limit: PAGE_SIZE };
       PD.router.go('/puzzles');
     }
 
     document.getElementById('browse-search').addEventListener('input', function (e) {
-      state.q = e.target.value; syncUrl(); renderGrid();
+      state.q = e.target.value;
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        syncUrl();
+        renderGrid(true);
+      }, 120);
     });
     document.getElementById('f-cat').addEventListener('change', function (e) {
-      state.cat = e.target.value; syncUrl(); renderGrid();
+      state.cat = e.target.value; syncUrl(); renderGrid(true);
     });
     document.getElementById('f-diff').addEventListener('change', function (e) {
-      state.diff = e.target.value; syncUrl(); renderGrid();
+      state.diff = e.target.value; syncUrl(); renderGrid(true);
     });
     document.getElementById('f-tech').addEventListener('change', function (e) {
-      state.tech = e.target.value; syncUrl(); renderGrid();
+      state.tech = e.target.value; syncUrl(); renderGrid(true);
     });
     document.getElementById('f-sort').addEventListener('change', function (e) {
-      state.sort = e.target.value; syncUrl(); renderGrid();
+      state.sort = e.target.value; syncUrl(); renderGrid(true);
     });
     document.getElementById('f-company').addEventListener('change', function (e) {
       state.company = e.target.value; PD.router.go('/puzzles', {
@@ -160,15 +221,18 @@
         if (state.status === '') state.simOnly = false;
         quickChips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
         btn.classList.add('active');
-        syncUrl(); renderGrid();
+        syncUrl(); renderGrid(true);
       });
     });
     quickChips.querySelector('[data-qsim]').addEventListener('click', function (e) {
       state.simOnly = !state.simOnly;
       e.currentTarget.classList.toggle('active', state.simOnly);
-      syncUrl(); renderGrid();
+      syncUrl(); renderGrid(true);
     });
 
-    renderGrid();
+    renderGrid(true);
+    return function cleanup() {
+      if (searchTimer) clearTimeout(searchTimer);
+    };
   };
 })(window);

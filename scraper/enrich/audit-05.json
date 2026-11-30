@@ -1,0 +1,441 @@
+[
+  {
+    "id": "cat-mice-and-4-boxes",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>There are 4 boxes numbered 1, 2, 3, and 4. Initially, there are 41 mice inside Box 1. A cat comes, eats <code>X</code> mice from Box 1, and destroys the box. The remaining mice move into Box 2 and double in number.</p><p>The cat returns, eats <code>X</code> mice from Box 2, and destroys it; the remaining mice move into Box 3 and triple in number. Next, the cat eats <code>X</code> mice from Box 3 and destroys it; the remaining mice move into Box 4 and quadruple in number. Finally, the cat eats <code>X</code> mice from Box 4, leaving 0 mice. Find <code>X</code>, the number of mice the cat eats each time.</p>",
+    "mockReady": true,
+    "summary": "Four boxes are arranged in sequence, starting with 41 mice in Box 1. A cat visits Box 1 through Box 4 in order, eating the same number <code>X</code> of mice at each box; whatever mice survive Box 1 are doubled in Box 2, Box 2's survivors are tripled in Box 3, and Box 3's survivors are quadrupled in Box 4, leaving 0 mice after the cat's final meal. Find <code>X</code>.",
+    "hints": [
+      "You can either track the remaining mice algebraically from Box 1 to Box 4, or work backwards from 0 mice at the end of Box 4 in terms of <code>X</code>.",
+      "Working backwards: just before the cat eats <code>X</code> mice from Box 4, there must be <code>X</code> mice in Box 4, meaning <code>X / 4</code> mice survived Box 3."
+    ],
+    "keyInsight": "Tracing backwards from 0 mice at the end expresses the initial Box 1 count as a clean rational multiple of <code>X</code> (specifically <code>41X / 24 = 41</code>), solving for <code>X</code> without messy nested parentheses.",
+    "steps": [
+      "<b>Work backwards from Box 4:</b> After eating <code>X</code> mice from Box 4, 0 remain, so Box 4 began with <code>X</code> mice. Since Box 4 quadrupled Box 3's leftovers, Box 3 ended with <code>X / 4</code>.",
+      "<b>Step back through Box 3 &amp; Box 2:</b> Before eating <code>X</code> in Box 3, there were <code>X + X/4 = 5X/4</code> mice, so Box 2 ended with <code>(5X/4) / 3 = 5X/12</code>. Before eating <code>X</code> in Box 2, there were <code>X + 5X/12 = 17X/12</code> mice, so Box 1 ended with <code>(17X/12) / 2 = 17X/24</code>.",
+      "<b>Equate to Box 1's initial count:</b> Before eating <code>X</code> in Box 1, there were <code>X + 17X/24 = 41X/24</code> mice. Setting <code>41X/24 = 41</code> gives <code>X = 24</code>.",
+      "<b>Verify forward:</b> Box 1: <code>41 - 24 = 17</code> &rarr; Box 2: <code>34 - 24 = 10</code> &rarr; Box 3: <code>30 - 24 = 6</code> &rarr; Box 4: <code>24 - 24 = 0</code>."
+    ],
+    "answer": "<b>24 mice</b> eaten at each box.",
+    "followUps": [
+      "Notice that <code>X = 24 = 4!</code>—why did the initial count 41 give an integer answer, and what other initial counts in Box 1 would keep <code>X</code> an integer? (Answer: Any multiple of <code>41</code>.)",
+      "Generalize the denominator <code>24</code> if there were <code>N</code> boxes multiplying by <code>2, 3, ..., N</code>."
+    ],
+    "interviewTip": "Working backwards avoids expanding nested expressions like <code>4(3(2(41 - X) - X) - X) - X = 0</code> and immediately reveals why 41 cancels out."
+  },
+  {
+    "id": "chain-link-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "greedy"
+    ],
+    "cleanProblem": "<p>You have 5 separate chain segments, each consisting of 3 links. Breaking open a link costs $1, and welding an open link shut costs $3. You may only join segments by breaking and welding links.</p><p>What is the minimum cost (under $15) to connect all 5 segments into a single continuous open-ended chain (with free ends, not joined into a closed loop)?</p>",
+    "mockReady": true,
+    "summary": "You have 5 separate chain segments of 3 links each. Opening a link costs $1 and welding a link shut costs $3. What is the minimum cost (under $15) to join all 5 segments into a single continuous open-ended chain?",
+    "hints": [
+      "Simply opening one end link on each of 4 segments and welding it to the next segment requires 4 opens and 4 welds, costing $16—too expensive.",
+      "Instead of keeping all 5 segments intact, what happens if you completely dismantle one of the 3-link segments?"
+    ],
+    "keyInsight": "Breaking open all 3 links of a single segment reduces the problem from joining 5 segments (which seems to need 4 welds) to joining 4 remaining segments (which needs only 3 welds)—and those 3 freed links are exact connectors for the 3 gaps.",
+    "steps": [
+      "<b>Rule out the naive approach:</b> Joining 5 segments end-to-end by breaking one link from each of 4 segments costs <code>4 &times; ($1 + $3) = $16</code>, exceeding the $15 budget.",
+      "<b>Sacrifice one whole segment:</b> Pick one 3-link segment and break open all 3 of its links. Cost so far: <code>3 &times; $1 = $3</code>. You now have 4 intact 3-link segments and 3 loose open links.",
+      "<b>Bridge the remaining 4 segments:</b> Use the 3 open links to connect Segment 1&ndash;2, Segment 2&ndash;3, and Segment 3&ndash;4, welding each of the 3 links closed. Cost: <code>3 &times; $3 = $9</code>.",
+      "<b>Total &amp; optimality check:</b> Total cost is <code>$3 + $9 = $12</code>. Using fewer than 3 welds can merge at most 3 intact segments unless more than one segment is dismantled (which would already cost at least $6 in breaks for 2 segments plus welds), so $12 is strictly minimal."
+    ],
+    "answer": "<b>$12</b> (open all 3 links of one segment for $3, then weld them to connect the remaining 4 segments for $9).",
+    "followUps": [
+      "What is the minimum cost if the final chain must be a closed loop (necklace) instead of an open-ended chain? (Answer: $16—dismantle one 3-link segment plus open one more link from another segment, giving 4 breaks and 4 welds across the 4 remaining segments.)",
+      "How does the optimal strategy change if you have 7 segments of 3 links each? (Answer: Dismantle 2 segments for $6 to obtain 6 free links, then use 4 of them to connect the 5 intact segments for $12, totaling $18.)"
+    ],
+    "interviewTip": "Whenever a linear connection problem exceeds your operation budget by one step, check whether sacrificing one entire small component eliminates a gap while supplying the connectors."
+  },
+  {
+    "id": "chameleons-go-on-a-date",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>There are 13 purple, 15 yellow, and 17 maroon chameleons on an island. Whenever two chameleons of different colors meet, both change into the third color.</p><p>Can all 45 chameleons eventually end up the same color after some sequence of pairwise meetings?</p>",
+    "mockReady": true,
+    "summary": "An island holds 13 purple, 15 yellow, and 17 maroon chameleons. Whenever two chameleons of different colors meet, both transform into the third color. Can all 45 chameleons ever end up the same color?",
+    "hints": [
+      "Write down how the counts <code>(P, Y, M)</code> change in a single meeting: two colors decrease by 1 and the third increases by 2.",
+      "Inspect the pairwise differences between counts—such as <code>Y - P</code>—and check what happens to them modulo 3 after any meeting.",
+      "Compute <code>(Y - P) mod 3</code> at the start versus what it would have to be if all 45 chameleons shared one color."
+    ],
+    "keyInsight": "Every color-changing meeting alters any pairwise difference between two color counts by 0 or &plusmn;3, keeping all differences invariant modulo 3—so starting differences that aren't divisible by 3 can never reach a monochromatic state where every difference is 0 mod 3.",
+    "steps": [
+      "<b>Model a transition:</b> Let counts be <code>(P, Y, M)</code>. When any two different colors meet, two counts drop by 1 and the third rises by 2: transitions are <code>(-1, -1, +2)</code>, <code>(-1, +2, -1)</code>, or <code>(+2, -1, -1)</code>.",
+      "<b>Find the mod-3 invariant:</b> Check <code>&Delta;(Y - P)</code> across the three transitions: <code>(-1) - (-1) = 0</code>, <code>(+2) - (-1) = +3</code>, and <code>(-1) - (+2) = -3</code>. Thus <code>(Y - P) mod 3</code> never changes (and likewise for <code>M - Y</code> and <code>P - M</code>).",
+      "<b>Evaluate initial vs. target state:</b> Initially, <code>(P, Y, M) = (13, 15, 17)</code>, so <code>Y - P = 15 - 13 = 2 &equiv; 2 (mod 3)</code> (none of the pairwise differences are <code>0 mod 3</code>).",
+      "<b>Reach contradiction:</b> If all 45 chameleons became one color, the counts would be a permutation of <code>(45, 0, 0)</code>, forcing <code>Y - P &isin; {0, 45, -45}</code>—all divisible by 3 (<code>0 mod 3</code>). Since <code>2 &ne; 0 (mod 3)</code>, a single-color state is impossible."
+    ],
+    "answer": "<b>No</b>, it is impossible for all chameleons to become the same color.",
+    "followUps": [
+      "For general starting counts <code>(P, Y, M)</code>, what is the exact necessary and sufficient condition to reach a single color? (Answer: At least two counts must be congruent modulo 3, plus total &gt; 0 and not trapped with only one non-zero color unless already monochromatic.)",
+      "Could all 45 chameleons end up the same color if the initial counts were 13 purple, 16 yellow, and 16 maroon? (Answer: Yes, because yellow and maroon match modulo 3, so they can pair off until purple absorbs them all.)"
+    ],
+    "interviewTip": "In process-reachability puzzles with state transitions like <code>(-1, -1, +2)</code>, immediately look for linear combinations of variables whose changes are multiples of a small modulus like 2 or 3."
+  },
+  {
+    "id": "chances-second-boy-child-problem",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>James and Calie are a married couple with two children, and at least one of their children is a boy. Assuming each child is independently equally likely to be a boy or a girl (probability 1/2 each), what is the probability that the other child is also a boy?</p>",
+    "mockReady": true,
+    "summary": "A couple has two children, with each child independently equally likely to be a boy or a girl. Given that at least one of their two children is a boy, find the probability that both children are boys.",
+    "hints": [
+      "Notice that the problem does not specify whether the known boy is the older or younger child.",
+      "Write down every equally likely ordered outcome for two births (older, younger).",
+      "Eliminate only the outcomes that contradict the given fact, then count how many remaining outcomes have two boys."
+    ],
+    "keyInsight": "Because \"one child is a boy\" does not identify which child, it rules out only the all-girl pair, shrinking the equally likely sample space from four pairs to three.",
+    "steps": [
+      "List the four equally likely ordered pairs for (older child, younger child): <code>(B, B)</code>, <code>(B, G)</code>, <code>(G, B)</code>, and <code>(G, G)</code>, each with probability <code>1/4</code>.",
+      "Apply the condition that at least one child is a boy, which eliminates only <code>(G, G)</code>.",
+      "Condition on the remaining three equally likely outcomes: <code>(B, B)</code>, <code>(B, G)</code>, and <code>(G, B)</code>.",
+      "Only one of these three surviving outcomes, <code>(B, B)</code>, has the other child as a boy as well, giving a conditional probability of <code>1/3</code>."
+    ],
+    "answer": "<b>1/3</b> — out of the three equally likely two-child combinations containing at least one boy (BB, BG, GB), only one has two boys.",
+    "followUps": [
+      "How does the probability change if you learn specifically that the older child is a boy?",
+      "What happens if you learn that at least one child is a boy born on a Tuesday?"
+    ],
+    "interviewTip": "Explicitly define the ordered sample space (older, younger) right away so the interviewer sees why BG and GB are distinct outcomes rather than a single unordered pair."
+  },
+  {
+    "id": "chaos-in-the-bus",
+    "difficulty": "medium",
+    "techniques": [
+      "symmetry",
+      "probability",
+      "induction"
+    ],
+    "cleanProblem": "<p>A bus has 100 seats labeled 1 through 100, and 100 passengers labeled 1 through 100 stand in a queue to board in order from 1 to 100. When passenger <code>i</code> boards, if seat <code>i</code> is empty, they sit in it; otherwise, they pick one of the remaining empty seats uniformly at random.</p><p>If passenger 1 picks a seat uniformly at random (ignoring their own ticket), what is the probability that passenger 100 sits in seat 100?</p>",
+    "mockReady": true,
+    "summary": "One hundred passengers numbered 1 to 100 board a 100-seat bus in order, where each passenger prefers their matching seat number unless it is already taken, in which case they pick any open seat uniformly at random. If passenger 1 chooses a seat completely at random, find the probability that passenger 100 sits in seat 100.",
+    "hints": [
+      "Test small bus sizes like 2 or 3 seats first to see if a constant pattern emerges.",
+      "Watch what happens the moment someone sits in seat 1 versus the moment someone sits in seat 100.",
+      "Whenever a displaced passenger picks an intermediate seat, think about whether the remaining problem still looks identical between seat 1 and seat 100."
+    ],
+    "keyInsight": "Every random seat choice treats seat 1 and seat 100 completely symmetrically: picking seat 1 closes the displacement loop and guarantees seat 100 stays free, picking seat 100 dooms passenger 100, and picking any other seat simply passes the same 50-50 decision along.",
+    "steps": [
+      "Track the critical seats: seat 1 and seat 100. As soon as any passenger chooses seat 1, every subsequent passenger finds their own seat empty and takes it, ensuring passenger 100 gets seat 100.",
+      "Conversely, as soon as any passenger chooses seat 100, passenger 100 loses their seat permanently.",
+      "Whenever a passenger whose own seat is occupied picks some intermediate seat <code>k</code> (<code>1 &lt; k &lt; 100</code>), passengers <code>2..k-1</code> (if not already seated) sit in their own seats, and passenger <code>k</code> becomes the next person forced to choose randomly among the remaining seats—which still include both seat 1 and seat 100.",
+      "Because seat 1 and seat 100 are equally likely to be picked at every random choice until one of them is claimed, by symmetry seat 1 is chosen before seat 100 with probability <code>1/2</code>."
+    ],
+    "answer": "<b>1/2</b> — by symmetry between seat 1 and seat 100, seat 1 is equally likely to be claimed before seat 100, leaving seat 100 for the last passenger half the time.",
+    "followUps": [
+      "What is the probability that passenger <code>k</code> (for example, passenger 50) gets their assigned seat?",
+      "How does the answer change if the first two passengers both choose seats uniformly at random?"
+    ],
+    "interviewTip": "Instead of summing messy conditional probabilities across 100 steps, frame the process as a stopping game between seat 1 and seat 100—symmetry proves the 1/2 answer in seconds."
+  },
+  {
+    "id": "survival",
+    "difficulty": "easy",
+    "techniques": [
+      "greedy",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Geekina is stranded on an island with a single food shop that is open Monday through Saturday and closed on Sunday. Starting on Monday with no food, she must survive for the next <code>S</code> days under these constraints:</p><ul><li><code>N</code>: maximum units of food she can buy per open day.</li><li><code>S</code>: total number of days she needs to survive.</li><li><code>M</code>: units of food required each day to survive.</li></ul><p>Find the minimum number of days on which she must buy food to survive all <code>S</code> days, or return <code>-1</code> if survival is impossible.</p>",
+    "mockReady": true,
+    "summary": "Starting on Monday with zero food, you must survive <code>S</code> days consuming <code>M</code> units of food daily, while a single store open Monday through Saturday lets you buy at most <code>N</code> units per open day. Determine the minimum number of shopping days needed, or report <code>-1</code> if surviving all <code>S</code> days is impossible.",
+    "hints": [
+      "First check what makes survival impossible even if you buy the maximum <code>N</code> units every open day.",
+      "If <code>S</code> spans at least one Sunday, compare six days of maximum purchasing against seven days of consumption.",
+      "When survival is possible, how many total units of food do you need over <code>S</code> days?"
+    ],
+    "keyInsight": "Survival fails only if one day's purchase cannot cover one day's need (<code>M &gt; N</code>) or if a full week crosses a Sunday and six shopping days cannot cover seven days of eating (<code>S &ge; 7</code> and <code>6N &lt; 7M</code>); otherwise, buying as early as possible minimizes shopping trips to <code>ceil((M &middot; S) / N)</code>.",
+    "steps": [
+      "Compute the total food required across the entire stay: <code>totalFood = M &times; S</code>.",
+      "Check single-day feasibility: if <code>M &gt; N</code>, you cannot even gather enough food on Monday to survive Monday, so return <code>-1</code>.",
+      "Check weekly feasibility across Sundays: if <code>S &ge; 7</code> and <code>6 &times; N &lt; 7 &times; M</code>, buying the maximum every open day from Monday to Saturday still leaves a deficit before the second Monday, so return <code>-1</code>.",
+      "Prove sufficiency when both checks pass: over any prefix of <code>d = 7q + r</code> days (<code>0 &le; r &le; 6</code>), there are <code>6q + r</code> open days, yielding up to <code>(6q + r)N = 6qN + rN &ge; 7qM + rM = dM</code> units—enough to stay fed every day.",
+      "Greedily buy <code>N</code> units on each earliest open day until reaching <code>M &times; S</code>, giving a minimum of <code>ceil((M &times; S) / N)</code> buying days."
+    ],
+    "answer": "<b>-1</b> if <code>M &gt; N</code> or (<code>S &ge; 7</code> and <code>6N &lt; 7M</code>); otherwise <b><code>ceil((M &times; S) / N)</code></b> buying days.",
+    "followUps": [
+      "How does the answer change if you start on Saturday instead of Monday?",
+      "What if food expires after <code>K</code> days instead of lasting indefinitely?"
+    ],
+    "interviewTip": "State both necessity and sufficiency when giving feasibility conditions—briefly showing why <code>6N &ge; 7M</code> and <code>N &ge; M</code> guarantee no mid-week starvation proves your formula isn't just a lucky guess."
+  },
+  {
+    "id": "chemical-mystery",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A famous chemist was found murdered in his laboratory. Police knew that two people were involved and narrowed the suspects down to five names: <b>Join</b>, <b>Bob</b>, <b>Felice</b>, <b>Nicolas</b>, and <b>Joshua</b>.</p><p>At the scene, investigators found a note written by the chemist reading: <code>26-3-58 / 28-27-57-16</code>. After reading the note, the police immediately identified the two culprits. Who are the murderers, and how did the police deduce it?</p>",
+    "mockReady": false,
+    "summary": "A murdered chemist leaves behind a cryptic numeric message—<code>26-3-58 / 28-27-57-16</code>—alongside a suspect list containing Join, Bob, Felice, Nicolas, and Joshua. Decode the note to identify the two killers.",
+    "hints": [
+      "Keep the victim's profession in mind when interpreting the numbers.",
+      "Each number lies between 1 and 118 and corresponds to a one- or two-letter symbol.",
+      "Look up those atomic numbers on the Periodic Table and concatenate the element symbols."
+    ],
+    "keyInsight": "The numbers represent atomic numbers on the Periodic Table, whose chemical symbols spell out two names from the suspect list.",
+    "steps": [
+      "Recognize that a chemist's numeric code likely refers to atomic numbers on the Periodic Table of Elements.",
+      "Decode the first group <code>26-3-58</code>: <code>26 = Fe</code> (Iron), <code>3 = Li</code> (Lithium), <code>58 = Ce</code> (Cerium), spelling <b>Felice</b>.",
+      "Decode the second group <code>28-27-57-16</code>: <code>28 = Ni</code> (Nickel), <code>27 = Co</code> (Cobalt), <code>57 = La</code> (Lanthanum), <code>16 = S</code> (Sulfur), spelling <b>Nicolas</b>.",
+      "Match both decoded strings against the suspect list to pinpoint the two culprits."
+    ],
+    "answer": "<b>Felice</b> (<code>Fe-Li-Ce</code>: 26-3-58) and <b>Nicolas</b> (<code>Ni-Co-La-S</code>: 28-27-57-16).",
+    "followUps": [
+      "How could you encode the remaining suspects—or test whether a given name can be spelled purely from chemical element symbols—programmatically?"
+    ],
+    "interviewTip": "When a puzzle mixes a specific domain context (like a chemist) with structured numbers, treat the domain as a cipher key first before looking for arithmetic patterns."
+  },
+  {
+    "id": "cheryls-birthday-puzzle-and-solution",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "state-search"
+    ],
+    "cleanProblem": "<p>Albert and Bernard have just become friends with Cheryl and want to know when her birthday is. Cheryl gives them a list of 10 possible dates:</p><ul><li>May 15, May 16, May 19</li><li>June 17, June 18</li><li>July 14, July 16</li><li>August 14, August 15, August 17</li></ul><p>Cheryl then privately tells Albert the month and Bernard the day of her birthday. They have the following conversation:</p><ul><li><b>Albert:</b> \"I don't know when Cheryl's birthday is, but I know that Bernard does not know either.\"</li><li><b>Bernard:</b> \"At first I didn't know when Cheryl's birthday was, but I know now.\"</li><li><b>Albert:</b> \"Then I also know when Cheryl's birthday is.\"</li></ul><p>When is Cheryl's birthday?</p>",
+    "mockReady": true,
+    "summary": "Cheryl gives Albert and Bernard ten candidate dates (May 15/16/19, June 17/18, July 14/16, Aug 14/15/17), then privately tells Albert the month and Bernard the day. Using their three-statement conversation about what each knows, deduce Cheryl's exact birthday.",
+    "hints": [
+      "Start with Albert's claim that he is certain Bernard cannot already know the date—which months contain a day number that appears only once in the entire list?",
+      "After crossing out any month that contains a unique day, put yourself in Bernard's shoes: how can he now know the exact date from just the day number?",
+      "With the surviving dates narrowed down, check which month lets Albert become certain as well."
+    ],
+    "keyInsight": "Each statement acts as a filter on the candidate table: first eliminating months with unique days, then eliminating days that remain ambiguous across the surviving months, and finally eliminating months with multiple survivors.",
+    "steps": [
+      "List the 10 dates and inspect unique day numbers: <code>19</code> appears only in May, and <code>18</code> appears only in June.",
+      "Interpret Albert's first statement (\"I don't know, and I know Bernard doesn't know\"): for Albert to be sure Bernard cannot know immediately, the month cannot be May or June. Eliminate May and June, leaving <b>July 14, July 16, Aug 14, Aug 15, Aug 17</b>.",
+      "Interpret Bernard's reply (\"Now I know\"): among the five remaining dates, Bernard can identify the date from the day alone, so the day cannot be <code>14</code> (which appears in both July and August). Eliminate July 14 and Aug 14, leaving <b>July 16, Aug 15, Aug 17</b>.",
+      "Interpret Albert's final statement (\"Then I also know\"): among the three remaining dates, Albert can deduce the date from the month alone. August still has two options (15 and 17), whereas July has only one.",
+      "Conclude that the only surviving date is <b>July 16</b>."
+    ],
+    "answer": "<b>July 16</b>.",
+    "followUps": [
+      "What would the birthday be if the conversation started with Bernard saying \"I don't know\" and then Albert saying \"I still don't know, and neither do you\"?",
+      "How would you model this common-knowledge elimination process as an iterative algorithm for any set of pairs <code>(month, day)</code>?"
+    ],
+    "interviewTip": "Draw the 10 dates as a Month &times; Day grid and cross out rows and columns as each statement fires—visualizing epistemic logic as table pruning prevents missed cases."
+  },
+  {
+    "id": "25chessboard-and-dominos",
+    "difficulty": "easy",
+    "techniques": [
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>Two diagonally opposite corner squares have been removed from a standard 8 &times; 8 chessboard, leaving 62 squares. You are given 31 dominoes, where each domino covers exactly two adjacent squares (horizontally or vertically).</p><p>Can you use the 31 dominoes to cover all remaining squares of the chessboard completely without overlaps or overhangs?</p>",
+    "mockReady": true,
+    "summary": "Two diagonally opposite corner squares are removed from a standard 8 &times; 8 chessboard, leaving 62 squares. Determine whether 31 dominoes of size 1 &times; 2 can completely tile the mutilated board without overlaps or overhangs.",
+    "hints": [
+      "Notice that total area alone (62 squares = 31 &times; 2) is not enough to guarantee a tiling exists.",
+      "Think about the checkerboard coloring of the squares covered by any single domino.",
+      "What colors are two diagonally opposite corners on an 8 &times; 8 chessboard?"
+    ],
+    "keyInsight": "Every placed domino covers one black and one white square, forcing any valid tiling to use equal numbers of both colors—yet removing two diagonally opposite corners deletes two squares of the same color, leaving a 32-to-30 imbalance.",
+    "steps": [
+      "Count the colors on a standard 8 &times; 8 chessboard: there are 32 white squares and 32 black squares.",
+      "Check the colors of two diagonally opposite corners (for example, <code>a1</code> and <code>h8</code>, or <code>a8</code> and <code>h1</code>): they always share the same color.",
+      "Removing those two corners leaves either 32 white and 30 black squares, or 30 white and 32 black squares.",
+      "Observe that any 1 &times; 2 domino placed horizontally or vertically always covers one white square and one black square, so 31 dominoes must cover exactly 31 white and 31 black squares—contradicting the 32-to-30 count."
+    ],
+    "answer": "<b>No</b> — 31 dominoes must cover 31 white and 31 black squares, whereas removing two same-colored opposite corners leaves 32 squares of one color and 30 of the other.",
+    "followUps": [
+      "Suppose instead that one white square and one black square are removed anywhere on the 8 &times; 8 board—is a domino tiling always possible? (Gomory's theorem.)",
+      "Can a 7 &times; 7 board with one corner removed be tiled by 24 dominoes?"
+    ],
+    "interviewTip": "When a grid-tiling puzzle looks combinatorially huge, immediately look for a coloring invariant (parity or modular coloring) to prove impossibility in two sentences."
+  },
+  {
+    "id": "chinchillas-relation",
+    "difficulty": "easy",
+    "techniques": [
+      "induction",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>A newborn pair of chinchillas (one male and one female) is placed on an island. A pair does not breed until they are 2 months old; once they reach 2 months of age, each pair produces one new pair every month.</p><p>Assuming no chinchillas ever die, find a recurrence relation for the total number of chinchilla pairs on the island after <code>n</code> months.</p>",
+    "mockReady": true,
+    "summary": "One newborn pair of chinchillas is placed on an island. Pairs take two months to reach maturity, after which every mature pair produces one new pair each month with no deaths. Find a recurrence relation and expression for the number of chinchilla pairs after <code>n</code> months.",
+    "hints": [
+      "Compute the pair count manually for months 1, 2, 3, 4, and 5 by tracking adult vs. newborn pairs.",
+      "Notice that every pair alive in month <code>n - 1</code> still survives into month <code>n</code>.",
+      "Which pairs are old enough to give birth to a new pair at month <code>n</code>?"
+    ],
+    "keyInsight": "Every pair alive at month <code>n</code> is either a survivor from month <code>n - 1</code> or a newborn pair produced by a pair that was already alive at month <code>n - 2</code>, directly giving the Fibonacci recurrence.",
+    "steps": [
+      "Let <code>f(n)</code> denote the total number of chinchilla pairs at the end of month <code>n</code>.",
+      "Establish base cases: at month 1 there is only the initial pair (<code>f(1) = 1</code>); during month 2 they are not yet breeding, so <code>f(2) = 1</code>.",
+      "For <code>n &ge; 3</code>, partition the pairs at month <code>n</code> into two disjoint groups: all pairs already present at month <code>n - 1</code> (count = <code>f(n - 1)</code>), plus all newly born pairs.",
+      "Each newborn pair in month <code>n</code> comes from a pair that is at least 2 months old—namely, every pair that was already alive at month <code>n - 2</code> (count = <code>f(n - 2)</code>).",
+      "Combine both groups to get <code>f(n) = f(n - 1) + f(n - 2)</code> for <code>n &ge; 3</code> with <code>f(1) = f(2) = 1</code>, which defines the <code>n</code>-th Fibonacci number."
+    ],
+    "answer": "<b><code>f(n) = f(n - 1) + f(n - 2)</code></b> for <code>n &ge; 3</code> with <code>f(1) = 1, f(2) = 1</code> — the <b><code>n</code>-th Fibonacci number</b>.",
+    "followUps": [
+      "How does the recurrence change if chinchillas take 3 months to mature instead of 2?",
+      "What is the recurrence if each pair dies immediately after producing its second offspring?"
+    ],
+    "interviewTip": "Clearly state your indexing convention (end of month 1 vs. start of month 0) at the outset so there is no ambiguity about whether month <code>n</code> equals <code>F_n</code> or <code>F_{n+1}</code>."
+  },
+  {
+    "id": "chocolate-love",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>Priyanka visits five identical monuments, each featuring a 100-step spiral staircase to the top. At each monument, she climbs all 100 steps to the top, losing 1 chocolate from her bag on every step up. At the top, she donates half of her remaining chocolates to local children. She then climbs down all 100 steps, again losing 1 chocolate on every step down.</p><p>After repeating this exact process at all 5 monuments, she is left with 0 chocolates. How many chocolates did she have initially?</p>",
+    "mockReady": true,
+    "summary": "Priyanka visits five consecutive monuments, each with a 100-step staircase: she loses one chocolate per step climbing up, donates half of her remaining chocolates at the top, and loses one chocolate per step climbing down. If she finishes the fifth monument with zero chocolates left, how many did she have at the start?",
+    "hints": [
+      "Avoid introducing an algebra variable for the initial count and expanding five nested fractions forward.",
+      "Start from 0 chocolates after the fifth descent and invert each step in reverse order.",
+      "Find the single backward formula taking the count after one monument to the count before that monument."
+    ],
+    "keyInsight": "Inverting one full monument visit maps an ending count <code>x</code> back to <code>2(x + 100) + 100 = 2x + 300</code>, turning five messy forward halvings into five clean integer steps starting from zero.",
+    "steps": [
+      "Derive the inverse rule for one monument: if Priyanka ends with <code>x</code> chocolates after climbing down 100 steps, she had <code>x + 100</code> at the top after donating half, so <code>2(x + 100)</code> before donating, and <code>2(x + 100) + 100 = 2x + 300</code> before climbing up.",
+      "Start after monument 5 with <code>0</code> chocolates: before monument 5 she had <code>2(0) + 300 = 300</code>.",
+      "Before monument 4: <code>2(300) + 300 = 900</code>.",
+      "Before monument 3: <code>2(900) + 300 = 2,100</code>.",
+      "Before monument 2: <code>2(2,100) + 300 = 4,500</code>.",
+      "Before monument 1 (initial total): <code>2(4,500) + 300 = 9,300</code> chocolates (matching the closed form <code>300 &times; (2^5 - 1)</code>)."
+    ],
+    "answer": "<b>9,300 chocolates</b>.",
+    "followUps": [
+      "What is the closed-form starting amount if there are <code>k</code> monuments with <code>s</code> steps each?",
+      "Does a valid integer solution exist if she ends with 1 chocolate instead of 0?"
+    ],
+    "interviewTip": "Whenever a process repeatedly modifies a quantity and ends at a known final value, derive the one-step backward recurrence <code>f_inv(x)</code> first—and always do a quick forward pass to verify no off-by-one or parity errors."
+  },
+  {
+    "id": "choose-the-game-of-rolling-dice",
+    "difficulty": "easy",
+    "techniques": [
+      "expected-value",
+      "probability"
+    ],
+    "cleanProblem": "<p>You are a risk-averse person and are offered a choice between two games using a fair six-sided die:</p><ul><li><b>Game 1:</b> You roll the die once and are paid Rs 1 trillion times the number of dots shown on the top face.</li><li><b>Game 2:</b> You roll the die one trillion times and, for each roll, are paid Rs 1 times the number of dots shown on the top face.</li></ul><p>Which game do you prefer, and why?</p>",
+    "mockReady": true,
+    "summary": "A risk-averse player must choose between two games using a fair six-sided die: Game 1 pays one trillion times the face value of a single roll, whereas Game 2 pays one unit times the face value across one trillion independent rolls. Which game should the player choose?",
+    "hints": [
+      "Compute the expected total payout for both games first.",
+      "Compare the spread (variance or standard deviation) of the two payouts.",
+      "Think about what the Law of Large Numbers guarantees as the number of independent rolls grows to one trillion."
+    ],
+    "keyInsight": "Both games share the exact same expected payoff of 3.5 trillion, but aggregating one trillion independent rolls slashes the standard deviation by a factor of a million, making Game 2 virtually risk-free.",
+    "steps": [
+      "Compute the expected value of a single fair die roll: <code>(1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5</code>, with variance <code>35 / 12 &approx; 2.92</code>.",
+      "Evaluate Game 1: expected payout is <code>10^12 &times; 3.5 = 3.5 trillion</code>, while the standard deviation scales linearly to <code>10^12 &times; sqrt(35 / 12) &approx; 1.71 trillion</code> (anywhere from 1 to 6 trillion is equally likely).",
+      "Evaluate Game 2: by linearity of expectation, the expected payout is also <code>10^12 &times; 3.5 = 3.5 trillion</code>, while by independence the variances add rather than scaling quadratically: <code>Var = 10^12 &times; (35 / 12)</code>, giving a standard deviation of only <code>10^6 &times; sqrt(35 / 12) &approx; 1.71 million</code>.",
+      "By the Law of Large Numbers, Game 2's payout concentrates tightly around 3.5 trillion (within roughly 0.0001%), so a risk-averse player strictly prefers <b>Game 2</b>."
+    ],
+    "answer": "<b>Game 2</b> — both games have an expected payout of <b>3.5 trillion</b>, but Game 2 dramatically reduces variance so the actual payout is almost certain to be near 3.5 trillion.",
+    "followUps": [
+      "How would a risk-seeking (rather than risk-averse) player decide between these two games?",
+      "If Game 1 offered a slightly higher expected value of 3.6 trillion, how would you model the trade-off using a utility function?"
+    ],
+    "interviewTip": "Don't stop at saying \"Game 2 has lower variance\"—quantify how variance scales (<code>n^2 &middot; &sigma;^2</code> vs. <code>n &middot; &sigma;^2</code>) so the interviewer sees exact probabilistic reasoning."
+  },
+  {
+    "id": "maximum-pieces-that-can-be-cut-from-a-circle-using-6-straight-lines",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "induction",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>Given a flat circular disk and six straight lines, what is the maximum number of pieces into which you can cut the circle using these six straight-line cuts?</p>",
+    "mockReady": true,
+    "summary": "Find the maximum number of pieces you can divide a flat circular disk into using exactly six straight-line cuts.",
+    "hints": [
+      "Compute the maximum pieces for 0, 1, 2, and 3 lines by hand and look at the differences between consecutive answers.",
+      "To create as many new pieces as possible with the <code>k</code>-th line, how should it intersect the existing <code>k - 1</code> lines?",
+      "If the <code>k</code>-th line crosses all <code>k - 1</code> prior lines at distinct points inside the circle, how many existing pieces does it slice through?"
+    ],
+    "keyInsight": "The <code>k</code>-th straight line maximizes new regions when it crosses every earlier line at a distinct point inside the circle, dividing itself into <code>k</code> segments and thus adding <code>k</code> new pieces.",
+    "steps": [
+      "Start with <code>f(0) = 1</code> piece when there are no cuts.",
+      "Place the <code>k</code>-th line in general position inside the circle so it is not parallel to any prior line and no three lines meet at a single point inside the disk.",
+      "Under this condition, the <code>k</code>-th line crosses all <code>k - 1</code> previous lines at <code>k - 1</code> distinct interior points, splitting the chord into <code>k</code> segments—each passing through and bisecting one existing region, adding <code>k</code> new pieces.",
+      "Form the recurrence <code>f(k) = f(k - 1) + k</code>, which sums to <code>f(n) = 1 + (1 + 2 + ... + n) = 1 + n(n + 1) / 2</code>.",
+      "Plug in <code>n = 6</code>: <code>1 + (6 &times; 7) / 2 = 1 + 21 = 22</code> pieces."
+    ],
+    "answer": "<b>22 pieces</b> (from the general formula <code>1 + n(n + 1)/2</code> evaluated at <code>n = 6</code>).",
+    "followUps": [
+      "What is the maximum number of 3D pieces you can cut a spherical cake into using 6 flat planar cuts?",
+      "What if all 6 lines are required to pass through the center of the circle?"
+    ],
+    "interviewTip": "Explain the geometric reason why the <code>k</code>-th line adds <code>k</code> pieces (intersecting <code>k - 1</code> lines creates <code>k</code> chord segments inside the disk) rather than just reciting the triangular-number formula."
+  },
+  {
+    "id": "city-truth-lies",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A road splits into two paths: one leads to the City of Truth, where everyone always tells the truth, and the other leads to the City of Lies, where everyone always lies. Two people are standing at the fork—one from the City of Truth and one from the City of Lies—but you do not know who belongs to which city.</p><p>You may ask only <b>one question</b> to <b>either one</b> of the two people to determine which path leads to the City of Truth and which leads to the City of Lies. What question should you ask?</p>",
+    "mockReady": true,
+    "summary": "At a fork leading to the City of Truth (constant truth-tellers) and the City of Lies (constant liars), two people stand—one from each city, identities unknown. Find a single question you can ask either person to determine which road leads to which city.",
+    "hints": [
+      "Asking directly \"Which road leads to the City of Truth?\" fails because you do not know whether the person you picked tells the truth or lies.",
+      "Look for a question whose true answer flips for a liar in a way that cancels out their lie.",
+      "What happens if you point to one road and ask either person whether that road leads to their own city (or ask them to point to their own city)?"
+    ],
+    "keyInsight": "Asking about the speaker's own city forces a liar to negate a fact that is already inverted relative to a truth-teller's home city—a double inversion that makes both people give the exact same answer.",
+    "steps": [
+      "Pick either of the two people at the fork and point to one of the two paths (call it Road A).",
+      "Ask: <b>\"Does this road lead to your city?\"</b> (equivalently, ask: <b>\"Which road leads to your city?\"</b>).",
+      "Analyze when Road A leads to the City of Truth: the truth-teller lives there and truthfully answers <b>Yes</b> (or points to Road A); the liar lives in the City of Lies, so the truth is No and they lie by answering <b>Yes</b> (or pointing to Road A).",
+      "Analyze when Road A leads to the City of Lies: the truth-teller does not live there and truthfully answers <b>No</b>; the liar does live there, so the truth is Yes and they lie by answering <b>No</b> (pointing to the other road).",
+      "Either way, <b>Yes</b> identifies Road A as the path to the City of Truth, and <b>No</b> identifies the other path as the City of Truth."
+    ],
+    "answer": "Pick either person, point to one path, and ask, <b>\"Does this road lead to your city?\"</b> (or ask <b>\"Which road leads to your city?\"</b>). If Yes, take that path to the City of Truth; if No, take the other path.",
+    "followUps": [
+      "Can you phrase a valid single question without referencing the speaker's hometown (for example, asking what the other person would say)?",
+      "What if the two people could both be from the same city, or one answers randomly?",
+      "What if they only answer using two foreign words meaning yes and no, and you do not know which is which?"
+    ],
+    "interviewTip": "Sketch the 2&times;2 truth table (Road destination &times; Speaker type) so the interviewer sees immediately how the double inversion guarantees identical answers."
+  },
+  {
+    "id": "completion-of-task",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards",
+      "rate-time-work"
+    ],
+    "cleanProblem": "<p>A man is assigned a task, and the amount of work he has completed doubles every day compared to the previous day. If he completes the entire task in 18 days, how many days does it take him to complete 25% of the task?</p>",
+    "mockReady": true,
+    "summary": "A worker's progress doubles each day, and the entire assignment is finished in 18 days. Determine the day on which 25% of the assignment is complete.",
+    "hints": [
+      "Avoid working forward from day 1 with arbitrary initial units at first—look at the end of the timeline instead.",
+      "If the progress doubles every day, what fraction of the final total was done just one day before completion?",
+      "Step backward one more day from the 50% milestone."
+    ],
+    "keyInsight": "In any doubling process, each step represents half of the subsequent step, so working backwards from 100% on day 18 cuts the fraction in half on each prior day.",
+    "steps": [
+      "At the end of <b>Day 18</b>, 100% of the assignment is finished.",
+      "Because completed work doubles each day, the cumulative progress at the end of <b>Day 17</b> is half of Day 18's total, which is 50%.",
+      "Stepping back one more day, the progress at the end of <b>Day 16</b> is half of Day 17's 50%, which equals 25%.",
+      "Also verify the daily-increment reading: if daily output doubles (<code>x, 2x, ..., 2^17 x</code>), total work is <code>x(2^18 - 1)</code> and work through Day 16 is <code>x(2^16 - 1)</code>, giving <code>(2^16 - 1)/(2^18 - 1) &approx; 25%</code> (just <code>0.0003%</code> shy of 25%), so <b>Day 16</b> matches to high precision."
+    ],
+    "answer": "<b>Day 16</b> (16 days).",
+    "followUps": [
+      "What changes if the daily rate doubles each day versus the cumulative work doubling each day—is Day 16 strictly under 25% in the geometric-series model?",
+      "If the task triples every day and finishes in 12 days, when is 1/9 of the task complete?"
+    ],
+    "interviewTip": "State the backward-doubling shortcut right away for clarity, then briefly verify whether 'amount completed doubles' means cumulative total or daily increment to show mathematical rigor."
+  }
+]

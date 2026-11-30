@@ -1,0 +1,457 @@
+[
+  {
+    "id": "find-position-in-globe",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>You are standing on the surface of the Earth. You walk 1 mile south, 1 mile west, and 1 mile north, and you end up exactly where you started.</p><p>Where could you be standing? Find all possible starting locations.</p>",
+    "mockReady": true,
+    "summary": "From a point on Earth's surface, you walk 1 mile south, 1 mile west, and 1 mile north, returning exactly to your starting spot. Identify every possible starting location.",
+    "hints": [
+      "The North Pole is the classic answer, because every path away from it goes south.",
+      "Think about latitudes near the South Pole where walking 1 mile west completes full circles.",
+      "If a parallel of latitude has circumference <code>1/k</code> miles for any positive integer <code>k</code>, where would you need to start?"
+    ],
+    "keyInsight": "Beyond the single point at the North Pole, spherical geometry creates infinitely many valid starting rings just north of the South Pole wherever 1 mile of westward travel wraps an integer number of times around Earth's axis.",
+    "steps": [
+      "<b>Solution 1 (North Pole):</b> Starting at the North Pole, walking 1 mile south reaches a parallel 1 mile away, walking 1 mile west stays on that parallel, and walking 1 mile north returns straight to the North Pole.",
+      "<b>Solution 2 (Rings near the South Pole):</b> Consider any circle of latitude near the South Pole whose circumference is exactly <code>1/k</code> miles for a positive integer <code>k >= 1</code> (about <code>1/(2*pi*k)</code> miles north of the South Pole).",
+      "Start anywhere on a ring located <b>1 mile north</b> of such a <code>1/k</code>-mile parallel (so roughly <code>1 + 1/(2*pi*k)</code> miles from the South Pole).",
+      "Walk 1 mile south to land on the <code>1/k</code>-mile parallel, walk 1 mile west to loop cleanly around the South Pole <code>k</code> times back to the same spot, then walk 1 mile north to retrace your path to the start.",
+      "Exclude starting exactly 1 mile north of the South Pole itself, because stepping 1 mile south lands directly on the South Pole where heading west is undefined."
+    ],
+    "answer": "Either the <b>North Pole</b>, or any point on the infinitely many circles of latitude located <b>1 mile north of a South Pole parallel of circumference <code>1/k</code> miles</b> (for every integer <code>k >= 1</code>).",
+    "followUps": [
+      "Why isn't the circle exactly 1 mile north of the South Pole a valid starting location?",
+      "What changes if the walk order is reversed to 1 mile north, 1 mile west, 1 mile south?"
+    ],
+    "interviewTip": "Interviewers ask this specifically to see if you stop at the obvious North Pole or probe edge-case geometry near the South Pole."
+  },
+  {
+    "id": "find-ages-of-daughters",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Alok has three daughters, and his friend Shyam wants to know their ages. Alok gives him three clues in sequence:</p><ol><li><b>Clue 1:</b> \"The product of their ages is <code>72</code>.\" Shyam says this is not enough information.</li><li><b>Clue 2:</b> \"The sum of their ages equals my house number.\" Shyam steps outside, checks the house number, and says, \"I still do not have enough information to determine their ages.\"</li><li><b>Clue 3:</b> \"The oldest girl likes strawberry ice cream.\" After hearing this, Shyam knows the answer.</li></ol><p>What are the ages of the three daughters? <b>Note:</b> You do not need to know the actual house number—Shyam's reactions provide enough information.</p>",
+    "mockReady": true,
+    "summary": "Someone has three daughters whose integer ages multiply to 72. A friend learns the product, then learns the sum equals a visible house number—yet still cannot deduce the ages until told the eldest daughter likes strawberry ice cream.",
+    "hints": [
+      "List every triplet of positive integers <code>(a, b, c)</code> with <code>a * b * c = 72</code>.",
+      "Compute the sum of each triplet and ask why knowing the house number wasn't enough to decide.",
+      "If the sum failed to resolve the puzzle, that sum must appear more than once in your list."
+    ],
+    "keyInsight": "Knowing the house number leaves ambiguity only when multiple factorizations share the same sum—and among all triplets multiplying to 72, only <code>(2, 6, 6)</code> and <code>(3, 3, 8)</code> tie at sum 14.",
+    "steps": [
+      "Enumerate all non-decreasing positive integer triplets whose product is 72 along with their sums: <code>(1,1,72)->74</code>, <code>(1,2,36)->39</code>, <code>(1,3,24)->28</code>, <code>(1,4,18)->23</code>, <code>(1,6,12)->19</code>, <code>(1,8,9)->18</code>, <code>(2,2,18)->22</code>, <code>(2,3,12)->17</code>, <code>(2,4,9)->15</code>, <code>(2,6,6)->14</code>, <code>(3,3,8)->14</code>, <code>(3,4,6)->13</code>.",
+      "Observe that 10 of the 12 sums are unique; only sum <b>14</b> occurs twice, for <code>(2, 6, 6)</code> and <code>(3, 3, 8)</code>.",
+      "Because the friend saw the house number and remained unsure, the house number must be 14, narrowing candidates to those two triplets.",
+      "The final statement mentions <i>\"the oldest girl\"</i>, implying a single unique maximum age—which eliminates <code>(2, 6, 6)</code> where twins tie at age 6."
+    ],
+    "answer": "The three daughters are <b>3, 3, and 8</b> years old.",
+    "followUps": [
+      "What if the product were 36 instead of 72 under the exact same dialogue?",
+      "Could the third clue have been phrased as 'the youngest girl' instead—and would that still uniquely solve product 72?"
+    ],
+    "interviewTip": "Explicitly explain why you don't need to be told the house number: the friend's state of uncertainty itself encodes which sum must be duplicated."
+  },
+  {
+    "id": "find-the-box-which-contains-box-of-11-gm-cigarettes",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>You have 10 boxes, each containing 10 cigarettes. In 9 of the boxes, every cigarette weighs <code>10 g</code>. In the remaining 1 box, every cigarette weighs <code>11 g</code>.</p><p>You have an electronic weighing machine that you may use <b>only once</b>. How can you identify which box contains the <code>11 g</code> cigarettes?</p>",
+    "mockReady": true,
+    "summary": "You have 10 boxes, each holding 10 items. Nine boxes contain standard 10 g items while one box holds 11 g items, and you may use a digital scale only once to pinpoint the heavier box.",
+    "hints": [
+      "A single measurement can encode which box is defective if each box contributes a distinct weight.",
+      "Try sampling a unique count of items from every box before placing them all on the scale together.",
+      "What happens if box <code>i</code> contributes <code>i</code> items?"
+    ],
+    "keyInsight": "Sampling a distinct quantity <code>i</code> from each box <code>i</code> encodes the box index directly into the single combined weight reading as a <code>+1 g</code> per-item surplus.",
+    "steps": [
+      "Number the boxes from <code>1</code> through <code>10</code>.",
+      "Draw <code>i</code> items from box <code>i</code> for each <code>i</code> from 1 to 10, collecting <code>1 + 2 + ... + 10 = 55</code> items in total.",
+      "Place all 55 sampled items onto the digital scale in one measurement.",
+      "If every item weighed 10 g, the scale would read <code>55 * 10 = 550 g</code>.",
+      "Since box <code>k</code> contributes <code>k</code> items that are each 1 g heavier, the reading will be <code>550 + k</code> grams, so <code>measured_weight - 550</code> directly gives the target box number <code>k</code>."
+    ],
+    "answer": "Take <code>i</code> items from box <code>i</code> (1 to 10) and weigh all 55 together; the target box number is <code>measured_weight - 550</code>.",
+    "followUps": [
+      "How would you solve this if each box only contained 5 items instead of 10?",
+      "What if two boxes contained 11 g items and you still only had one weighing?"
+    ],
+    "interviewTip": "Check boundary feasibility out loud—confirming that box 10 actually holds at least 10 items makes the weighted-sampling trick completely airtight."
+  },
+  {
+    "id": "find-cat",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "case-analysis",
+      "state-search"
+    ],
+    "cleanProblem": "<p>A cat is hiding in one of 5 boxes numbered <code>1</code> to <code>5</code>, lined up in order in a row.</p><p>Each night, the cat moves to an adjacent box (exactly one box away from the box it occupied during the day). Each morning, you may open exactly <b>one</b> box to check if the cat is inside.</p><p>Can you guarantee that you will find the cat? If so, what sequence of boxes should you open?</p>",
+    "mockReady": true,
+    "summary": "A cat hides in one of 5 boxes numbered 1 to 5 in a line. Each night it hops to an adjacent box, and each morning you may inspect one box—design a sequence of inspections that guarantees catching the cat.",
+    "hints": [
+      "Every nightly move flips the parity of the cat's box number (odd <-> even).",
+      "If you track only where the cat could possibly be, try eliminating an entire parity class first.",
+      "Suppose the cat starts in an even box (2 or 4). What short sequence traps it?"
+    ],
+    "keyInsight": "Because each nightly hop alternates between odd and even boxes, checking <code>2, 3, 4</code> catches any cat on an even-parity schedule—and repeating <code>2, 3, 4</code> flips your parity alignment to catch the odd-starting case.",
+    "steps": [
+      "<b>Case 1 (Cat starts on an even box: 2 or 4):</b> Inspect box <code>2</code> on Day 1. If missed, the cat was in box 4 and moves to 3 or 5 on Night 1.",
+      "Inspect box <code>3</code> on Day 2. If missed, the cat was in box 5 and is forced into box 4 on Night 2.",
+      "Inspect box <code>4</code> on Day 3—if it started even, you are guaranteed to find it by Day 3.",
+      "<b>Case 2 (Cat starts on an odd box: 1, 3, or 5):</b> After missing on Days 1, 2, and 3 (3 nights elapsed), an odd-starting cat has flipped parity three times (odd -> even -> odd -> even) and must occupy box <code>2</code> or <code>4</code> on Day 4.",
+      "Run the exact same sweep again on Days 4, 5, and 6—inspecting <code>2, 3, 4</code> (or mirrored <code>4, 3, 2</code>)—to trap the cat with certainty by Day 6."
+    ],
+    "answer": "Yes—open boxes in the sequence <b>2, 3, 4, 2, 3, 4</b> (or <b>2, 3, 4, 4, 3, 2</b>) over 6 days to guarantee finding the cat.",
+    "followUps": [
+      "How would you generalize this strategy to <code>n</code> boxes in a line?",
+      "Is capture still guaranteed if the cat is allowed to stay in the same box overnight?"
+    ],
+    "interviewTip": "Walk through the parity flip explicitly—stating that <code>2, 3, 4</code> solves the even half and flips parity for the second pass makes the 6-day proof effortless to follow."
+  },
+  {
+    "id": "find-the-culprit",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "cleanProblem": "<p>Joe is so careless that even his family and friends know his debit card PIN. After earning a $1,000 profit, he invites three close friends—Leena, Paul, and Andrew—over to celebrate.</p><p>On his way home, Joe stops for snacks. When pulling his wallet out of his <b>right pocket</b>, he accidentally drops some cash without noticing—something that happens to him often. Later at home, the four sit around a square wooden table to play Ludo in the clockwise order: <code>Joe -> Paul -> Leena -> Andrew -> Joe</code>. They place a small bet on the game; Joe loses and pays the winner from his wallet.</p><p>The next morning, Joe discovers his debit card and some cash are missing. Police find a recent ATM withdrawal made with Joe's card, but CCTV footage shows the thief wearing a mask. Who stole Joe's debit card and money?</p>",
+    "mockReady": true,
+    "summary": "A careless host keeps his wallet in his right pocket and often drops items when pulling it out. Playing a board game clockwise around a square table (Joe -> Paul -> Leena -> Andrew -> Joe), someone steals his debit card and cash after he pays the winner—who is the thief?",
+    "hints": [
+      "Map out everyone's exact seats around the square table relative to Joe.",
+      "Pay attention to which pocket holds the wallet whenever Joe pulls it out.",
+      "If something slips from Joe's right side while seated, who is directly positioned to see and pocket it unnoticed?"
+    ],
+    "keyInsight": "In a clockwise seating loop <code>Joe -> Paul -> Leena -> Andrew</code>, Paul sits to Joe's left and Andrew sits immediately to Joe's right—directly beside the pocket where Joe's wallet sits.",
+    "steps": [
+      "Sketch the square table in clockwise order: Joe at bottom, Paul on the left, Leena across at the top, and Andrew on the right.",
+      "Note Joe's habit of carrying his wallet in his right pocket and accidentally dropping cash or cards when pulling it out.",
+      "When Joe reached into his right pocket to pay the game bet, any dropped debit card would fall to his right side.",
+      "Because Andrew was seated immediately to Joe's right—and already knew the PIN like the rest of the circle—Andrew was uniquely positioned to quietly grab the fallen card and use it at the ATM."
+    ],
+    "answer": "<b>Andrew</b>, because clockwise seating puts him immediately to Joe's right, directly facing Joe's right pocket.",
+    "followUps": [
+      "What single change in the story (such as counterclockwise seating) would shift suspicion to Paul?",
+      "Why was the masked ATM footage insufficient on its own despite narrowing the suspects to three?"
+    ],
+    "interviewTip": "Draw a quick four-seat diagram out loud; spatial puzzles become trivial and error-free once clockwise vs. left/right orientation is anchored."
+  },
+  {
+    "id": "how-much-he-had-initially",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>Rama sets out on a quest to visit <code>4</code> temples, starting with some amount of money in his pocket. Each time he enters a temple, the money in his pocket doubles, and as he leaves each temple, he donates <code>Rs. 100</code>.</p><p>After leaving the 4th temple, his pocket is completely empty. How much money did Rama have initially?</p>",
+    "mockReady": true,
+    "summary": "A traveler visits 4 temples in sequence. Upon entering each temple his money doubles, and upon leaving he donates Rs. 100, leaving him with zero money after the fourth temple—how much did he start with?",
+    "hints": [
+      "Tracing forward introduces nested parentheses, whereas reversing from the final empty pocket is pure arithmetic.",
+      "To invert one temple visit, undo the Rs. 100 donation first (add 100), then undo the doubling (divide by 2).",
+      "Apply that reverse step four times starting from 0."
+    ],
+    "keyInsight": "Reversing the operations from the known final balance of zero turns an algebraic equation into four trivial <code>(balance + 100) / 2</code> steps.",
+    "steps": [
+      "Start at the end after exiting Temple 4 with <code>0</code>.",
+      "<b>Reverse Temple 4:</b> Add back the Rs. 100 donation to get <code>100</code>, then halve it -> <code>Rs. 50</code> entering Temple 4.",
+      "<b>Reverse Temple 3:</b> <code>(50 + 100) / 2 = Rs. 75</code> entering Temple 3.",
+      "<b>Reverse Temple 2:</b> <code>(75 + 100) / 2 = Rs. 87.50</code> entering Temple 2.",
+      "<b>Reverse Temple 1:</b> <code>(87.50 + 100) / 2 = Rs. 93.75</code> initially (matching <code>16x - 1500 = 0</code>)."
+    ],
+    "answer": "<b>Rs. 93.75</b> (or <code>1500 / 16</code>).",
+    "followUps": [
+      "What is the general closed-form initial amount for <code>n</code> temples and donation <code>D</code>?",
+      "What starting amount keeps the traveler's balance completely unchanged after every temple visit?"
+    ],
+    "interviewTip": "Use backward inversion to reach the answer quickly without sign mistakes, and optionally state the closed form <code>D * (1 - 2^-n)</code> to impress."
+  },
+  {
+    "id": "find-the-jar-with-contaminated-pills",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>You are given 5 jars of pills, each containing the same number of pills. Normal pills weigh <code>10 g</code> each, but one jar contains contaminated pills that weigh <code>9 g</code> each.</p><p>You are allowed to use a digital weighing scale <b>only once</b>. How can you identify which jar contains the contaminated pills?</p>",
+    "mockReady": true,
+    "summary": "Five jars each hold equal counts of pills: four contain normal 10 g pills while one holds 9 g defective pills. Using a digital scale just once, identify the defective jar.",
+    "hints": [
+      "Weighing one pill per jar won't distinguish which jar was 1 g short.",
+      "Assign each jar a distinct sample size so its missing weight leaves a unique signature.",
+      "Take 1, 2, 3, 4, and 5 pills from jars 1 through 5 respectively."
+    ],
+    "keyInsight": "Varying the number of sampled pills per jar converts a single scalar weight into a unique identifier: the gram shortfall from <code>150 g</code> equals the defective jar's index.",
+    "steps": [
+      "Label the five jars <code>1</code> through <code>5</code>.",
+      "Take <code>i</code> pills from jar <code>i</code>: 1 from jar 1, 2 from jar 2, 3 from jar 3, 4 from jar 4, and 5 from jar 5 (15 pills total).",
+      "Weigh all 15 pills together on the digital scale in one shot.",
+      "Compute the baseline normal weight: <code>15 * 10 = 150 g</code>.",
+      "Subtract the measured weight from 150 g; since each defective pill is 1 g lighter, a deficit of <code>k</code> grams means jar <code>k</code> holds the contaminated pills."
+    ],
+    "answer": "Take <code>i</code> pills from jar <code>i</code> (1 to 5) and weigh all 15 together; jar number <code>150 - measured_weight</code> is contaminated.",
+    "followUps": [
+      "What if the defective pills weighed 9.5 g instead of 9 g—does the same method still work?",
+      "How could you still identify the jar if one jar had <i>either</i> 9 g or 11 g pills (unknown direction)?"
+    ],
+    "interviewTip": "Point out that this technique requires the scale's precision to exceed the per-pill defect multiplied by 1—a good practical detail to mention."
+  },
+  {
+    "id": "find-last-ball-remain-entire-process",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>A bag contains <code>20</code> Red balls and <code>16</code> Blue balls. You repeatedly perform the following operation until only one ball remains:</p><ul><li>Remove any two balls from the bag.</li><li>If both balls are the <b>same color</b>, put one <b>Blue</b> ball back into the bag.</li><li>If the two balls are of <b>different colors</b>, put one <b>Red</b> ball back into the bag.</li></ul><p>What will be the color of the last remaining ball?</p>",
+    "mockReady": true,
+    "summary": "A bag holds 20 Red and 16 Blue balls. Repeatedly draw two balls: replace a matching pair with one Blue ball, or a mixed pair with one Red ball, until a single ball remains—determine its color.",
+    "hints": [
+      "Total ball count drops by 1 each turn, so the process must end after 35 steps regardless of choices.",
+      "Write down how the counts of Red and Blue balls change under all three possible draws.",
+      "Look closely at whether the number of Red balls ever changes from even to odd."
+    ],
+    "keyInsight": "Every replacement rule changes the Red ball count by either <code>-2</code> or <code>0</code>, so the parity of Red balls is strictly conserved throughout the entire process.",
+    "steps": [
+      "List all three possible draws and their effect on the Red count <code>R</code>:",
+      "<b>Red + Red -> Blue:</b> removes 2 Red balls (<code>R</code> changes by <code>-2</code>, parity preserved).",
+      "<b>Blue + Blue -> Blue:</b> removes 0 Red balls (<code>R</code> changes by <code>0</code>, parity preserved).",
+      "<b>Red + Blue -> Red:</b> removes 1 Red and adds 1 Red back (<code>R</code> changes by <code>0</code>, parity preserved).",
+      "Since <code>R</code> starts at <code>20</code> (even) and every step preserves parity, <code>R</code> must remain even when 1 ball is left—meaning <code>R = 0</code> and the lone survivor is Blue."
+    ],
+    "answer": "<b>Blue</b> (in general, the last ball is Red iff the initial Red count is odd, regardless of Blue count).",
+    "followUps": [
+      "What happens if the bag starts with 21 Red balls and 16 Blue balls instead?",
+      "Could this process be modeled as an XOR sum over ball labels (e.g., Red = 1, Blue = 0)?"
+    ],
+    "interviewTip": "Framing Red as bit <code>1</code> and Blue as bit <code>0</code> under XOR immediately proves order-independence—any sequence of draws yields the exact same final parity."
+  },
+  {
+    "id": "find-the-overweight-islander",
+    "difficulty": "hard",
+    "techniques": [
+      "divide-and-weigh",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>There are <code>12</code> men on an island. Eleven of them weigh exactly the same, while one man is slightly lighter or heavier than the rest (you do not know which).</p><p>You have a two-pan seesaw to compare weights. What is the <b>minimum number of times</b> you must use the seesaw to guarantee identifying the odd man out (and whether he is heavier or lighter), and how do you do it?</p>",
+    "mockReady": true,
+    "summary": "Among 12 islanders, 11 have identical weight while 1 is slightly heavier or lighter (unknown which). Find the minimum number of two-pan seesaw weighings guaranteed to identify the odd islander and whether they are heavier or lighter.",
+    "hints": [
+      "With 12 suspects and 2 possible directions, there are 24 outcomes—just within the <code>3^3 = 27</code> outcomes of three seesaw weighings.",
+      "Start with a 4 vs. 4 weighing so all three outcomes leave at most 8 or 9 directional possibilities.",
+      "If the first weighing tilts, carefully swap and mix suspects from both pans on the second weighing while holding known-normal islanders aside."
+    ],
+    "keyInsight": "Three ternary weighings give 27 leaves to resolve 24 possibilities: after an initial 4-vs-4 split, either a 3-vs-3 test against verified normals (on a tie) or a cross-pan rearrangement (on a tilt) cuts candidates down to at most 3 resolved by one final 1-vs-1 check.",
+    "steps": [
+      "Label islanders <code>1..12</code> and split them into <b>A</b>=<code>{1,2,3,4}</code>, <b>B</b>=<code>{5,6,7,8}</code>, and <b>C</b>=<code>{9,10,11,12}</code>.",
+      "<b>Weighing 1:</b> Weigh <b>A</b> against <b>B</b> (4 vs. 4).",
+      "<b>If A == B:</b> All of <b>A</b> and <b>B</b> are normal, so the odd islander is in <b>C</b>. For <b>Weighing 2</b>, weigh <code>{9,10,11}</code> against three known normals <code>{1,2,3}</code>.",
+      "If <code>{9,10,11} == {1,2,3}</code>, islander <code>12</code> is odd—<b>Weighing 3</b> tests <code>12</code> vs. <code>1</code> to reveal heavier or lighter. If unbalanced, the tilt fixes the direction (say heavier) among <code>{9,10,11}</code>, and <b>Weighing 3</b> tests <code>9</code> vs. <code>10</code> (the tilted one is odd, or <code>11</code> if tied).",
+      "<b>If A != B:</b> Without loss of generality assume <b>A > B</b> (so either one of <code>{1,2,3,4}</code> is heavier or one of <code>{5,6,7,8}</code> is lighter; <b>C</b> is normal).",
+      "<b>Weighing 2 (tilt case):</b> Weigh <code>{1,2,5}</code> against <code>{3,4,6}</code> (leaving <code>{7,8}</code> off the seesaw).",
+      "If balanced, either <code>7</code> or <code>8</code> is lighter—<b>Weighing 3</b> tests <code>7</code> vs. <code>8</code> (lighter pan is odd). If <code>{1,2,5} > {3,4,6}</code>, either <code>1</code> or <code>2</code> is heavier or <code>6</code> is lighter—<b>Weighing 3</b> tests <code>1</code> vs. <code>2</code> (heavier pan is odd, or <code>6</code> is lighter if tied). If <code>{1,2,5} < {3,4,6}</code>, either <code>3</code> or <code>4</code> is heavier or <code>5</code> is lighter—<b>Weighing 3</b> tests <code>3</code> vs. <code>4</code> (heavier pan is odd, or <code>5</code> is lighter if tied)."
+    ],
+    "answer": "<b>3 seesaw weighings</b> (2 weighings give at most <code>3^2 = 9</code> outcomes, insufficient for 12 suspects). Split into groups of 4 and weigh <code>{1..4}</code> vs. <code>{5..8}</code>; on a tie, test <code>{9,10,11}</code> vs. normals <code>{1,2,3}</code> and resolve the survivor; on a tilt (say <code>A > B</code>), test <code>{1,2,5}</code> vs. <code>{3,4,6}</code> to narrow to 2 heavier or 1 lighter candidate resolved on the third weighing.",
+    "followUps": [
+      "Why is 13 islanders impossible to solve completely (including direction) in 3 weighings, even though <code>2 * 13 = 26 <= 27</code>?",
+      "Could you adapt this to an oblivious (non-adaptive) schedule where all three weighings are fixed in advance?"
+    ],
+    "interviewTip": "In an interview, prove feasibility with the 24-vs-27 information bound first, then keep track of suspect signs ('heavy suspect' vs. 'light suspect') when designing the second weighing."
+  },
+  {
+    "id": "find-the-probability-of-distance-in-a-square",
+    "difficulty": "medium",
+    "techniques": [
+      "pigeonhole",
+      "geometry",
+      "probability"
+    ],
+    "cleanProblem": "<p>Given <code>6</code> points inside a square of side length <code>10 cm</code>, what is the probability that there exist at least two points whose distance from each other is less than <code>8 cm</code>?</p>",
+    "mockReady": true,
+    "summary": "Six points are placed arbitrarily inside or on a <code>10 cm × 10 cm</code> square. Determine the probability that at least one pair of points lies strictly closer than <code>8 cm</code> apart.",
+    "hints": [
+      "Think about whether this is really a random geometric integration problem, or if the outcome is forced in every possible placement.",
+      "Try partitioning the square into smaller congruent regions whose maximum internal span is under <code>8 cm</code>.",
+      "Compare the diagonal of a <code>5 cm × 5 cm</code> sub-square against <code>8 cm</code>, then count how many points you have versus how many sub-squares exist."
+    ],
+    "keyInsight": "Cutting the <code>10 cm × 10 cm</code> square into four <code>5 cm × 5 cm</code> quadrants bounds every quadrant's diameter at <code>5√2 ≈ 7.07 cm &lt; 8 cm</code>, so the Pigeonhole Principle forces two of the six points into the same quadrant.",
+    "steps": [
+      "Slice the <code>10 cm × 10 cm</code> square along its horizontal and vertical midlines into four <code>5 cm × 5 cm</code> quadrants (assigning shared boundary points consistently to one quadrant so every point belongs to exactly one region).",
+      "Compute the furthest possible distance between any two points in the same quadrant, which is the diagonal: <code>√(5² + 5²) = 5√2 ≈ 7.07 cm</code>.",
+      "Observe that <code>5√2 &lt; 8</code> (since <code>50 &lt; 64</code>), so any two points sharing a quadrant are guaranteed to be less than <code>8 cm</code> apart.",
+      "Apply the Pigeonhole Principle: distributing 6 points across 4 quadrants guarantees at least one quadrant receives <code>⌈6 / 4⌉ = 2</code> or more points.",
+      "Conclude that every valid placement contains at least one pair closer than <code>8 cm</code>, making the probability <code>1</code>."
+    ],
+    "answer": "<code>1</code> (it is mathematically guaranteed).",
+    "followUps": [
+      "What is the minimum number of points needed in the <code>10 cm × 10 cm</code> square for this guarantee to still hold?",
+      "If the threshold were lowered from <code>8 cm</code> to <code>6 cm</code>, how many points would guarantee a close pair?",
+      "What if the points are placed inside a <code>10 cm × 10 cm × 10 cm</code> cube instead?"
+    ],
+    "interviewTip": "Whenever a continuous probability question asks for an awkward distance threshold without giving a distribution or hints at an integral, immediately test whether the Pigeonhole Principle makes the probability <code>0</code> or <code>1</code>."
+  },
+  {
+    "id": "find-time-hour-minute-hands-superimpose",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "geometry"
+    ],
+    "cleanProblem": "<p>On a standard 12-hour analog clock, find a general formula for the angle between the hour hand and the minute hand at any given time <code>H:M</code>, and determine all exact times when the two hands overlap (superimpose).</p>",
+    "mockReady": true,
+    "summary": "Find a general formula for the angle between the hour and minute hands of an analog clock at any given time, and determine the exact moments when the two hands overlap.",
+    "hints": [
+      "Express each hand's angular speed in degrees per minute starting from 12 o'clock.",
+      "Remember that the hour hand advances continuously at <code>0.5°</code> per minute rather than jumping only on the hour.",
+      "Set the difference between the two hands' angles equal to a multiple of <code>360°</code> to solve for every overlap time."
+    ],
+    "keyInsight": "The minute hand sweeps <code>6°/min</code> while the hour hand sweeps <code>0.5°/min</code>, giving a constant relative speed of <code>5.5°/min</code> that yields both the instantaneous angle and the <code>11</code> evenly spaced overlap times per 12-hour cycle.",
+    "steps": [
+      "Measure angles clockwise from 12 o'clock at <code>H</code> hours and <code>M</code> minutes (with <code>0 ≤ H &lt; 12</code> and <code>0 ≤ M &lt; 60</code>).",
+      "Compute the minute hand's angle: <code>360° / 60 = 6°</code> per minute, so <code>θ_min = 6M</code>.",
+      "Compute the hour hand's angle: <code>360° / 12 = 30°</code> per hour plus <code>30° / 60 = 0.5°</code> per minute, so <code>θ_hr = 30H + 0.5M</code>.",
+      "Take the absolute difference <code>Δ = |30H - 5.5M|</code>; the smaller angle between the hands is <code>min(Δ, 360° - Δ)</code>.",
+      "For superposition (<code>Δ = 0°</code>), solve <code>30H = (11/2)M</code>, which gives <code>M = 60H / 11</code> minutes past hour <code>H</code>.",
+      "Substitute <code>H = 0, 1, ..., 10</code> to list all 11 overlaps in 12 hours (for <code>H = 11</code>, <code>M = 660/11 = 60</code> coincides with <code>12:00</code>): <code>12:00</code>, <code>1:05 5/11</code>, <code>2:10 10/11</code>, ..., <code>10:54 6/11</code>."
+    ],
+    "answer": "Angle at <code>H:M</code> is <code>min(|30H - 5.5M|, 360° - |30H - 5.5M|)</code>; the hands superimpose 11 times every 12 hours at <code>M = 60H / 11</code> minutes past each hour <code>H ∈ {0, 1, ..., 10}</code> (every <code>65 5/11</code> minutes).",
+    "followUps": [
+      "How many times in a full 24-hour day do the hour and minute hands form a <code>90°</code> angle?",
+      "At what times between 3:00 and 4:00 do the hands point in exact opposite directions (<code>180°</code>)?",
+      "When do all three hands—hour, minute, and second—superimpose simultaneously?"
+    ],
+    "interviewTip": "Using relative angular speed (<code>5.5°/min</code> or <code>11/12</code> laps per hour) avoids messy per-hour algebra and instantly explains why 12 hours produce 11 overlaps instead of 12."
+  },
+  {
+    "id": "finding-the-injection-for-anesthesia",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-encoding",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>There are <code>240</code> injections in a laboratory, and exactly one of them contains an anaesthetic. You have <code>5</code> rats and must identify the anaesthetic injection within <code>48</code> hours under these rules:</p><ul><li>If a rat is given the anaesthetic injection, it becomes faint (unconscious) within <code>24</code> hours.</li><li>Once a rat becomes unconscious, it cannot be used for further testing.</li><li>A rat can be given multiple injections (at different times) as long as it remains conscious.</li></ul><p>How can you use the <code>5</code> rats to find the exact anaesthetic injection within <code>48</code> hours?</p>",
+    "mockReady": true,
+    "summary": "Out of <code>240</code> vials, exactly one contains an anaesthetic that knocks out a rat within <code>24</code> hours. Using <code>5</code> rats that can each be dosed multiple times while conscious, identify the anaesthetic within <code>48</code> hours.",
+    "hints": [
+      "If you only had <code>24</code> hours, each rat would have <code>2</code> states (conscious or unconscious), allowing <code>2^5 = 32</code> vials. How do <code>48</code> hours expand each rat's information capacity?",
+      "A rat that survives the first <code>24</code> hours can be tested again at hour <code>24</code>, creating three distinguishable outcomes per rat.",
+      "Map each vial to a 5-digit base-3 number whose digits specify whether a rat receives that vial on Day 1, Day 2, or never."
+    ],
+    "keyInsight": "Two 24-hour rounds give each rat three observable states (faints on Day 1, faints on Day 2, or stays conscious), yielding <code>3^5 = 243 ≥ 240</code> unique ternary codes.",
+    "steps": [
+      "Assign every vial from <code>0</code> to <code>239</code> a distinct 5-trit (base-3) identifier using digits <code>0, 1, 2</code> (since <code>3^5 = 243 ≥ 240</code>).",
+      "Define the meaning of trit <code>d_i</code> for rat <code>i</code> (<code>i = 1..5</code>): <code>1</code> means dose rat <code>i</code> at hour <code>0</code>, <code>2</code> means dose rat <code>i</code> at hour <code>24</code>, and <code>0</code> means never give this vial to rat <code>i</code>.",
+      "At hour <code>0</code>, prepare and administer to each rat <code>i</code> a combined micro-dose of all vials whose <code>i</code>-th trit is <code>1</code>.",
+      "At hour <code>24</code>, record which rats fainted (their trit is locked in as <code>1</code>; note that no vial with <code>2</code> at those positions can be the anaesthetic, so losing those rats loses zero information).",
+      "Also at hour <code>24</code>, administer to each still-conscious rat <code>i</code> a combined micro-dose of all vials whose <code>i</code>-th trit is <code>2</code>.",
+      "At hour <code>48</code>, read the 5-trit result directly: <code>1</code> if rat <code>i</code> fainted in the first window, <code>2</code> if in the second window, and <code>0</code> if it remained conscious—uniquely recovering the anaesthetic vial."
+    ],
+    "answer": "Encode the <code>240</code> vials in 5-digit base-3 (<code>3^5 = 243</code>), dosing rat <code>i</code> at hour <code>0</code> for digit <code>1</code> and (if still conscious) at hour <code>24</code> for digit <code>2</code>; the timing of each rat's fainting spells out the exact vial.",
+    "followUps": [
+      "What is the maximum number of vials you could test with <code>5</code> rats in <code>72</code> hours?",
+      "If you needed to identify the anaesthetic out of <code>240</code> vials using the fewest possible rats in <code>48</code> hours, is <code>5</code> optimal?",
+      "How would the strategy change if <i>two</i> vials contained anaesthetic instead of one?"
+    ],
+    "interviewTip": "State the information-theoretic capacity early: <code>k</code> rounds per subject give <code>k + 1</code> outcomes per subject, so <code>n</code> subjects distinguish up to <code>(k + 1)^n</code> items."
+  },
+  {
+    "id": "fit-triangle",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given a right-angled triangle <code>ABC</code>, right-angled at <code>B</code>. The hypotenuse <code>AC</code> has length <code>10 m</code>, and the altitude from vertex <code>B</code> to the hypotenuse is <code>6 m</code>.</p><p>What is the area of triangle <code>ABC</code>?</p>",
+    "mockReady": true,
+    "summary": "You are told a right-angled triangle has a hypotenuse of length <code>10 m</code> and an altitude of <code>6 m</code> dropped from the right-angle vertex to the hypotenuse, and asked to compute its area.",
+    "hints": [
+      "Before plugging numbers into <code>0.5 × base × height</code>, verify that such a triangle can actually be drawn.",
+      "Recall where the right-angle vertex of a right triangle lies relative to the circle whose diameter is its hypotenuse.",
+      "Find the greatest possible perpendicular distance from any point on that circle to its diameter."
+    ],
+    "keyInsight": "By Thales' theorem, the right-angle vertex must lie on the circle with the <code>10 m</code> hypotenuse as diameter, capping the altitude to the hypotenuse at the radius <code>5 m</code>.",
+    "steps": [
+      "Spot the tempting trap: blindly applying <code>Area = 0.5 × 10 × 6</code> gives <code>30 m²</code>, which assumes the dimensions are valid.",
+      "Place the hypotenuse <code>AC = 10 m</code> as the diameter of a circle centered at its midpoint <code>M</code> with radius <code>5 m</code>.",
+      "By Thales' theorem, any vertex <code>B</code> forming a right angle <code>∠ABC = 90°</code> must lie on this circle.",
+      "The perpendicular distance from any point on the circle to the diameter <code>AC</code> cannot exceed the radius, so the maximum possible altitude from <code>B</code> to <code>AC</code> is <code>5 m</code> (achieved only for an isosceles right triangle).",
+      "Since <code>6 m &gt; 5 m</code>, no right-angled triangle with these measurements exists, and its area is undefined."
+    ],
+    "answer": "No such triangle exists (the maximum possible altitude to a <code>10 m</code> hypotenuse is <code>5 m</code>, not <code>6 m</code>).",
+    "followUps": [
+      "Algebraically, what happens if you try to solve <code>a² + b² = 100</code> and <code>ab = 10 × 6 = 60</code>?",
+      "What is the maximum possible area of a right-angled triangle with hypotenuse <code>10 m</code>?",
+      "If the altitude were <code>4.8 m</code> instead of <code>6 m</code>, what would the legs of the triangle be?"
+    ],
+    "interviewTip": "Always sanity-check geometric constraints—such as the triangle inequality or Thales' semicircle bound—before computing derived quantities; interviewers use impossible inputs specifically to test this habit."
+  },
+  {
+    "id": "five-friends",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Five friends are standing in a line, each wearing either a red shirt or a green shirt. Given the clues below, determine the order of the friends from left to right and what color shirt each person is wearing:</p><ul><li>The person on the far left is wearing a green shirt.</li><li>The person on the far right is wearing a red shirt.</li><li>The person in the middle is wearing a green shirt.</li><li>The second person from the left is wearing a red shirt.</li><li>The second person from the right is wearing a green shirt.</li></ul>",
+    "mockReady": true,
+    "summary": "Five people stand in a single row wearing either a red or green shirt, and five positional clues specify the shirt colors from the ends and middle. Determine the arrangement.",
+    "hints": [
+      "Index the line from position <code>1</code> (far left) to position <code>5</code> (far right) and fill each slot directly from its matching clue.",
+      "Check whether the clues specify any friend's name or relative order, or only the shirt colors at each seat.",
+      "Double-check the middle and second-from-right positions carefully rather than assuming colors strictly alternate."
+    ],
+    "keyInsight": "Each of the five clues maps one-to-one onto a distinct slot in the 5-person line, directly fixing the shirt colors without leaving room for alternating-pattern assumptions—while omitting individual names.",
+    "steps": [
+      "Label the five positions from left to right as slots <code>1, 2, 3, 4, 5</code>.",
+      "Apply the left-end clues: slot <code>1</code> (far left) is <b>Green</b>, and slot <code>2</code> (second from left) is <b>Red</b>.",
+      "Apply the center clue: slot <code>3</code> (middle of five) is <b>Green</b>.",
+      "Apply the right-end clues: slot <code>4</code> (second from right) is <b>Green</b>, and slot <code>5</code> (far right) is <b>Red</b>.",
+      "Verify that the problem gives no names or clues distinguishing individuals, so only the left-to-right shirt color sequence is uniquely determined."
+    ],
+    "answer": "From left to right, the shirt colors are <b>Green, Red, Green, Green, Red</b> (individual names cannot be determined because none are given in the clues).",
+    "followUps": [
+      "If you were also told no two adjacent friends wear the same color except one pair, which pair would that be?",
+      "Suppose the friends are named A–E and you add two relative-order clues—what is the minimum extra information needed to uniquely assign names?"
+    ],
+    "interviewTip": "Watch out for false pattern completion: do not assume alternating colors (R-G-R-G-R), and explicitly call out under-specified parts of a prompt (like missing names) rather than inventing labels."
+  },
+  {
+    "id": "five-friends-and-birthday-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Joseph, Kieran, Nancy, Adam, and Trevor are five family members born in five different months from January to May (not necessarily in that order). Each person likes a unique treat on their birthday from: <b>Banana Pie</b>, <b>Chocolates</b>, <b>Pastries</b>, <b>Ice Cream</b>, and <b>Dry fruits</b>.</p><ul><li>Nancy is not fond of dry fruits or ice cream.</li><li>The person who is fond of Banana Pie is none other than Trevor, who is born in the month immediately after Nancy.</li><li>Adam, who does not like ice cream, makes sure to bring Chocolates in February for Joseph.</li><li>The person who likes Pastries is born in the month that is exactly in the middle of the five given months.</li></ul><p>Using this information, answer the following questions:</p><ol><li>Which treat is cherished by Kieran?</li><li>What is Adam's favorite treat?</li><li>Which combination of birth month and treat is correct for Joseph?</li></ol>",
+    "mockReady": true,
+    "summary": "Five family members—Joseph, Kieran, Nancy, Adam, and Trevor—each have a unique birth month from January to May and a unique favorite treat. Use relational clues to find Kieran's treat, Adam's treat, and Joseph's month-treat pair.",
+    "hints": [
+      "Start with the clues that directly link a person, a month, and an item—notice Joseph and the middle month first.",
+      "Once Chocolates and Banana Pie are claimed, see which options remain for Nancy given what she dislikes.",
+      "Use the consecutive-months clue for Nancy and Trevor to lock in March and April."
+    ],
+    "keyInsight": "Joseph's February-Chocolates clue and the middle-month March-Pastries anchor eliminate choices for Nancy, triggering a clean cascade that pins down every person's treat.",
+    "steps": [
+      "Fix Joseph immediately from the direct clue: <b>Joseph</b> is born in <b>February</b> and loves <b>Chocolates</b>.",
+      "Fix the middle month among January–May: <b>March</b> corresponds to <b>Pastries</b>.",
+      "Identify Trevor's treat directly as <b>Banana Pie</b>, born the month right after Nancy.",
+      "Assign Nancy's treat by elimination: Chocolates (Joseph) and Banana Pie (Trevor) are taken, and Nancy dislikes Dry fruits and Ice Cream, leaving only <b>Pastries</b>—which forces <b>Nancy = March</b> and <b>Trevor = April</b>.",
+      "Assign the remaining two treats (Dry fruits, Ice Cream) between Adam and Kieran: since Adam dislikes Ice Cream, <b>Adam = Dry fruits</b> and <b>Kieran = Ice Cream</b> (their months are January and May, in some order).",
+      "Answer the three target questions directly from the completed assignments."
+    ],
+    "answer": "1) Kieran's favorite item is <b>Ice Cream</b>.<br>2) Adam's favorite item is <b>Dry fruits</b>.<br>3) Joseph's combination is <b>February and Chocolates</b>.",
+    "followUps": [
+      "Notice that Adam and Kieran could be either January or May—what single clue would resolve their birth months?",
+      "How would you represent and solve a larger <code>N × N</code> logic-grid puzzle algorithmically?"
+    ],
+    "interviewTip": "In logic-grid puzzles, list each entity and cross out impossible pairs systematically; explicitly note any variables (like Adam's and Kieran's months) that remain unconstrained rather than guessing."
+  }
+]

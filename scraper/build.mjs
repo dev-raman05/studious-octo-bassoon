@@ -89,6 +89,10 @@ function stripTags(html) {
   return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function escAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 const indexList = [];
 const seenIds = new Set();
 let missingEnrich = 0;
@@ -111,14 +115,28 @@ for (const p of raw) {
 
   const techniques = normalizeTechniques(en?.techniques, p.id);
   const difficulty = ['easy', 'medium', 'hard'].includes(en?.difficulty) ? en.difficulty : 'medium';
-  const summary = en?.summary || (p.problemText || '').slice(0, 180);
+  let problemHtml = (en?.cleanProblem && en.cleanProblem.trim())
+    ? en.cleanProblem.trim()
+    : (p.problemHtml || `<p>${p.problemText || ''}</p>`);
+
+  const probImgs = Array.isArray(p.problemImages) ? p.problemImages : [];
+  if (probImgs.length && !/<img\b/i.test(problemHtml)) {
+    const figs = probImgs
+      .map((src) => `<figure><img src="${escAttr(src)}" alt="Puzzle diagram" loading="lazy" referrerpolicy="no-referrer"></figure>`)
+      .join('\n');
+    problemHtml = `${problemHtml}\n${figs}`;
+  }
+
+  const probPlain = stripTags(problemHtml);
+  const summary = en?.summary || probPlain.slice(0, 180);
+  const mockReady = en?.mockReady !== false;
   const sim = idToSim.get(p.id) || null;
   const searchText = [
     p.displayTitle,
     summary,
     techniques.join(' '),
     (p.companies || []).join(' '),
-    (p.problemText || '').slice(0, 300),
+    probPlain.slice(0, 300),
   ].join(' ').toLowerCase();
 
   indexList.push({
@@ -129,16 +147,17 @@ for (const p of raw) {
     techniques,
     companies: p.companies || [],
     mostAsked: p.mostAsked ?? null,
+    mockReady,
     summary,
     sim,
     source: 'gfg',
     url: p.url,
-    thumb: (p.images && p.images[0]) || null,
+    thumb: probImgs[0] || (p.images && p.images[0]) || null,
     searchText,
   });
 
   const contentObj = {
-    problemHtml: p.problemHtml || `<p>${p.problemText || ''}</p>`,
+    problemHtml,
     solutionHtml: p.solutionHtml || '',
     images: p.images || [],
     hints: Array.isArray(en?.hints) && en.hints.length ? en.hints : ['Break the problem into a smaller version first.'],
@@ -165,6 +184,7 @@ for (const ex of extras) {
   const difficulty = ['easy', 'medium', 'hard'].includes(ex.difficulty) ? ex.difficulty : 'medium';
   const probPlain = stripTags(ex.problem);
   const summary = ex.summary || probPlain.slice(0, 180);
+  const mockReady = ex.mockReady !== false;
   const sim = idToSim.get(id) || idToSim.get(ex.id) || null;
   const searchText = [
     ex.title,
@@ -182,6 +202,7 @@ for (const ex of extras) {
     techniques,
     companies: ex.companies || [],
     mostAsked: null,
+    mockReady,
     summary,
     sim,
     source: 'classic',
@@ -216,11 +237,13 @@ for (const f of fs.readdirSync(CONTENT_DIR)) {
   contentBytes += fs.statSync(path.join(CONTENT_DIR, f)).size;
 }
 const totalMb = ((fs.statSync(indexPath).size + contentBytes) / (1024 * 1024)).toFixed(2);
+const mockCount = indexList.filter((p) => p.mockReady !== false).length;
 
 console.log('\n=== Build Summary ===');
 console.log(`GFG puzzles:     ${raw.length}`);
 console.log(`Classic extras:  ${extras.length}`);
 console.log(`Total puzzles:   ${indexList.length}`);
+console.log(`Mock-ready:      ${mockCount}`);
 console.log(`Missing enrich:  ${missingEnrich}`);
 console.log(`Warnings:        ${warnings}`);
 console.log(`index.js size:   ${indexKb} KB`);

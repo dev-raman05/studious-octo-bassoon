@@ -1,6 +1,6 @@
 # Puzzle Dojo — Interview Puzzle Mastery App
 
-An interactive, offline-capable, GitHub Pages-ready web application for mastering technical interview puzzles. It combines **354 scraped GeeksforGeeks puzzles** with **62 classic FAANG, Quant, and Fermi interview puzzles** (**416 puzzles total**), each enhanced with original progressive hints, key insights, step-by-step walkthroughs, interview tips, spaced-repetition flashcards, mock interviews, and **19 interactive visual simulators**.
+An interactive, offline-capable, GitHub Pages-ready web application for mastering technical interview puzzles. It combines **310 curated GeeksforGeeks puzzles** with **62 classic FAANG, Quant, and Fermi interview puzzles** (**372 puzzles total**, **360 mock-ready**), each enhanced with clear rewritten problem statements, original progressive hints, key insights, step-by-step walkthroughs, interview tips, spaced-repetition flashcards, mock interviews, and **19 interactive visual simulators**.
 
 ## Features
 

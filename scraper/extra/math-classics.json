@@ -35,7 +35,8 @@
       "How many squares exist on an m x n rectangular grid where m < n?",
       "How many cubes of all sizes exist inside an 8 x 8 x 8 cube?"
     ],
-    "interviewTip": "State the general formula n(n + 1)(2n + 1) / 6 after counting a few small cases (1x1, 2x2, 8x8) to show you can both enumerate systematically and generalize."
+    "interviewTip": "State the general formula n(n + 1)(2n + 1) / 6 after counting a few small cases (1x1, 2x2, 8x8) to show you can both enumerate systematically and generalize.",
+    "mockReady": true
   },
   {
     "id": "classic-chessboard-total-rectangles",
@@ -74,7 +75,8 @@
       "What is the formula for total rectangles on an m x n grid?",
       "Why does the sum of cubes from 1^3 to n^3 equal the number of rectangles on an n x n board?"
     ],
-    "interviewTip": "Switching perspective from cells to bounding grid lines turns a messy 2D summation into a two-line combinations calculation."
+    "interviewTip": "Switching perspective from cells to bounding grid lines turns a messy 2D summation into a two-line combinations calculation.",
+    "mockReady": true
   },
   {
     "id": "classic-gauss-sum-one-to-hundred",
@@ -83,7 +85,7 @@
       "Analytical / Mathematical"
     ],
     "companies": [],
-    "problem": "<p>Find the exact sum of all integers from <code>1</code> to <code>100</code> inclusive: <code>1 + 2 + 3 + ... + 99 + 100</code>.</p><p>Derive the answer mentally using a clean pairing argument rather than adding sequentially.</p>",
+    "problem": "<p>Find the exact sum of all integers from <code>1</code> to <code>100</code> inclusive: <code>1 + 2 + 3 + ... + 99 + 100</code>.</p><p>Derive the answer mentally rather than adding the numbers sequentially.</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -109,7 +111,8 @@
       "What is the sum of the first n odd positive integers?",
       "How does this formula appear in finding the missing number in an array of 1..n?"
     ],
-    "interviewTip": "Even when an answer is famous, walk through the pairing proof explicitly—interviewers often follow up by shifting the range or asking for arithmetic progressions."
+    "interviewTip": "Even when an answer is famous, walk through the pairing proof explicitly—interviewers often follow up by shifting the range or asking for arithmetic progressions.",
+    "mockReady": true
   },
   {
     "id": "classic-trailing-zeros-hundred-factorial",
@@ -148,7 +151,8 @@
       "What is the smallest n such that n! has at least 1,000 trailing zeros?",
       "Why is the answer 24 and not 20, and what happens around n = 25 and n = 125?"
     ],
-    "interviewTip": "Explicitly justify why factors of 2 are abundant before dropping them, and remember to count higher powers like 25 and 125—skipping multiples of 25 is the most common mistake."
+    "interviewTip": "Explicitly justify why factors of 2 are abundant before dropping them, and remember to count higher powers like 25 and 125—skipping multiples of 25 is the most common mistake.",
+    "mockReady": true
   },
   {
     "id": "classic-lily-pad-doubling",
@@ -182,7 +186,8 @@
       "On which day did the patch cover 1/8 of the pond?",
       "If you started with two identical lily pad patches instead of one, how many days would it take to cover the pond?"
     ],
-    "interviewTip": "This is a classic Cognitive Reflection Test question: pause for two seconds on 'obvious' linear answers and check whether the underlying process is exponential."
+    "interviewTip": "This is a classic Cognitive Reflection Test question: pause for two seconds on 'obvious' linear answers and check whether the underlying process is exponential.",
+    "mockReady": true
   },
   {
     "id": "classic-bat-and-ball-cost",
@@ -214,7 +219,8 @@
       "If a bat and ball cost T together and the bat costs D more than the ball, what is the general formula for the ball's price?",
       "How does this phrasing trick relate to percentage-markup errors in mental math?"
     ],
-    "interviewTip": "Always sanity-check intuitive mental-math answers back against every condition in the prompt—plugging $0.10 in immediately catches the $1.20 contradiction."
+    "interviewTip": "Always sanity-check intuitive mental-math answers back against every condition in the prompt—plugging $0.10 in immediately catches the $1.20 contradiction.",
+    "mockReady": true
   },
   {
     "id": "classic-missing-dollar-paradox",
@@ -225,7 +231,7 @@
     "companies": [
       "Microsoft"
     ],
-    "problem": "<p>Three travelers check into a hotel room that costs <code>$30</code>, so they each contribute <code>$10</code>.</p><p>Later, the manager realizes the room rate is actually <code>$25</code> and sends the bellhop back with <code>$5</code> in $1 bills. The bellhop pockets <code>$2</code> and gives <code>$1</code> back to each traveler.</p><p>Now each traveler has effectively paid <code>$9</code> (<code>$27</code> total), and the bellhop has <code>$2</code>. Since <code>$27 + $2 = $29</code>, where did the missing dollar go?</p>",
+    "problem": "<p>Three travelers check into a hotel room that costs <code>$30</code>, so they each contribute <code>$10</code>.</p><p>Later, the manager realizes the room rate is actually <code>$25</code> and sends the bellhop back with <code>$5</code> in <code>$1</code> bills. The bellhop pockets <code>$2</code> and gives <code>$1</code> back to each traveler.</p><p>Now each traveler has effectively paid <code>$9</code> (<code>$27</code> total), and the bellhop has <code>$2</code>. Since <code>$27 + $2 = $29</code>, where did the missing dollar go?</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -248,7 +254,8 @@
       "How does the arithmetic look if the bellhop keeps $4 and refunds nothing, or keeps $0 and refunds $5?",
       "What general lesson about double-entry accounting or invariants does this illustrate?"
     ],
-    "interviewTip": "In paradox questions, replace narrative arithmetic with a conservation table (where every unit starts and ends) to expose the category error immediately."
+    "interviewTip": "In paradox questions, replace narrative arithmetic with a conservation table (where every unit starts and ends) to expose the category error immediately.",
+    "mockReady": true
   },
   {
     "id": "classic-two-lap-average-speed",
@@ -286,7 +293,8 @@
       "What is the maximum possible overall average speed she could approach as her second-lap speed goes to infinity?",
       "If instead she drove at 30 mph for 1 minute and wanted to average 60 mph over 2 minutes, what speed would she need in the second minute?"
     ],
-    "interviewTip": "Whenever a problem asks about average speed over equal distances, immediately write Total Distance / Total Time (harmonic mean) rather than averaging speeds."
+    "interviewTip": "Whenever a problem asks about average speed over equal distances, immediately write Total Distance / Total Time (harmonic mean) rather than averaging speeds.",
+    "mockReady": true
   },
   {
     "id": "classic-monkey-and-coconuts",
@@ -297,7 +305,7 @@
     "companies": [
       "Jane Street"
     ],
-    "problem": "<p>Five shipwrecked sailors and a monkey gather a pile of coconuts on an island before going to sleep.</p><ul><li>During the night, the first sailor wakes up, divides the pile into <code>5</code> equal shares with <code>1</code> coconut left over, gives that <code>1</code> coconut to the monkey, hides his single share, and leaves the remaining <code>4</code> shares in the pile.</li><li>Each of the other four sailors wakes up in turn and does the exact same thing with the remaining pile: divides it by <code>5</code>, gives the <code>1</code> leftover coconut to the monkey, hides <code>1/5</code>, and leaves <code>4/5</code>.</li><li>In the morning, all five sailors wake up together and divide the remaining pile evenly among the <code>5</code> of them with <b>no coconuts left over</b>.</li></ul><p>What is the smallest positive number of coconuts that could have been in the original pile?</p>",
+    "problem": "<p>Five shipwrecked sailors and a monkey gather a pile of coconuts on an island before going to sleep.</p><ul><li>During the night, the first sailor wakes up, divides the pile into <code>5</code> equal shares with <code>1</code> coconut left over, gives that <code>1</code> coconut to the monkey, hides his single share, and leaves the remaining <code>4</code> shares in the pile.</li><li>Each of the other four sailors wakes up in turn and does the exact same thing with the remaining pile: divides it into <code>5</code> equal shares with <code>1</code> coconut left over, gives that <code>1</code> coconut to the monkey, hides his single share, and leaves the remaining <code>4</code> shares.</li><li>In the morning, all five sailors wake up together and divide the remaining pile evenly among the <code>5</code> of them with <b>no coconuts left over</b>.</li></ul><p>What is the smallest positive number of coconuts that could have been in the original pile?</p>",
     "source": "classic",
     "difficulty": "hard",
     "techniques": [
@@ -324,7 +332,8 @@
       "What is the smallest positive answer if the morning division ALSO leaves 1 coconut leftover for the monkey?",
       "How does the answer generalize to m sailors (with 0 leftover in the morning)?"
     ],
-    "interviewTip": "In linear recurrence puzzles of the form x_next = a*x + b, find the fixed point x* = a*x* + b (here x* = -4) and change variables to y = x - x* to eliminate the constant term immediately."
+    "interviewTip": "In linear recurrence puzzles of the form x_next = a*x + b, find the fixed point x* = a*x* + b (here x* = -4) and change variables to y = x - x* to eliminate the constant term immediately.",
+    "mockReady": true
   },
   {
     "id": "classic-potato-paradox",
@@ -360,7 +369,8 @@
       "How many kilograms of water evaporated during the process? (50 kg of water, leaving 49 kg of water + 1 kg of solid.)",
       "What would the final weight be if they dried further to 96% water?"
     ],
-    "interviewTip": "Whenever percentages shift in a mixture problem, anchor immediately on the invariant quantity (dry weight, pure solute, etc.) instead of reasoning directly about the changing percentage."
+    "interviewTip": "Whenever percentages shift in a mixture problem, anchor immediately on the invariant quantity (dry weight, pure solute, etc.) instead of reasoning directly about the changing percentage.",
+    "mockReady": true
   },
   {
     "id": "classic-rope-around-equator",
@@ -372,7 +382,7 @@
       "Microsoft",
       "Google"
     ],
-    "problem": "<p>Imagine a rope wrapped tightly around Earth's equator (assume Earth is a smooth sphere with radius roughly <code>6,371 km</code>).</p><p>You cut the rope, splice in exactly <code>1 meter</code> of extra length, and lift the entire loop uniformly away from the surface all the way around. Roughly how high above the ground does the rope float—fractions of a millimeter, a few centimeters, or several meters?</p>",
+    "problem": "<p>Imagine a rope wrapped tightly around Earth's equator (assume Earth is a smooth sphere with radius roughly <code>6,371 km</code>).</p><p>You cut the rope, splice in exactly <code>1 meter</code> of extra length, and lift the entire loop uniformly away from the surface all the way around. How high above the ground does the rope float?</p>",
     "source": "classic",
     "difficulty": "easy",
     "techniques": [
@@ -396,6 +406,7 @@
       "What if instead of lifting uniformly, you pull the 1-meter-longer rope straight up at a single point until it's taut—roughly how high can you lift that point?",
       "Does the same constant-gap result hold for a square or any convex polygon?"
     ],
-    "interviewTip": "Resist plugging in huge numbers like 6,371 km too early—keeping variables symbolic often reveals exact cancellation."
+    "interviewTip": "Resist plugging in huge numbers like 6,371 km too early—keeping variables symbolic often reveals exact cancellation.",
+    "mockReady": true
   }
 ]

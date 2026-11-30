@@ -1,0 +1,460 @@
+[
+  {
+    "id": "connect-9-circles-each-arranged-at-center-of-a-matrix-using-3-straight-lines",
+    "difficulty": "hard",
+    "techniques": [
+      "geometry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Nine circles are placed at the centers of the 9 cells of a <code>3 × 3</code> grid. Draw <strong>3 straight lines</strong> continuously without lifting your pen from the paper so that each of the 9 circles is touched by at least one line.</p>",
+    "mockReady": true,
+    "summary": "Nine circles sit centered in the cells of a 3x3 grid. Touch all nine circles using only three continuous straight line segments without lifting your pen.",
+    "hints": [
+      "Recall why the classic 9-dots puzzle requires 4 lines: zero-width points leave no room for a line to angle across a row.",
+      "Circles have a nonzero radius, and the requirement is merely to make contact with each circle—not pass through its center.",
+      "Try extending your straight segments far outside the 3x3 boundary so a slightly tilted line can graze all three circles in a row."
+    ],
+    "keyInsight": "Unlike dimensionless points, circles have finite radius, so a line with a tiny slope can graze all three circles in the middle row while extending far enough laterally to connect seamlessly with horizontal lines through the top and bottom rows.",
+    "steps": [
+      "Place the 3x3 circle centers at integer coordinates $(x, y) \\in \\{1, 2, 3\\}^2$, each having positive radius $r > 0$.",
+      "Draw <b>Line 1</b> horizontally from $(1, 3)$ rightwards along $y = 3$ through $(2, 3)$ and $(3, 3)$, continuing outside the grid to $P_1 = (2 + 2/r, 3)$.",
+      "From $P_1$, turn sharply and draw <b>Line 2</b> down-left through the center circle $(2, 2)$ to $P_2 = (2 - 2/r, 1)$.",
+      "Verify that Line 2 touches all three middle-row circles: its slope is $r/2$, so at $x = 1$ and $x = 3$ its vertical offset from $(1, 2)$ and $(3, 2)$ is $r/2$, giving a perpendicular distance strictly less than $r$.",
+      "From $P_2$, draw <b>Line 3</b> horizontally rightwards along $y = 1$ through $(1, 1)$, $(2, 1)$, and $(3, 1)$, completing a wide Z-shape in three continuous segments."
+    ],
+    "answer": "Draw a <b>wide, shallow Z-shaped path</b> that extends outside the 3x3 grid: a horizontal top segment across row 1 extending past the right edge, a slightly angled diagonal grazing the three middle-row circles down to a point past the left edge, and a horizontal bottom segment across row 3.",
+    "followUps": [
+      "How does the minimum horizontal overshoot change as the circle radius $r$ shrinks toward zero?",
+      "Could you touch all 9 circles with just 2 straight lines if the circles stay separated? Why or why not?",
+      "What if the grid were $4 \\times 4$—how many continuous straight lines would be needed for circles of arbitrary positive radius?"
+    ],
+    "interviewTip": "Explicitly contrast 'points' versus 'circles of radius r' right at the start, then give the exact coordinate proof ($P_1 = (2 + 2/r, 3)$) to show it holds for even arbitrarily tiny circles."
+  },
+  {
+    "id": "correct-number-to-save-life",
+    "difficulty": "medium",
+    "techniques": [
+      "game-theory",
+      "work-backwards",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>Gabbar and Sambha play a number game in turns:</p><ul><li>Either player may start by calling out an integer from <code>1</code> to <code>10</code> (inclusive).</li><li>On each subsequent turn, the next player must call out a number formed by adding between <code>1</code> and <code>10</code> (inclusive) to the previous number.</li><li>The first player to call out <strong>101</strong> wins.</li></ul><p>If Sambha must win to save his life, should he go first or second, and what strategy guarantees his victory?</p>",
+    "mockReady": true,
+    "summary": "Two players take turns counting upward toward 101, starting from 1–10 and adding between 1 and 10 (inclusive) on each turn. Whoever calls 101 first wins—determine how Sambha can guarantee a win.",
+    "hints": [
+      "Suppose the total reaches 90 right before your opponent's turn—can they stop you from hitting 101 next?",
+      "Notice that whatever number $k \\in [1, 10]$ your opponent adds, you can respond with $11 - k$ so the two moves combined advance by 11.",
+      "Work backwards from 101 in steps of 11 to find the first safe number Sambha should call."
+    ],
+    "keyInsight": "Because each player adds from $1$ to $10$, the responder in any pair of turns can force the combined increment to be $1 + 10 = 11$; hitting numbers congruent to $101 \\bmod 11$ (which is $2$) traps the opponent.",
+    "steps": [
+      "Identify the target number $N = 101$ and maximum per-turn step $K = 10$, giving a pairing modulus of $K + 1 = 11$.",
+      "Work backwards from 101: if you land on <b>90</b>, any valid opponent increment ($+1$ to $+10$) lands between 91 and 100, letting you reach 101 on your very next turn.",
+      "Repeat backward steps of 11 to find all winning checkpoints: <code>101, 90, 79, 68, 57, 46, 35, 24, 13, 2</code>.",
+      "Since 2 is within the allowed opening range $[1, 10]$, Sambha should choose to <b>go first</b> and call <b>2</b>.",
+      "On every subsequent turn, if Gabbar adds $k$ ($1 \\le k \\le 10$), Sambha responds by adding $11 - k$ so he always lands on the next checkpoint until calling 101."
+    ],
+    "answer": "Go <b>first</b> and start with <b>2</b>; after every opponent increment $k$, add $11 - k$ to stay on the sequence $2, 13, 24, 35, 46, 57, 68, 79, 90, 101$.",
+    "followUps": [
+      "What is the winning strategy for a general target $N$ and step range $1 \\dots K$? When should you choose to go second?",
+      "How does the strategy change in the misère version, where the player forced to call 101 loses?"
+    ],
+    "interviewTip": "Always generalize from specific numbers ($101, 10$) to $N \\bmod (K + 1)$: if the remainder is 0, go second; otherwise go first and play that remainder."
+  },
+  {
+    "id": "couples-crossing-river",
+    "difficulty": "hard",
+    "techniques": [
+      "state-search",
+      "case-analysis",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>Three married couples need to cross a river in a single boat to reach their hotel, subject to these rules:</p><ul><li>The boat can carry at most <strong>2 people</strong> at a time.</li><li>At least <strong>1 person</strong> must be in the boat on every crossing.</li><li>No wife may ever be with another man (on either bank or inside the boat) unless her own husband is also present.</li></ul><p>What is the minimum number of one-way boat trips required for all three couples to cross safely?</p>",
+    "mockReady": true,
+    "summary": "Three married couples must cross a river using a two-person boat that requires at least one rower. Find the minimum number of one-way crossings so that no wife is ever on either bank or in the boat with another husband unless her own husband is present.",
+    "hints": [
+      "An unconstrained 6-person crossing in a 2-seat boat takes at least 9 trips, so test whether a husband can ever cross early without creating a deadlock.",
+      "Start by ferrying wives over so two wives are safely across without any men, then bring both husbands of those wives across together.",
+      "Notice that once two couples are on the far bank, a single person cannot return alone without leaving a wife with the other husband—so two people (one couple) must return together."
+    ],
+    "keyInsight": "Because no single person can safely return from the far bank once two couples are across, a round-trip requires sending a married couple back together, raising the theoretical 9-crossing minimum to 11 crossings.",
+    "steps": [
+      "Label the couples $(H_1, W_1)$, $(H_2, W_2)$, and $(H_3, W_3)$, all starting on the Left bank.",
+      "Trips 1–4 ferry the wives first: <b>1.</b> $W_1, W_2 \\to R$; <b>2.</b> $W_1 \\leftarrow L$; <b>3.</b> $W_1, W_3 \\to R$; <b>4.</b> $W_1 \\leftarrow L$. Now $(H_1, W_1, H_2, H_3)$ are on Left and $(W_2, W_3)$ are on Right.",
+      "Trip 5 sends the matching husbands across: <b>5.</b> $H_2, H_3 \\to R$. Now Left has $(H_1, W_1)$ and Right has $(H_2, W_2, H_3, W_3)$.",
+      "Trip 6 must bring back a full couple (since a lone wife cannot meet $H_1$ on Left and a lone husband cannot leave his wife on Right): <b>6.</b> $H_2, W_2 \\leftarrow L$.",
+      "Trips 7–8 finish moving the husbands: <b>7.</b> $H_1, H_2 \\to R$ (leaving $W_1, W_2$ safely alone on Left); <b>8.</b> $W_3 \\leftarrow L$ (leaving $H_1, H_2, H_3$ safely alone on Right).",
+      "Trips 9–11 bring all wives across: <b>9.</b> $W_1, W_2 \\to R$; <b>10.</b> $H_3 \\leftarrow L$ (or $W_1 \\leftarrow L$); <b>11.</b> $H_3, W_3 \\to R$ (or $W_1, W_3 \\to R$).",
+      "Verify optimality: 9 crossings would require every return trip to carry 1 person, which fails at Trip 6 regardless of how the first 4 trips are arranged."
+    ],
+    "answer": "<b>11 one-way crossings</b> minimum (moving wives first, swapping husbands across, returning one couple together on trip 6, then finishing the husbands and remaining wives).",
+    "followUps": [
+      "Is it solvable for 4 couples with a 2-person boat? What is the minimum boat capacity needed for $n \\ge 4$ couples?",
+      "How does the minimum number of crossings change if the boat holds 3 people?",
+      "How would you model this state-space search with BFS to verify optimality programmatically?"
+    ],
+    "interviewTip": "Don't just list a sequence of 11 moves—explain why 9 moves is impossible (the Trip 6 bottleneck where no single person can return safely). That proof separates memorization from reasoning."
+  },
+  {
+    "id": "crack-plan",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>In an ODI Cricket match, India needs <strong>3 runs from the final 2 legal deliveries</strong> to win (currently 403/3 in 49.4 overs chasing 406). Virat Kohli is not out on <strong>198</strong> and faces the next ball, while M.S. Dhoni is not out on <strong>97</strong> at the non-striker's end.</p><p>Assuming the final two balls are legal (no wides or no-balls), how can both batters plan the last two balls so that Kohli reaches a double century (200+), Dhoni reaches a century (100+), India wins the match, and both batters remain not out?</p>",
+    "mockReady": true,
+    "summary": "In a cricket chase needing 3 runs from the final 2 legal deliveries, Batter A sits on 198* facing the next ball and Batter B sits on 97*. Devise a legal plan for Batter A to reach 200*, Batter B to reach 100+, and their team to win with both still not out.",
+    "hints": [
+      "Batter A needs at least 2 runs and Batter B needs at least 3 runs, yet only 3 team runs are needed to win—how can Batter B face the final ball if Batter A scores 2?",
+      "If Batter A hits a 2 normally, both batters end at their starting ends and Batter A stays on strike.",
+      "Under cricket rules, is there a way to cross between the wickets an odd number of times while scoring an even number of runs?"
+    ],
+    "keyInsight": "Running 3 physical runs while intentionally making one of them a 'short run' deducts 1 run from the score (crediting 2 runs to Batter A for 200*) while keeping the odd number of crossings that rotates strike to Batter B.",
+    "steps": [
+      "Note the constraint: Batter A (198*) needs $+2$ runs for a double century, Batter B (97*) needs $+3$ runs for a century, and the team only needs 3 runs total—so the winning shot must come off Batter B's bat on the final ball without ending the match on Ball 1.",
+      "On <b>Ball 1</b>, Batter A hits the ball into a gap and the pair run <b>3 times</b> between the wickets, but one batter intentionally fails to ground their bat past the popping crease on a turn (a <b>short run</b>).",
+      "Under standard short-run scoring, 1 run is disallowed: Batter A and the team receive <b>2 runs</b> (taking Batter A to 200* and leaving 1 run needed to win), while the 3 physical crossings put <b>Batter B on strike</b>.",
+      "On <b>Ball 2</b>, Batter B hits a 3, 4, or 6, reaching 100*, 101*, or 103* and winning the match with both batters not out."
+    ],
+    "answer": "On the first ball, run 3 with one <b>short run</b> so 2 runs are credited (Batter A hits 200*) and Batter B takes strike; on the final ball, Batter B hits a 3, 4, or 6 to reach 100+ and win.",
+    "followUps": [
+      "Under the updated MCC Law 18.5 regarding <i>deliberate</i> short runs (5 penalty runs and returning batters to original ends), why would the umpire need to judge the short run accidental for this to work?",
+      "Is there an alternative solution if wides, no-balls, or overthrows were permitted?"
+    ],
+    "interviewTip": "In domain-rule lateral puzzles, explicitly list the invariants you need (score increment = 2, strike change = odd crossings, match still alive) before revealing the rule mechanism that bridges them."
+  },
+  {
+    "id": "cut-blue-painted-cube",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>A solid <code>n × n × n</code> wooden cube is coated with blue paint on all six faces and then cut into <code>n³</code> smaller <code>1 × 1 × 1</code> unit cubes (for <code>n ≥ 2</code>).</p><p>How many of the resulting unit cubes have:</p><ul><li>3 blue faces</li><li>2 blue faces</li><li>1 blue face</li><li>0 blue faces</li></ul>",
+    "mockReady": true,
+    "summary": "A solid $n \\times n \\times n$ wooden cube painted blue on all six exterior faces is sliced into $n^3$ unit $1 \\times 1 \\times 1$ cubes. Determine how many unit cubes have 3, 2, 1, and 0 painted faces.",
+    "hints": [
+      "Classify each unit cube by its geometric location on the big cube: corner, edge interior, face interior, or hidden core.",
+      "How many edges and faces does a cube have, and how many unit cubes sit along an edge or face once you strip away the corners and borders?",
+      "Check that the four category counts sum back up to $n^3$."
+    ],
+    "keyInsight": "Removing the outer painted shell leaves an inner $(n-2) \\times (n-2) \\times (n-2)$ unpainted core, while the painted cubes partition cleanly into the 8 corners, 12 edge interiors, and 6 face interiors.",
+    "steps": [
+      "Assume $n \\ge 2$ (for $n = 1$, the single cube has all 6 faces painted).",
+      "<b>3 painted faces (corners):</b> Only the 8 vertices of the large cube expose three faces, giving <b>$8$</b> cubes.",
+      "<b>2 painted faces (edges):</b> Each of the 12 edges has $n$ cubes, minus the 2 corner cubes at its ends, giving <b>$12(n - 2)$</b> cubes.",
+      "<b>1 painted face (face interiors):</b> Each of the 6 faces has an $(n-2) \\times (n-2)$ central square excluding its border, giving <b>$6(n - 2)^2$</b> cubes.",
+      "<b>0 painted faces (interior core):</b> Stripping one layer from each side leaves an inner cube of side $n - 2$, giving <b>$(n - 2)^3$</b> cubes.",
+      "Verify the algebraic identity: $(n-2)^3 + 6(n-2)^2 + 12(n-2) + 8 = ((n-2) + 2)^3 = n^3$."
+    ],
+    "answer": "For $n \\ge 2$: 3 painted faces = <b>$8$</b>; 2 painted faces = <b>$12(n - 2)$</b>; 1 painted face = <b>$6(n - 2)^2$</b>; 0 painted faces = <b>$(n - 2)^3$</b>.",
+    "followUps": [
+      "What are the formulas for a rectangular cuboid of dimensions $a \\times b \\times c$ cut into unit cubes?",
+      "How many unit cubes have <i>at least</i> two painted faces, or <i>at most</i> one painted face?",
+      "If you slice a $4 \\times 4 \\times 4$ painted cube into 64 unit cubes and pick one at random and roll it, what is the probability a blue face lands on top?"
+    ],
+    "interviewTip": "Prove your four formulas on the spot by noting they are literally the binomial expansion of $((n - 2) + 2)^3 = n^3$—it guarantees zero arithmetic mistakes."
+  },
+  {
+    "id": "cylindrical-glass-and-water-measurement",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are in an empty room with a transparent, unmarked right-cylindrical glass containing some water, and you have no measuring tools.</p><p>How can you determine whether the glass is <strong>exactly half-filled</strong>, <strong>less than half-filled</strong>, or <strong>more than half-filled</strong>?</p>",
+    "mockReady": true,
+    "summary": "Given a transparent, unmarked right-cylindrical glass holding an unknown amount of water and no measuring tools, determine whether it is half-filled, less than half-filled, or more than half-filled.",
+    "hints": [
+      "Since you have no ruler or markings, use the rim and base of the cylinder itself as geometric reference points.",
+      "Tilt the glass carefully until the water surface just reaches the top lip without spilling.",
+      "Observe where the other side of the water surface meets the bottom edge of the glass."
+    ],
+    "keyInsight": "When a right cylinder is tilted until the liquid touches the pouring lip and the opposite bottom corner simultaneously, the water surface lies on a plane of central symmetry that bisects the cylinder's volume in half.",
+    "steps": [
+      "Slowly tilt the cylindrical glass until the water level just reaches the top rim (about to spill).",
+      "Look at the opposite corner of the circular bottom base (the highest point of the base when tilted).",
+      "<b>Exactly half-filled:</b> If the water line meets that exact corner of the bottom base, the liquid forms an oblique half-cylinder congruent to the empty air space above it.",
+      "<b>Less than half-filled:</b> If the water line falls short of that bottom corner (leaving part of the bottom base uncovered), the glass holds less than 50%.",
+      "<b>More than half-filled:</b> If the water completely covers the bottom base and rises partway up the opposite side wall above that corner, the glass holds more than 50%."
+    ],
+    "answer": "Tilt the glass until the water is just about to spill at the top rim and inspect the opposite bottom corner: if the water edge lands right on that corner, it is <b>exactly half-filled</b>; if part of the bottom is exposed (below the corner), it is <b>less than half-filled</b>; if it rises up the opposite wall past the corner, it is <b>more than half-filled</b>.",
+    "followUps": [
+      "Does this tilting test still work if the glass is a tapered frustum (wider at the top than at the bottom)? Why or why not?",
+      "What if the glass is opaque instead of transparent—could you still tell?",
+      "Using a similar geometric insight, how could you pour out water from a full cylindrical glass to leave exactly 1/4 of a glass?"
+    ],
+    "interviewTip": "State explicitly that the test relies on the central symmetry of a right cylinder (or prism) and immediately note that a tapered cup breaks the 50/50 split."
+  },
+  {
+    "id": "david-goliath",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "game-theory"
+    ],
+    "cleanProblem": "<p>David and Goliath live on an island that has 7 poisoned wells, numbered <code>1</code> through <code>7</code>. Drinking from any well is fatal unless you later drink from a strictly higher-numbered well, which acts as an antidote (for example, drinking from well <code>3</code> can be cured by later drinking from well <code>4</code>, <code>5</code>, <code>6</code>, or <code>7</code>).</p><p>Well <code>7</code> sits atop a mountain that only Goliath can climb, so David can access only wells <code>1–6</code> while Goliath can access wells <code>1–7</code>.</p><p>To settle a duel, each brings a glass of water, they exchange glasses, and both drink. Afterward, David survives and Goliath dies. How did David achieve this?</p>",
+    "mockReady": true,
+    "summary": "Two rivals on an island with 7 numbered poisoned wells swap glasses and drink, where each well's toxin is neutralized only by drinking from a strictly higher-numbered well afterward. Even though only Goliath can reach well 7 and David is capped at wells 1–6, David survives while Goliath dies.",
+    "hints": [
+      "Think about what happens to someone who drinks from well 7 if they do not already have a lower-numbered toxin in their system.",
+      "Does the challenge require David to fill his swapped glass from one of the seven island wells?",
+      "If David pre-drinks from well 1 before the duel, any higher-numbered well water Goliath gives him becomes an antidote instead of a killer."
+    ],
+    "keyInsight": "Water from a higher well cures a lower well's poison, yet acts as an incurable toxin if taken first. By drinking from well 1 beforehand and handing Goliath harmless seawater, David turns Goliath's own lethal cup into a cure and tricks Goliath into drinking well 7 as a fatal first dose.",
+    "steps": [
+      "Before meeting Goliath, David secretly takes a sip from <b>well 1</b>, the weakest poison on the island.",
+      "Instead of drawing from any well for the duel, David fills his cup with ordinary <b>seawater</b> from around the island.",
+      "Goliath expects an easy win: he brings water from <b>well 6 or well 7</b> (beyond David's curing reach) and knows he can climb to well 7 to cure anything David hands him.",
+      "The two swap cups and drink: David swallows Goliath's higher-numbered well water, which neutralizes his existing well-1 poison and leaves him unharmed.",
+      "Assuming he just drank a dangerous poison, Goliath rushes to <b>well 7</b> for an antidote; because his swapped cup contained only harmless seawater, well 7 poisons him with no higher well left to save him."
+    ],
+    "answer": "David pre-drinks from <b>well 1</b> and puts plain <b>seawater</b> in the glass he hands Goliath. Goliath's higher-well water cures David, while Goliath panics, drinks from well 7 as an unprimed first poison, and dies.",
+    "followUps": [
+      "What happens if Goliath is suspicious and refuses to drink from well 7 until he feels symptoms?",
+      "Would David's strategy still work if both contestants had to fill their glasses in full view of each other at the wells?"
+    ],
+    "interviewTip": "Explicitly challenge unstated assumptions—here, that the water brought to the exchange must come from one of the seven wells and that the duel begins with an empty stomach."
+  },
+  {
+    "id": "days-of-month-using-2-dice",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>You have two blank 6-sided cubes (dice) and may write one digit from <code>0</code> to <code>9</code> on each face. Placing the two dice side by side must allow you to display every day of the month from <code>01</code> to <code>31</code> (for example, <code>0</code> and <code>1</code> for day 1, or <code>2</code> and <code>9</code> for day 29).</p><p>Which digits should you write on the faces of each die?</p>",
+    "mockReady": true,
+    "summary": "Assign a single digit from <code>0</code> to <code>9</code> to each face of two blank six-sided cubes so that placing them side by side can display every two-digit day of the month from <code>01</code> through <code>31</code>.",
+    "hints": [
+      "Count which digits must appear on both cubes just to form <code>01</code>–<code>09</code>, <code>11</code>, and <code>22</code>.",
+      "Since one cube only has 6 faces, it cannot hold all nine nonzero digits <code>1</code>–<code>9</code> alongside <code>0</code>, forcing <code>0</code> onto both cubes as well.",
+      "With <code>0</code>, <code>1</code>, and <code>2</code> duplicated across both cubes, 6 faces remain for 7 digits (<code>3</code>–<code>9</code>); check which digit looks like another when rotated."
+    ],
+    "keyInsight": "Duplicating <code>0</code>, <code>1</code>, and <code>2</code> across both cubes leaves only 6 empty faces for 7 remaining digits, and rotating a <code>6</code> upside down lets a single face represent both <code>6</code> and <code>9</code>.",
+    "steps": [
+      "Represent every day in two-digit format (<code>01</code> through <code>31</code>). Forming <code>11</code> and <code>22</code> forces both <code>1</code> and <code>2</code> onto each cube.",
+      "Because <code>0</code> must pair with all nine digits <code>1</code>–<code>9</code> (for <code>01</code>–<code>09</code>) and a single cube only has 6 faces, the digits <code>1</code>–<code>9</code> must be split between the two cubes—forcing <code>0</code> onto both cubes too.",
+      "Placing <code>{0, 1, 2}</code> on both cubes consumes 6 of the 12 total faces, leaving 6 slots for the 7 remaining digits <code>{3, 4, 5, 6, 7, 8, 9}</code>.",
+      "Use rotational symmetry so one face marked <code>6</code> doubles as <code>9</code> when inverted, reducing the remaining symbols from 7 to 6.",
+      "Distribute the remaining digits as Cube A = <code>{0, 1, 2, 3, 4, 5}</code> and Cube B = <code>{0, 1, 2, 6, 7, 8}</code> (with <code>6</code> serving as <code>9</code>), and verify that <code>30</code> and <code>31</code> are formed using <code>3</code> on Cube A with <code>0</code> or <code>1</code> on Cube B."
+    ],
+    "answer": "Label Cube 1 with <code>0, 1, 2, 3, 4, 5</code> and Cube 2 with <code>0, 1, 2, 6, 7, 8</code>, rotating the <code>6</code> face upside down whenever <code>9</code> is needed.",
+    "followUps": [
+      "Is this face assignment unique (up to swapping the two cubes), or can <code>3</code>, <code>4</code>, <code>5</code>, <code>7</code>, <code>8</code> be distributed differently?",
+      "Could you represent two-digit dates from <code>01</code> to <code>31</code> if <code>6</code> and <code>9</code> had distinct fonts and could not be flipped?"
+    ],
+    "interviewTip": "Prove why <code>0</code> must be on both dice using the pigeonhole principle on the 6 faces before jumping to the <code>6</code>/<code>9</code> flip trick—interviewers love seeing tight necessity arguments."
+  },
+  {
+    "id": "death-in-a-desert",
+    "difficulty": "easy",
+    "techniques": [
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>An explorer's water container starts leaking during a desert trek:</p><ul><li>In the <strong>1st hour</strong>, it loses half of its water plus <code>1</code> liter.</li><li>In the <strong>2nd hour</strong>, it loses half of the remaining water plus <code>1</code> liter.</li><li>In the <strong>3rd hour</strong>, it loses half of the remaining water plus <code>1</code> liter.</li><li>In the <strong>4th hour</strong>, it loses half of the remaining water plus <code>1</code> liter, leaving the container completely empty.</li></ul><p>How many liters of water did the container hold at the start?</p>",
+    "mockReady": true,
+    "summary": "A desert traveler's water tank leaks half of its current volume plus 1 additional liter each hour for four hours, ending completely empty. Determine how many liters were inside at the start.",
+    "hints": [
+      "Rather than writing nested fractions from the start, ask how much water must have been present just before the final hour left 0 liters.",
+      "If losing half the tank plus 1 liter leaves <code>r</code> liters, then adding back that 1 liter gives half of the previous amount.",
+      "Apply the inverse operation <code>prev = 2 * (rem + 1)</code> four times starting from <code>0</code>."
+    ],
+    "keyInsight": "Each hour's drop follows <code>next = curr / 2 - 1</code>, whose exact inverse is simply <code>curr = 2 * (next + 1)</code>, letting you unwind the four hours cleanly from 0.",
+    "steps": [
+      "Model one hour of leakage: losing <code>curr / 2 + 1</code> leaves <code>rem = curr - (curr / 2 + 1) = curr / 2 - 1</code>.",
+      "Solve for <code>curr</code> in terms of <code>rem</code> to reverse one hour: <code>curr = 2 * (rem + 1)</code>.",
+      "Before hour 4 (which ended at <code>0 L</code>): <code>2 * (0 + 1) = 2 L</code>.",
+      "Before hour 3: <code>2 * (2 + 1) = 6 L</code>.",
+      "Before hour 2: <code>2 * (6 + 1) = 14 L</code>.",
+      "Before hour 1 (initial volume): <code>2 * (14 + 1) = 30 L</code>. Forward check: <code>30 → 14 → 6 → 2 → 0</code>."
+    ],
+    "answer": "<b>30 liters</b>.",
+    "followUps": [
+      "What is the closed-form starting volume if the tank empties after <code>n</code> identical hours?",
+      "How does the formula change if it loses half the remainder minus 1 liter instead of plus 1 liter?"
+    ],
+    "interviewTip": "Always perform a quick forward check on the answer after working backward—it takes five seconds and guarantees zero arithmetic slips."
+  },
+  {
+    "id": "different-pairings",
+    "difficulty": "medium",
+    "techniques": [
+      "combinatorics",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Joey has <code>2N</code> sandwiches wrapped in <code>2N</code> distinct colors and wants to arrange them into <code>N</code> pairs each day for <code>2N - 1</code> consecutive days so that no two wrapper colors are ever paired together more than once.</p><p>Design a schedule for all <code>2N - 1</code> days so that no pair ever repeats.</p>",
+    "mockReady": true,
+    "summary": "Schedule <code>2N</code> uniquely colored items into <code>N</code> disjoint pairs on each of <code>2N - 1</code> consecutive days such that no pair of colors ever repeats across the entire schedule.",
+    "hints": [
+      "Count the total number of distinct pairs among <code>2N</code> items; notice it equals <code>N * (2N - 1)</code>, meaning every possible pair must appear exactly once.",
+      "This is equivalent to decomposing a complete graph on <code>2N</code> vertices into <code>2N - 1</code> perfect matchings (a round-robin tournament schedule).",
+      "Anchor one item at a fixed spot and rotate the other <code>2N - 1</code> items cyclically by one step each day."
+    ],
+    "keyInsight": "Because <code>2N - 1</code> days with <code>N</code> pairs per day covers all <code>2N choose 2</code> pairs exactly once, anchoring item <code>1</code> and rotating the remaining <code>2N - 1</code> items in a cycle generates every pair without collision.",
+    "steps": [
+      "Observe that <code>2N</code> items yield <code>2N(2N - 1) / 2 = N(2N - 1)</code> total unordered pairs, so each day must contribute <code>N</code> completely fresh pairs.",
+      "Label the items <code>1, 2, ..., 2N</code> and arrange them in a <code>2 x N</code> grid whose columns define Day 1's pairs (e.g., top row <code>1..N</code>, bottom row <code>2N..N+1</code>).",
+      "Keep item <code>1</code> pinned in the top-left corner for all <code>2N - 1</code> days.",
+      "For each subsequent day, shift the remaining <code>2N - 1</code> items clockwise by one slot around the perimeter of the <code>2 x N</code> grid and read off the <code>N</code> column pairs.",
+      "After <code>2N - 1</code> days, item <code>1</code> has paired once with every other item, and the modular offsets among the rotating ring ensure every other pair has appeared exactly once."
+    ],
+    "answer": "Arrange the <code>2N</code> items in a <code>2 x N</code> table, read each column as a pair, keep item <code>1</code> fixed, and rotate the other <code>2N - 1</code> items clockwise by one position each day for <code>2N - 1</code> days.",
+    "followUps": [
+      "How does the schedule change if there are <code>2N - 1</code> items and one item must sit out each day?",
+      "Prove formally using modular arithmetic why no two rotating items ever pair twice."
+    ],
+    "interviewTip": "Recognizing this as a classic <b>round-robin tournament</b> (1-factorization of <code>K_{2N}</code>) immediately shows strong combinatorics intuition before you even draw the <code>2 x N</code> rotation diagram."
+  },
+  {
+    "id": "puzzles-direction",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Answer the following three direction-sense questions using standard compass bearings (North, East, South, West) and 90° left/right turns unless an angle is specified:</p><ol><li>Ankita is East of Devesh and North of Esha. If Gagan is South of Esha, in which direction is Ankita with respect to Gagan?</li><li>Anamika is facing North. She turns <code>135°</code> anticlockwise and then another <code>180°</code> anticlockwise. Which direction is she facing now?</li><li>In a coded language, <code>A@B (d)</code> means <code>A</code> is <code>d</code> m North of <code>B</code>, <code>A*B (d)</code> means <code>A</code> is <code>d</code> m South of <code>B</code>, <code>A&amp;B (d)</code> means <code>A</code> is <code>d</code> m East of <code>B</code>, and <code>A~B (d)</code> means <code>A</code> is <code>d</code> m West of <code>B</code>. Given <code>N@M (11)</code>, <code>O~N (13)</code>, <code>P*O (11)</code>, and <code>Q&amp;P (18)</code>, in which direction is <code>M</code> with respect to <code>Q</code>?</li></ol>",
+    "mockReady": true,
+    "summary": "Analyze movement, compass bearings, angular rotations, and coded directional clues on a 2D plane to determine relative positions, final facing direction, or shortest straight-line distance.",
+    "hints": [
+      "Map compass directions onto standard 2D axes: North is <code>+y</code>, East is <code>+x</code>, South is <code>-y</code>, and West is <code>-x</code>.",
+      "Treat left turns as anticlockwise rotations and right turns as clockwise rotations (<code>90°</code> unless a specific angle is stated).",
+      "Place the first reference point at the origin <code>(0, 0)</code> and update coordinates step by step before reading off the final vector."
+    ],
+    "keyInsight": "Converting verbal turns and coded directional statements into 2D coordinates and cumulative rotation angles eliminates mental-rotation errors and reduces distance questions to the Pythagorean theorem.",
+    "steps": [
+      "<b>Set up coordinates and bearings:</b> Define North = <code>0°</code> (<code>+y</code>), East = <code>90°</code> (<code>+x</code>), South = <code>180°</code> (<code>-y</code>), and West = <code>270°</code> (<code>-x</code>), with right = clockwise and left = anticlockwise.",
+      "<b>Case 1 (Relative chain):</b> Anchor Esha at <code>(0, 0)</code>. Ankita is North of Esha (and East of Devesh) while Gagan is South of Esha, placing Ankita directly <b>North</b> of Gagan.",
+      "<b>Case 2 (Cumulative angle turns):</b> Starting North and turning <code>135°</code> plus <code>180°</code> anticlockwise gives <code>315°</code> anticlockwise—equivalent to <code>45°</code> clockwise—landing on <b>North-East</b>.",
+      "<b>Case 3 (Coded paths):</b> Fixing <code>M = (0, 0)</code> from <code>N@M(11), O~N(13), P*O(11), Q&P(18)</code> yields <code>N=(0,11)</code>, <code>O=(-13,11)</code>, <code>P=(-13,0)</code>, and <code>Q=(5,0)</code>, placing <code>M</code> 5 m <b>West</b> of <code>Q</code>.",
+      "<b>Shortest distance tip:</b> Whenever diagonal displacement is asked, compute <code>sqrt(dx^2 + dy^2)</code> from the final coordinate difference."
+    ],
+    "answer": "Anchor a 2D coordinate grid and track signed angles and <code>(x, y)</code> offsets: the three sample cases resolve to <b>North</b>, <b>North-East</b>, and <b>West</b> respectively.",
+    "followUps": [
+      "What is the shortest straight-line distance between two endpoints if a walker goes 6 km North, 8 km East, and 0 km further?",
+      "If someone faces South-East and turns 225° clockwise followed by 90° anticlockwise, which direction do they face?"
+    ],
+    "interviewTip": "Always sketch or write explicit <code>(x, y)</code> coordinates for multi-step or coded direction problems—keeping a running tally prevents sign reversals between East/West and clockwise/anticlockwise."
+  },
+  {
+    "id": "disclosing-secret",
+    "difficulty": "medium",
+    "techniques": [
+      "rate-time-work",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Initially, one person knows a secret. A person can tell the secret to <strong>2 people in 5 minutes</strong>, and each person who learns the secret proceeds to tell 2 more people in the same way.</p><p>How long will it take for <strong>768 people</strong> to learn the secret?</p>",
+    "mockReady": true,
+    "summary": "Starting with 1 person who knows a secret, anyone who learns it can tell 2 new people every 5 minutes (i.e., 2.5 minutes per person). Calculate the total time needed for 768 people to know the secret.",
+    "hints": [
+      "Track the <b>cumulative</b> count of people who know the secret after each 5-minute round rather than only counting the newest recipients.",
+      "If every informed person keeps telling 2 new people every 5 minutes, each round multiplies the informed total by 3 (<code>1 + 2 = 3</code>).",
+      "Check what happens right after the last full 5-minute round leaves fewer remaining uninformed people than active tellers."
+    ],
+    "keyInsight": "Everyone who already knows the secret stays informed and keeps spreading it alongside new recipients, so total knowers triple every 5 minutes (<code>3^k</code>); note that the commonly circulated 47.5-minute answer mistakenly counts only the newest wave <code>2^k</code> without adding prior tellers.",
+    "steps": [
+      "<b>Standard cumulative model:</b> Each informed person tells 2 new people in 5 minutes (2.5 minutes per recipient), so after <code>k</code> 5-minute rounds the total informed count is <code>3^k</code>.",
+      "Count rounds up to 768: <code>t=0: 1</code>, <code>5m: 3</code>, <code>10m: 9</code>, <code>15m: 27</code>, <code>20m: 81</code>, <code>25m: 243</code>, <code>30m: 729</code>.",
+      "At <b>30 minutes</b>, 729 people know, leaving <code>768 - 729 = 39</code> uninformed people (or 40 if 768 <i>additional</i> people are meant). Since 729 tellers are available, 39 (or 40) of them each inform just <b>1</b> person simultaneously, taking <code>2.5 minutes</code>—giving <b>32.5 minutes</b>.",
+      "<b>Single-use variant check:</b> Even if each person only tells 2 others once and stops, cumulative totals follow <code>2^(k+1) - 1</code>: by <code>40 minutes</code>, <code>511</code> know with <code>256</code> active tellers; reaching 768 (257 more) requires 1 teller to inform 2 people, taking the full 5 minutes for <b>45 minutes</b> total (unlike the flawed 47.5-minute calculation that drops earlier knowers)."
+    ],
+    "answer": "<b>32.5 minutes</b> under standard continuous spreading (tripling every 5 minutes to 729 at 30 minutes, plus 2.5 minutes for the last 39 people), or <b>45 minutes</b> if each person can tell only 2 people once and then stops.",
+    "followUps": [
+      "How does the time change if a person must spend 5 minutes telling 2 people together in one group call vs. 2.5 minutes per individual?",
+      "If the target were 1,000 people instead of 768, would the partial final round take 2.5 minutes or 5 minutes?"
+    ],
+    "interviewTip": "Clarify upfront whether tellers stop after one round or keep spreading, and whether the target population includes the original knower—explicit assumptions turn an ambiguous riddle into a crisp math answer."
+  },
+  {
+    "id": "diseases-and-tests",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Dinoo is tested for a rare disease that affects <code>1</code> in every <code>10,000</code> people in the general population. The test is <code>99%</code> accurate in both directions (<code>99%</code> chance of a positive result if he has the disease, and <code>99%</code> chance of a negative result if he does not).</p><p>If Dinoo's test comes back positive, what is the probability that he actually has the disease?</p><ul><li><code>0.99</code></li><li><code>0.90</code></li><li><code>0.10</code></li><li><code>0.01</code></li></ul>",
+    "mockReady": true,
+    "summary": "A rare condition occurs in 1 out of 10,000 people, and a diagnostic test correctly identifies both carriers and non-carriers 99% of the time. Given a positive test result, find the probability that the tested person actually has the condition.",
+    "hints": [
+      "Resist jumping to 99%—the 1% false-positive rate applies to the massive healthy majority.",
+      "Imagine testing a concrete cohort of 1,000,000 people and count how many true positives and false positives appear.",
+      "Divide the true positives by the sum of true positives and false positives (Bayes' theorem)."
+    ],
+    "keyInsight": "When a disease is much rarer than the test's false-positive rate (<code>0.01%</code> prevalence vs. <code>1%</code> false positives), false alarms outnumber genuine cases by roughly 100 to 1, keeping the posterior probability below <code>1%</code>.",
+    "steps": [
+      "Pick a concrete population of <code>1,000,000</code> people to convert percentages into counts.",
+      "<b>Sick individuals:</b> At 1 in 10,000, <code>100</code> people have the disease; with 99% sensitivity, <code>99</code> test positive (true positives).",
+      "<b>Healthy individuals:</b> The remaining <code>999,900</code> people are healthy; with a 1% false-positive rate, <code>9,999</code> test positive (false positives).",
+      "<b>Apply Bayes' rule:</b> Out of <code>99 + 9,999 = 10,098</code> positive tests, the true chance of having the disease is <code>99 / 10,098 ≈ 0.0098</code> (about <code>0.98%</code>, closest to <code>0.01</code>)."
+    ],
+    "answer": "Approximately <b>0.0098</b> (just under <b>1%</b>, or option <b>0.01</b>).",
+    "followUps": [
+      "How high would the probability become if Dinoo took a second independent test and tested positive again?",
+      "What disease prevalence would be required for a single positive 99%-accurate test to imply at least a 50% chance of having the disease?"
+    ],
+    "interviewTip": "Explain Bayes' theorem using natural frequencies (e.g., 1 million people) before writing formulas—it shows clear intuition about base-rate neglect and avoids arithmetic mistakes."
+  },
+  {
+    "id": "distribute-the-water",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>You have three unmarked containers with capacities of <strong>3 L</strong>, <strong>5 L</strong>, and <strong>8 L</strong>. Initially, the 8 L container is completely full of water, while the 3 L and 5 L containers are empty.</p><p>Assuming no water is lost during pouring, how can you transfer water between the containers to end up with exactly <strong>4 L</strong> in the 5 L container and <strong>4 L</strong> in the 8 L container?</p>",
+    "mockReady": true,
+    "summary": "Given unmarked <code>3 L</code>, <code>5 L</code>, and <code>8 L</code> jugs—where the <code>8 L</code> jug starts full and the others are empty—pour water between them without spilling until both the <code>5 L</code> and <code>8 L</code> jugs hold exactly <code>4 L</code>.",
+    "hints": [
+      "To end with <code>4 L</code> in the <code>5 L</code> jug, think backward: you can produce <code>4 L</code> by pouring <code>1 L</code> out of a full <code>5 L</code> jug into a <code>3 L</code> jug that already holds <code>2 L</code>.",
+      "Work out how to trap <code>2 L</code> inside the <code>3 L</code> jug first using differences like <code>5 - 3 = 2</code>.",
+      "Once <code>(2, 5, 1)</code> is reached in the <code>(3 L, 5 L, 8 L)</code> jugs, one pour tops off the <code>3 L</code> jug and leaves <code>4 L</code> in the <code>5 L</code> jug."
+    ],
+    "keyInsight": "Repeatedly transferring water between the <code>5 L</code> and <code>3 L</code> jugs isolates a <code>2 L</code> remainder inside the <code>3 L</code> jug, leaving just <code>1 L</code> of headroom so a subsequent pour out of the full <code>5 L</code> jug creates the desired <code>4 L</code>.",
+    "steps": [
+      "Represent states as <code>(3L, 5L, 8L)</code> starting from <code>(0, 0, 8)</code>.",
+      "Pour <code>8L → 5L</code> to reach <code>(0, 5, 3)</code>.",
+      "Pour <code>5L → 3L</code> to reach <code>(3, 2, 3)</code>, isolating <code>2 L</code> in the <code>5 L</code> jug.",
+      "Pour <code>3L → 8L</code> to reach <code>(0, 2, 6)</code>, then move that <code>2 L</code> via <code>5L → 3L</code> to get <code>(2, 0, 6)</code>.",
+      "Refill the <code>5 L</code> jug via <code>8L → 5L</code> to reach <code>(2, 5, 1)</code>.",
+      "Top off the <code>3 L</code> jug from the <code>5 L</code> jug (transferring <code>1 L</code>) to get <code>(3, 4, 1)</code>.",
+      "Empty the <code>3 L</code> jug back into the <code>8 L</code> jug (<code>3L → 8L</code>) to finish at <code>(0, 4, 4)</code>."
+    ],
+    "answer": "Achieved in <b>7 pours</b>: <code>(0,0,8) → (0,5,3) → (3,2,3) → (0,2,6) → (2,0,6) → (2,5,1) → (3,4,1) → (0,4,4)</code>.",
+    "followUps": [
+      "Can you reach <code>(0, 4, 4)</code> in 7 pours by pouring into the <code>3 L</code> jug first instead of the <code>5 L</code> jug, or does that take more steps?",
+      "In general, which target volumes are reachable with jugs of capacities <code>a</code>, <code>b</code>, and <code>a + b</code>?"
+    ],
+    "interviewTip": "Write the state vector <code>(c3, c5, c8)</code> after every pour so the sum invariance (<code>8 L</code>) is visibly verified at each step."
+  },
+  {
+    "id": "divide-a-square-into-5-parts-such-that-4-parts-among-them-are-equal",
+    "difficulty": "easy",
+    "techniques": [
+      "geometry",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Divide a square into <strong>5 parts</strong> such that <strong>4 of the parts are equal</strong>, under the constraint that you must draw the division without lifting your pen from the paper even once.</p>",
+    "mockReady": true,
+    "summary": "Partition a square into 5 non-overlapping regions in a single continuous stroke without lifting your pen, so that 4 of the 5 regions are identical in shape and area.",
+    "hints": [
+      "A square has four identical corners related by <code>90°</code> rotations.",
+      "What symmetric curved boundary placed inside the square touches all four edges without dividing the interior into extra pieces?",
+      "Consider the largest circle that fits entirely inside the square."
+    ],
+    "keyInsight": "Inscribing the largest possible circle inside the square leaves one central circular disk plus four identical corner regions carved between the circle and the square's vertices.",
+    "steps": [
+      "Locate the center of the square and set a radius equal to half the square's side length.",
+      "Draw the <b>inscribed circle</b> in one continuous closed loop without lifting the pen, touching each of the four sides tangentially at its midpoint.",
+      "Count the resulting disjoint regions: <b>1</b> circular region in the center plus <b>4</b> outer corner regions.",
+      "By the square's <code>90°</code> rotational symmetry around its center, all 4 corner regions are congruent in both shape and area."
+    ],
+    "answer": "Draw the <b>inscribed circle</b> in a single continuous stroke without lifting your pen, touching all four side midpoints; this splits the square into 1 inner circle and <b>4 congruent corner regions</b>.",
+    "followUps": [
+      "Can you solve the same problem using only straight line segments instead of curves?",
+      "If the square has side length <code>s</code>, what is the area of each of the 4 equal corner pieces?"
+    ],
+    "interviewTip": "State immediately whether 'equal' means equal in area or strictly congruent—the inscribed circle satisfies both, making it the cleanest possible construction."
+  }
+]

@@ -4,7 +4,7 @@
     "title": "Golf Balls in a School Bus",
     "categories": ["Estimation (Fermi)"],
     "companies": ["Google"],
-    "problem": "<p>How many standard golf balls can fit inside a typical full-sized school bus?</p><p>State your assumptions clearly (interior dimensions, obstructions such as seats, and sphere packing efficiency) and arrive at a well-justified order-of-magnitude estimate.</p>",
+    "problem": "<p>How many standard golf balls can fit inside a typical full-sized school bus (in normal operating condition, with seats installed)?</p><p>State your assumptions clearly and derive a well-justified order-of-magnitude estimate.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["estimation", "geometry"],
@@ -29,14 +29,15 @@
       "What if the bus is packed tightly in a hexagonal close-packed lattice instead of poured randomly?",
       "How much would the bus weigh if filled with 600,000 golf balls (each ~45.9 g)?"
     ],
-    "interviewTip": "Interviewers do not have a secret exact number in mind; they test structured decomposition, clean unit conversions, realistic sanity checks, and whether you remember non-trivial constraints like seats and sphere packing density."
+    "interviewTip": "Interviewers do not have a secret exact number in mind; they test structured decomposition, clean unit conversions, realistic sanity checks, and whether you remember non-trivial constraints like seats and sphere packing density.",
+    "mockReady": true
   },
   {
     "id": "classic-piano-tuners-in-chicago",
     "title": "Piano Tuners in Chicago",
     "categories": ["Estimation (Fermi)"],
     "companies": ["Google", "McKinsey", "Goldman Sachs"],
-    "problem": "<p>How many piano tuners work in the city of Chicago?</p><p>Using reasonable real-world assumptions about population, piano ownership, tuning frequency, and a tuner's workload, derive a clean back-of-the-envelope estimate.</p>",
+    "problem": "<p>How many piano tuners work in the city of Chicago?</p><p>State your real-world assumptions clearly and derive a clean back-of-the-envelope estimate.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["estimation", "rate-time-work"],
@@ -50,7 +51,7 @@
     "steps": [
       "Estimate Chicago's population at ~2.7–3.0 million people. At ~2.7 people per household, there are roughly 1,000,000 households.",
       "Assume ~2–3% of households own a piano (around 25,000 household pianos), and add ~10,000–15,000 institutional pianos across schools, churches, universities, bars, and studios, giving ~40,000 pianos total.",
-      "Suppose an average piano is tuned about once per year (frequent players tune twice a year, casual owners less often), yielding ~40,000–50,000 tunings per year.",
+      "Suppose an average piano is tuned slightly over once per year (~1.1 times/year: frequent players and venues tune twice a year, casual owners less often), yielding ~45,000 tunings per year.",
       "Estimate one tuner's capacity: a tuning takes ~1.5–2 hours plus travel time, so a full-time tuner completes about 3 pianos per day.",
       "Working ~5 days/week for ~50 weeks/year (250 workdays), one tuner performs 3 × 250 = 750 tunings per year.",
       "Divide annual demand by annual capacity per tuner: 45,000 / 750 = 60 tuners (with a wider plausible range of ~60 to 150 accounting for metro spillover and part-time tuners)."
@@ -61,14 +62,15 @@
       "If half of piano owners only tune their piano once every three years, how does the workforce size change?",
       "How could you validate this estimate quickly using public business directory data?"
     ],
-    "interviewTip": "State each assumption aloud with a sensible round number, keep the arithmetic simple enough to verify mentally, and call out both demand-side and supply-side edge cases such as institutional pianos and commute time."
+    "interviewTip": "State each assumption aloud with a sensible round number, keep the arithmetic simple enough to verify mentally, and call out both demand-side and supply-side edge cases such as institutional pianos and commute time.",
+    "mockReady": true
   },
   {
     "id": "classic-gas-stations-in-us",
     "title": "Gas Stations in the United States",
     "categories": ["Estimation (Fermi)"],
     "companies": ["Google", "Microsoft"],
-    "problem": "<p>Estimate the total number of retail gas stations in the United States.</p><p>Build your estimate from first principles using either vehicle fill-up demand vs. station capacity, or geographic/population density, and cross-check your result.</p>",
+    "problem": "<p>Estimate the total number of retail gas stations in the United States.</p><p>State your assumptions clearly, derive an estimate from first principles, and cross-check your result.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["estimation", "rate-time-work"],
@@ -93,14 +95,15 @@
       "How does rural highway spacing affect utilization compared to dense urban stations?",
       "If EV adoption reaches 30% of passenger vehicles, how might station count change?"
     ],
-    "interviewTip": "Cross-checking a flow-balance estimate with a quick per-capita sanity check (~330M / 120k ≈ 2,750 people per gas station, which matches everyday neighborhood intuition) signals strong analytical rigor."
+    "interviewTip": "Cross-checking a flow-balance estimate with a quick per-capita sanity check (~330M / 120k ≈ 2,750 people per gas station, which matches everyday neighborhood intuition) signals strong analytical rigor.",
+    "mockReady": true
   },
   {
     "id": "classic-rand7-from-rand5",
     "title": "Generate Rand7() Using Rand5()",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Microsoft", "Meta", "Jane Street"],
-    "problem": "<p>You are given a function <code>rand5()</code> that returns a uniformly random integer in <code>{1, 2, 3, 4, 5}</code>.</p><p>Write an algorithm to implement <code>rand7()</code> that returns a uniformly random integer in <code>{1, 2, 3, 4, 5, 6, 7}</code> using only calls to <code>rand5()</code>, and compute the expected number of <code>rand5()</code> calls per <code>rand7()</code> call.</p>",
+    "problem": "<p>You are given a function <code>rand5()</code> that returns an independent, uniformly random integer in <code>{1, 2, 3, 4, 5}</code> on each call.</p><p>Write an algorithm to implement <code>rand7()</code> that returns an exactly uniformly random integer in <code>{1, 2, 3, 4, 5, 6, 7}</code> using only calls to <code>rand5()</code>, and compute the expected number of <code>rand5()</code> calls per <code>rand7()</code> call.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["probability", "expected-value", "combinatorics"],
@@ -125,14 +128,15 @@
       "What is the information-theoretic lower bound on expected rand5() calls per rand7() output?",
       "How would you implement rand10() from rand7()?"
     ],
-    "interviewTip": "Always check divisibility of the sample space size (5^k mod 7 != 0) upfront to justify why rejection sampling (an unbounded loop with O(1) expected iterations) is mathematically necessary for exact uniformity."
+    "interviewTip": "Always check divisibility of the sample space size (5^k mod 7 != 0) upfront to justify why rejection sampling (an unbounded loop with O(1) expected iterations) is mathematically necessary for exact uniformity.",
+    "mockReady": true
   },
   {
     "id": "classic-floyd-cycle-detection",
     "title": "Floyd's Tortoise and Hare Cycle Detection",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Microsoft", "Amazon", "Meta"],
-    "problem": "<p>Given the head of a singly linked list, determine whether the list contains a cycle using <code>O(n)</code> time and <code>O(1)</code> extra space.</p><p>If a cycle exists, also find and return the exact node where the cycle begins, and prove why your algorithm works.</p>",
+    "problem": "<p>Given the head of a singly linked list of <code>n</code> nodes, determine whether the list contains a cycle using <code>O(n)</code> time and <code>O(1)</code> extra space.</p><p>If a cycle exists, find and return the exact node where the cycle begins (otherwise return <code>null</code>), and prove why your algorithm works.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["number-theory", "rate-time-work"],
@@ -145,7 +149,7 @@
     "keyInsight": "At the first collision, the fast pointer has traveled twice as far as the slow pointer, forcing the distance from head to cycle entry to equal the remaining distance around the cycle (modulo cycle length).",
     "steps": [
       "Initialize two pointers <code>slow = head</code> and <code>fast = head</code>. In each iteration, advance <code>slow = slow.next</code> and <code>fast = fast.next.next</code>.",
-      "If <code>fast</code> or <code>fast.next</code> becomes <code>null</code>, there is no cycle.",
+      "If <code>head == null</code>, or if <code>fast</code> or <code>fast.next</code> becomes <code>null</code>, return <code>null</code> (there is no cycle).",
       "If a cycle of length C exists after a non-cyclic prefix of length L, <code>slow</code> enters the cycle after L steps while <code>fast</code> is already inside. On each subsequent step their cyclic separation decreases by 1 (since 2 - 1 = 1), so they must collide within at most C steps.",
       "Suppose they meet at distance d past the cycle start. Then <code>slow</code> traveled <code>L + d</code> steps, and <code>fast</code> traveled <code>2(L + d)</code> steps, which also equals <code>L + d + kC</code> for some integer <code>k >= 1</code>.",
       "Equating distances gives <code>2(L + d) = L + d + kC</code>, so <code>L + d = kC</code>, or equivalently <code>L = kC - d = (k - 1)C + (C - d)</code>.",
@@ -157,14 +161,15 @@
       "How does this solve 'Find the Duplicate Number' in an array of n+1 integers in [1..n] with O(1) extra space?",
       "Why might speed 3 vs. speed 1 still work, or can it take more iterations?"
     ],
-    "interviewTip": "Be ready to write the algebraic proof 2(L + d) = L + d + kC cleanly on the whiteboard—merely quoting the two-pointer trick without proving Phase 2 is a common reason candidates get dinged."
+    "interviewTip": "Be ready to write the algebraic proof 2(L + d) = L + d + kC cleanly on the whiteboard—merely quoting the two-pointer trick without proving Phase 2 is a common reason candidates get dinged.",
+    "mockReady": true
   },
   {
     "id": "classic-find-the-celebrity",
     "title": "Find the Celebrity in O(n) Time",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Microsoft", "Amazon", "Meta"],
-    "problem": "<p>At a party of <code>n</code> people labeled <code>0</code> to <code>n - 1</code>, a <b>celebrity</b> is someone whom everyone else knows, but who knows nobody else (i.e., for celebrity <code>c</code>, <code>knows(i, c) == true</code> and <code>knows(c, i) == false</code> for all <code>i != c</code>).</p><p>You may only ask questions via an oracle <code>knows(a, b)</code>. Find the celebrity (or determine none exists) using <code>O(n)</code> calls to <code>knows</code> and <code>O(1)</code> extra space.</p>",
+    "problem": "<p>At a party of <code>n &gt;= 1</code> people labeled <code>0</code> to <code>n - 1</code>, a <b>celebrity</b> is someone whom everyone else knows, but who knows nobody else (i.e., for celebrity <code>c</code>, <code>knows(i, c) == true</code> and <code>knows(c, i) == false</code> for all <code>i != c</code>).</p><p>You may only ask questions via an oracle <code>knows(a, b)</code>. Find the celebrity (or return <code>-1</code> if none exists) using <code>O(n)</code> calls to <code>knows</code> and <code>O(1)</code> extra space.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["greedy", "case-analysis"],
@@ -189,14 +194,15 @@
       "What if there could be zero celebrities? Why is the second pass essential in that case?",
       "What is the lower bound on queries needed to identify and verify a celebrity among n people?"
     ],
-    "interviewTip": "Explicitly point out why the verification pass is mandatory: the elimination pass only guarantees that no eliminated person is a celebrity, not that the survivor actually is one."
+    "interviewTip": "Explicitly point out why the verification pass is mandatory: the elimination pass only guarantees that no eliminated person is a celebrity, not that the survivor actually is one.",
+    "mockReady": true
   },
   {
     "id": "classic-boyer-moore-majority-vote",
     "title": "Boyer-Moore Majority Vote",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Amazon", "Microsoft"],
-    "problem": "<p>Given an array of <code>n</code> elements, find the majority element—an element that appears strictly more than <code>⌊n / 2⌋</code> times—using <code>O(n)</code> time and <code>O(1)</code> auxiliary space.</p><p>Explain both how the single-pass voting algorithm works and what happens if a majority element is not guaranteed to exist.</p>",
+    "problem": "<p>Given a non-empty array of <code>n</code> elements, find the majority element—an element that appears strictly more than <code>⌊n / 2⌋</code> times—using <code>O(n)</code> time and <code>O(1)</code> auxiliary space.</p><p>Explain why your algorithm is correct, and handle the case where a strict majority element is not guaranteed to exist in the input.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["greedy", "parity-invariant"],
@@ -221,14 +227,15 @@
       "Give an example where no majority exists and Boyer-Moore returns an arbitrary element if you skip the verification pass.",
       "Can this algorithm run in a single streaming pass without knowing n in advance if a majority is guaranteed?"
     ],
-    "interviewTip": "Frame the proof around pair-cancellation rather than just reciting the code: explaining that cancelling two different elements preserves any >50% majority immediately shows deep intuition, and smoothly sets up the k-1 counters generalization for > n/k."
+    "interviewTip": "Frame the proof around pair-cancellation rather than just reciting the code: explaining that cancelling two different elements preserves any >50% majority immediately shows deep intuition, and smoothly sets up the k-1 counters generalization for > n/k.",
+    "mockReady": true
   },
   {
     "id": "classic-reservoir-sampling",
     "title": "Reservoir Sampling (Uniform Random Line from a Stream)",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Meta", "Jane Street"],
-    "problem": "<p>You are given a stream (or huge file) of items whose total length <code>n</code> is unknown in advance and too large to store in memory.</p><p>Design an algorithm that makes a single pass over the stream using <code>O(1)</code> space and selects one item uniformly at random (each item chosen with probability <code>1 / n</code>).</p>",
+    "problem": "<p>You are given a non-empty stream (or huge file) of items whose total length <code>n</code> is unknown in advance and too large to store in memory.</p><p>Design an algorithm that makes a single pass over the stream using <code>O(1)</code> space and selects one item uniformly at random (each item chosen with probability <code>1 / n</code>).</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["probability", "induction"],
@@ -253,7 +260,8 @@
       "How does weighted reservoir sampling work when each item has a positive weight w_i?",
       "Why is calling rand() % i slightly biased when i does not divide RAND_MAX + 1?"
     ],
-    "interviewTip": "Write out the two-line induction proof cleanly—interviewers ask this puzzle specifically to see if you can prove uniformity rather than just guessing 'replace with probability 1/i'."
+    "interviewTip": "Write out the two-line induction proof cleanly—interviewers ask this puzzle specifically to see if you can prove uniformity rather than just guessing 'replace with probability 1/i'.",
+    "mockReady": true
   },
   {
     "id": "classic-single-unique-number-xor",
@@ -285,14 +293,15 @@
       "How do you solve it in O(n) time and O(1) space if every other number appears THREE times?",
       "How can XOR find one missing number in an array containing n distinct numbers from 0..n?"
     ],
-    "interviewTip": "After giving the one-line XOR solution, mention the 'two unique numbers' extension (split by any set bit in total_xor) proactively—interviewers almost always ask it next."
+    "interviewTip": "After giving the one-line XOR solution, mention the 'two unique numbers' extension (split by any set bit in total_xor) proactively—interviewers almost always ask it next.",
+    "mockReady": true
   },
   {
     "id": "classic-fisher-yates-shuffle",
     "title": "Fisher-Yates Unbiased Array Shuffle",
     "categories": ["Programming Puzzles"],
     "companies": ["Google", "Microsoft", "Jane Street"],
-    "problem": "<p>Given an array of <code>n</code> distinct elements and a uniform random integer generator <code>randRange(lo, hi)</code>, shuffle the array in-place in <code>O(n)</code> time so that every one of the <code>n!</code> permutations is equally likely.</p><p>Also explain why the naive loop <code>for i = 0..n-1: swap(a[i], a[randRange(0, n-1)])</code> is mathematically biased.</p>",
+    "problem": "<p>Given an array of <code>n &gt;= 1</code> distinct elements and a uniform random integer generator <code>randRange(lo, hi)</code> (inclusive of both endpoints), shuffle the array in-place in <code>O(n)</code> time so that every one of the <code>n!</code> permutations is equally likely.</p><p>Also explain why the naive loop <code>for i = 0..n-1: swap(a[i], a[randRange(0, n-1)])</code> is mathematically biased for <code>n &gt;= 3</code>.</p>",
     "source": "classic",
     "difficulty": "medium",
     "techniques": ["probability", "combinatorics", "induction"],
@@ -317,7 +326,8 @@
       "How can you generate a uniformly random subset of size k from an array of size n in O(k) time?",
       "If n = 52 (a deck of cards), how many bits of randomness are needed at minimum to represent all 52! permutations?"
     ],
-    "interviewTip": "Using the n = 3 divisibility argument (6 does not divide 27) is the fastest, cleanest way in an interview to prove the naive shuffle is broken before presenting Fisher-Yates."
+    "interviewTip": "Using the n = 3 divisibility argument (6 does not divide 27) is the fastest, cleanest way in an interview to prove the naive shuffle is broken before presenting Fisher-Yates.",
+    "mockReady": true
   },
   {
     "id": "classic-power-of-two-o1",
@@ -349,6 +359,7 @@
       "How can you count the number of set bits (popcount) in an integer using the n & (n - 1) trick?",
       "Why does checking INT_MIN in C/C++ require guarding n > 0 before computing n - 1?"
     ],
-    "interviewTip": "Always explicitly test n = 0 and negative inputs like -2147483648 (INT_MIN); forgetting the n > 0 guard is the #1 bug candidates make on this classic warm-up."
+    "interviewTip": "Always explicitly test n = 0 and negative inputs like -2147483648 (INT_MIN); forgetting the n > 0 guard is the #1 bug candidates make on this classic warm-up.",
+    "mockReady": true
   }
 ]

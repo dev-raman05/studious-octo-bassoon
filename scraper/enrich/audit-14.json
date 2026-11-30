@@ -1,0 +1,469 @@
+[
+  {
+    "id": "numbers-in-geometrical-figure",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "geometry",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Numbers are placed in different segments of one or more geometric figures, with one segment left blank in the final figure. Analyze the arithmetic pattern connecting the numbers in the completed segments or figures and determine the missing number that belongs in the blank segment.</p>",
+    "mockReady": false,
+    "summary": "Deduce the hidden arithmetic rule connecting numbers placed in sectors, centers, or vertices of geometric diagrams to determine a missing entry.",
+    "hints": [
+      "Check spatial symmetry first: compare opposite sectors in circles or vertices relative to an interior number in triangles.",
+      "Test elementary combinations—sums, differences, products, squares, and square roots—on the fully labeled figures before touching the incomplete one.",
+      "Verify that your candidate formula holds identically across every complete example or sector pair."
+    ],
+    "keyInsight": "Geometric number puzzles encode one consistent invariant across symmetric regions (such as opposite circle wedges or triangle corners mapped to the center); isolating that invariant immediately locks down the missing value.",
+    "steps": [
+      "Inspect the diagram layout to group entries by geometric role (e.g., opposite wedges of a circle, outer ring vs. inner core, or corners vs. interior).",
+      "For paired opposite circle sectors (like <code>5 -> 30</code> and <code>6 -> 41</code>), test simple polynomial offsets: each outer value <code>n</code> maps to <code>n^2 + 5</code>, predicting <code>7^2 + 5 = 54</code>.",
+      "For multi-input circles with a central total (like outer inputs <code>7, 5, 4</code> yielding <code>112</code>), factor the center value: <code>(7 + 5 + 4) * 7 = 112</code> reveals summing the rim and multiplying by the top entry, predicting <code>(8 + 3 + 6) * 8 = 136</code>.",
+      "For triangles with perfect-square corners (like <code>25, 49, 16</code> yielding center <code>8</code>), take square roots first: <code>(5 + 7 + 4) / 2 = 8</code>, predicting <code>(8 + 3 + 9) / 2 = 10</code> for corners <code>64, 9, 81</code>.",
+      "Always cross-check the inferred rule against every completed sector or reference figure before finalizing."
+    ],
+    "answer": "Identify the invariant mapping across completed symmetric parts (yielding <b>54</b>, <b>136</b>, and <b>10</b> in the three classic circle and triangle patterns).",
+    "followUps": [
+      "What systematic checklist of operations helps you crack unfamiliar figure-number puzzles under time pressure?",
+      "When two simple formulas both fit a single example figure, how do you decide which rule is intended?"
+    ],
+    "interviewTip": "State the geometric pairing you are testing (opposite sectors, clockwise progression, or corner-to-center aggregation) out loud so your reasoning stays structured."
+  },
+  {
+    "id": "octopus-empire",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>In an underwater empire, a king octopus has four servants, each with <b>6</b>, <b>7</b>, or <b>8</b> legs. Seven-legged servants always lie, whereas 6-legged and 8-legged servants always tell the truth.</p><p>One day, the four servants gather before the king and make the following statements:</p><ul><li><b>Servant A:</b> \"Altogether, we have 28 legs.\"</li><li><b>Servant B:</b> \"Altogether, we have 27 legs.\"</li><li><b>Servant C:</b> \"Altogether, we have 26 legs.\"</li><li><b>Servant D:</b> \"Altogether, we have 25 legs.\"</li></ul><p>How can the king determine which servant is telling the truth?</p>",
+    "mockReady": true,
+    "summary": "Four undersea servants—each having 6, 7, or 8 legs where 7-legged ones always lie and others always tell the truth—make four conflicting claims about their combined leg count.",
+    "hints": [
+      "Since all four total-count claims are distinct, how many of the speakers can possibly be telling the truth?",
+      "Everyone who lies must have exactly 7 legs; test what happens if all four speakers are lying.",
+      "Now test the only remaining possibility: three liars plus one truthful speaker with either 6 or 8 legs."
+    ],
+    "keyInsight": "Mutually incompatible claims mean at most one speaker tells the truth, and assuming all four lie produces a total of <code>4 * 7 = 28</code> that validates the first speaker's claim—an immediate contradiction.",
+    "steps": [
+      "Observe that the four claims (28, 27, 26, 25) cannot simultaneously be true, so at most one servant tells the truth and at least three lie.",
+      "Suppose all four lie: every liar has 7 legs, giving <code>4 * 7 = 28</code> legs in total, which makes Speaker A's claim of 28 true—contradicting the premise that A lied.",
+      "Therefore, exactly three servants lie (contributing <code>3 * 7 = 21</code> legs) and one tells the truth (contributing either 6 or 8 legs).",
+      "Compute the two possible sums: <code>21 + 6 = 27</code> or <code>21 + 8 = 29</code>.",
+      "Compare against the claims: nobody claimed 29, while Speaker B claimed 27, so B tells the truth with 6 legs and A, C, and D lie with 7 legs each."
+    ],
+    "answer": "<b>Servant B</b> is the truthful speaker (6 legs); A, C, and D all lie (7 legs each), giving <b>27 legs</b> in total.",
+    "followUps": [
+      "What if the truth-tellers could have either 6 or 9 legs instead of 6 or 8?",
+      "Could a similar setup with five servants and one extra statement create a unique solution if 6- and 8-legged speakers both appeared?"
+    ],
+    "interviewTip": "Highlight the mutually-exclusive-claims shortcut right away—it shrinks the search space from <code>3^4 = 81</code> assignments down to just two cases."
+  },
+  {
+    "id": "one-mile-on-the-globe-mcq",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>How many points exist on the Earth's surface from which, if you travel 1 mile south, then 1 mile east, and finally 1 mile north, you return to your exact starting point?</p>",
+    "mockReady": true,
+    "summary": "Count every starting location on Earth from which traveling 1 mile south, 1 mile east, and 1 mile north brings you right back to where you started.",
+    "hints": [
+      "The classic answer is a single polar point, but spherical geometry hides additional families of solutions near the opposite pole.",
+      "Think about what happens if your 1-mile eastward leg traces an entire circle of latitude and lands back at the exact same meridian.",
+      "Can your eastward trek wrap around a tiny latitude circle more than once?"
+    ],
+    "keyInsight": "Beyond the North Pole, any point lying 1 mile north of a southern latitude circle whose circumference is <code>1 / n</code> miles (for any integer <code>n >= 1</code>) returns you to the start after <code>n</code> complete loops eastward.",
+    "steps": [
+      "Start at the North Pole: going 1 mile south along any meridian, 1 mile east along that latitude, and 1 mile north along the new meridian returns directly to the North Pole (1 point).",
+      "Check the South Pole: you cannot travel south from it, so the South Pole itself is not a valid starting point.",
+      "Near the South Pole, locate the latitude circle whose circumference equals exactly 1 mile (roughly <code>1 / (2 * pi)</code> miles from the South Pole).",
+      "Begin at any point 1 mile north of that 1-mile circle: 1 mile south reaches the circle, 1 mile east completes one full revolution back to the same spot on the circle, and 1 mile north retraces your path to the origin.",
+      "Generalize to every latitude circle near the South Pole of circumference <code>1 / n</code> miles for any positive integer <code>n</code> (<code>n = 1, 2, 3, ...</code>), where 1 mile east completes <code>n</code> full revolutions.",
+      "Note that starting 1 mile north of the South Pole itself fails because moving 1 mile south reaches the pole where eastward movement is undefined; every finite <code>n >= 1</code> gives a full circle of uncountably many points."
+    ],
+    "answer": "<b>Infinitely many points</b>: the North Pole (1 point) plus all points on countably infinitely many latitude circles located 1 mile north of southern circles of circumference <code>1 / n</code> miles (for every positive integer <code>n >= 1</code>).",
+    "followUps": [
+      "Why is the circle exactly 1 mile north of the South Pole excluded even though it is the limit as <code>n -> infinity</code>?",
+      "How does the answer change if the journey is 1 mile north, 1 mile east, then 1 mile south instead?"
+    ],
+    "interviewTip": "Give the North Pole first to show baseline intuition, then immediately reveal the <code>1 / n</code> South Pole rings—including <code>n > 1</code> multi-loop rings is what separates a strong answer from a partial one."
+  },
+  {
+    "id": "paper-ball-and-three-friends",
+    "difficulty": "hard",
+    "techniques": [
+      "probability",
+      "game-theory",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>Three friends—<b>A</b>, <b>B</b>, and <b>C</b>—play an elimination game with a paper ball in repeating turn order <b>A, B, C</b> until only one player remains. On a player's turn, they may throw at any other remaining player; anyone who is hit is immediately eliminated.</p><p>Their accuracies are <b>0.3</b> for A, <b>0.5</b> for B, and <b>1.0</b> (100%) for C. Assuming all players play rationally to maximize their own chance of winning, what opening strategy maximizes A's probability of winning?</p>",
+    "mockReady": true,
+    "summary": "Three players—A (30% accuracy), B (50% accuracy), and C (100% accuracy)—take turns throwing in cyclic order A, B, C until only one remains; determine A's optimal opening move.",
+    "hints": [
+      "Work backwards from two-player endgames assuming every player acts rationally to maximize their own survival.",
+      "Check what happens to A immediately if A eliminates B on the very first throw.",
+      "Compare A trying to hit C on the first turn against intentionally throwing a miss so B and C must fight each other first."
+    ],
+    "keyInsight": "If A shoots accurately right away, A either gets immediately eliminated by C (if A hits B) or hands B the first shot in a duel (if A hits C); intentionally missing forces B and C to duel first and guarantees A the opening shot in the remaining 1v1.",
+    "steps": [
+      "Compute A's win chance in a 1v1 against B when A shoots first (<code>q</code>): <code>q = 0.3 + 0.7 * 0.5 * q</code>, which solves to <code>0.65q = 0.3</code>, so <code>q = 6 / 13</code> (~46.15%).",
+      "In a 1v1 where B shoots first against A, B hits with probability 0.5 or misses and passes the turn to A, giving A win chance <code>0.5 * (6 / 13) = 3 / 13</code> (~23.08%).",
+      "In a 1v1 against C (100% accurate), A wins with prob <code>0.3</code> if A shoots first and <code>0</code> if C shoots first.",
+      "Now evaluate A's three opening choices: hitting B leaves A vs. C with C shooting first, yielding <code>0%</code> win chance—strictly awful.",
+      "If A aims at C and hits (prob 0.3), A enters a 1v1 with B shooting first (win prob <code>3 / 13</code>); if A misses (prob 0.7), it becomes B's turn with all three alive.",
+      "On B's turn with all three alive, B must target C (hitting A leaves B to be eliminated by C with certainty). If B hits C (0.5), A shoots first vs. B (win prob <code>6 / 13</code>); if B misses C (0.5), C eliminates B (the stronger threat) and A shoots first vs. C (win prob <code>0.3</code>).",
+      "Thus, after A misses (whether intentionally or accidentally), A wins with probability <code>0.5 * (6 / 13) + 0.5 * 0.3 = 99 / 260</code> (~38.08%), whereas aiming at C yields only <code>0.3 * (3 / 13) + 0.7 * (99 / 260) = 87.3 / 260</code> (~33.58%)."
+    ],
+    "answer": "<b>A should intentionally miss</b> on the opening turn, maximizing A's survival probability to <b>99 / 260 (~38.08%)</b>.",
+    "followUps": [
+      "What happens if C is also allowed to miss intentionally on C's turn?",
+      "For what range of A's accuracy does intentionally missing remain strictly better than aiming at C?"
+    ],
+    "interviewTip": "Always solve the 2-player subgames first and write down the probabilities before analyzing Turn 1—backward induction turns a confusing three-way duel into clean algebra."
+  },
+  {
+    "id": "paradox-dragons",
+    "difficulty": "hard",
+    "techniques": [
+      "case-analysis",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>There are three dragons: one always tells the truth, one always lies, and one alternates between truth and lies. Ram has the following exchange with them:</p><ul><li><b>Dragon 1:</b> \"You may ask us one question, then you must guess which dragon is which.\"</li><li><b>Dragon 2:</b> \"He's lying. You may ask three questions.\"</li><li><b>Dragon 3:</b> \"Oh no. It's definitely one question.\"</li></ul><p>Ram then asks Dragon 1: \"What would the second dragon say if I asked whether the third dragon was lying when it agreed with the first dragon that I could ask only one question?\"</p><p><b>Dragon 1</b> replies: \"He'd say, 'Yes, the third dragon was lying.'\"</p><p>Ram next asks a second question addressed to all three dragons, and they remain completely silent—at which point Ram solves the puzzle. How did he identify each dragon?</p>",
+    "mockReady": true,
+    "summary": "Deduce which of three dragons is the Truth-teller, Liar, and Alternator using their disagreement over how many questions you get, one nested question to Dragon 1, and their silence when you ask a second question.",
+    "hints": [
+      "Why did all three dragons ignore the second question? That fact reveals the truthfulness of every dragon's opening claim.",
+      "Since two dragons agreed on the true opening claim, one of those two must be the Truth-teller and the other must be the Alternator.",
+      "Knowing the remaining dragon is definitely the Liar, compute the true answer to the nested question and compare it with Dragon 1's reply."
+    ],
+    "keyInsight": "Silence on the second question proves only one question was permitted—exposing Dragon 2 as the Liar and forcing Dragon 1 and Dragon 3 to be the Truth-teller and Alternator—and Dragon 1's second answer decides which is which.",
+    "steps": [
+      "Observe that the dragons ignored the second question, proving only one question was actually allowed.",
+      "Therefore, in their opening remarks, Dragon 1 and Dragon 3 both spoke the truth ('one question'), while Dragon 2 lied ('three questions').",
+      "Because there is only one Truth-teller and one Alternator, those two roles must belong to Dragon 1 and Dragon 3 in some order, leaving <b>Dragon 2 as the Liar</b>.",
+      "Evaluate the nested question posed to Dragon 1: Dragon 3 actually told the truth initially (was NOT lying), so if you asked Dragon 2 (the Liar) whether Dragon 3 lied, Dragon 2 would falsely answer 'Yes'.",
+      "Thus, the objectively true response to 'What would Dragon 2 say...?' is 'Yes, Dragon 3 was lying.'",
+      "Dragon 1 replied 'Yes, the 3rd dragon was lying,' which means Dragon 1's second statement was also truthful.",
+      "An Alternator who opened with a truth would have to lie on the second statement, so Dragon 1 must be the Truth-teller and Dragon 3 must be the Alternator."
+    ],
+    "answer": "<b>Dragon 1</b> is the Truth-teller, <b>Dragon 2</b> is the Liar, and <b>Dragon 3</b> is the Alternator.",
+    "followUps": [
+      "Could Ram still solve the puzzle if Dragon 1 had instead answered 'No' to the nested question?",
+      "If the Alternator starts with a lie instead of a truth, does the deduction still hold?"
+    ],
+    "interviewTip": "Explicitly state the truth value of each dragon's 1st and 2nd statements side-by-side; nested liar questions become effortless once you lock down the Liar's identity first."
+  },
+  {
+    "id": "pay-an-employee-using-a-gold-rod-of-7-units",
+    "difficulty": "medium",
+    "techniques": [
+      "binary-encoding",
+      "bit-manipulation"
+    ],
+    "cleanProblem": "<p>An employee works for an employer for 7 days, and the employer has a single gold rod of length 7 units. At the end of each day (from day 1 through day 7), the employee's total gold must increase by 1 unit (holding 1 unit after day 1, 2 units after day 2, ..., and 7 units after day 7). The employee cannot spend or break any piece of gold received.</p><p>How can the employer pay the employee every day while making at most <b>2 cuts</b> in the rod?</p>",
+    "mockReady": true,
+    "summary": "Pay a worker exactly 1 unit of gold cumulatively at the end of each of 7 days using a single 7-unit gold bar and at most two cuts, assuming the worker retains all previously received pieces.",
+    "hints": [
+      "With two cuts you create three segments; you don't need seven separate 1-unit pieces if the worker can give change.",
+      "Think about which three positive integers can add up to every integer from 1 through 7.",
+      "Look at the binary representations of numbers from 1 to 7."
+    ],
+    "keyInsight": "Cutting the 7-unit bar into binary powers <code>1</code>, <code>2</code>, and <code>4</code> lets you represent every integer from 1 to 7 by swapping smaller pieces back like making change.",
+    "steps": [
+      "Make two cuts to divide the 7-unit bar into pieces of length <b>1, 2, and 4</b> units.",
+      "Day 1: Give the 1-unit piece (worker holds <code>1</code>).",
+      "Day 2: Give the 2-unit piece and take back the 1-unit piece (worker holds <code>2</code>).",
+      "Day 3: Give the 1-unit piece (worker holds <code>1 + 2 = 3</code>).",
+      "Day 4: Give the 4-unit piece and take back both the 1-unit and 2-unit pieces (worker holds <code>4</code>).",
+      "Day 5: Give the 1-unit piece (worker holds <code>4 + 1 = 5</code>).",
+      "Day 6: Give the 2-unit piece and take back the 1-unit piece (worker holds <code>4 + 2 = 6</code>).",
+      "Day 7: Give the remaining 1-unit piece (worker holds <code>4 + 2 + 1 = 7</code>)."
+    ],
+    "answer": "Cut the bar into segments of lengths <b>1, 2, and 4</b>, then trade pieces daily so the worker's holdings match the binary representation of each day.",
+    "followUps": [
+      "What is the longest bar you can pay out daily over <code>N</code> days using at most 3 cuts (or <code>k</code> cuts in general)?",
+      "How does the cut requirement change if the worker spends each day's 1 unit immediately and cannot make change?"
+    ],
+    "interviewTip": "Point out the generalization immediately after answering: <code>k</code> cuts yield <code>k + 1</code> pieces of sizes <code>2^0, 2^1, ..., 2^k</code>, covering up to <code>2^(k+1) - 1</code> days."
+  },
+  {
+    "id": "pirates-gems",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Seven pirates looted a chest of rare gems and went to sleep before dividing them. While the others slept, two pirates woke up and tried to divide the gems equally between themselves, leaving 1 gem left over. They woke a third pirate and tried dividing equally among three, but again 1 gem remained.</p><p>The same thing happened when they woke the fourth, fifth, and sixth pirates—in every case, 1 gem was left over. Finally, they woke the seventh pirate, and the gems divided equally among all seven with none left over. What is the minimum number of gems they could have stolen?</p>",
+    "mockReady": true,
+    "summary": "Find the smallest positive number of stolen gems that leaves 1 leftover gem when divided equally among 2, 3, 4, 5, or 6 pirates, yet divides evenly among all 7 pirates.",
+    "hints": [
+      "If removing 1 gem makes the remaining pile divisible by 2, 3, 4, 5, and 6 simultaneously, what must that reduced number be a multiple of?",
+      "Compute the least common multiple of <code>{2, 3, 4, 5, 6}</code>.",
+      "Check small multiples of that LCM plus 1 for divisibility by 7."
+    ],
+    "keyInsight": "Subtracting the leftover gem shows <code>N - 1</code> must be a multiple of <code>lcm(2, 3, 4, 5, 6) = 60</code>, reducing the problem to finding the smallest positive <code>k</code> such that <code>7</code> divides <code>60k + 1</code>.",
+    "steps": [
+      "Let <code>N</code> be the total gem count. Since dividing by 2, 3, 4, 5, or 6 always leaves remainder 1, <code>N - 1</code> is divisible by each of 2, 3, 4, 5, and 6.",
+      "Find the least common multiple: <code>lcm(2, 3, 4, 5, 6) = 60</code>, so <code>N = 60k + 1</code> for some positive integer <code>k</code>.",
+      "Apply the final condition that <code>N</code> is divisible by 7: <code>60k + 1 ≡ 0 (mod 7)</code>.",
+      "Reduce 60 modulo 7: since <code>60 = 7 * 8 + 4</code>, the congruence becomes <code>4k + 1 ≡ 0 (mod 7)</code>, or <code>4k ≡ 6 (mod 7)</code>.",
+      "Multiply both sides by 2 (or test <code>k = 1..6</code>): <code>8k ≡ k ≡ 12 ≡ 5 (mod 7)</code>, so the smallest positive integer is <code>k = 5</code>.",
+      "Compute <code>N = 60 * 5 + 1 = 301</code> and verify: <code>301 = 7 * 43</code> with remainder 1 mod 2 through 6."
+    ],
+    "answer": "<b>301 gems</b>.",
+    "followUps": [
+      "What would the next smallest valid gem count be after 301?",
+      "How does the problem generalize if an 8th pirate joined and the pile divided evenly only among 8 (still leaving 1 for 2 through 7)?"
+    ],
+    "interviewTip": "Use modular arithmetic (<code>60 ≡ 4 mod 7</code>) rather than brute-forcing multiples of 60—it demonstrates clean number-theory fluency in seconds."
+  },
+  {
+    "id": "pizza-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>At a restaurant, pizzas can only be ordered in boxes of <b>6</b>, <b>9</b>, or <b>20</b>. What is the largest total number of pizzas that cannot be ordered using any combination of these boxes?</p>",
+    "mockReady": true,
+    "summary": "When pizzas are sold only in boxes of 6, 9, and 20, find the largest total number of pizzas that cannot be formed by any combination of boxes.",
+    "hints": [
+      "Start with just the 6- and 9-pizza boxes: every combination is a multiple of 3, and which multiples of 3 can they produce?",
+      "Partition all integers by their remainder modulo 3 and see how adding one or two 20-pizza boxes shifts remainders.",
+      "Once you find 6 consecutive achievable totals (since the smallest box is 6), every larger total follows automatically by adding 6s."
+    ],
+    "keyInsight": "Boxes of 6 and 9 generate every multiple of 3 from 6 onward (missing only 3); because <code>20 ≡ 2 (mod 3)</code> and <code>40 ≡ 1 (mod 3)</code>, the largest unreachable number in each residue class is <code>3</code>, <code>20 + 3 = 23</code>, and <code>40 + 3 = 43</code>.",
+    "steps": [
+      "Notice that <code>gcd(6, 9) = 3</code>. Dividing by 3 gives sizes 2 and 3, which generate every integer <code>>= 2</code> (missing only 1); multiplying back by 3, boxes of 6 and 9 achieve <code>0</code> and every multiple of 3 that is <code>>= 6</code>, leaving <b>3</b> impossible.",
+      "Classify all integers by remainder modulo 3: <code>0 (mod 3)</code>, <code>2 (mod 3)</code>, and <code>1 (mod 3)</code>.",
+      "For <code>n ≡ 0 (mod 3)</code>, every <code>n >= 6</code> is achievable without using any 20-box.",
+      "For <code>n ≡ 2 (mod 3)</code>, subtract one 20-box (<code>20 ≡ 2 mod 3</code>): <code>n - 20</code> is divisible by 3 and achievable whenever <code>n - 20 >= 6</code> (or <code>= 0</code>), making <code>23</code> the largest unreachable value here.",
+      "For <code>n ≡ 1 (mod 3)</code>, subtract two 20-boxes (<code>40 ≡ 1 mod 3</code>): <code>n - 40</code> is divisible by 3 and achievable whenever <code>n - 40 >= 6</code> (or <code>= 0</code>), so <code>40 + 3 = 43</code> is unreachable.",
+      "Verify that six consecutive totals from 44 to 49 are reachable (<code>44=20+4*6</code>, <code>45=5*9</code>, <code>46=2*20+6</code>, <code>47=20+3*9</code>, <code>48=8*6</code>, <code>49=2*20+9</code>); adding 6s covers every integer <code>>= 44</code>."
+    ],
+    "answer": "<b>43 pizzas</b>.",
+    "followUps": [
+      "How does the Chicken McNugget Theorem give the exact largest impossible number for two coprime box sizes <code>a</code> and <code>b</code>?",
+      "If the restaurant replaced the 9-pizza box with a 10-pizza box (sizes 6, 10, 20), why would there be infinitely many impossible totals?"
+    ],
+    "interviewTip": "Explaining both the residue-class proof and the '6 consecutive numbers' induction check makes your answer airtight and shows why 43 is genuinely the maximum."
+  },
+  {
+    "id": "placing-the-numbers",
+    "difficulty": "medium",
+    "techniques": [
+      "symmetry",
+      "case-analysis",
+      "state-search"
+    ],
+    "cleanProblem": "<p>Place the numbers <code>1</code> through <code>8</code> into the eight circles in the figure below so that no two consecutive numbers (such as <code>1</code> and <code>2</code>, or <code>2</code> and <code>3</code>) occupy adjacent circles (connected horizontally, vertically, or diagonally).</p>",
+    "mockReady": false,
+    "summary": "Place the digits 1 through 8 into an 8-circle 2-4-2 grid so that no two consecutive integers occupy adjacent circles (horizontally, vertically, or diagonally).",
+    "hints": [
+      "Count the number of neighbors for each circle: the two inner circles of the middle row touch 6 of the other 7 circles.",
+      "Which numbers in 1..8 have the fewest forbidden neighbors? Put those most flexible numbers in the most constrained central slots.",
+      "Once 1 and 8 occupy the middle-inner pair, 2 and 7 are forced into the only circles not adjacent to them."
+    ],
+    "keyInsight": "Because <code>1</code> and <code>8</code> each have only one forbidden neighbor (<code>2</code> and <code>7</code>), placing <code>1</code> and <code>8</code> in the two 6-neighbor center cells immediately forces <code>2</code> and <code>7</code> into the opposite far-edge slots and collapses the rest of the board.",
+    "steps": [
+      "Examine the 2-4-2 layout (top 2 centered, middle 4, bottom 2 centered): each of the two inner-middle cells touches 6 other cells, missing only the far-edge cell on the opposite side.",
+      "Since <code>1</code> (only forbidden neighbor: <code>2</code>) and <code>8</code> (only forbidden neighbor: <code>7</code>) are the easiest values to place, assign <code>1</code> to inner-middle-left and <code>8</code> to inner-middle-right.",
+      "This forces <code>2</code> into the far-right middle cell (the unique cell not touching <code>1</code>) and <code>7</code> into the far-left middle cell (the unique cell not touching <code>8</code>).",
+      "Because <code>3</code> cannot touch <code>2</code> (at far-right middle), <code>3</code> must go into one of the left-column top/bottom cells; by vertical symmetry, place <code>3</code> at top-left.",
+      "Similarly, <code>6</code> cannot touch <code>7</code> (at far-left middle), so <code>6</code> must occupy top-right or bottom-right. Placing <code>6</code> at top-right would leave the two adjacent bottom cells for consecutive <code>4</code> and <code>5</code>—impossible—so <code>6</code> must go at bottom-right.",
+      "Of the two remaining cells (bottom-left and top-right), <code>4</code> cannot touch <code>3</code> (top-left), forcing <code>4</code> to bottom-left and <code>5</code> to top-right."
+    ],
+    "answer": "Up to horizontal and vertical reflections, the unique layout is: Top row <b>3, 5</b>; Middle row <b>7, 1, 8, 2</b>; Bottom row <b>4, 6</b>.",
+    "followUps": [
+      "Why is it helpful in constraint-satisfaction puzzles to pair the most constrained slots with the least constrained values?",
+      "Up to grid symmetries, how many distinct valid placements exist?"
+    ],
+    "interviewTip": "Frame this as constraint propagation: matching degree-6 vertices with degree-1 conflict values (<code>1</code> and <code>8</code>) turns an 8! = 40,320 search into a deterministic deduction."
+  },
+  {
+    "id": "planning-an-exhibition",
+    "difficulty": "medium",
+    "techniques": [
+      "parity-invariant",
+      "symmetry",
+      "state-search"
+    ],
+    "cleanProblem": "<p>A museum exhibition space consists of a 4×4 grid of 16 square rooms, with an interior door between every pair of horizontally or vertically adjacent rooms. In addition, each of the four rooms on the north side (<code>A1</code>–<code>A4</code> from west to east) and each of the four rooms on the south side (<code>B1</code>–<code>B4</code> from west to east) has an exterior door.</p><p>The curator wants a visitor to enter through a north-side exterior door, visit every room exactly once, and exit through a south-side exterior door, while keeping the number of unlocked doors as small as possible, as shown in the floor plan below.</p><ul><li>What is the minimum number of doors that must be open?</li><li>List all valid entrance-exit pairs <code>(Ai, Bj)</code> that allow a complete tour.</li></ul>",
+    "mockReady": true,
+    "summary": "A 4×4 grid of galleries has interior doorways between neighboring rooms and exterior doorways along the north edge (<code>A1</code>–<code>A4</code>) and south edge (<code>B1</code>–<code>B4</code>). Determine the fewest doors that must stay unlocked so a guest can enter from the north, visit all 16 rooms once without repeats, and exit to the south, and identify every valid entrance-exit combination.",
+    "hints": [
+      "Count how many rooms a single non-repeating tour visits, and how many transitions between rooms that requires.",
+      "Shade the 4×4 floor plan like a chessboard so every step through an interior doorway flips the current square's color.",
+      "Because 16 is an even count of rooms (15 interior steps), the starting gallery and finishing gallery must have opposite shades.",
+      "Compare the chessboard shade of each north room <code>A1</code>–<code>A4</code> with each south room <code>B1</code>–<code>B4</code>, then check whether every opposite-shade pair actually has a valid path."
+    ],
+    "keyInsight": "Touring all 16 rooms once requires 15 interior doorways plus 1 entry and 1 exit (17 doors total), and a checkerboard coloring proves that an even-length tour must start and end on opposite colors—a condition satisfied by 8 north-south pairs, all of which are constructible.",
+    "steps": [
+      "Model the 16 rooms as vertices of a 4×4 grid graph; visiting each vertex once creates a Hamiltonian path of 16 nodes and 15 internal edges.",
+      "Add 1 exterior entrance door on the north wall and 1 exterior exit door on the south wall to get the minimum of <b>17 open doors</b>.",
+      "Apply an alternating black-and-white checkerboard coloring to the 4×4 grid so every horizontal or vertical move changes color.",
+      "Label the north-row rooms <code>A1, A2, A3, A4</code> (say Black, White, Black, White) and the south-row rooms <code>B1, B2, B3, B4</code> three rows below them, which flips their colors to White, Black, White, Black.",
+      "Because 15 interior moves is an odd number of color flips, any complete tour must begin and end on opposite colors, immediately eliminating all same-color pairs.",
+      "Verify by explicit snake-like path construction (and left-right reflection symmetry) that all 8 opposite-color pairs—<code>(A1, B1)</code>, <code>(A1, B3)</code>, <code>(A2, B2)</code>, <code>(A2, B4)</code>, <code>(A3, B1)</code>, <code>(A3, B3)</code>, <code>(A4, B2)</code>, and <code>(A4, B4)</code>—admit valid 16-room tours."
+    ],
+    "answer": "Minimum of <b>17 open doors</b>, with 8 valid entrance-exit pairs: <code>(A1, B1)</code>, <code>(A1, B3)</code>, <code>(A2, B2)</code>, <code>(A2, B4)</code>, <code>(A3, B1)</code>, <code>(A3, B3)</code>, <code>(A4, B2)</code>, and <code>(A4, B4)</code>.",
+    "followUps": [
+      "What changes if the museum layout is a 3×3 or 5×5 odd-sized grid instead?",
+      "Could a visitor tour every room and exit through the same north wall they entered from?",
+      "How many distinct Hamiltonian paths exist for a fixed valid pair like <code>(A1, B1)</code>?"
+    ],
+    "interviewTip": "Whenever a grid puzzle asks about visiting every square without revisiting, immediately test a checkerboard parity coloring to prune impossible start-end combinations before trying to draw paths."
+  },
+  {
+    "id": "prisoner-and-policeman-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A policeman decides to execute a prisoner, but offers him one chance to save his life by making a single statement. If the policeman judges the statement to be true, the prisoner will be hanged; if the policeman judges it to be false, the prisoner will be shot.</p><p>What statement can the prisoner make to guarantee his survival?</p>",
+    "mockReady": true,
+    "summary": "A captive is told to utter one statement: if the officer deems it true, the captive is hanged; if deemed false, the captive is shot. What statement saves the captive's life?",
+    "hints": [
+      "You cannot prove a factual claim about the outside world will help—your sentence needs to refer to the punishment rules themselves.",
+      "Try predicting one of the two execution methods so that the officer's truth evaluation clashes with the resulting sentence.",
+      "Test what happens if the captive predicts, \"I will be shot.\""
+    ],
+    "keyInsight": "By making a self-referential prediction about the punishment itself—\"I will be shot dead\"—either truth ruling forces the officer into an immediate logical contradiction.",
+    "steps": [
+      "Let the captive say: <b>\"I will be shot dead.\"</b>",
+      "Case 1 — Suppose the officer classifies the statement as <b>true</b>: by the stated rule, truth results in hanging, which makes the statement \"I will be shot dead\" false—a contradiction.",
+      "Case 2 — Suppose the officer classifies the statement as <b>false</b>: by the stated rule, falsehood results in shooting, which makes the statement \"I will be shot dead\" true—again a contradiction.",
+      "Since neither truth value can be consistently enforced without breaking the rule, the officer cannot execute either punishment."
+    ],
+    "answer": "The prisoner says, <b>\"I will be shot dead.\"</b> Either verdict (true or false) contradicts the execution rule, sparing the prisoner.",
+    "followUps": [
+      "What happens if the prisoner instead says, \"I will be hanged\"?",
+      "What if a third option (e.g., imprisonment) existed when a statement is neither true nor false?",
+      "Can you generalize this paradox to a guard who flips a coin whenever a statement is undecidable?"
+    ],
+    "interviewTip": "Walk systematically through both branches (assuming the statement is judged true, then assuming it is judged false) to show why both lead to a contradiction."
+  },
+  {
+    "id": "prisoners-hat",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "work-backwards"
+    ],
+    "cleanProblem": "<p>A police officer catches four prisoners (<code>A</code>, <code>B</code>, <code>C</code>, and <code>D</code>) and plays a guessing game. He places <code>A</code>, <code>B</code>, and <code>C</code> in a single-file line in one room and puts <code>D</code> in a separate room. Each prisoner is given a hat, and the officer announces that there are <b>2 blue hats</b> and <b>2 red hats</b> in total.</p><p>If any prisoner correctly guesses the color of their own hat, all four will be set free. No communication is allowed, and the visibility rules are:</p><ul><li><code>A</code> can see the hats worn by both <code>B</code> and <code>C</code>.</li><li><code>B</code> can see only the hat worn by <code>C</code>.</li><li><code>C</code> and <code>D</code> cannot see anyone else's hat.</li></ul><p>After a few minutes of silence, one prisoner correctly announces their hat color. Which prisoner is it, and how do they know?</p>",
+    "mockReady": true,
+    "summary": "Four prisoners wear two red and two blue hats. Three stand in line (<code>A</code> sees <code>B</code> and <code>C</code>, <code>B</code> sees <code>C</code>, and <code>C</code> sees nobody) while <code>D</code> is isolated. After a few minutes of silence, who can deduce their own hat color with certainty?",
+    "hints": [
+      "Start with <code>A</code>, the prisoner with the most information, who sees both <code>B</code> and <code>C</code>.",
+      "When could <code>A</code> deduce his own hat color immediately without waiting?",
+      "Because <code>A</code> stays silent, <code>B</code> knows <code>B</code> and <code>C</code> cannot share the same hat color—and <code>B</code> can see <code>C</code>'s hat."
+    ],
+    "keyInsight": "Silence carries information: if <code>B</code> and <code>C</code> wore the same color, <code>A</code> would see both matching hats and immediately deduce his own color is the opposite, so <code>A</code>'s silence proves <code>B</code> wears the opposite color of <code>C</code>.",
+    "steps": [
+      "Note that there are exactly 2 red hats and 2 blue hats among the four prisoners.",
+      "Consider <code>A</code>'s view: <code>A</code> sees the hats on <code>B</code> and <code>C</code>. If <code>B</code> and <code>C</code> wore the same color (both red or both blue), both remaining hats—including <code>A</code>'s—would have to be the other color, so <code>A</code> would speak up immediately.",
+      "Because <code>A</code> remains silent for several minutes, everyone (and specifically <code>B</code>) deduces that <code>B</code> and <code>C</code> are wearing <b>different</b> colors.",
+      "Since <code>B</code> can see <code>C</code>'s hat, <code>B</code> immediately concludes his own hat is the opposite color (for example, red if <code>C</code> wears blue, or blue if <code>C</code> wears red) and announces it correctly."
+    ],
+    "answer": "<b>Prisoner B</b> guesses correctly by deducing his hat is the opposite color of <code>C</code>'s hat (e.g., red if <code>C</code> wears blue, or blue if <code>C</code> wears red).",
+    "followUps": [
+      "If <code>B</code> also remained silent, could <code>C</code> or <code>D</code> ever deduce their hat color?",
+      "How does the puzzle change if there are 3 red hats and 2 blue hats among 5 prisoners?",
+      "What happens if <code>B</code> and <code>C</code> actually are wearing the same color?"
+    ],
+    "interviewTip": "Explicitly explain why silence carries information in epistemic logic puzzles: common knowledge of rationality turns a non-action into a concrete elimination step."
+  },
+  {
+    "id": "probability-truck-passing",
+    "difficulty": "easy",
+    "techniques": [
+      "probability"
+    ],
+    "cleanProblem": "<p>The probability that at least one truck passes a certain intersection during a 20-minute window is <b>0.9</b>. Assuming a constant, independent arrival rate over time, what is the probability that at least one truck passes the intersection during a 5-minute window?</p>",
+    "mockReady": true,
+    "summary": "The chance of seeing at least one truck pass an intersection during a 20-minute window is 0.9. Assuming a constant, independent arrival rate over time, what is the probability of seeing a truck in a 5-minute window?",
+    "hints": [
+      "Direct addition of probabilities across sub-intervals does not work because multiple trucks can pass; convert the problem to the event that <i>no</i> truck passes.",
+      "Break the 20-minute span into four independent 5-minute intervals.",
+      "Relate the probability of zero trucks in 20 minutes (<code>1 - 0.9</code>) to the fourth power of the 5-minute no-truck probability."
+    ],
+    "keyInsight": "Instead of tracking overlapping \"at least one\" events across sub-intervals, compute the complement: seeing no truck in 20 minutes means seeing no truck in each of four independent 5-minute intervals.",
+    "steps": [
+      "Let <code>p</code> be the probability that at least one truck passes in a 5-minute interval, so <code>1 - p</code> is the probability of zero trucks in 5 minutes.",
+      "Partition the 20-minute span into four non-overlapping, independent 5-minute blocks.",
+      "Express the probability of seeing no trucks in 20 minutes as <code>(1 - p)^4</code>.",
+      "Set this equal to the complement of the given 20-minute probability: <code>(1 - p)^4 = 1 - 0.9 = 0.1</code>.",
+      "Take the fourth root to get <code>1 - p = 0.1^(0.25) ≈ 0.5623</code>, giving <code>p = 1 - 0.1^(0.25) ≈ 0.4377</code>."
+    ],
+    "answer": "<code>1 - 0.1^(1/4) ≈ 0.4377</code> (roughly <b>43.77%</b>).",
+    "followUps": [
+      "What underlying stochastic process justifies treating disjoint intervals as independent with constant rate?",
+      "Using the same rate, what is the probability of seeing a truck in a 10-minute window?",
+      "Why is <code>0.9 / 4 = 0.225</code> an incorrect answer?"
+    ],
+    "interviewTip": "Point out early why dividing 0.9 by 4 fails—probabilities of \"at least one\" events don't scale linearly—and immediately pivot to the complement rule (<code>P(none) = e^(-λt)</code>)."
+  },
+  {
+    "id": "probability-of-finding-a-job",
+    "difficulty": "easy",
+    "techniques": [
+      "probability"
+    ],
+    "cleanProblem": "<p>Ram is shortlisted for interviews for three different job openings, where one candidate will be hired for each role independently and all applicants for a given role are equally likely to be selected. The total number of candidates interviewing for the first, second, and third posts are <b>3</b>, <b>4</b>, and <b>2</b>, respectively.</p><p>What is the probability that Ram receives at least one job offer?</p>",
+    "mockReady": true,
+    "summary": "A job seeker interviews independently for three separate openings having 3, 4, and 2 total applicants respectively, with every applicant equally likely to be hired for each role. Find the probability that the candidate lands at least one offer.",
+    "hints": [
+      "Enumerating winning 1, 2, or 3 jobs requires summing seven cases; try computing the single opposite outcome instead.",
+      "For an opening with <code>k</code> equally qualified applicants, what is the probability of being rejected?",
+      "Multiply the three independent rejection probabilities and subtract from 1."
+    ],
+    "keyInsight": "Computing \"at least one offer\" directly splits into seven combinations, whereas its complement—getting rejected from all three roles—is a single product of independent rejection odds.",
+    "steps": [
+      "Use the complement identity: <code>P(at least one offer) = 1 - P(rejected by all three)</code>.",
+      "Calculate each role's rejection chance: <code>1 - 1/3 = 2/3</code> for the first post, <code>1 - 1/4 = 3/4</code> for the second, and <code>1 - 1/2 = 1/2</code> for the third.",
+      "Because the interviews are independent, multiply the rejection probabilities: <code>(2/3) × (3/4) × (1/2) = 6/24 = 1/4</code>.",
+      "Subtract from 1 to find the chance of at least one job offer: <code>1 - 1/4 = 3/4</code>."
+    ],
+    "answer": "<code>3/4</code> (or <b>75%</b>).",
+    "followUps": [
+      "What is the expected number of job offers the candidate receives?",
+      "What is the probability of receiving <i>exactly</i> one job offer?",
+      "How does the answer change if the candidate stops interviewing as soon as they receive their first offer?"
+    ],
+    "interviewTip": "Whenever a probability prompt asks for \"at least one\" across independent trials, immediately state the complement formula <code>1 - P(none)</code> before crunching numbers."
+  },
+  {
+    "id": "probability-of-seeing-a-car-in-10-minutes-30-minutes",
+    "difficulty": "easy",
+    "techniques": [
+      "probability"
+    ],
+    "cleanProblem": "<p>On a deserted road, there is a <b>95%</b> probability of seeing at least one vehicle within a 30-minute window. Assuming a constant, independent arrival rate over time, what is the probability of seeing at least one vehicle within a 10-minute window?</p>",
+    "mockReady": true,
+    "summary": "On a quiet highway, there is a 95% probability of spotting at least one vehicle over a 30-minute stretch. Assuming uniform, independent vehicle arrivals, calculate the probability of spotting a vehicle within 10 minutes.",
+    "hints": [
+      "Split 30 minutes into three equal, non-overlapping 10-minute intervals.",
+      "Express \"no vehicle seen in 30 minutes\" in terms of the 10-minute \"no vehicle\" probability <code>q</code>.",
+      "Solve <code>q^3 = 1 - 0.95</code>, then find <code>1 - q</code>."
+    ],
+    "keyInsight": "A 30-minute stretch with zero sightings requires zero sightings in each of three consecutive 10-minute stretches, turning the problem into a cube-root equation on the complement probability.",
+    "steps": [
+      "Let <code>p</code> be the probability of seeing a vehicle in 10 minutes, and let <code>q = 1 - p</code> be the probability of seeing no vehicle in 10 minutes.",
+      "Model 30 minutes as three independent 10-minute intervals; seeing no vehicle in 30 minutes occurs with probability <code>q^3</code>.",
+      "Equate this to the complement of the 95% sighting chance: <code>q^3 = 1 - 0.95 = 0.05</code>.",
+      "Take the cube root: <code>q = 0.05^(1/3) ≈ 0.3684</code>.",
+      "Subtract from 1 to obtain the 10-minute sighting probability: <code>p = 1 - 0.05^(1/3) ≈ 0.6316</code> (note that <code>1 - 0.368403...</code> rounds to <code>0.6316</code>, correcting the slight rounding slip to <code>0.6315</code> in some writeups)."
+    ],
+    "answer": "<code>1 - 0.05^(1/3) ≈ 0.6316</code> (roughly <b>63.16%</b>).",
+    "followUps": [
+      "How would you answer for an arbitrary interval like 7 minutes instead of 10 minutes?",
+      "What assumption breaks if cars travel in platoons or convoys?",
+      "If you already waited 20 minutes and saw no car, what is the probability you see one in the final 10 minutes?"
+    ],
+    "interviewTip": "Be careful with intermediate rounding—carry full precision through <code>1 - 0.05^(1/3)</code> so your final decimal (<code>0.6316</code>) isn't off by a last-digit truncation error."
+  }
+]

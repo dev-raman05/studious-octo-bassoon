@@ -1,0 +1,449 @@
+[
+  {
+    "id": "hungry-worm-and-old-tree-riddle-puzzle",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>A very hungry worm reaches an old tree and eats its leaves in the following pattern:</p><ul><li><b>Day 1:</b> 1 leaf</li><li><b>Day 2:</b> 2 leaves (twice Day 1)</li><li><b>Day 3:</b> 4 leaves (twice Day 2)</li><li><b>Day 4:</b> 8 leaves (twice Day 3)</li></ul><p>This pattern continues—doubling every day—until all the leaves on the tree are finished on <b>Day 30</b>. On which day did the worm finish eating <b>exactly half</b> of the total number of leaves?</p>",
+    "mockReady": true,
+    "summary": "A worm eats 1 leaf on Day 1 and doubles its daily intake each subsequent day, stripping the entire tree bare by the end of Day 30. Determine on which day it finishes exactly half of all the leaves.",
+    "hints": [
+      "The natural reflex is to say Day 29 because the daily count doubles—test that assumption on a smaller 3-day or 4-day version first.",
+      "Sum the geometric series <code>1 + 2 + 4 + ... + 2^(n-1)</code>; notice whether the total number of leaves is even or odd.",
+      "At the end of Day 29, the worm has eaten <code>2^29 - 1</code> leaves out of <code>2^30 - 1</code> total leaves."
+    ],
+    "keyInsight": "Because Day 1 starts at 1, the total leaf count is <code>2<sup>30</sup> - 1</code> (an odd number), so half is <code>2<sup>29</sup> - 0.5</code>; after Day 29 only <code>2<sup>29</sup> - 1</code> leaves are gone, meaning the halfway mark is reached on Day 30.",
+    "steps": [
+      "Model daily consumption on Day <code>d</code> as <code>2^(d - 1)</code> leaves.",
+      "Sum the geometric series across all 30 days: total leaves = <code>1 + 2 + 4 + ... + 2^29 = 2^30 - 1</code>.",
+      "Compute exactly half of the tree: <code>(2^30 - 1) / 2 = 2^29 - 0.5</code> leaves.",
+      "Check cumulative leaves eaten by the end of Day 29: <code>1 + 2 + ... + 2^28 = 2^29 - 1</code>, which is still 0.5 leaf short of half.",
+      "Therefore, the worm crosses the exact halfway point during <b>Day 30</b> (the final day)."
+    ],
+    "answer": "Day 30 (the final day).",
+    "followUps": [
+      "What would the answer be if the puzzle instead asked for the day the worm finished <i>at least</i> half, versus <i>no more than</i> half, or if the tree had continuous area like lily pads covering a pond?",
+      "Why does the lily-pad pond puzzle give Day 29 whereas this discrete leaf-sum puzzle gives Day 30?"
+    ],
+    "interviewTip": "Explicitly contrast continuous doubling (lily pads doubling total coverage, giving Day 29) against summing discrete daily amounts starting at 1 (<code>2^30 - 1</code> total, giving Day 30)."
+  },
+  {
+    "id": "identical-bottles-pills",
+    "difficulty": "easy",
+    "techniques": [
+      "divide-and-weigh",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given <b>10 identical bottles</b>, each containing <b>100 pills</b>. Nine of the bottles hold pills weighing <b>1 gram</b> each, while one bottle holds pills weighing <b>1.1 grams</b> each.</p><p>Using a digital measurement scale (which displays exact weight) <b>only once</b>, how would you determine which bottle contains the heavier pills?</p>",
+    "mockReady": true,
+    "summary": "Out of 10 identical bottles containing 100 pills each, nine hold 1.0 g pills and one holds 1.1 g pills. Using a digital scale only once, find which bottle contains the heavier pills.",
+    "hints": [
+      "With a digital scale (not a balance scale), you can read an exact numeric weight rather than just heavier/lighter.",
+      "Taking the same number of pills from every bottle won't distinguish which bottle contributed extra mass.",
+      "Take a unique quantity of pills from each bottle—1 from the first, 2 from the second, up to 10 from the tenth."
+    ],
+    "keyInsight": "Assigning a distinct pill count <code>i</code> to bottle <code>i</code> encodes the bottle's identity linearly into the single total weight measurement: each 0.1 g excess above 55.0 g directly reveals the heavy bottle.",
+    "steps": [
+      "Label the bottles <code>1</code> through <code>10</code>.",
+      "Draw <code>i</code> pills from bottle <code>i</code> for each <code>i</code> from 1 to 10, collecting <code>1 + 2 + ... + 10 = 55</code> pills in total.",
+      "Place all 55 pills on the digital scale in one weighing and record total mass <code>W</code> in grams.",
+      "Since 55 normal pills weigh <code>55.0 g</code>, compute <code>(W - 55.0) / 0.1</code> (i.e., <code>10 * (W - 55)</code>); that integer directly identifies the heavy bottle."
+    ],
+    "answer": "Label the bottles 1 to 10, take <code>i</code> pills from bottle <code>i</code> (55 pills total), and weigh them once; bottle <code>(W - 55.0) / 0.1</code> holds the 1.1 g pills.",
+    "followUps": [
+      "How would you modify the sampling scheme if <i>any subset</i> of the 10 bottles could contain 1.1 g pills (using binary weights <code>1, 2, 4, ..., 512</code>, given enough pills)?",
+      "What if each bottle only held 5 pills instead of 100—could you still solve it in one weighing if one bottle might be heavy?"
+    ],
+    "interviewTip": "Note that taking <code>0, 1, 2, ..., 9</code> pills (45 pills total) also works and saves a few pills, and mention the binary-power generalization if multiple bottles could be defective."
+  },
+  {
+    "id": "if-one-child-is-a-boy-what-is-the-probability-the-other-is-a-boy",
+    "difficulty": "easy",
+    "techniques": [
+      "probability",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A woman has two children (assuming boys and girls are equally likely and independent at birth).</p><ol><li>If you are told that <b>at least one child is a boy</b>, what is the probability that the other child is also a boy?</li><li>How does this probability change if you are told that the <b>oldest child is a boy</b>?</li></ol>",
+    "mockReady": true,
+    "summary": "A mother has two children (assuming equally likely independent births). Compute the probability that both children are boys if you are told (1) at least one child is a boy, versus (2) the older child is a boy.",
+    "hints": [
+      "List all equally likely ordered pairs <code>(older, younger)</code> for two children.",
+      "Conditioning on 'at least one boy' eliminates only the two-girl outcome, leaving three ordered pairs.",
+      "Conditioning on 'the older child is a boy' fixes the first coordinate and eliminates two of the four outcomes."
+    ],
+    "keyInsight": "Conditioning on an unordered property ('at least one is a boy') leaves three symmetric outcomes <code>{BB, BG, GB}</code>, whereas fixing the birth order ('the older is a boy') leaves only two <code>{BB, BG}</code>.",
+    "steps": [
+      "Write the 4 equally likely ordered outcomes <code>(older, younger)</code>: <code>{BB, BG, GB, GG}</code>, each with probability <code>1/4</code>.",
+      "<b>Case 1 (At least one boy):</b> Only <code>GG</code> is ruled out, leaving <code>{BB, BG, GB}</code> as 3 equally likely possibilities. Only <code>BB</code> has two boys, giving probability <code>1/3</code>.",
+      "<b>Case 2 (Older child is a boy):</b> Both <code>GB</code> and <code>GG</code> are ruled out, leaving <code>{BB, BG}</code> as 2 equally likely possibilities. Only <code>BB</code> has two boys, giving probability <code>1/2</code>."
+    ],
+    "answer": "<b>1/3</b> when told only that at least one child is a boy; <b>1/2</b> when told the older child is a boy.",
+    "followUps": [
+      "Suppose you randomly meet one of her children on the street and see it is a boy—is the probability the other is a boy 1/3 or 1/2? (Why does the sampling protocol matter?)",
+      "How does the probability change in the 'boy born on a Tuesday' variant?"
+    ],
+    "interviewTip": "Highlight the implicit sampling assumption behind the 1/3 answer (that you asked 'Do you have at least one boy?' rather than observing a randomly chosen child, which yields 1/2)."
+  },
+  {
+    "id": "intelligent-women",
+    "difficulty": "medium",
+    "techniques": [
+      "induction",
+      "game-theory"
+    ],
+    "cleanProblem": "<p>In a town of married couples, some of the husbands are cheating. Every wife is perfectly logical, knows which of the <b>other</b> men in town are cheating, but knows nothing about her own husband. The wives cannot communicate with one another, and as soon as a wife deduces that her own husband is cheating, she kicks him out of town the next morning.</p><p>One day, an informer who knows all the cheaters publicly announces that <b>there is at least one cheater in town</b>. For the first <b>9 mornings</b> after the announcement, nothing happens; then on the <b>10th morning</b>, all the cheating husbands are kicked out simultaneously.</p><p>How many cheaters were in the town?</p>",
+    "mockReady": true,
+    "summary": "In a town of married couples, every wife knows which other husbands are unfaithful but knows nothing about her own, and no wife can communicate. After an informer publicly announces that at least one husband is unfaithful, nine quiet mornings pass before all unfaithful husbands are expelled simultaneously on the 10th morning—how many were there?",
+    "hints": [
+      "Start with <code>k = 1</code> unfaithful husband: how quickly does his wife deduce the truth after the public announcement?",
+      "Next trace <code>k = 2</code>: each of the two affected wives sees one cheater and waits one morning expecting that other wife to act.",
+      "Each quiet morning acts as a synchronized clock tick that rules out one smaller count of cheaters."
+    ],
+    "keyInsight": "Publicly announcing 'at least one' creates common knowledge, turning each uneventful morning into a synchronized elimination step: by induction, <code>k</code> unfaithful husbands are always expelled together on Day <code>k</code>.",
+    "steps": [
+      "<b>Base case (<code>k = 1</code>):</b> The sole unfaithful husband's wife sees <code>0</code> other cheaters. Hearing that at least one exists, she immediately knows it is her husband and expels him on <b>Day 1</b>.",
+      "<b>Case <code>k = 2</code>:</b> Each of the 2 affected wives sees <code>1</code> cheater and thinks, 'If that is the only one, his wife will expel him on Day 1.' When nobody is expelled on Day 1, both deduce there are 2 cheaters and expel on <b>Day 2</b>.",
+      "<b>Inductive step:</b> Assume <code>k</code> cheaters are always expelled together on Day <code>k</code>. If there are <code>k + 1</code> cheaters, every affected wife sees <code>k</code> cheaters and expects them to be expelled on Day <code>k</code>.",
+      "When Day <code>k</code> passes quietly, all <code>k + 1</code> affected wives simultaneously realize their own husband must be the <code>(k + 1)</code>-th cheater and expel them on <b>Day k + 1</b>.",
+      "Since all expulsions occurred on Day 10 after 9 quiet days, there were <b>10</b> unfaithful husbands."
+    ],
+    "answer": "10 unfaithful husbands.",
+    "followUps": [
+      "If there were 10 cheaters, every wife already knew at least 9 cheaters existed before the announcement—why couldn't they deduce anything until the informer spoke?",
+      "What happens if the informer instead tells each wife privately (not publicly) that at least one cheater exists?"
+    ],
+    "interviewTip": "Emphasize <i>common knowledge</i>: for <code>k &gt; 1</code>, the announcement doesn't give anyone new first-order facts, but it makes everyone know that everyone knows—synchronizing Day 1."
+  },
+  {
+    "id": "inverted-matrix",
+    "difficulty": "hard",
+    "techniques": [
+      "symmetry",
+      "combinatorics"
+    ],
+    "cleanProblem": "<p>You are given an empty <b>4×4 matrix</b> (shown below). Fill in all 16 cells with distinct <b>two-digit numbers</b> formed exclusively from the digits <code>1</code>, <code>6</code>, <code>8</code>, and <code>9</code> (each number may appear only once) such that:</p><ul><li>The sum of the numbers in every row, column, and main diagonal is <b>264</b>.</li><li>Even if you hold the matrix <b>upside down</b> (rotated 180°), every row, column, and main diagonal still sums to <b>264</b>.</li></ul>",
+    "mockReady": true,
+    "summary": "Arrange all 16 distinct two-digit numbers formed from the digits <code>{1, 6, 8, 9}</code> into a 4×4 matrix so every row, column, and main diagonal sums to 264—and continues to sum to 264 when the entire grid is rotated 180 degrees upside down.",
+    "hints": [
+      "Notice how 180-degree rotation transforms the digits: <code>1 → 1</code>, <code>8 → 8</code>, <code>6 → 9</code>, and <code>9 → 6</code>—so the digit set <code>{1, 6, 8, 9}</code> maps onto itself.",
+      "Notice that <code>1 + 6 + 8 + 9 = 24</code>, and <code>10 × 24 + 24 = 264</code>.",
+      "If every row, column, and main diagonal contains each of <code>{1, 6, 8, 9}</code> once in the tens place and once in the units place, rotation preserves that property automatically."
+    ],
+    "keyInsight": "Constructing a 4×4 Graeco-Latin (mutually orthogonal diagonal Latin) square over <code>{1, 6, 8, 9}</code> ensures every line sums to <code>10(24) + 24 = 264</code>, and because 180° rotation swaps tens with inverted units via a bijection on <code>{1, 6, 8, 9}</code>, all line sums remain 264 upside down.",
+    "steps": [
+      "Observe that rotating a two-digit number <code>ab</code> by 180° turns it into <code>inv(b)inv(a)</code>, where <code>inv</code> permutes <code>{1, 6, 8, 9}</code> via <code>1↔1</code>, <code>8↔8</code>, <code>6↔9</code>.",
+      "Note the target constant: since <code>1 + 6 + 8 + 9 = 24</code>, any four numbers whose tens digits are a permutation of <code>{1, 6, 8, 9}</code> and whose units digits are also a permutation of <code>{1, 6, 8, 9}</code> automatically sum to <code>10×24 + 24 = 264</code>.",
+      "Choose two orthogonal 4×4 diagonal Latin squares over <code>{1, 6, 8, 9}</code>—one for tens, one for units—so all 16 pairs (numbers) appear once and every row, column, and main diagonal contains all four digits in both positions.",
+      "Verify that a 180° grid rotation reverses rows/columns and converts each line's tens digits into inverted units digits (still all of <code>{1, 6, 8, 9}</code>) and vice versa, preserving every sum of 264.",
+      "<b>Constructed 4×4 matrix:</b><br><code>96  11  89  68</code><br><code>88  69  91  16</code><br><code>61  86  18  99</code><br><code>19  98  66  81</code>"
+    ],
+    "answer": "Place the 16 numbers as a 4×4 diagonal Graeco-Latin square over <code>{1, 6, 8, 9}</code>:<br><code>96  11  89  68</code><br><code>88  69  91  16</code><br><code>61  86  18  99</code><br><code>19  98  66  81</code>",
+    "followUps": [
+      "Is it possible to build an analogous 3×3 upside-down magic square using three invertible digits?",
+      "Are there other valid 4×4 solutions (for example, pandiagonal ones where broken diagonals also sum to 264)?"
+    ],
+    "interviewTip": "Decompose each two-digit entry into <code>(tens, units)</code> coordinates right away; turning an arithmetic puzzle into two orthogonal Latin squares makes both construction and rotational invariance effortless to prove."
+  },
+  {
+    "id": "japanese-ship-mystery",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>A Japanese ship was sailing across the Pacific Ocean when its captain placed his diamond chain and gold watch on a shelf and went for a 10-minute shower. When he returned, both items were gone.</p><p>Suspecting one of the four crew members on board, the captain questioned each of them about what they were doing during those 10 minutes:</p><ul><li><b>Cook (British):</b> &ldquo;I was in the cold room selecting meat for lunch.&rdquo;</li><li><b>Worker (Sri Lankan):</b> &ldquo;I was at the top of the ship correcting the flag, which was upside down.&rdquo;</li><li><b>Engineer (Indian):</b> &ldquo;I was in the generator room checking the generator.&rdquo;</li><li><b>Housekeeping Crew (French):</b> &ldquo;I was sleeping after the night shift.&rdquo;</li></ul><p>After listening to all four responses, the captain immediately realized one of them was lying and must be the thief. Who is the thief, and why?</p>",
+    "mockReady": true,
+    "summary": "After a theft aboard a Japanese vessel, four crew members give alibis—working in the cold room, adjusting an upside-down ship flag, inspecting the generator, and sleeping after a night shift. Deduce which crew member is lying.",
+    "hints": [
+      "Three of the alibis describe routine shipboard activities that cannot be disproved by physical facts alone.",
+      "Pay attention to the nationality of the ship and what its flag looks like.",
+      "Can you tell if a centered circle on a plain rectangle is hanging upside down?"
+    ],
+    "keyInsight": "The Japanese national flag (a centered red disc on a white field) has full 180-degree rotational symmetry, making it impossible for it to look upside down.",
+    "steps": [
+      "Evaluate the three mechanical/routine alibis: checking meat in the cold room (cook), inspecting the generator (engineer), and sleeping after a night shift (housekeeping) are all plausible.",
+      "Examine the Sri Lankan worker's claim that he was on deck correcting an upside-down flag.",
+      "Because the vessel is Japanese, its flag consists of a centered red circle on a solid white rectangle—identical whether right-side up or inverted.",
+      "Since an upside-down Japanese flag is indistinguishable from a normal one, the worker's excuse is physically impossible, exposing him as the liar and thief."
+    ],
+    "answer": "The Sri Lankan worker is lying and is the thief, because Japan's flag (a centered red circle on white) looks identical right-side up and upside down.",
+    "followUps": [
+      "Which other national flags share 180-degree rotational symmetry, and which subtle features (like slightly off-center circles or asymmetric emblems) break it?",
+      "If the ship sailed under a British or Indian flag instead, would this alibi hold up?"
+    ],
+    "interviewTip": "State the geometric invariance clearly—180° rotational symmetry of the <i>Hinomaru</i>—rather than hand-waving, to turn a quick riddle into crisp logical reasoning."
+  },
+  {
+    "id": "joint-family-of-seven-persons-l-m-n-o-p-q-and-r",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>In a joint family of seven people—<code>L</code>, <code>M</code>, <code>N</code>, <code>O</code>, <code>P</code>, <code>Q</code>, and <code>R</code>—there are <b>two married couples</b>:</p><ul><li><code>R</code> is a housewife, and her husband is a lawyer.</li><li><code>N</code> is the wife of <code>M</code>.</li><li><code>L</code> is an engineer and is the granddaughter of <code>R</code>.</li><li><code>O</code> is the father-in-law of <code>N</code> and the father of <code>P</code>, who is a professor.</li><li><code>P</code> and <code>M</code> are siblings of the same gender.</li><li><code>Q</code> is <code>L</code>'s brother and <code>M</code>'s son.</li></ul><p>How is <code>L</code> related to <code>O</code>, and how many males are there in the family?</p>",
+    "mockReady": true,
+    "summary": "Deduce the family tree, genders, and professions of a seven-member household containing two married couples from a set of relational clues. Determine how L relates to O and count the total number of male family members.",
+    "hints": [
+      "Start by anchoring the explicitly stated marriage between N and M to fix their genders and generation.",
+      "Use the constraint that there are exactly two married couples to pair up the older generation.",
+      "Once the two couples are identified, propagate sibling and child relationships to assign every remaining gender."
+    ],
+    "keyInsight": "Because the household contains only two married couples and N is already married to M, O (N's father-in-law) and R (the housewife grandmother) must form the second couple—locking down all three generations.",
+    "steps": [
+      "From N being M's wife, establish Couple 1: <b>M (male)</b> and <b>N (female)</b>.",
+      "Since O is N's father-in-law, <b>O (male)</b> must be M's father; because O is also P's father and P shares M's gender, <b>P (male)</b> is M's brother.",
+      "With only two married couples in total, R (a housewife with a lawyer husband) cannot form a third couple—so <b>R (female)</b> is married to <b>O (male, lawyer)</b>.",
+      "L is R's granddaughter and Q is both L's brother and M's son, placing both children in the third generation under M and N, with <b>L (female)</b> and <b>Q (male)</b>.",
+      "Tally the genders across all seven members: four males (<b>O, M, P, Q</b>) and three females (<b>R, N, L</b>), with L as O's granddaughter."
+    ],
+    "answer": "<b>L is O's granddaughter</b>, and there are <b>4 males</b> in the family (O, M, P, and Q).",
+    "followUps": [
+      "What is P's exact relationship to Q and L, and what is R's relationship to N?",
+      "If the constraint 'two married couples' were removed, could R belong to a different branch of the family?"
+    ],
+    "interviewTip": "Draw a quick tiered family tree using standard symbols (e.g., <code>+</code> for marriage, <code>=</code> or brackets for siblings, and <code>M/F</code> tags) so you never lose track of generational boundaries."
+  },
+  {
+    "id": "king-and-his-elephant-power",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>Before dying, a king left instructions to divide his herd of <b>15 elephants</b> among his three sons without harming any elephant and without leaving any behind:</p><ul><li>The <b>first son</b> must get <b>1/2</b> of the elephants.</li><li>The <b>second son</b> must get <b>3/4</b> of the elephants remaining after the first son's share.</li><li>The <b>third son</b> must get <b>1/2</b> of the elephants remaining after the second son's share.</li></ul><p>How can all 15 elephants be divided cleanly according to the king's agreement?</p>",
+    "mockReady": true,
+    "summary": "Allocate 15 indivisible elephants among three heirs where the eldest gets half of the total, the second gets three-quarters of what remains, and the youngest gets half of the leftover group—leaving none unallocated.",
+    "hints": [
+      "Compute the actual fraction of the original herd given away if you add the three sequential shares together.",
+      "Half plus three-eighths plus one-sixteenth sums to 15/16, not 1—meaning 1/16 of the total is unaccounted for.",
+      "Temporarily borrow one extra elephant so the herd size becomes divisible by 16, distribute the shares, and see what remains."
+    ],
+    "keyInsight": "The sequential shares represent 1/2 + 3/8 + 1/16 = 15/16 of the base amount, not 100%; temporarily adding 1 dummy elephant yields a clean multiple of 16 whose 15/16 distributed portion equals all 15 real elephants.",
+    "steps": [
+      "Compute each heir's effective share of the starting total <code>T</code>: the first receives <code>T/2</code>, the second receives <code>(3/4)(T/2) = 3T/8</code>, and the third receives <code>(1/2)(T/8) = T/16</code>.",
+      "Notice the shares sum to <code>8/16 + 6/16 + 1/16 = 15/16</code>, leaving <code>1/16</code> undistributed.",
+      "Temporarily introduce <b>1 borrowed elephant</b> so the pool becomes <b>16</b>.",
+      "Hand out whole-number shares from 16: the first son receives <code>16 × 1/2 = <b>8</b></code> (leaving 8), the second receives <code>8 × 3/4 = <b>6</b></code> (leaving 2), and the third receives <code>2 × 1/2 = <b>1</b></code>.",
+      "Because <code>8 + 6 + 1 = 15</code>, every original elephant is cleanly distributed and the single remaining elephant is the borrowed one returned intact."
+    ],
+    "answer": "Temporarily add 1 borrowed elephant to make <b>16</b>, then give <b>8</b>, <b>6</b>, and <b>1</b> elephants to the first, second, and third sons respectively (totaling 15) and return the 16th.",
+    "followUps": [
+      "Why do all three sons still accept this outcome even though they divided 16 instead of 15?",
+      "Can you construct a similar 4-heir inheritance puzzle for 23 items using a borrowed item?"
+    ],
+    "interviewTip": "Always check whether the stated fractions actually sum to 1 before attempting integer workarounds—that algebraic check immediately explains why the 'imaginary item' trick works instead of making it look like magic."
+  },
+  {
+    "id": "know-average-salary-without-disclosing-individual-salaries",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>Three employees want to find the <b>average</b> of their three salaries, but they are not allowed to disclose their individual salaries to one another.</p><p>How can they determine their exact average salary while keeping every individual salary secret?</p>",
+    "mockReady": true,
+    "summary": "Design a communication protocol for three coworkers to compute their exact average salary without any individual ever revealing their personal pay to the others.",
+    "hints": [
+      "To compute the average, the group only needs the total sum of all three salaries without exposing any single term.",
+      "How can the first person pass a masked value to the second without leaking their real salary?",
+      "If everyone adds a private random offset on a first pass around a ring, they can strip those offsets away one by one on a second pass."
+    ],
+    "keyInsight": "Using additive blinding in a two-lap ring protocol hides every individual salary behind private random noise during accumulation and strips each mask only after all salaries have been mixed into one aggregate total.",
+    "steps": [
+      "Arrange the three coworkers (say A, B, and C) in a circle; each secretly chooses a large random integer mask <code>r_A, r_B, r_C</code>.",
+      "<b>Pass 1 (Mask & Accumulate):</b> A computes <code>s_A + r_A</code> and tells B; B adds <code>s_B + r_B</code> and tells C; C adds <code>s_C + r_C</code> and sends the masked total <code>S + r_A + r_B + r_C</code> back to A.",
+      "<b>Pass 2 (Unmask):</b> A subtracts <code>r_A</code> and passes <code>S + r_B + r_C</code> to B; B subtracts <code>r_B</code> and passes <code>S + r_C</code> to C.",
+      "C subtracts <code>r_C</code> to recover the true sum <code>S = s_A + s_B + s_C</code>, divides by 3, and shares the average with everyone.",
+      "Verify privacy: no single participant ever observes another's unmasked salary or partial sum free of at least one unknown random offset."
+    ],
+    "answer": "Run a two-pass ring protocol: on pass 1 each person adds their salary plus a secret random offset; on pass 2 each subtracts their own offset, leaving the exact three-person sum to divide by 3.",
+    "followUps": [
+      "What happens if two of the three coworkers collude—can they deduce the third coworker's salary even with a secure protocol?",
+      "Why should the random masks be drawn from a wide range (or modular arithmetic over a large prime) rather than small positive integers?"
+    ],
+    "interviewTip": "Mention the fundamental 3-party limitation upfront: even an ideal protocol lets any two colluding members compute the third salary from <code>3 × average - (s_1 + s_2)</code>, and note modular arithmetic prevents range-based leaks."
+  },
+  {
+    "id": "label-the-fruit-boxes",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>There are three opaque boxes: one contains only apples, one contains only oranges, and one contains both apples and oranges. Every box is labeled incorrectly so that <b>no label matches the actual contents</b> of its box.</p><p>You may open <b>just one box</b> and, without looking inside, pull out a single piece of fruit. By looking at that one piece of fruit, how can you immediately label all three boxes correctly?</p>",
+    "mockReady": true,
+    "summary": "Three opaque boxes contain apples only, oranges only, or a mix of both, and every box carries an incorrect label. Determine which single box to sample one fruit from so you can uniquely fix all three labels.",
+    "hints": [
+      "Notice that pulling an apple from the box labeled 'Oranges' still leaves ambiguity about whether that box holds only apples or a mix.",
+      "Which label guarantees that the box inside cannot be mixed?",
+      "Every label is wrong, so the box labeled 'Apples and Oranges' must hold a single fruit type."
+    ],
+    "keyInsight": "Because no label is accurate, the box tagged 'Apples and Oranges' cannot be a mixture—so drawing just one fruit from it immediately identifies its pure contents and forces the other two labels by elimination.",
+    "steps": [
+      "Reach into the box labeled <b>\"Apples and Oranges\"</b> and pull out one piece of fruit.",
+      "Because every label is wrong, this box cannot contain a mixture; whatever fruit you draw tells you the <b>sole</b> type inside it.",
+      "<b>Case 1 (Apple drawn):</b> This box is pure <b>Apples</b>. The box labeled \"Oranges\" cannot hold only oranges (wrong label) or only apples (already assigned), so it must be <b>Apples and Oranges</b>, leaving the box labeled \"Apples\" as pure <b>Oranges</b>.",
+      "<b>Case 2 (Orange drawn):</b> Symmetrically, this box is pure <b>Oranges</b>; the box labeled \"Apples\" must be <b>Apples and Oranges</b>, and the box labeled \"Oranges\" must be pure <b>Apples</b>."
+    ],
+    "answer": "Pick one fruit from the box labeled <b>\"Apples and Oranges\"</b>. That box contains only the fruit you drew, forcing the remaining two boxes uniquely by elimination.",
+    "followUps": [
+      "Why does picking from the box labeled 'Apples' fail to guarantee a solution in one draw?",
+      "How does the minimum number of draws change if labels might be right instead of guaranteed wrong?"
+    ],
+    "interviewTip": "Explicitly prove why the other two boxes are bad first draws (each could yield a fruit consistent with both remaining possibilities) before presenting the 'Mixed' box choice."
+  },
+  {
+    "id": "last-palindrome-data",
+    "difficulty": "medium",
+    "techniques": [
+      "case-analysis",
+      "symmetry",
+      "greedy"
+    ],
+    "cleanProblem": "<p>In <code>MMDDYYYY</code> format, October 2, 2001 (<code>10/02/2001</code>) formed an 8-digit palindrome: <code>10022001</code>, which reads the same forwards and backwards.</p><p>What was the <b>last palindrome date</b> in <code>MMDDYYYY</code> format before <code>10/02/2001</code>?</p>",
+    "mockReady": true,
+    "summary": "Given that October 2, 2001 (10022001) reads the same forward and backward in MMDDYYYY format, find the most recent calendar date before it that also forms an 8-digit palindrome.",
+    "hints": [
+      "In an 8-digit palindrome MMDDYYYY, the 4-digit year uniquely locks the 2-digit month and 2-digit day.",
+      "Work downward from the year 2000: which leading year digits produce a valid 2-digit day when reversed?",
+      "Years in the 1300s reverse to day 31—remember to verify that the resulting month actually has 31 days."
+    ],
+    "keyInsight": "Reversing the four digits of the year fixes both the month and day; since years 1400–2000 produce impossible days (00 or 41–91), the latest valid candidate sits in the 1300s (day 31) with the highest 31-day month reversed—August (08 → 80).",
+    "steps": [
+      "Write the 8-digit date as <code>M1 M2 D1 D2 Y1 Y2 Y3 Y4</code>; for it to be a palindrome, <code>Y1 Y2 = D2 D1</code> and <code>Y3 Y4 = M2 M1</code>.",
+      "Check years below 2001 greedily from highest to lowest: <code>2000</code> reverses to month <code>00</code> (invalid), and <code>1400–1999</code> have <code>Y1=1</code> and <code>Y2</code> in <code>4..9</code>, forcing day <code>D1 D2</code> to be <code>41–91</code>, all impossible.",
+      "The largest valid <code>Y1 Y2</code> below 20 is therefore <b>13</b>, corresponding to day <b>31</b>.",
+      "To maximize the year <code>13 Y3 Y4</code>, we need the highest valid <code>Y3 Y4</code> such that <code>M1 M2 = Y4 Y3</code> is a month with <b>31 days</b>.",
+      "Trying <code>Y3 = 9, Y4 = 0</code> gives <code>1390</code> → <code>09/31/1390</code>, which fails because September only has 30 days; the next largest <code>Y3</code> is <code>8</code> (<code>Y4 = 0</code>), giving <code>1380</code> → <b>08/31/1380</b> (August has 31 days)."
+    ],
+    "answer": "<b>August 31, 1380</b> (<code>08311380</code>).",
+    "followUps": [
+      "What is the first palindrome date in MMDDYYYY format after 10/02/2001, and how many occur in the 21st century?",
+      "How does the answer change if the date uses DDMMYYYY format instead?"
+    ],
+    "interviewTip": "Double-check month lengths when reversing digits—<code>09/31/1390</code> is the classic trap in this puzzle."
+  },
+  {
+    "id": "tcs-digital-puzzle-lateral-thinking",
+    "difficulty": "medium",
+    "techniques": [
+      "lateral-thinking",
+      "geometry"
+    ],
+    "cleanProblem": "<p>You are given <b>12 matchsticks</b> arranged in a <code>2×2</code> grid of four unit squares (as shown in the figure below).</p><p>Move exactly <b>3 matchsticks</b> to form <b>3 square boxes</b>, with no unused matchsticks left over.</p>",
+    "mockReady": false,
+    "summary": "Starting from a standard 2×2 matchstick grid made of 12 sticks (forming four unit squares inside one outer 2×2 square), relocate exactly three matchsticks so that the resulting figure forms precisely three squares with no leftover sticks.",
+    "hints": [
+      "With 12 matchsticks total, forming three completely separate unit squares takes 4 × 3 = 12 sticks—so none of your final squares can share an edge.",
+      "If you keep two diagonally opposite unit squares intact (8 sticks), how many sticks remain?",
+      "Instead of forcing all sticks inside the original 2×2 outline, leave one outer corner stick anchored and build the third square extending outward."
+    ],
+    "keyInsight": "Three non-edge-sharing unit squares require all 12 matchsticks (3 × 4 = 12), so keeping two diagonal unit squares in place leaves 4 sticks—one of which stays put as a wall for a third square constructed outside the original 2×2 boundary.",
+    "steps": [
+      "Label the 12 matchsticks of the 2×2 grid as four unit squares: top-left, top-right, bottom-left, and bottom-right.",
+      "Keep the <b>top-left</b> and <b>bottom-right</b> unit squares completely untouched (8 sticks, sharing only the center corner so no extra 2×2 square remains).",
+      "Look at the remaining 4 sticks: the two outer edges of the bottom-left corner and the two outer edges of the top-right corner.",
+      "Leave the <b>top-right vertical stick</b> in place as the left side of a new square extending outside the original 2×2 grid.",
+      "Move the other <b>3 sticks</b> (the top-right horizontal stick and both outer sticks of the bottom-left corner) outward to form the top, right, and bottom edges attached to that anchored vertical stick, creating 3 disjoint unit squares."
+    ],
+    "answer": "Keep two diagonally opposite unit squares (e.g., top-left and bottom-right) plus one outer corner stick (e.g., the top-right vertical edge), and move the other <b>3</b> outer corner sticks outward to complete a third unit square touching at corners.",
+    "followUps": [
+      "Could you solve the puzzle using only 2 moved matchsticks if leftover/dangling sticks were not allowed? Why or why not?",
+      "How would you rearrange 4 matchsticks instead of 3 to end up with 3 squares of two different sizes?"
+    ],
+    "interviewTip": "Use a quick counting argument first: 12 sticks forming 3 squares of side 1 with no shared edges means <code>12 / 4 = 3</code>—proving immediately that the two kept squares must be diagonally opposite rather than adjacent."
+  },
+  {
+    "id": "life-and-luck",
+    "difficulty": "medium",
+    "techniques": [
+      "probability",
+      "game-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Two friends, <code>A</code> and <code>B</code>, are captured and forced to play a deadly game using a standard <b>52-card deck</b>.</p><p>Both <code>A</code> and <code>B</code> each pick a card and hold it up so that <b>neither can see their own card</b>, while <b>only one of them</b> can see the card the other friend picked. To go free, each must guess their own card; anyone who guesses incorrectly dies.</p><p>Who has the better chance of surviving, and what are their probabilities of guessing correctly?</p>",
+    "mockReady": true,
+    "summary": "Two prisoners each hold a card from a standard 52-card deck without seeing their own card, while one prisoner can see the other's card, and each must guess their own card to survive. Analyze their survival probabilities and clarify why the scraped solution's odds are inverted.",
+    "hints": [
+      "Check how many unknown cards remain in the deck from each prisoner's perspective.",
+      "If guesses are independent and silent, seeing your partner's card eliminates exactly one card from your search space.",
+      "What changes if the two prisoners can strategize beforehand and the observer announces their guess aloud first?"
+    ],
+    "keyInsight": "Under independent guessing, only the prisoner who can see the other's card gains information (1/51 vs 1/52, opposite to the scraped solution's claim); if they instead speak sequentially with a pre-agreed code, the observer can sacrifice no odds (1/51) while encoding the partner's card for a guaranteed 100% rescue.",
+    "steps": [
+      "Note first that the scraped solution reverses the logic: a blind player who cannot see either card does not gain certainty from being observed.",
+      "<b>Case 1 (Simultaneous / No Signaling):</b> Suppose A sees B's card and B sees nothing. Because the two cards are distinct draws from 52, A rules out B's card and guesses uniformly from 51 choices (probability <b>1/51</b>), while B guesses blindly from 52 (probability <b>1/52</b>)—so A has the strictly higher chance.",
+      "<b>Case 2 (Sequential Public Guesses with Pre-Agreement):</b> Fix a cyclic ordering of all 52 cards beforehand and have A (the observer) guess first.",
+      "A names the card immediately following B's card in the cyclic order; since that card differs from B's, it still has a <b>1/51</b> chance of matching A's own card.",
+      "B hears A's announcement, steps one position backward in the cycle, and names B's exact card with probability <b>1</b>."
+    ],
+    "answer": "Without communication, the <b>observer</b> has the higher survival probability (<b>1/51</b> vs <b>1/52</b>, correcting the scraped solution). If guesses are spoken aloud sequentially with a pre-arranged cyclic code, the observer still has <b>1/51</b> odds while the other prisoner survives with probability <b>1</b>.",
+    "followUps": [
+      "If both prisoners could see each other's cards and only needed at least one correct guess to both go free, how can they guarantee survival 100% of the time?",
+      "Does the cyclic coding trick still work if cards are drawn with replacement from two separate decks?"
+    ],
+    "interviewTip": "Whenever a puzzle asks about prisoners guessing hidden items, immediately clarify whether players can hear each other's guesses and agree on a convention beforehand—that single rule distinguishes a basic conditional probability question from a coding-strategy puzzle."
+  },
+  {
+    "id": "light-all-the-bulbs",
+    "difficulty": "hard",
+    "techniques": [
+      "parity-invariant",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Consider a circle of <b>2014 light bulbs</b> in which only <b>2 bulbs are initially ON</b> and the remaining <b>2012 bulbs are OFF</b>.</p><p>In each move, you can choose any bulb in the circle and toggle the state (ON ↔ OFF) of its <b>two immediate neighbors</b>.</p><p>Under what initial conditions is it possible to switch <b>all 2014 light bulbs ON</b>, and how can you do it?</p>",
+    "mockReady": true,
+    "summary": "A circle holds 2014 light bulbs with exactly 2 initially ON, and selecting any bulb toggles the states of its two immediate neighbors. Determine exactly when it is possible to turn all 2014 bulbs ON—correcting the scraped solution's false restriction.",
+    "hints": [
+      "Number the bulbs 1 through 2014 around the circle and check whether picking a bulb ever mixes odd-numbered and even-numbered positions.",
+      "Because 2014 is even, odd positions and even positions split into two completely independent cycles of 1007 bulbs each.",
+      "Compare the parity (even vs. odd) of the count of ON bulbs in each sub-circle initially versus the all-ON target of 1007."
+    ],
+    "keyInsight": "Because 2014 is even, toggling a bulb's two neighbors only ever flips two bulbs of the same index parity—preserving the parity of ON bulbs in the odd (1007) and even (1007) sub-circles independently, so all-ON is achievable if and only if the two initial ON bulbs have opposite parities (not merely adjacent, as the scraped solution wrongly claims).",
+    "steps": [
+      "Index the bulbs <code>B_1, B_2, ..., B_2014</code> around the circle; pressing <code>B_i</code> flips <code>B_{i-1}</code> and <code>B_{i+1}</code>, which always belong to the same index-parity class (odd or even).",
+      "Thus the circle decomposes into two decoupled 1007-bulb sub-circles: odd indices <code>O</code> and even indices <code>E</code>, where each move toggles two adjacent elements inside one sub-circle.",
+      "Because every move changes the number of ON bulbs in its sub-circle by +2, 0, or −2, both <code>|ON ∩ O| mod 2</code> and <code>|ON ∩ E| mod 2</code> are strict invariants.",
+      "The all-ON goal requires <b>1007</b> (odd) bulbs ON in <code>O</code> and <b>1007</b> (odd) bulbs ON in <code>E</code>.",
+      "<b>Same-parity start (e.g., <code>B_1, B_3</code>):</b> One sub-circle starts with 2 ON bulbs (even) and the other with 0 (even), so reaching odd counts is <b>impossible</b>.",
+      "<b>Opposite-parity start (any odd-distance pair, e.g., <code>B_1, B_2</code> or <code>B_1, B_4</code>):</b> Both sub-circles start with 1 ON bulb (odd), leaving 1006 OFF bulbs (503 consecutive pairs) in each sub-circle; toggling the bulb between each consecutive OFF pair inside <code>O</code> and inside <code>E</code> turns all 2014 bulbs ON (refuting the scraped claim that non-adjacent opposite-parity pairs like <code>1001</code> fail)."
+    ],
+    "answer": "<b>Possible if and only if the two initially ON bulbs have opposite index parities</b> (separated by an even number of OFF bulbs, i.e., odd circular distance—not limited to adjacent bulbs). Pair up the remaining 1006 OFF bulbs in each parity sub-circle into 503 consecutive pairs and toggle the bulb between each pair.",
+    "followUps": [
+      "What changes if the circle has an odd number of bulbs (say 2015 instead of 2014) with 2 initially ON?",
+      "If 2014 bulbs start in an arbitrary configuration, what is the exact necessary and sufficient condition to reach all-ON?"
+    ],
+    "interviewTip": "Whenever a circular toggle operation skips the chosen element and flips its two neighbors on an even-length cycle, immediately split the indices into odd and even sub-problems to expose hidden parity invariants."
+  },
+  {
+    "id": "luxury-cars",
+    "difficulty": "easy",
+    "techniques": [
+      "lateral-thinking",
+      "number-theory"
+    ],
+    "cleanProblem": "<p>A father wants to divide his <b>17 luxury cars</b> among his three sons according to his will:</p><ul><li>The <b>oldest son</b> should get <b>1/2</b> of the cars.</li><li>The <b>middle son</b> should get <b>1/3</b> of the cars.</li><li>The <b>youngest son</b> should get <b>1/9</b> of the cars.</li></ul><p>After the father died, the sons could not divide the cars because every share came out to a fraction. A traveling mathematician passing by heard their problem and proposed a solution that gave every son his rightful share without damaging or splitting any car.</p><p>What advice did the mathematician give, and how were the 17 cars divided?</p>",
+    "mockReady": true,
+    "summary": "A father leaves 17 luxury cars to three sons with fractional shares of 1/2, 1/3, and 1/9, but cars cannot be split into pieces. Determine how to allocate all 17 whole cars while honoring the stipulated fractions.",
+    "hints": [
+      "Check the sum 1/2 + 1/3 + 1/9—does it actually add up to 1 whole?",
+      "Notice the common denominator of the three fractions is 18, just one more than 17.",
+      "Borrowing 1 temporary car brings the pool to 18 so every fraction yields an integer."
+    ],
+    "keyInsight": "The three bequeathed fractions sum to 17/18 rather than 1, so borrowing a single temporary car raises the count to 18—making all shares exact integers (9, 6, 2) that total 17 and leave the borrowed car untouched.",
+    "steps": [
+      "Compute the sum of the specified fractions: <code>1/2 + 1/3 + 1/9 = 9/18 + 6/18 + 2/18 = 17/18</code>, meaning <code>1/18</code> of the estate was never assigned.",
+      "Temporarily add <b>1 extra car</b> (e.g., lent by a bystander) to create a working total of <b>18 cars</b>.",
+      "Compute each son's whole-number share out of 18: eldest gets <code>18 × 1/2 = <b>9</b></code>, middle gets <code>18 × 1/3 = <b>6</b></code>, and youngest gets <code>18 × 1/9 = <b>2</b></code>.",
+      "Sum the distributed cars: <code>9 + 6 + 2 = 17</code>, matching the original 17 cars while giving every son slightly more than their literal fractional share of 17.",
+      "Return the untouched 18th car to its owner."
+    ],
+    "answer": "Temporarily borrow 1 car to divide <b>18</b> instead of 17, giving <b>9</b>, <b>6</b>, and <b>2</b> cars to the three sons (17 total), then return the borrowed car.",
+    "followUps": [
+      "Could this trick work if the fractions had been 1/2, 1/3, and 1/6 on 17 cars? Why not?",
+      "Construct an analogous puzzle starting with 11 items instead of 17."
+    ],
+    "interviewTip": "Frame the solution around the missing <code>1/18</code> of the estate rather than presenting the extra car as a mystery—interviewers love seeing the exact arithmetic reason why nothing is lost."
+  }
+]

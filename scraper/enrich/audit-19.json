@@ -1,0 +1,466 @@
+[
+  {
+    "id": "the-three-pile-trick",
+    "difficulty": "medium",
+    "techniques": [
+      "number-theory",
+      "induction"
+    ],
+    "cleanProblem": "<p>A magician asks a spectator to choose a card from a deck of 27 cards and return it without showing it to the magician. The magician shuffles the deck and deals all 27 cards face up into 3 piles, dealing one card to each pile in turn.</p><p>The spectator is asked which pile contains their card. The magician picks up the piles and places the named pile strictly between the other two piles without shuffling. This deal-and-stack procedure is repeated a second time, and then a third time. After the spectator points out which pile contains their card on the third deal, the magician immediately names the selected card. Explain how the trick works.</p>",
+    "mockReady": true,
+    "summary": "A spectator picks a card from a 27-card deck. Three times in a row, the magician deals the cards cyclically into three piles of 9, asks which pile contains the card, and reassembles the deck with that pile placed strictly in the middle. Explain why the magician always knows the exact card after the third deal.",
+    "hints": [
+      "Track the 0-based deck indices (0 through 26) where the chosen card can sit after each pile-sandwiching step.",
+      "When 27 cards are dealt one-by-one across 3 piles, deck index i moves to pile (i mod 3) at within-pile depth floor(i / 3).",
+      "Apply floor(i / 3) to the middle third {9, ..., 17}, then see what happens after sandwiching those indices and applying floor(i / 3) one more time."
+    ],
+    "keyInsight": "Placing the chosen pile in the center maps the candidate region sequentially from all 27 cards to the middle 9, then the middle 3, and finally the exact center card (index 13 = 1·9 + 1·3 + 1·1 in base 3) of the third-deal pile.",
+    "steps": [
+      "Index the 27-card deck from <code>0</code> to <code>26</code>. When dealt cyclically one card at a time into 3 piles of 9, card <code>i</code> goes to pile <code>i mod 3</code> at position <code>⌊i / 3⌋</code> (where <code>0</code> is the first card dealt and <code>8</code> is the last).",
+      "<b>After Deal 1:</b> Sandwiching the spectator's chosen pile between the other two places all 9 candidates into the middle third of the deck, indices <code>{9, 10, ..., 17}</code>.",
+      "<b>During Deal 2:</b> Every index <code>i ∈ {9, ..., 17}</code> satisfies <code>⌊i / 3⌋ ∈ {3, 4, 5}</code>, so the selected card lands in one of the middle 3 positions of whichever pile it enters.",
+      "<b>After Deal 2:</b> Placing the newly named pile in the center moves its positions <code>{3, 4, 5}</code> to deck indices <code>9 + 3 = 12</code>, <code>13</code>, and <code>14</code>.",
+      "<b>During Deal 3:</b> Dealing indices <code>12, 13, 14</code> sends one card to each of the three piles, all at position <code>⌊12/3⌋ = ⌊13/3⌋ = ⌊14/3⌋ = 4</code>—the exact <b>5th (dead-center) card</b> of each pile, so naming the final pile uniquely reveals the card."
+    ],
+    "answer": "Each deal-and-sandwich step shrinks the possible indices by a factor of 3 toward the center: after the 3rd deal, the chosen card is guaranteed to be the exact middle (5th) card of the pile the spectator points out.",
+    "followUps": [
+      "How could a magician force the card to end at an arbitrary target position k (0 ≤ k ≤ 26) instead of the middle (position 13) by varying where the chosen pile is stacked?",
+      "What is the maximum deck size that can be resolved in 3 deals into 3 piles, or in r deals into p piles?"
+    ],
+    "interviewTip": "Framing the trick as three ternary (base-3) digits—where placing a pile top/middle/bottom sets digit 0, 1, or 2—makes it effortless to generalize to any target index."
+  },
+  {
+    "id": "thief-treasure-and-2-doors",
+    "difficulty": "easy",
+    "techniques": [
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>A thief discovers two ancient treasure caves. One cave is filled with treasure, while the other hides a fire-breathing monster that will eat anyone who opens it.</p><p>One cave has a <b>Black Door</b> decorated with diamonds, and the other has a <b>Brown Door</b> decorated with sapphires. Each door bears an engraved inscription:</p><ul><li><b>Black Door:</b> &ldquo;Monster is here.&rdquo;</li><li><b>Brown Door:</b> &ldquo;Only one door speaks the truth.&rdquo;</li></ul><p>Which door should the thief open to find the treasure?</p>",
+    "mockReady": true,
+    "summary": "A thief faces two caves: one hides treasure and the other a monster. The Black Door states 'Monster is here', while the Brown Door states 'Only one door speaks the truth.' Decide which door leads to the treasure.",
+    "hints": [
+      "Test both truth values—true and false—for the Brown Door's meta-statement first.",
+      "If the Brown Door is false ('only one door tells the truth' does not hold), can both doors be telling the truth?",
+      "Check what the Black Door's truthfulness must be in both consistent cases."
+    ],
+    "keyInsight": "Whether the Brown Door is truthful or lying, the Black Door cannot be telling the truth—meaning its claim 'Monster is here' is guaranteed false and the treasure lies behind the Black Door.",
+    "steps": [
+      "Evaluate <b>Case 1 (Brown Door is true)</b>: Since 'only one door speaks the truth' holds, the Black Door must be <b>false</b>.",
+      "Because the Black Door's statement ('Monster is here') is false, the monster is not behind the Black Door—so the treasure is behind the <b>Black Door</b>.",
+      "Evaluate <b>Case 2 (Brown Door is false)</b>: Either both doors are truthful or both are lying; they cannot both be truthful (that would contradict the Brown Door being false), so both doors must be <b>false</b>.",
+      "Again, the Black Door ('Monster is here') is false, placing the treasure behind the <b>Black Door</b> in every logically consistent scenario."
+    ],
+    "answer": "Open the Black Door (decorated with diamonds); it holds the treasure in both valid scenarios.",
+    "followUps": [
+      "What if the Brown Door instead read 'At least one door speaks the truth'—could you still decide safely?",
+      "If both doors were allowed to tell the truth or lie independently without consistency constraints, what would happen?"
+    ],
+    "interviewTip": "Always perform a quick truth-table check at the end of knights-and-knaves puzzles to ensure your final door choice matches the true/false assignments you just proved."
+  },
+  {
+    "id": "three-aliens-riddle",
+    "difficulty": "hard",
+    "techniques": [
+      "case-analysis",
+      "lateral-thinking",
+      "binary-encoding"
+    ],
+    "cleanProblem": "<p>You stand before three aliens labeled <code>A</code>, <code>B</code>, and <code>C</code>. One always tells the truth, one always lies, and one answers randomly (either truthfully or falsely), though you do not know which alien is which.</p><p>You may ask at most <b>3 yes/no questions</b> in total (directed to whichever alien you choose each time). The aliens reply only with the words <code>OLO</code> or <code>UZU</code>, where one means &ldquo;Yes&rdquo; and the other means &ldquo;No&rdquo;, but you do not know which word means which.</p><p>What 3 questions can you ask to determine the identity of all three aliens?</p>",
+    "mockReady": true,
+    "summary": "Identify three aliens—one Truth-teller, one Liar, and one Random responder—using at most three yes/no questions in total, given that they reply with two unknown native words <code>OLO</code> and <code>UZU</code> (one meaning yes and the other no).",
+    "hints": [
+      "Asking a direct yes/no question leaves you unable to tell whether a reply means truth, falsehood, or swapped vocabulary.",
+      "Wrap any statement inside a nested counterfactual: 'If I asked you whether P holds, would you answer <code>OLO</code>?'",
+      "Check all four combinations of Truth/Liar and <code>OLO</code> = yes/no: a deterministic alien always outputs <code>OLO</code> when P is true and <code>UZU</code> when P is false.",
+      "Use the first question on alien A to pinpoint an alien among {B, C} who is guaranteed not to be Random, then query that reliable alien twice."
+    ],
+    "keyInsight": "A nested counterfactual cancels both dishonesty and unknown word meanings at once: any non-Random alien answers <code>OLO</code> if and only if the inner claim is true.",
+    "steps": [
+      "Define a self-decoding template for any proposition <code>P</code>: <i>'If I were to ask you whether P is true, would your reply be <code>OLO</code>?'</i> Verify that a Truth-teller double-encodes truth to <code>OLO</code>, while a Liar flips the inner truth and flips the outer reply—also outputting <code>OLO</code> when <code>P</code> holds.",
+      "<b>Question 1 (to A):</b> Ask <i>'If I asked you whether B is Random, would you reply <code>OLO</code>?'</i>",
+      "If A replies <code>OLO</code>, select <b>C</b> as your guaranteed non-Random target <code>G</code> (if A is deterministic, B is Random so C is not; if A is Random, neither B nor C is Random). If A replies <code>UZU</code>, select <b>B</b> as <code>G</code> by the symmetric logic.",
+      "<b>Question 2 (to G):</b> Ask <i>'If I asked you whether you always tell the truth, would you reply <code>OLO</code>?'</i> Since <code>G</code> is never Random, <code>OLO</code> confirms <code>G</code> is Truth and <code>UZU</code> confirms <code>G</code> is Liar.",
+      "<b>Question 3 (to G):</b> Ask <i>'If I asked you whether A is Random, would you reply <code>OLO</code>?'</i> An answer of <code>OLO</code> identifies A as Random and assigns the remaining deterministic role to the third alien; <code>UZU</code> places the remaining deterministic role on A and Random on the third alien."
+    ],
+    "answer": "Use the counterfactual wrapper 'If I asked you whether P is true, would you say OLO?' (non-Random aliens always answer OLO for true and UZU for false). First ask A if B is Random to pick a guaranteed non-Random alien G (C on OLO, B on UZU), then ask G if G is the Truth-teller, and finally ask G if A is Random.",
+    "followUps": [
+      "What happens if the Random alien flips a coin before each reply instead of using a deterministic rule when asked a hypothetical question?",
+      "Can you still solve the puzzle if you are forbidden from asking the same alien more than one question?",
+      "How many questions are needed in general to classify N aliens when one is Random and the rest are Truth/Liar?"
+    ],
+    "interviewTip": "Build a quick 2×2 truth table for Truth/Liar versus OLO=Yes/No right at the start—proving your embedded question is vocabulary-invariant shows rigor before you trace the 3-question decision tree."
+  },
+  {
+    "id": "three-brothers-travelled-by-road",
+    "difficulty": "medium",
+    "techniques": [
+      "rate-time-work",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Three brothers—<code>R</code>, <code>S</code>, and <code>M</code>—set off on a road trip from college at the exact same time, <b>12:00 noon</b>. Their consecutive travel legs (by bus, bike, or on foot) are as follows:</p><ul><li><b>R:</b> 2 hours at <code>10 mph</code> (bus), then 1.5 hours at <code>40 mph</code> (bike), then 3 hours at <code>10/3 mph</code> (foot).</li><li><b>S:</b> 1 hour at <code>30 mph</code> (bike), then 3 hours at <code>10/3 mph</code> (foot), then 4 hours at <code>10 mph</code> (bus).</li><li><b>M:</b> 3 hours at <code>10/3 mph</code> (foot), then 3 hours at <code>10 mph</code> (bus), then 2 hours at <code>30 mph</code> (bike).</li></ul><p>Using this information, answer the following two questions:</p><ol><li>At what time did <code>R</code> overtake <code>S</code>?</li><li>If <code>R</code> had traveled by bike (<code>40 mph</code>) instead of on foot during his final leg (covering the same distance he had walked), what would be the difference in the times taken by <code>R</code> and <code>M</code> to cover <code>90 miles</code>?</li></ol>",
+    "mockReady": true,
+    "summary": "Three brothers R, S, and M depart at 12:00 PM with distinct multi-leg speeds (bus, bike, and foot): R rides 2 h at 10 mph, 1.5 h at 40 mph, then 3 h at 10/3 mph; S goes 1 h at 30 mph, 3 h at 10/3 mph, then 4 h at 10 mph; M goes 3 h at 10/3 mph, 3 h at 10 mph, then 2 h at 30 mph. Find when R passes S, and the 90-mile time gap between M and R if R keeps biking instead of walking his final 10-mile leg.",
+    "hints": [
+      "Tabulate each brother's cumulative distance at hourly checkpoints starting from 12:00 PM to narrow down the overtaking window.",
+      "Compare R and S at 2:00 PM, then divide their separation by their relative speed during the 2:00–3:00 PM interval.",
+      "For the 90-mile comparison, remember that R walks 10 miles on foot in his original schedule (3 h × 10/3 mph), which would take only 15 minutes at 40 mph."
+    ],
+    "keyInsight": "Tracking cumulative distance at phase boundaries turns piecewise speeds into linear catch-up intervals, letting relative velocity pinpoint the exact overtaking minute.",
+    "steps": [
+      "Compute distances up to 2:00 PM (2 hours elapsed): R finishes his bus leg at <code>2 × 10 = 20</code> miles, while S covers <code>1 × 30 = 30</code> miles by bike plus <code>1 × 10/3 = 3.33</code> miles on foot for <code>33.33</code> miles total.",
+      "At 2:00 PM, S leads R by <code>33.33 - 20 = 40/3</code> (~13.33) miles. Between 2:00 and 3:00 PM, R bikes at <code>40 mph</code> while S walks at <code>10/3 mph</code>, closing the gap at <code>40 - 10/3 = 110/3</code> (~36.67) mph.",
+      "Time required to overtake after 2:00 PM is <code>(40/3) / (110/3) = 4/11</code> hours (<code>~21.8</code> minutes), so R passes S at approximately <b>2:22 PM</b>.",
+      "For R's modified 90-mile run (staying on the 40 mph bike instead of walking the final 10 miles): after covering 20 miles in the first <code>2 hours</code>, R covers the remaining <code>70 miles</code> at 40 mph in <code>70 / 40 = 1.75</code> hours (<code>1 h 45 min</code>), taking <b>3 hours 45 minutes</b> total.",
+      "For M's 90-mile run: M covers <code>3 × 10/3 = 10</code> miles in 3 h, then <code>3 × 10 = 30</code> miles in 3 h (40 miles in 6 hours), leaving <code>50 miles</code> at 30 mph, which takes <code>50 / 30 = 5/3</code> hours (<code>1 h 40 min</code>) for <b>7 hours 40 minutes</b> total.",
+      "Subtract R's time from M's time: <code>7 h 40 min - 3 h 45 min = 3 hours 55 minutes</code>."
+    ],
+    "answer": "R overtakes S at approximately <b>2:22 PM</b> (exact: 2 + 4/11 hours after noon), and the time difference between M and R to cover 90 miles under the bike substitution is <b>3 hours 55 minutes</b>.",
+    "followUps": [
+      "Does R ever cross paths with M, and if so, at what clock time and distance?",
+      "If all three brothers must finish a 90-mile race together as a relay with one shared bike, how would you assign legs to minimize total time?",
+      "Why is using exact fractions like 10/3 mph safer than rounding to 3.3 mph mid-calculation?"
+    ],
+    "interviewTip": "Always keep repeating decimals like 10/3 as exact fractions during intermediate steps and clearly distinguish decimal hours (1.75 h) from hours-and-minutes notation (1 h 45 min) so arithmetic errors cannot sneak in."
+  },
+  {
+    "id": "three-squares",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>You are given 4 sticks of length <code>a</code> and 4 sticks of length <code>b</code>, where <code>b = a/2</code> (exactly half the length of <code>a</code>). Arrange all 8 sticks to form <b>three equal squares</b>.</p>",
+    "mockReady": true,
+    "summary": "Arrange four long sticks of length <code>a</code> and four short sticks of length <code>b = a/2</code> to form exactly three congruent squares using every stick.",
+    "hints": [
+      "Sum the total stick length available and compare it to the perimeter of three separate squares of side <code>b</code>.",
+      "Because <code>4a + 4b = 12b</code> equals the full perimeter of three <code>b × b</code> squares, no two squares can share an edge and no stick length can protrude unused.",
+      "Cross two <code>a</code>-sticks at their midpoints so each stick contributes one half (<code>b</code>) to a central square and the other half (<code>b</code>) to an outer square."
+    ],
+    "keyInsight": "Since the combined length <code>4a + 4b = 12b</code> matches three disjoint <code>b × b</code> perimeters, the four <code>a</code>-sticks must interlock in a pinwheel so every half-stick forms an active side of one square.",
+    "steps": [
+      "Verify the side length from total perimeter: three disjoint squares of side <code>b</code> need <code>3 × 4b = 12b</code> of edges, matching <code>4(2b) + 4b = 12b</code>—so every segment of all eight sticks must belong to a square border.",
+      "Place the first <code>a</code>-stick horizontally from <code>(0, 2b)</code> to <code>(2b, 2b)</code>, and bisect it vertically with the second <code>a</code>-stick from <code>(b, 3b)</code> down to <code>(b, b)</code>.",
+      "Attach the third <code>a</code>-stick horizontally from <code>(b, b)</code> to <code>(3b, b)</code>, and place the fourth <code>a</code>-stick vertically from <code>(2b, 2b)</code> down to <code>(2b, 0)</code> so it bisects the third stick at <code>(2b, b)</code>.",
+      "Observe that the inner segments of the four <code>a</code>-sticks enclose a complete central <code>b × b</code> square at <code>[b, 2b] × [b, 2b]</code>, leaving two open L-shaped corners of arm length <code>b</code> at the top-left and bottom-right.",
+      "Close the top-left corner with two <code>b</code>-sticks along <code>(0, 2b)-(0, 3b)</code> and <code>(0, 3b)-(b, 3b)</code>, and close the bottom-right corner with the remaining two <code>b</code>-sticks along <code>(3b, b)-(3b, 0)</code> and <code>(2b, 0)-(3b, 0)</code>."
+    ],
+    "answer": "Interlock the four <code>a</code>-sticks in a stepped pinwheel (each crossing or abutting at midpoints) to build one central <code>b × b</code> square plus two half-built outer corners, then cap both corners with two <code>b</code>-sticks each to yield three congruent squares of side <code>b = a/2</code>.",
+    "followUps": [
+      "Can you build four congruent squares of side <code>b</code> using the same 8 sticks if squares are allowed to share edges?",
+      "If you are allowed to snap sticks, what is the maximum number of congruent squares of side <code>b</code> you could form with total length <code>12b</code>?",
+      "Is there a 3D arrangement using the same 8 sticks that forms three congruent squares?"
+    ],
+    "interviewTip": "Start geometric stick puzzles with a perimeter-budget check (`total length / target squares`): it immediately tells you whether squares must share sides or stay edge-disjoint."
+  },
+  {
+    "id": "three-thief-crossing-river",
+    "difficulty": "medium",
+    "techniques": [
+      "state-search",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Three thieves—<code>A</code>, <code>B</code>, and <code>C</code>—need to cross a river, each carrying a bag of stolen gold coins:</p><ul><li>Thief <code>A</code> has <code>1000</code> gold coins.</li><li>Thief <code>B</code> has <code>700</code> gold coins.</li><li>Thief <code>C</code> has <code>300</code> gold coins.</li></ul><p>There is one boat that can carry at most <b>two objects</b> at a time—meaning either up to two thieves, or one thief with one bag. However, if at any point one thief is left on a bank with a total amount of gold exceeding his own coins, he will run away with it; similarly, if two thieves are left on a bank with more gold than their combined total, they will run away with it.</p><p>What crossing strategy gets all three thieves and all their bags safely across the river?</p>",
+    "mockReady": true,
+    "summary": "Thieves A, B, and C carry individual bags of 1000, 700, and 300 gold coins across a river in a boat holding at most two items (two thieves, or one thief and one bag). Ensure that whenever one or more thieves are on either bank, the gold present never exceeds those thieves' own combined total.",
+    "hints": [
+      "An unguarded bank with zero thieves never triggers a theft, no matter how many bags sit there.",
+      "Move the two smaller bags across early while leaving B and C together with the 1000-coin bag (<code>700 + 300 = 1000</code>), which keeps the left bank exact.",
+      "Avoid leaving B or C alone with A's 1000-coin bag; have A ferry his own 1000-coin bag once B and C are balanced on the opposite side."
+    ],
+    "keyInsight": "Because <code>B + C = 700 + 300 = 1000</code> equals A's bag and an empty bank with no thieves cannot steal, you can stash smaller bags on the far bank first and pair B with C to safely hold A's 1000 coins.",
+    "steps": [
+      "<b>Trips 1–2:</b> B crosses with his <code>700</code>-bag and returns alone. Left holds <code>{A, B, C, 1000, 300}</code> (safe: <code>2000 ≥ 1300</code>); Right holds <code>{700}</code> unguarded.",
+      "<b>Trips 3–4:</b> A crosses with the <code>300</code>-bag and returns alone. Left holds <code>{A, B, C, 1000}</code> while Right holds <code>{700, 300}</code> unguarded; during transit, Left had <code>{B, C, 1000}</code> (<code>1000 = 1000</code>) and Right had <code>{A, 700, 300}</code> (<code>1000 = 1000</code>).",
+      "<b>Trips 5–6:</b> B and C cross together, then C returns with the <code>300</code>-bag. Right keeps <code>{B, 700}</code> and Left holds <code>{A, C, 1000, 300}</code> (<code>1300 = 1300</code>).",
+      "<b>Trips 7–8:</b> A crosses with the <code>1000</code>-bag, then B returns with the <code>700</code>-bag. Right keeps <code>{A, 1000}</code> and Left holds <code>{B, C, 700, 300}</code> (<code>1000 = 1000</code>).",
+      "<b>Trips 9–10:</b> B and C cross together, then A returns empty-handed. Left holds <code>{700, 300}</code> unguarded and Right holds <code>{B, C, 1000}</code> (<code>1000 = 1000</code>).",
+      "<b>Trips 11–13:</b> A crosses with the <code>300</code>-bag, B returns alone to Left (<code>{B, 700}</code> vs <code>{A, C, 1000, 300}</code>), and finally B crosses with the <code>700</code>-bag so all three thieves and all 2000 coins reach the far bank."
+    ],
+    "answer": "All three thieves and their bags cross safely in 13 one-way trips: (1) B+700 cross, B returns; (2) A+300 cross, A returns; (3) B+C cross, C+300 return; (4) A+1000 cross, B+700 return; (5) B+C cross, A returns; (6) A+300 cross, B returns; (7) B+700 cross.",
+    "followUps": [
+      "Can the crossing still succeed in fewer than 13 one-way trips, or is 13 the strict minimum?",
+      "Would the puzzle remain solvable if Thief C's bag held 400 coins instead of 300 coins (with B at 700 and A at 1000)?",
+      "How does this compare to the classic 'Jealous Husbands' river-crossing puzzle?"
+    ],
+    "interviewTip": "In constrained state-transfer puzzles, write down the exact invariant (`bank_coins <= bank_thieves_cap` whenever `bank_thieves > 0`) and verify every intermediate state at both departure and arrival."
+  },
+  {
+    "id": "tic-tac-toe-puzzle",
+    "difficulty": "medium",
+    "techniques": [
+      "work-backwards",
+      "game-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Two equally intelligent players are playing Tic-Tac-Toe, and every move made is the best possible choice for that situation. After six moves, the board has reached the state shown below, though it is unknown whether <code>X</code> or <code>O</code> made the first move.</p><ol><li>Who will win the game—<code>O</code> or <code>X</code>?</li><li>Who made the sixth move, and at which position was it played?</li></ol>",
+    "mockReady": false,
+    "summary": "After six optimal moves on a 3×3 Tic-Tac-Toe board (with the starting player unknown), both X and O appear to threaten an immediate win on the seventh move. Using the board's optimal-play constraints around squares 5, 7, and 9, determine who played move 6, where it landed, and who wins.",
+    "hints": [
+      "Because six moves have occurred, three X's and three O's are on the board—the next player to move (turn 7) is whoever did NOT make the sixth move.",
+      "Examine which of the latest marks could plausibly have been the sixth move under rational play.",
+      "If O had played the sixth move at position 7 to block an X threat, check whether O had an unplayed immediate winning move at position 5 on that same turn."
+    ],
+    "keyInsight": "A rational player never wastes a turn blocking an opponent if an immediate winning move is already open—ruling out O as the sixth mover and handing O the decisive seventh turn.",
+    "steps": [
+      "Note the parity constraint: after six alternating turns, the grid holds three X's and three O's, and whoever plays turn 7 wins immediately—so identifying the sixth mover determines the winner.",
+      "Test the candidate sixth moves on the board: either <b>O</b> played at <b>position 7</b> (defending against an X line) or <b>X</b> played at <b>position 9</b>.",
+      "Evaluate <i>'O played 6th at position 7'</i>: before that turn, O already had two marks aligned with open <b>position 5</b>. Playing position 5 would have won the game outright on move 6, so an optimal player would never pass it up to block at position 7.",
+      "Conclude by elimination that <b>X made the sixth move at position 9</b>, leaving it to <b>O</b> on move 7 to claim the winning square (and in fact O's double threat meant O wins on move 7 regardless of where X played move 6)."
+    ],
+    "answer": "<b>X</b> made the sixth move at <b>position 9</b>, and <b>O</b> will win the game on the seventh move.",
+    "followUps": [
+      "Why is working backwards from the final board state essential when the starting player is hidden?",
+      "What happens to the deduction if players are only rational enough to block, not to spot forks two moves ahead?",
+      "In standard 3×3 Tic-Tac-Toe from an empty board, how many distinct board states are reachable after 6 optimal moves?"
+    ],
+    "interviewTip": "In retrograde game puzzles, assume each candidate for the last move, reconstruct the turn just before it, and look for a rule contradiction—such as skipping a forced win."
+  },
+  {
+    "id": "tic-tac-toe",
+    "difficulty": "medium",
+    "techniques": [
+      "work-backwards",
+      "game-theory",
+      "case-analysis"
+    ],
+    "cleanProblem": "<p>Ank (<code>X</code>) and Mini (<code>O</code>) play Tic-Tac-Toe, trying to get three of their own symbols in a row (horizontally, vertically, or diagonally) while strictly following these rules:</p><ul><li><b>Win first:</b> If a player can place their symbol in a line that already contains two of their own symbols, they will always do so.</li><li><b>Block second:</b> Otherwise, if a player can place their symbol in a line that already contains two of their opponent's symbols, they will do so.</li></ul><p>In the board state shown below, six moves have been made, though we do not know who played first. Who will win the game?</p>",
+    "mockReady": false,
+    "summary": "In a 3×3 Tic-Tac-Toe match with deterministic rules—take an immediate winning 3-in-a-row first, else block an opponent's 2-in-a-row—the board reaches a state after six moves without revealing who moved first. Deduce who wins the match.",
+    "hints": [
+      "Remember the strict rule hierarchy: taking a winning line overrides blocking an opponent's threat.",
+      "With six marks on the board (three X's and three O's), the seventh mover will decide the game.",
+      "Assume O made the sixth move, reconstruct the fourth and fifth turns under the priority rules, and check for a missed mandatory win."
+    ],
+    "keyInsight": "Testing both hypotheses for who played the sixth move reveals a mandatory-win violation on an earlier turn if O moved sixth, proving X moved sixth and O wins on turn seven.",
+    "steps": [
+      "Clarify the deterministic move priority: (1) complete any line that already has two of your own marks; (2) otherwise block any line that has two of your opponent's marks.",
+      "Because six moves have been played with unknown first mover, either X or O played move 6, and the other player gets move 7.",
+      "<b>Hypothesis 1 (O made move 6):</b> Unwinding moves 6 and 5 to reconstruct the state before move 4 shows that X would have faced a line containing two X's on turn 4—meaning X had to win immediately under Rule 1 rather than allowing play to continue to move 6.",
+      "<b>Hypothesis 2 (X made move 6):</b> Every preceding turn respects both the win-first and block-second rules without contradiction.",
+      "Because X played the sixth move, <b>O</b> takes the seventh turn and completes a winning line."
+    ],
+    "answer": "<b>O (Mini, playing circles)</b> will win the game on the seventh move, because retrograde analysis proves X must have made the sixth move.",
+    "followUps": [
+      "If blocking took higher priority than winning, could the contradiction disappear?",
+      "Why can't two deterministic players following only these two rules ever reach a symmetric draw unless the opening moves break threats?",
+      "How would you represent this retrograde solver programmatically as a small BFS/DFS?"
+    ],
+    "interviewTip": "Whenever a puzzle specifies a strict decision hierarchy (win > block), treat it like a deterministic state machine and refute invalid turn orders by finding a single turn that violates the top-priority rule."
+  },
+  {
+    "id": "toggling-prison-cell",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "parity-invariant"
+    ],
+    "cleanProblem": "<p>A prison has <code>1000</code> cells numbered from <code>1</code> to <code>1000</code>. Initially, every cell is marked with a <code>-</code> sign.</p><p>From day <code>1</code> through day <code>1000</code>, the jailor toggles the sign on every cell whose number is a multiple of the day number <code>i</code> (changing <code>+</code> to <code>-</code> and <code>-</code> to <code>+</code>). On day <code>1001</code>, all cells marked with a <code>+</code> sign are opened. Which cell numbers will be opened?</p>",
+    "mockReady": true,
+    "summary": "One thousand prison cells numbered 1 through 1000 start marked with <code>-</code>. From day 1 to day 1000, the jailor flips the sign of every cell whose number is a multiple of the day number; on day 1001, all cells marked <code>+</code> open. Which cells open?",
+    "hints": [
+      "For a fixed cell number <code>k</code>, which days <code>i</code> cause cell <code>k</code> to flip?",
+      "A cell ends with <code>+</code> if and only if it is flipped an odd number of times, meaning <code>k</code> has an odd number of positive divisors.",
+      "Divisors normally come in pairs <code>(d, k/d)</code>—when does a pair collapse into a single divisor?"
+    ],
+    "keyInsight": "Cell <code>k</code> flips once per positive divisor of <code>k</code>; since non-square integers have paired divisors <code>(d, k/d)</code>, only perfect squares possess an odd divisor count and stay marked <code>+</code>.",
+    "steps": [
+      "Observe that cell <code>k</code> is toggled on day <code>i</code> if and only if <code>i</code> divides <code>k</code> (for <code>1 ≤ i ≤ 1000</code>), so its total number of flips equals its total number of positive divisors.",
+      "Because every cell starts at <code>-</code>, an even number of flips returns it to <code>-</code>, while an odd number of flips leaves it at <code>+</code>.",
+      "Group the divisors of <code>k</code> into pairs <code>(d, k/d)</code>. Every pair contributes two distinct divisors except when <code>d = k/d</code>, which happens exclusively when <code>k = d<sup>2</sup></code> is a perfect square.",
+      "List all perfect squares from 1 to 1000: since <code>31<sup>2</sup> = 961 ≤ 1000</code> and <code>32<sup>2</sup> = 1024 &gt; 1000</code>, exactly the <b>31</b> square-numbered cells open."
+    ],
+    "answer": "All <b>31 perfect-square cells</b> open: <code>1, 4, 9, 16, 25, ..., 961</code> (i.e., <code>m<sup>2</sup></code> for <code>1 ≤ m ≤ 31</code>).",
+    "followUps": [
+      "What if the jailor stops after day 500 instead of day 1000—which cells end up marked <code>+</code>?",
+      "What if the jailor skips day 1 (only toggling on days 2 through 1000)?",
+      "How many cells are toggled by an exact prime number of days?"
+    ],
+    "interviewTip": "Instead of simulating 1,000 passes, reframe the problem from 'per-day action' to 'per-cell event count'—inverting the loop order immediately reveals the divisor-pairing invariant."
+  },
+  {
+    "id": "tom-and-jerry",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Tom and Jerry decide to race around a circular track with a diameter of <code>200 yards</code>, both starting from the same point. Overconfident, Tom waits at the start until Jerry has covered <code>1/8</code> of the track.</p><p>Tom then begins running and catches up to Jerry at the point where Tom has covered <code>1/6</code> of the total distance. Fearing he might still lose, Tom wonders how much faster he needs to run relative to his current pace in order to win the race. How much faster must Tom move?</p>",
+    "mockReady": true,
+    "summary": "Tom and Jerry race from the same starting point around a circular track 200 yards in diameter. Tom waits until Jerry covers 1/8 of the track, then starts running and catches Jerry when Tom has covered 1/6 of the track; how much faster must Tom move to win?",
+    "hints": [
+      "Check whether the 200-yard track diameter is actually needed to compare their speeds.",
+      "Determine what fraction of the track Jerry ran during the exact interval in which Tom ran <code>1/6</code> of the track.",
+      "Compare Tom's distance covered (<code>1/6</code>) with Jerry's distance covered (<code>1/6 - 1/8</code>) over that same time window."
+    ],
+    "keyInsight": "While Tom runs <code>1/6</code> of the lap, Jerry advances only from <code>1/8</code> to <code>1/6</code> (<code>1/24</code> of the lap)—so Tom is already running at <code>4×</code> Jerry's speed and needs zero acceleration to win.",
+    "steps": [
+      "Treat one full loop of length <code>L</code> as the race distance (the 200-yard diameter is irrelevant noise because both distances are given as fractions of <code>L</code>).",
+      "When Tom begins, Jerry is at position <code>L/8</code>. When Tom catches Jerry, both sit at <code>L/6</code>.",
+      "Over that shared time interval <code>t</code>, Tom traveled <code>L/6</code> while Jerry traveled <code>L/6 - L/8 = L/24</code>.",
+      "Compute the speed ratio: <code>v<sub>Tom</sub> / v<sub>Jerry</sub> = (L/6) / (L/24) = 4</code>. Since Tom is four times faster and already tied with Jerry at <code>L/6</code>, he finishes the remaining <code>5L/6</code> well ahead without increasing his speed."
+    ],
+    "answer": "Tom does <b>not need to increase his speed at all (0% faster)</b>; he is already moving 4 times faster than Jerry and will win easily at his current pace.",
+    "followUps": [
+      "What if Tom and Jerry were running in opposite directions around the circle and met when Tom had covered 1/6 of the track?",
+      "If the race lasts 10 full laps instead of 1 lap, does Tom's head-start deficit change the result?",
+      "At what exact fraction of the track would Tom finish if Jerry ran at constant speed and Tom kept his 4× pace?"
+    ],
+    "interviewTip": "Spot red-herring constants like the 200-yard diameter early and express quantities as dimensionless fractions—it simplifies mental arithmetic and shows clean modeling."
+  },
+  {
+    "id": "calculate-total-distance-travelled-by-bee",
+    "difficulty": "easy",
+    "techniques": [
+      "rate-time-work",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Two trains are on the same straight track approaching each other: the first train travels at <code>50 km/h</code> and the second travels at <code>70 km/h</code>.</p><p>When the two trains are <code>100 km</code> apart, a bee starts flying from the front of the first train toward the second train at a constant speed of <code>80 km/h</code>. The instant it reaches the second train, it turns around and flies back toward the first train, repeating this back-and-forth flight until the two trains collide. Calculate the total distance traveled by the bee.</p>",
+    "mockReady": true,
+    "summary": "Two trains start 100 km apart on the same track, moving toward each other at 50 km/h and 70 km/h. A bee shuttles continuously between their fronts at 80 km/h until they collide; find the total distance the bee flies.",
+    "hints": [
+      "Trying to calculate each individual leg between the trains creates an infinite geometric series.",
+      "The bee flies at a constant speed of 80 km/h for the entire duration before impact—what is that duration?",
+      "Use the combined closing speed of the two trains to compute the collision time directly."
+    ],
+    "keyInsight": "Instead of summing infinitely many back-and-forth segments, compute the single collision time from the trains' relative speed and multiply it by the bee's constant speed.",
+    "steps": [
+      "Find the relative closing speed between the two approaching trains: <code>50 + 70 = 120 km/h</code>.",
+      "Calculate the time until the 100 km gap closes to zero: <code>t = 100 / 120 = 5/6 hours</code> (50 minutes).",
+      "Because the bee flies uninterrupted at <code>80 km/h</code> over that entire interval (and outpaces both trains), multiply speed by time: <code>80 × (5/6) = 200/3 ≈ 66.67 km</code>."
+    ],
+    "answer": "<b>200/3 km</b> (approximately <b>66.67 km</b>).",
+    "followUps": [
+      "How would you verify this result by summing the infinite geometric series of individual legs?",
+      "Why does the puzzle break down if the bee's speed were slower than one of the trains (say 40 km/h)?",
+      "If the bee also pauses for 1 minute at every train bounce, how does the answer change?"
+    ],
+    "interviewTip": "Like John von Neumann's famous reaction to this classic puzzle, mention that while the geometric series works, switching perspective to total flight time solves it in two lines of arithmetic."
+  },
+  {
+    "id": "tower-of-hanoi-set-2",
+    "difficulty": "medium",
+    "techniques": [
+      "bit-manipulation",
+      "binary-encoding",
+      "induction"
+    ],
+    "cleanProblem": "<p>Given a positive integer <code>N</code> representing the number of disks in the Tower of Hanoi puzzle, describe how to generate the optimal sequence of <code>2^N - 1</code> moves iteratively using binary representations (without recursion), identifying both which disk moves and its source and destination rods at each step.</p><p><b>Example (<code>N = 3</code>):</b><br>Disk sequence: <code>1, 2, 1, 3, 1, 2, 1</code><br>Rod moves (1-indexed rods): <code>1 &rarr; 3</code>, <code>1 &rarr; 2</code>, <code>3 &rarr; 2</code>, <code>1 &rarr; 3</code>, <code>2 &rarr; 1</code>, <code>2 &rarr; 3</code>, <code>1 &rarr; 3</code>.</p>",
+    "mockReady": true,
+    "summary": "Generate the optimal <code>2<sup>N</sup> - 1</code> moves for an N-disk Tower of Hanoi iteratively using binary bit operations instead of recursion, determining both which disk moves and its exact source and destination rods.",
+    "hints": [
+      "Write down which disk moves at steps 1 through 7 for <code>N = 3</code> (<code>1, 2, 1, 3, 1, 2, 1</code>) and compare that sequence to the binary counters <code>1..7</code>.",
+      "On step <code>m</code> (<code>1 ≤ m ≤ 2<sup>N</sup> - 1</code>), the disk index equals 1 plus the number of trailing zero bits in <code>m</code>—equivalently, the position of the rightmost <code>0</code>-bit of <code>m - 1</code>.",
+      "Examine the expressions <code>(m &amp; (m - 1)) % 3</code> and <code>((m | (m - 1)) + 1) % 3</code> (paying careful attention to operator precedence around <code>+</code> and <code>|</code>) to map step <code>m</code> directly to rod indices."
+    ],
+    "keyInsight": "The recursive disk sequence mirrors binary counting—move <code>m</code> shifts disk <code>1 + ctz(m)</code>—and evaluating <code>(m &amp; (m - 1)) % 3</code> to <code>((m | (m - 1)) + 1) % 3</code> yields valid O(1)-space rod transitions directly.",
+    "steps": [
+      "<b>Disk selection via binary carry:</b> For move number <code>m</code> in <code>[1, 2<sup>N</sup> - 1]</code>, the disk moved is <code>1 + ctz(m)</code> (where <code>ctz</code> counts trailing zeros), matching the position of the rightmost unset bit of <code>m - 1</code> as the binary counter increments from <code>0</code> to <code>2<sup>N</sup> - 2</code> (note: <code>2<sup>N</sup> - 1</code> moves total).",
+      "<b>Correcting bit-operator precedence for rods:</b> Compute 0-indexed rods <code>src = (m &amp; (m - 1)) % 3</code> and <code>dst = ((m | (m - 1)) + 1) % 3</code> (the outer parentheses around <code>m | (m - 1)</code> are required because <code>+</code> binds tighter than <code>|</code> in C/Python/Java).",
+      "<b>Why the rod formula works:</b> Clearing the lowest set bit (<code>m &amp; (m - 1)</code>) and setting trailing zeros plus carry (<code>(m | (m - 1)) + 1</code>) advance each disk along cyclic rod directions—odd-numbered disks cycle <code>0 → 2 → 1 → 0</code> while even-numbered disks cycle <code>0 → 1 → 2 → 0</code>.",
+      "<b>Parity adjustment for target rod:</b> For odd <code>N</code>, the stack transfers from rod <code>0</code> to rod <code>2</code>; for even <code>N</code>, the raw formula lands the stack on rod <code>1</code>, so simply swap labels <code>1</code> and <code>2</code> whenever <code>N</code> is even.",
+      "Loop <code>m</code> from <code>1</code> to <code>2<sup>N</sup> - 1</code> to emit all moves in <code>O(2<sup>N</sup>)</code> time and <code>O(1)</code> auxiliary space."
+    ],
+    "answer": "Loop <code>m</code> from <code>1</code> to <code>2<sup>N</sup> - 1</code>: disk <code>1 + ctz(m)</code> moves from rod <code>(m &amp; (m - 1)) % 3</code> to rod <code>((m | (m - 1)) + 1) % 3</code> (swapping destination and auxiliary rod labels if <code>N</code> is even), running in <code>O(2<sup>N</sup>)</code> time and <code>O(1)</code> space.",
+    "followUps": [
+      "Why do odd-numbered disks and even-numbered disks cycle around the three pegs in opposite directions?",
+      "How can you find the exact rod of every disk after <code>k</code> moves in <code>O(N)</code> time without simulating all <code>k</code> steps?",
+      "What goes wrong in C++ or Python if you write <code>(m | (m - 1) + 1) % 3</code> without extra parentheses?"
+    ],
+    "interviewTip": "Always test bit-manipulation formulas on both <code>N = 3</code> (odd) and <code>N = 4</code> (even) and double-check C-style operator precedence (`+` beats `|` and `&`) before claiming a closed-form expression works."
+  },
+  {
+    "id": "analytical-puzzle-with-solution",
+    "difficulty": "easy",
+    "techniques": [
+      "number-theory",
+      "symmetry"
+    ],
+    "cleanProblem": "<p>A train has <code>11</code> compartments. In any three consecutive compartments, there are exactly <code>84</code> people. If there are <code>321</code> people on the train in total, how many people are in the 9th compartment?</p>",
+    "mockReady": true,
+    "summary": "A train has 11 compartments carrying 321 passengers in total, and every three consecutive compartments contain exactly 84 passengers. Determine how many passengers are in the 9th compartment.",
+    "hints": [
+      "Notice that 11 compartments can be grouped into three non-overlapping blocks of 3, plus 2 leftover compartments.",
+      "Sum compartments 1 through 9 using three consecutive blocks of 84 to isolate <code>c<sub>10</sub> + c<sub>11</sub></code>.",
+      "Once you know <code>c<sub>10</sub> + c<sub>11</sub></code>, apply the consecutive-triple rule to compartments 9, 10, and 11."
+    ],
+    "keyInsight": "Sliding a length-3 constant-sum window forces the sequence to repeat with period 3 (<code>c<sub>i</sub> = c<sub>i+3</sub></code>), so partitioning the first nine compartments immediately isolates the last two.",
+    "steps": [
+      "Label the passenger counts <code>c<sub>1</sub>, c<sub>2</sub>, ..., c<sub>11</sub></code>, whose total sum is <code>321</code>.",
+      "Group the first nine compartments into three disjoint consecutive triples: <code>(c<sub>1</sub>+c<sub>2</sub>+c<sub>3</sub>) + (c<sub>4</sub>+c<sub>5</sub>+c<sub>6</sub>) + (c<sub>7</sub>+c<sub>8</sub>+c<sub>9</sub>) = 84 + 84 + 84 = 252</code>.",
+      "Subtract from the total to find the last two compartments: <code>c<sub>10</sub> + c<sub>11</sub> = 321 - 252 = 69</code>.",
+      "Apply the triple-sum condition to compartments 9, 10, and 11: <code>c<sub>9</sub> + c<sub>10</sub> + c<sub>11</sub> = 84</code>, giving <code>c<sub>9</sub> = 84 - 69 = 15</code>."
+    ],
+    "answer": "<b>15 passengers</b> are in the 9th compartment.",
+    "followUps": [
+      "Why must <code>c<sub>3</sub> = c<sub>6</sub> = c<sub>9</sub> = 15</code>, and can you uniquely determine <code>c<sub>1</sub></code> or <code>c<sub>2</sub></code> from the given information?",
+      "For which train lengths <code>N</code> is it impossible to uniquely determine any individual compartment even if the total passenger count is known?",
+      "If every 4 consecutive compartments summed to 84 on an 11-compartment train, which compartments would be uniquely determined?"
+    ],
+    "interviewTip": "Point out the period-3 symmetry (`c_i + c_{i+1} + c_{i+2} = c_{i+1} + c_{i+2} + c_{i+3}` implies `c_i = c_{i+3}`): it generalizes the solution to any train length in seconds."
+  },
+  {
+    "id": "transferring-the-tourists",
+    "difficulty": "easy",
+    "techniques": [
+      "induction",
+      "state-search"
+    ],
+    "cleanProblem": "<p>A group of <code>25</code> tourists needs to cross a wide, deep river with no bridge in sight. They spot two 10-year-old boys playing in a small rowboat near the shore.</p><p>The boat is so small that it can hold at most <b>two boys</b> or <b>one tourist</b> at a time. How can all 25 tourists cross the river while leaving the two boys in joint possession of the boat?</p>",
+    "mockReady": true,
+    "summary": "Twenty-five tourists must cross a deep river using a tiny rowboat owned by two 10-year-old boys, where the boat can hold at most either both boys together or a single tourist. Find how to move all 25 tourists across while leaving the boys with their boat, and count the total crossings.",
+    "hints": [
+      "Think in terms of a repeatable 'subroutine' that moves exactly one tourist across and returns both boys and the boat to the starting bank.",
+      "Because one tourist cannot row the boat back for the next tourist, a boy must already be waiting on the destination bank to shuttle the boat back.",
+      "Trace one full 4-trip cycle for a single tourist and scale by induction to <code>n = 25</code>."
+    ],
+    "keyInsight": "A 4-crossing shuttle cycle uses one boy as a ferryman on the far bank so a single tourist can cross alone, returning both boys and the boat to the starting state for induction.",
+    "steps": [
+      "<b>Crossing 1:</b> Both boys row across from the starting bank to the far bank.",
+      "<b>Crossing 2:</b> One boy stays on the far bank while the second boy rows the boat back to the starting bank.",
+      "<b>Crossing 3:</b> One tourist rows across alone to the far bank and steps out.",
+      "<b>Crossing 4:</b> The boy waiting on the far bank rows the boat back to the starting bank, restoring both boys and the boat to their initial positions while leaving one tourist across.",
+      "By induction, repeating this 4-crossing cycle 25 times transfers all <b>25 tourists</b> in <code>4 × 25 = 100</code> one-way crossings (in general, <code>4n</code> crossings for <code>n</code> tourists) and leaves both boys in possession of the boat."
+    ],
+    "answer": "Repeat the 4-crossing shuttle cycle (both boys cross → one boy returns → one tourist crosses → waiting boy returns) 25 times, taking <b>100 one-way crossings</b> (<code>4n</code> crossings for <code>n</code> tourists) and leaving both boys with the boat.",
+    "followUps": [
+      "If the boys also want to end up on the destination bank with the tourists at the end, how many crossings are needed?",
+      "How many crossings are required if you have 3 boys instead of 2, while the boat still holds at most 2 boys or 1 tourist?",
+      "If each crossing takes 3 minutes, how long does the full 25-tourist transfer take?"
+    ],
+    "interviewTip": "Frame multi-person ferry puzzles as a state-restoring macro (a clean 4-step loop invariant) and prove the base case for 1 tourist—the general `4n` formula follows effortlessly."
+  },
+  {
+    "id": "tricky-matchstick-problem-move-3-matchsticks-to-get-3-squares",
+    "difficulty": "medium",
+    "techniques": [
+      "geometry",
+      "symmetry",
+      "lateral-thinking"
+    ],
+    "cleanProblem": "<p>Using the matchstick configuration shown below, move exactly <code>3</code> matchsticks so that the resulting figure forms <code>3</code> squares. Find all possible unique solutions.</p>",
+    "mockReady": false,
+    "summary": "Starting with a 2×2 grid of four small squares built from 12 matchsticks, relocate exactly three matchsticks so that the resulting figure forms three complete squares with no leftover sticks.",
+    "hints": [
+      "Count how many matchsticks three completely separate squares require when none share an edge.",
+      "Because 3 × 4 = 12 equals the entire supply of matchsticks, every stick in the final shape must belong to a single square—no shared interior edges or stray sticks are allowed.",
+      "Pick two diagonally opposite squares to leave untouched (using 8 sticks total), then look at the four outer sticks of the other two corners."
+    ],
+    "keyInsight": "Three non-sharing squares consume all 12 matchsticks, so all four shared interior edges must be eliminated; keeping one diagonal pair of squares intact automatically preserves 8 unshared sticks, letting you leave 1 of the remaining 4 outer sticks in place and use the other 3 to build the third square onto it.",
+    "steps": [
+      "Observe the 2×2 grid: 12 matchsticks form 4 unit squares, consisting of 8 outer boundary sticks and 4 inner sticks that are each shared by two adjacent squares.",
+      "Note that 3 independent unit squares require 3 × 4 = 12 matchsticks, meaning the final arrangement can have neither shared edges nor dangling unused sticks.",
+      "Choose two diagonally opposite squares (for example, top-right and bottom-left) to remain undisturbed; these two squares already use 8 sticks and share zero edges.",
+      "Look at the 4 outer boundary sticks belonging to the other two corners (two on the top-left square and two on the bottom-right square).",
+      "Pick up any 3 of those 4 outer sticks, leaving just 1 of them attached at a corner of one of the kept squares.",
+      "Place the 3 picked-up sticks on the outward side of that single remaining stick to complete a third unit square touching the kept squares only at a corner."
+    ],
+    "answer": "Leave two diagonally opposite squares untouched (8 sticks), keep 1 of the 4 outer sticks from the remaining two corners in place, and move the other 3 outer sticks to form a third unit square outside that remaining stick (yielding 4 symmetric move sets for each diagonal choice, or 8 total placements).",
+    "followUps": [
+      "How would the strategy change if the puzzle asked you to move 4 matchsticks instead of 3 to leave 3 squares?",
+      "What if overlapping or differently sized squares were allowed—could you form 3 squares in fewer moves?"
+    ],
+    "interviewTip": "Start matchstick puzzles with a resource-counting invariant (sticks needed per shape vs. total sticks available) before testing individual moves; that immediately tells you how many shared edges are permitted."
+  }
+]

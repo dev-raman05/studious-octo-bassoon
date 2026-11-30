@@ -24,7 +24,7 @@
     }).join('');
 
     var card = document.createElement('article');
-    card.className = 'card card-hover puzzle-card reveal';
+    card.className = 'card card-hover puzzle-card';
     card.tabIndex = 0;
     card.setAttribute('role', 'link');
     card.innerHTML =
